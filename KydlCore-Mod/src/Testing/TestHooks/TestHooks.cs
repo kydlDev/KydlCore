@@ -38,6 +38,42 @@ internal static class TestHooks
     [TestHook("kc.keyHintRows")]
     static string KeyHintRows() { return KydlCore.Integrations.Valheim.KeyHintPanels.Describe(); }
 
+    /// <summary>D-176: the hub's gamepad combo (open / close) without a controller. Returns whether the hub is open afterwards.</summary>
+    [TestHook("kc.padCombo")]
+    static bool PadCombo() { return KydlCore.Features.Hub.Infrastructure.HubPad.ComboForTests(); }
+
+    /// <summary>
+    /// D-176: one gamepad press on the front KydlCore window, through the same code as the controller: up, down, left, right, a, b, lb, rb, lt, rt,
+    /// rsup, rsdown. Returns "&lt;cmd&gt;: focus &lt;control&gt;" (e.g. "down: focus Toggle 'Enable' on").
+    /// </summary>
+    [TestHook("kc.pad")]
+    static string Pad(string cmd) { return KydlCore.Features.Hub.Infrastructure.HubPad.Command(cmd); }
+
+    /// <summary>
+    /// D-176: presses `cmd` (default down) until the gamepad focus describes a control containing `text`, at most `max` presses. Returns
+    /// "found after N: &lt;control&gt;" or "not found after N: &lt;control&gt;".
+    /// </summary>
+    [TestHook("kc.padFind")]
+    static string PadFind(string text, string cmd = "down", int max = 40)
+    {
+        string focus = KydlCore.Features.Hub.Infrastructure.HubPad.FocusText();
+        int n = 0;
+        while (n < max && focus.IndexOf(text ?? "", StringComparison.OrdinalIgnoreCase) < 0)
+        {
+            KydlCore.Features.Hub.Infrastructure.HubPad.Command(string.IsNullOrEmpty(cmd) ? "down" : cmd);
+            focus = KydlCore.Features.Hub.Infrastructure.HubPad.FocusText();
+            n++;
+        }
+        bool found = focus.IndexOf(text ?? "", StringComparison.OrdinalIgnoreCase) >= 0;
+        string result = $"{(found ? "found" : "not found")} after {n}: {focus}";
+        ModLog.Verbose($"TestHooks.PadFind('{text}', {cmd}, {max}): {result}");
+        return result;
+    }
+
+    /// <summary>D-176: what the gamepad focus is on.</summary>
+    [TestHook("kc.padFocus")]
+    static string PadFocus() { return KydlCore.Features.Hub.Infrastructure.HubPad.FocusText(); }
+
     [TestHook("kc.hubOpen")]
     static bool HubOpen(string mod = null, string tab = null)
     {

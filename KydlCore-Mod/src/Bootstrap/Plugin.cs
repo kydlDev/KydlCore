@@ -108,6 +108,7 @@ public class Plugin : BaseUnityPlugin
         KeyCapture.Tick();                 // first: a key chosen for a setting is not also the hub key or Escape
         HubHost.Tick();
         KyWindows.Tick();                  // Escape closes the front window: the hub or a KyUi window
+        HubPad.Tick();                     // D-176: the gamepad combo opens the hub; the gamepad drives the front window
     }
 
     void OnDestroy()

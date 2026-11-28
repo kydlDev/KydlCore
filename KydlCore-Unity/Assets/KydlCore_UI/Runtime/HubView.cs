@@ -159,6 +159,7 @@ internal sealed class HubView : IDisposable
     static VisualElement Tab(string title, bool selected, int size, bool boxed, Action pick)
     {
         var b = new Button(pick) { text = title };
+        UiPad.Mark(b, pick, null, () => $"Tab '{title}'{(selected ? " (selected)" : "")}");    // KydlCore D-176: A on a gamepad picks the tab
         b.style.fontSize = size; b.style.color = NameGold; b.style.flexShrink = 1; b.style.minWidth = 0; b.style.maxWidth = Length.Percent(100f);
         b.style.overflow = Overflow.Hidden; b.style.textOverflow = TextOverflow.Ellipsis; b.style.whiteSpace = WhiteSpace.NoWrap;
         b.style.marginLeft = 0; b.style.marginRight = 6; b.style.marginTop = 3; b.style.marginBottom = 3;

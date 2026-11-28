@@ -30,24 +30,41 @@ internal static class HubHost
 
     internal static bool IsOpen { get { return _view != null; } }
 
+    /// <summary>D-176: the hub window's element while it is open (the gamepad navigation's scope), else null.</summary>
+    internal static VisualElement ViewRoot { get { return _view?.Root; } }
+
     /// <summary>Every frame (Plugin.Update): the hub key opens / closes the hub, Escape closes the top window. Returns whether the hub is open.</summary>
     internal static bool Tick()
     {
-        if (KeyCapture.Blocks) { var returnedAt36 = IsOpen; if (CoreLog.Due("HubHost.Tick:36", 2d)) ModLog.Every("HubHost.Tick:36", 2d, $"HubHost.Tick: returns {CoreLog.Shown(returnedAt36)} (line 36)"); return returnedAt36; }          // a key is being chosen for a setting (maybe this very key): it must not toggle the hub
+        if (KeyCapture.Blocks) { var returnedAt39 = IsOpen; if (CoreLog.Due("HubHost.Tick:36", 2d)) ModLog.Every("HubHost.Tick:39", 2d, $"HubHost.Tick: returns {CoreLog.Shown(returnedAt39)} (line 39)"); return returnedAt39; }          // a key is being chosen for a setting (maybe this very key): it must not toggle the hub
         KeyCode key = ModSettings.HubKey != null ? ModSettings.HubKey.Value : KeyCode.None;
         if (!IsOpen)
         {
-            if (key == KeyCode.None || !ZInput.GetKeyDown(key, true)) { if (CoreLog.Due("HubHost.Tick:40", 2d)) ModLog.Every("HubHost.Tick:40", 2d, "HubHost.Tick: returns false (line 40)"); return false; }
+            if (key == KeyCode.None || !ZInput.GetKeyDown(key, true)) { if (CoreLog.Due("HubHost.Tick:40", 2d)) ModLog.Every("HubHost.Tick:43", 2d, "HubHost.Tick: returns false (line 43)"); return false; }
             if (Chat.instance != null && Chat.instance.HasFocus() || global::Console.IsVisible() || Menu.IsVisible())
             {
                 ModLog.Verbose("HubHost: key pressed while chat / console / game menu is open - not opened");
                 return false;
             }
             Open(null, null);
-            { var returnedAt47 = IsOpen; if (CoreLog.Due("HubHost.Tick:47", 2d)) ModLog.Every("HubHost.Tick:47", 2d, $"HubHost.Tick: returns {CoreLog.Shown(returnedAt47)} (line 47)"); return returnedAt47; }
+            { var returnedAt50 = IsOpen; if (CoreLog.Due("HubHost.Tick:47", 2d)) ModLog.Every("HubHost.Tick:50", 2d, $"HubHost.Tick: returns {CoreLog.Shown(returnedAt50)} (line 50)"); return returnedAt50; }
         }
         if (key != KeyCode.None && ZInput.GetKeyDown(key, true)) Close("key");      // Escape: KyWindows.Tick closes the front window
-        { var returnedAt50 = IsOpen; if (CoreLog.Due("HubHost.Tick:50", 2d)) ModLog.Every("HubHost.Tick:50", 2d, $"HubHost.Tick: returns {CoreLog.Shown(returnedAt50)} (line 50)"); return returnedAt50; }
+        { var returnedAt53 = IsOpen; if (CoreLog.Due("HubHost.Tick:50", 2d)) ModLog.Every("HubHost.Tick:53", 2d, $"HubHost.Tick: returns {CoreLog.Shown(returnedAt53)} (line 53)"); return returnedAt53; }
+    }
+
+    /// <summary>D-176: the gamepad combo opens / closes the hub like the hub key (not over chat, console or the game menu). Returns whether the hub is open.</summary>
+    internal static bool Toggle(string why)
+    {
+        if (IsOpen) { Close(why); { var returnedAt59 = IsOpen; if (CoreLog.On) ModLog.Every("HubHost.Toggle:59", 2d, $"HubHost.Toggle: returns {returnedAt59} (line 59)"); return returnedAt59; } }
+        if (Chat.instance != null && Chat.instance.HasFocus() || global::Console.IsVisible() || Menu.IsVisible())
+        {
+            ModLog.Verbose($"HubHost.Toggle({why}): chat / console / game menu is open - not opened");
+            return IsOpen;
+        }
+        Open(null, null);
+        ModLog.Verbose($"HubHost.Toggle({why}): open {IsOpen}");
+        return IsOpen;
     }
 
     /// <summary>Opens the hub (or just selects: it is open already) and shows `mod` / `tab`; null = where it was.</summary>
@@ -71,7 +88,7 @@ internal static class HubHost
 
     internal static void Close(string why)
     {
-        if (_view == null) { if (CoreLog.Due("HubHost.Close:74", 2d)) ModLog.Every("HubHost.Close:74", 2d, "HubHost.Close: returns (line 74)"); return; }
+        if (_view == null) { if (CoreLog.Due("HubHost.Close:74", 2d)) ModLog.Every("HubHost.Close:91", 2d, "HubHost.Close: returns (line 91)"); return; }
         _view.Root.RemoveFromHierarchy();
         _view.Dispose();
         _view = null;
@@ -129,9 +146,9 @@ internal static class HubHost
     {
         PluginInfo info;
         List<ConfigGroups.Group> groups;
-        if (!Chainloader.PluginInfos.TryGetValue(mod, out info) || info.Instance == null || !Groups.TryGetValue(mod, out groups)) { if (CoreLog.On) ModLog.Verbose("HubHost.GroupPage: returns null (line 132)"); return null; }
+        if (!Chainloader.PluginInfos.TryGetValue(mod, out info) || info.Instance == null || !Groups.TryGetValue(mod, out groups)) { if (CoreLog.On) ModLog.Verbose("HubHost.GroupPage: returns null (line 149)"); return null; }
         ConfigGroups.Group group = groups.Find(g => g.Name == part);
-        if (group == null) { if (CoreLog.On) ModLog.Verbose("HubHost.GroupPage: returns null (line 134)"); return null; }
+        if (group == null) { if (CoreLog.On) ModLog.Verbose("HubHost.GroupPage: returns null (line 151)"); return null; }
         // sections made since the hub was opened (a new player's colour row) still belong to their tab
         foreach (BepInEx.Configuration.ConfigDefinition def in info.Instance.Config.Keys)
             if (ConfigGroups.NameOf(def.Section) == part && !group.Sections.Contains(def.Section)) group.Sections.Add(def.Section);
@@ -142,7 +159,7 @@ internal static class HubHost
             List<string> plain = ConfigGroups.Shown(group.Sections, panel == null ? null : panel.Replaces);
             // never ConfigPage with no sections: that means "every section of the mod"
             if (plain.Count > 0) _config = new ConfigPage(info.Instance.Config, plain.ToArray());
-            if (panel == null) { var returnedAt145 = _config.Root; if (CoreLog.On) ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(returnedAt145)} (line 145)"); return returnedAt145; }
+            if (panel == null) { var returnedAt162 = _config.Root; if (CoreLog.On) ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(returnedAt162)} (line 162)"); return returnedAt162; }
             var page = new VisualElement { name = "kydl-group-page" };
             page.style.flexShrink = 0;
             // the panel goes above the entries (KyHub.SetGroupPanel atTop / SetGroupPage) or after them
@@ -150,7 +167,7 @@ internal static class HubHost
             if (panel.AtTop && extra != null) page.Add(extra);
             if (_config != null) page.Add(_config.Root);
             if (!panel.AtTop && extra != null) page.Add(extra);
-            { var returnedAt153 = page; if (CoreLog.On) ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(returnedAt153)} (line 153)"); return returnedAt153; }
+            { var returnedAt170 = page; if (CoreLog.On) ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(returnedAt170)} (line 170)"); return returnedAt170; }
         }
         catch (Exception e)
         {
@@ -177,7 +194,7 @@ internal static class HubHost
             shown.schedule.Execute(() => global::KydlCore.Presentation.Hub.Pages.ConfigPage.EnforceText(shown)).Every(EnforceTextMs);
         }
         KyHub.RaiseTabShown(mod, tab);
-        { var returnedAt180 = page; if (CoreLog.On) ModLog.Verbose($"HubHost.Page: returns {CoreLog.Shown(returnedAt180)} (line 180)"); return returnedAt180; }
+        { var returnedAt197 = page; if (CoreLog.On) ModLog.Verbose($"HubHost.Page: returns {CoreLog.Shown(returnedAt197)} (line 197)"); return returnedAt197; }
     }
 
     const long EnforceTextMs = 200;
@@ -193,7 +210,7 @@ internal static class HubHost
         try
         {
             _config = new ConfigPage(info.Instance.Config);
-            { var returnedAt196 = _config.Root; if (CoreLog.On) ModLog.Verbose($"HubHost.AutoPage: returns {CoreLog.Shown(returnedAt196)} (line 196)"); return returnedAt196; }
+            { var returnedAt213 = _config.Root; if (CoreLog.On) ModLog.Verbose($"HubHost.AutoPage: returns {CoreLog.Shown(returnedAt213)} (line 213)"); return returnedAt213; }
         }
         catch (Exception e)
         {
@@ -205,7 +222,7 @@ internal static class HubHost
     static void DisposeConfig()
     {
         if (CoreLog.Due("HubHost.DisposeConfig", 2d)) ModLog.Every("HubHost.DisposeConfig", 2d, $"HubHost.DisposeConfig()");
-        if (_config == null) { if (CoreLog.Due("HubHost.DisposeConfig:208", 2d)) ModLog.Every("HubHost.DisposeConfig:208", 2d, "HubHost.DisposeConfig: returns (line 208)"); return; }
+        if (_config == null) { if (CoreLog.Due("HubHost.DisposeConfig:208", 2d)) ModLog.Every("HubHost.DisposeConfig:225", 2d, "HubHost.DisposeConfig: returns (line 225)"); return; }
         _config.Dispose();
         _config = null;
     }

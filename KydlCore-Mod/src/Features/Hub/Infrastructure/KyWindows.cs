@@ -88,10 +88,28 @@ internal static class KyWindows
         if (CoreLog.Due("KyWindows.Tick", 2d)) ModLog.Every("KyWindows.Tick", 2d, $"KyWindows.Tick()");
         if (KeyCapture.Blocks) { if (CoreLog.Due("KyWindows.Tick:89", 2d)) ModLog.Every("KyWindows.Tick:89", 2d, "KyWindows.Tick: returns false (line 89)"); return false; }           // Escape that cancels a key capture does not also close the window
         if (!Stack.AnyOpen || !ZInput.GetKeyDown(KeyCode.Escape, true)) { if (CoreLog.Due("KyWindows.Tick:90", 2d)) ModLog.Every("KyWindows.Tick:90", 2d, "KyWindows.Tick: returns false (line 90)"); return false; }
+        return CloseTop("Escape");
+    }
+
+    /// <summary>Closes ONLY the front window (Escape, or B on a gamepad, D-176). Returns whether one was closed.</summary>
+    internal static bool CloseTop(string why)
+    {
         string top = Stack.Top;
-        if (top == KyWindowId.Hub) HubHost.Close("Escape");
-        else Remove(top, "Escape");
-        { if (CoreLog.Due("KyWindows.Tick:94", 2d)) ModLog.Every("KyWindows.Tick:94", 2d, "KyWindows.Tick: returns true (line 94)"); return true; }
+        if (top == null) { ModLog.Verbose($"KyWindows.CloseTop({why}): no window open"); return top != null; }
+        if (top == KyWindowId.Hub) HubHost.Close(why);
+        else Remove(top, why);
+        bool closed = Stack.Top != top;
+        ModLog.Verbose($"KyWindows.CloseTop({why}): '{top}' closed {closed}, {Stack.Count} window(s) left");
+        return closed;
+    }
+
+    /// <summary>D-176: the element of the front window (the hub or a mod's KyUi window); null when none is open.</summary>
+    internal static VisualElement FrontElement()
+    {
+        string top = Stack.Top;
+        VisualElement front = top == null ? null : top == KyWindowId.Hub ? HubHost.ViewRoot : Windows.TryGetValue(top, out KyWindow w) ? w.Element : null;
+        if (CoreLog.Due("KyWindows.FrontElement", 5d)) ModLog.Every("KyWindows.FrontElement", 5d, $"KyWindows.FrontElement: top '{top ?? "<none>"}' -> {(front != null ? front.name : "<none>")}");
+        return front;
     }
 
     /// <summary>Plugin shutdown: close every mod window (their `onClosed` run) so no chest stays locked and no input stays blocked.</summary>

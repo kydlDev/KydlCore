@@ -66,11 +66,13 @@ static class KydlCore.Common.KyIcons
   method UnityEngine.Sprite KydlCore.Common.KyIcons::Render(UnityEngine.GameObject)
 sealed class KydlCore.Common.KyKeyHint
   field KydlCore.Common.KyKeyHint::Button : System.String
+  field KydlCore.Common.KyKeyHint::GamepadButton : System.String
   field KydlCore.Common.KyKeyHint::Hint : System.String
   field KydlCore.Common.KyKeyHint::Key : BepInEx.Configuration.ConfigEntry`1<UnityEngine.KeyCode>
   method System.Void KydlCore.Common.KyKeyHint::.ctor()
 static class KydlCore.Common.KyKeyHints
   method System.Boolean KydlCore.Common.KyKeyHints::Add(System.String,KydlCore.Common.KyKeyHint[])
+  method System.Int32 KydlCore.Common.KyKeyHints::Redraw()
 static class KydlCore.Common.KyNetwork
   method BepInEx.Configuration.ConfigEntry`1<T> KydlCore.Common.KyNetwork::Share(KydlCore.ServerSync.ConfigSync,BepInEx.Configuration.ConfigEntry`1<T>)
   method KydlCore.ServerSync.ConfigSync KydlCore.Common.KyNetwork::Register(System.String,System.String,System.String,KydlCore.Common.KyNetworkLevel)
@@ -605,10 +607,23 @@ static class KydlCore.Ui.UiLog
   method System.Void KydlCore.Ui.UiLog::Verbose(System.String)
   method System.Void KydlCore.Ui.UiLog::Warn(System.String)
   method T KydlCore.Ui.UiLog::Within(System.String,System.Func`1<T>)
+static class KydlCore.Ui.UiPad
+  field KydlCore.Ui.UiPad::PadClass : System.String = kydl-pad
+  method System.Boolean KydlCore.Ui.UiPad::Adjust(UnityEngine.UIElements.VisualElement,System.Int32)
+  method System.Boolean KydlCore.Ui.UiPad::CanAdjust(UnityEngine.UIElements.VisualElement)
+  method System.Boolean KydlCore.Ui.UiPad::Reveal(UnityEngine.UIElements.VisualElement)
+  method System.Boolean KydlCore.Ui.UiPad::Ring(UnityEngine.UIElements.VisualElement)
+  method System.Boolean KydlCore.Ui.UiPad::Scroll(UnityEngine.UIElements.VisualElement,UnityEngine.UIElements.VisualElement,System.Single)
+  method System.Boolean KydlCore.Ui.UiPad::Shown(UnityEngine.UIElements.VisualElement)
+  method System.Boolean KydlCore.Ui.UiPad::Submit(UnityEngine.UIElements.VisualElement)
+  method System.Collections.Generic.List`1<UnityEngine.UIElements.VisualElement> KydlCore.Ui.UiPad::Targets(UnityEngine.UIElements.VisualElement)
+  method System.String KydlCore.Ui.UiPad::Describe(UnityEngine.UIElements.VisualElement)
+  method T KydlCore.Ui.UiPad::Mark(T,System.Action,System.Action`1<System.Int32>,System.Func`1<System.String>)
 sealed class KydlCore.Ui.UiScroll
   field KydlCore.Ui.UiScroll::Content : UnityEngine.UIElements.VisualElement
   field KydlCore.Ui.UiScroll::Root : UnityEngine.UIElements.VisualElement
   method System.Void KydlCore.Ui.UiScroll::.ctor(System.String)
+  method System.Void KydlCore.Ui.UiScroll::Reveal(UnityEngine.UIElements.VisualElement)
   method System.Void KydlCore.Ui.UiScroll::ScrollBy(System.Single)
   method System.Void KydlCore.Ui.UiScroll::ScrollTo(System.Single)
 sealed class KydlCore.Ui.UiSlider

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using BepInEx.Logging;
@@ -10,16 +9,16 @@ namespace KydlCore.Features.Diagnostics.Infrastructure;
 /// <summary>
 /// D-176: counts every error / fatal log line of a KydlDev mod (any source: also "Unity Log" exceptions whose stack names our types, see
 /// <see cref="ErrorRules"/>), with no buffer limit. The count is marked at every lab test's end ("Test state reset.") and by the kc.errorMark hook;
-/// the hook kc.errorsThisTest answers "errors 0" or the number and the first error since the mark. Registered for the whole game start
-/// (Plugin.Awake); it never logs from inside the listener (that would call it again).
+/// the hook kc.errorsThisTest answers "errors 0" or the number and the first error since the mark. <see cref="ErrorListener"/> hears the lines
+/// for the whole game start (Plugin.Awake). The lines this class logs are Verbose: never an error, so they are never counted or looped.
 /// </summary>
-internal sealed class ErrorWatch : ILogListener
+internal static class ErrorWatch
 {
     static readonly object Gate = new();
     static readonly List<string> Since = new();     // the errors since the mark (first lines + our frame), at most KeepMax
     const int KeepMax = 20;
     static int _total, _sinceMark;
-    static ErrorWatch _instance;
+    static ErrorListener _listener;
 
     /// <summary>All errors of our mods since the game started.</summary>
     internal static int Total { get { lock (Gate) { return _total; } } }
@@ -27,12 +26,12 @@ internal sealed class ErrorWatch : ILogListener
     /// <summary>Starts listening (once per game start). Expected outcome: the listener is registered.</summary>
     internal static bool Install()
     {
-        if (_instance == null)
+        if (_listener == null)
         {
-            _instance = new ErrorWatch();
-            Logger.Listeners.Add(_instance);
+            _listener = new ErrorListener();
+            Logger.Listeners.Add(_listener);
         }
-        bool installed = Logger.Listeners.Contains(_instance);
+        bool installed = Logger.Listeners.Contains(_listener);
         ModLog.Verbose($"ErrorWatch.Install: listening {installed} (errors of KydlDev mods counted from every log source)");
         return installed;
     }
@@ -40,9 +39,10 @@ internal sealed class ErrorWatch : ILogListener
     /// <summary>Stops listening (plugin unload). Expected outcome: the listener is gone.</summary>
     internal static bool Uninstall()
     {
-        if (_instance != null) Logger.Listeners.Remove(_instance);
-        bool gone = _instance == null || !Logger.Listeners.Contains(_instance);
-        _instance = null;
+        if (_listener != null) Logger.Listeners.Remove(_listener);
+        bool gone = _listener == null || !Logger.Listeners.Contains(_listener);
+        _listener = null;
+        ModLog.Verbose($"ErrorWatch.Uninstall: listener gone {gone}, {Total} error(s) of KydlDev mods seen this game start");
         return gone;
     }
 
@@ -51,8 +51,29 @@ internal sealed class ErrorWatch : ILogListener
     {
         int dropped;
         lock (Gate) { dropped = _sinceMark; _sinceMark = 0; Since.Clear(); }
-        if (dropped > 0) ModLog.Verbose($"ErrorWatch.Mark ({why}): {dropped} error(s) before the mark no longer count");
+        ModLog.Verbose($"ErrorWatch.Mark ({why}): {dropped} error(s) before the mark no longer count");
         return dropped;
+    }
+
+    /// <summary>The lab's "Test state reset." line: the next test starts with no errors. Returns the number dropped.</summary>
+    internal static int LabReset() { return Mark("lab test reset"); }
+
+    /// <summary>An error / fatal line (from the listener): counted when it belongs to a KydlDev mod. Returns whether it was counted.</summary>
+    internal static bool Seen(string source, string level, string text)
+    {
+        string[] mods = ModNames();
+        bool ours = ErrorRules.IsOurs(source, text, mods);
+        if (!ours) { ModLog.Verbose($"ErrorWatch.Seen: {level} line of '{source}' is not from a KydlDev mod - not counted"); return ours; }
+        string shown = $"[{level}:{source}] {Short(text, mods)}";
+        int n;
+        lock (Gate)
+        {
+            _total++;
+            n = ++_sinceMark;
+            if (Since.Count < KeepMax) Since.Add(shown);
+        }
+        ModLog.Verbose($"ErrorWatch.Seen: error {n} of this test counted - {shown}");
+        return ours;
     }
 
     /// <summary>"errors 0", or "errors N; first: ..." with the first error since the mark (its first line and the first frame of our code).</summary>
@@ -66,51 +87,21 @@ internal sealed class ErrorWatch : ILogListener
         return text;
     }
 
-    /// <summary>Called by BepInEx for every log line, on any thread.</summary>
-    public void LogEvent(object sender, LogEventArgs eventArgs)
-    {
-        if (eventArgs?.Source == null) return;
-        try
-        {
-            string source = eventArgs.Source.SourceName;
-            string text = Convert.ToString(eventArgs.Data);
-            if (TriggerRules.IsLabReset(source, text)) { lock (Gate) { _sinceMark = 0; Since.Clear(); } return; }
-            if ((eventArgs.Level & (LogLevel.Error | LogLevel.Fatal)) == 0) return;
-            string[] mods = ModNames();
-            if (!ErrorRules.IsOurs(source, text, mods)) return;
-            string shown = $"[{eventArgs.Level}:{source}] {Short(text, mods)}";
-            lock (Gate)
-            {
-                _total++;
-                _sinceMark++;
-                if (Since.Count < KeepMax) Since.Add(shown);
-            }
-        }
-        catch (InvalidOperationException)
-        {
-            // a mod context list changed while it was read: this line is not counted; logging here would call the listener again
-        }
-        catch (Exception)
-        {
-            // last resort: the counter must never break the game's logging (and cannot log from here)
-        }
-    }
-
     // the mod names (log sources) and their assembly names (root namespaces) of every KydlDev mod that uses KydlCore
-    static string[] ModNames() => ModContexts.Names().Concat(ModContexts.AssemblyNames()).Distinct().ToArray();
+    static string[] ModNames()
+    {
+        string[] names = ModContexts.Names().Concat(ModContexts.AssemblyNames()).Distinct().ToArray();
+        ModLog.Verbose($"ErrorWatch.ModNames: {names.Length} name(s)");
+        return names;
+    }
 
     static string Short(string text, string[] mods)
     {
         string[] lines = (text ?? "").Split('\n');
         string frame = lines.Skip(1).Select(l => l.Trim()).FirstOrDefault(l => mods.Any(m => ErrorRules.NamesType(l, m)));
-        string first = lines[0].TrimEnd('\r');
-        if (first.Length > 160) first = first.Substring(0, 160) + "...";
-        return frame == null ? first : $"{first} at {(frame.Length > 160 ? frame.Substring(0, 160) + "..." : frame)}";
-    }
-
-    /// <summary>Nothing to release.</summary>
-    public void Dispose()
-    {
-        // the listener holds no resources
+        string first = ErrorRules.FirstLine(lines[0], 160);
+        string shown = frame == null ? first : $"{first} at {ErrorRules.FirstLine(frame, 160)}";
+        ModLog.Verbose($"ErrorWatch.Short: {(frame == null ? "no frame of our code" : "our frame found")}");
+        return shown;
     }
 }
