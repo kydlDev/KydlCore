@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using KydlCore.Common;
 using KydlCore.Core;
+using KydlCore.Features.Hub.Domain;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,29 +11,66 @@ using UnityEngine.UI;
 namespace KydlCore.Integrations.Valheim;
 
 /// <summary>
-/// Draws the KyKeyHints panels (ported in part from Jotunn 2.30.2 KeyHintManager, D-104): the game's build-hints panel is cloned, its keys removed
-/// and one "Place"-style row made per hint. Keyboard / mouse only (no gamepad icons). Game code: tested in game (GunPowdered keyHintTexts hook).
+/// Draws the KyKeyHints panels (D-104, D-176): the game's build-hints panel is cloned and emptied, then filled with one keyboard row per hint (a copy
+/// of the build hints' "Place" row) and one gamepad row per hint (a copy of a build-hints gamepad text row, in the game's own gamepad-hint format).
+/// The game's UIInputHint on the clone shows the keyboard or the gamepad side. Game code: tested in game (GunPowdered keyHintTexts / keyHintPad hooks).
 /// </summary>
 internal static class KeyHintPanels
 {
     static readonly Dictionary<string, GameObject> Panels = new();
-    static GameObject _baseKey;
+    static GameObject _baseKey, _basePad;
     static KeyHints _owner;
+    static bool _layoutHooked;
 
-    /// <summary>KeyHints.Start: the row template is taken from the build hints. Expected outcome: true when the template exists.</summary>
+    /// <summary>KeyHints.Start: the row templates are taken from the build hints. Expected outcome: true when the keyboard template exists.</summary>
     internal static bool Start(KeyHints hints)
     {
         _owner = hints;
         Panels.Clear();
-        Transform keys = hints.m_buildHints.GetComponent<UIInputHint>()?.m_mouseKeyboardHint?.transform;
+        UIInputHint input = hints.m_buildHints.GetComponent<UIInputHint>();
+        Transform keys = input?.m_mouseKeyboardHint?.transform;
         GameObject place = keys == null ? null : keys.Find("Place")?.gameObject;
         if (place != null && _baseKey == null)
         {
             _baseKey = UnityEngine.Object.Instantiate(place, KyPrefabs.Holder, false);
             _baseKey.name = "KydlCore_KeyHintRow";
         }
-        ModLog.Verbose($"KeyHintPanels.Start: row template {(_baseKey != null ? "ready" : "NOT found (build hints have no 'Place' row)")}");
+        GameObject padRow = PadTemplate(hints, input?.m_gamepadHint?.transform);
+        if (padRow != null && _basePad == null)
+        {
+            _basePad = UnityEngine.Object.Instantiate(padRow, KyPrefabs.Holder, false);
+            _basePad.name = "KydlCore_KeyHintPadRow";
+        }
+        if (!_layoutHooked)
+        {
+            ZInput.OnInputLayoutChanged += OnLayoutChanged;      // the gamepad glyphs follow the controller layout (D-176)
+            _layoutHooked = true;
+        }
+        ModLog.Verbose($"KeyHintPanels.Start: keyboard row template {(_baseKey != null ? "ready" : "NOT found (build hints have no 'Place' row)")}, "
+            + $"gamepad row template {(_basePad != null ? $"ready ('{padRow?.name}')" : "NOT found (build hints have no gamepad text row)")}");
         return _baseKey != null;
+    }
+
+    static void OnLayoutChanged()
+    {
+        int marked = KyKeyHints.MarkAllDirty();
+        ModLog.Verbose($"KeyHintPanels: controller layout changed to {ZInput.InputLayout} - {marked} panel(s) redrawn on next show");
+    }
+
+    // The gamepad row of the build hints that holds the game's own gamepad text (the build-menu row, else the first row with a TextMeshPro text).
+    static GameObject PadTemplate(KeyHints hints, Transform pad)
+    {
+        if (pad == null) { ModLog.Verbose("KeyHintPanels.PadTemplate: the build hints have no gamepad side - returns null"); return null; }
+        Transform text = hints.m_buildMenuKey != null && hints.m_buildMenuKey.transform.IsChildOf(pad) ? hints.m_buildMenuKey.transform : null;
+        if (text == null)
+        {
+            TMP_Text first = pad.GetComponentsInChildren<TMP_Text>(true).FirstOrDefault();
+            text = first != null ? first.transform : null;
+        }
+        Transform row = text;
+        while (row != null && row.parent != pad) row = row.parent;
+        ModLog.Verbose($"KeyHintPanels.PadTemplate: text '{(text != null ? text.name : "<none>")}' in row '{(row != null ? row.name : "<none>")}' ({pad.childCount} gamepad row(s))");
+        return row != null ? row.gameObject : null;
     }
 
     /// <summary>KeyHints.UpdateHints prefix: true = let the game draw its own hints (no panel for the item in hand).</summary>
@@ -44,7 +82,7 @@ internal static class KeyHintPanels
         {
             foreach (GameObject go in Panels.Values) if (go != null && go.activeSelf) go.SetActive(false);
             if (CoreLog.Due("KeyHintPanels.Update", 5d)) ModLog.Every("KeyHintPanels.Update", 5d, $"KeyHintPanels.Update: item {item ?? "<none>"} - game hints (panel={panel != null}, template={_baseKey != null})");
-            return true;
+            return panel == null || _baseKey == null || _owner != hints;
         }
         if (!Panels.TryGetValue(item, out GameObject shown) || shown == null || panel.Dirty) { if (shown != null) UnityEngine.Object.Destroy(shown); shown = Build(hints, item, panel); Panels[item] = shown; }
         if (!shown.activeSelf)
@@ -56,10 +94,10 @@ internal static class KeyHintPanels
             hints.m_fishingHints.SetActive(false);
             foreach (GameObject go in Panels.Values) if (go != null && go != shown) go.SetActive(false);
             shown.SetActive(true);
-            ModLog.Verbose($"KeyHintPanels: panel for '{item}' shown ({panel.Hints.Length} key(s))");
+            ModLog.Verbose($"KeyHintPanels: panel for '{item}' shown ({panel.Hints.Length} key(s), gamepad active {ZInput.IsGamepadActive()})");
         }
         if (CoreLog.Due("KeyHintPanels.Update:own", 5d)) ModLog.Every("KeyHintPanels.Update:own", 5d, $"KeyHintPanels.Update: own panel for '{item}' - game hints skipped");
-        return false;
+        return !shown.activeSelf;
     }
 
     static string ItemInHand(KeyHints hints)
@@ -81,19 +119,73 @@ internal static class KeyHintPanels
         UIInputHint input = root.GetComponent<UIInputHint>();
         Transform keys = input?.m_mouseKeyboardHint?.transform;
         Transform pad = input?.m_gamepadHint?.transform;
-        foreach (Transform t in new[] { keys, pad }.Where(x => x != null)) foreach (Transform child in t) UnityEngine.Object.Destroy(child.gameObject);
+        Transform padMouse = input?.m_gamepadMouseHint?.transform;
+        Transform[] sides = new[] { keys, pad, padMouse }.Where(x => x != null).ToArray();
+        int dropped = DropDeadLayouts(input, sides);
+        foreach (Transform t in sides) foreach (Transform child in t) UnityEngine.Object.Destroy(child.gameObject);
+        int padRows = 0;
         foreach (KyKeyHint hint in panel.Hints)
         {
-            GameObject row = UnityEngine.Object.Instantiate(_baseKey, keys, false);
-            row.name = hint.Key != null ? hint.Key.Definition.Key : hint.Button;
-            SetText(row.transform.Find("key_bkg/Key"), KeyText(hint));
-            SetText(row.transform.Find("Text"), hint.Hint);
-            row.SetActive(true);
+            if (keys != null) AddKeyRow(keys, hint);
+            if (pad != null && AddPadRow(pad, hint)) padRows++;
+            if (padMouse != null) AddPadRow(padMouse, hint);
         }
         root.SetActive(false);
         panel.Dirty = false;
-        ModLog.Verbose($"KeyHintPanels.Build: panel for '{item}' with {panel.Hints.Length} row(s): {string.Join(", ", panel.Hints.Select(h => $"{KeyText(h)}={h.Hint}"))}");
+        ModLog.Verbose($"KeyHintPanels.Build: panel for '{item}' with {panel.Hints.Length} row(s), {dropped} dead layout entr(ies) dropped, {padRows} gamepad row(s): "
+            + string.Join(", ", panel.Hints.Select(h => $"{KeyText(h)}/{PadGlyph(h)}={h.Hint}")));
+        ModLog.Check("KeyHintPanels: gamepad rows built", padRows, pad != null && _basePad != null ? panel.Hints.Length : 0, 0, "rows");
         return root;
+    }
+
+    // UIInputHint.UpdateInputHints reads m_hintObject.transform.parent of every m_inputLayoutSettings entry: entries that point into the emptied
+    // sides would be destroyed objects there (the NullReferenceException of D-176). Only those are dropped; anything else on the panel stays.
+    static int DropDeadLayouts(UIInputHint input, Transform[] sides)
+    {
+        if (input == null || input.m_inputLayoutSettings == null) { ModLog.Verbose("KeyHintPanels.DropDeadLayouts: no UIInputHint layout list - returns 0"); return 0; }
+        int before = input.m_inputLayoutSettings.Count;
+        input.m_inputLayoutSettings.RemoveAll(e => e == null || e.m_hintObject == null || sides.Any(s => e.m_hintObject.transform.IsChildOf(s)));
+        int dropped = before - input.m_inputLayoutSettings.Count;
+        ModLog.Verbose($"KeyHintPanels.DropDeadLayouts: {before} layout entr(ies), {dropped} dropped, {input.m_inputLayoutSettings.Count} kept");
+        return dropped;
+    }
+
+    static void AddKeyRow(Transform keys, KyKeyHint hint)
+    {
+        GameObject row = UnityEngine.Object.Instantiate(_baseKey, keys, false);
+        row.name = hint.Key != null ? hint.Key.Definition.Key : hint.Button;
+        SetText(row.transform.Find("key_bkg/Key"), KeyText(hint));
+        SetText(row.transform.Find("Text"), Localized(hint.Hint));
+        row.SetActive(true);
+    }
+
+    static bool AddPadRow(Transform pad, KyKeyHint hint)
+    {
+        if (_basePad == null) { ModLog.Verbose($"KeyHintPanels.AddPadRow: no gamepad row template - '{hint.Hint}' has no gamepad row"); return _basePad != null; }
+        GameObject row = UnityEngine.Object.Instantiate(_basePad, pad, false);
+        row.name = $"KydlCore_Pad_{hint.Hint}";
+        TMP_Text text = row.GetComponentInChildren<TMP_Text>(true);
+        if (text != null && Localization.instance != null) Localization.instance.RemoveTextFromCache(text);   // the copy must not be re-localized back to the build-menu text
+        bool set = SetText(text != null ? text.transform : null, KeyHintRules.PadRowText(Localized(hint.Hint), PadGlyph(hint)));
+        row.SetActive(true);
+        return set;
+    }
+
+    /// <summary>The gamepad glyph of a row (the game's sprite text of the bound gamepad key); the keyboard key when the row has no gamepad button.</summary>
+    internal static string PadGlyph(KyKeyHint hint)
+    {
+        string binding = KeyHintRules.PadBinding(hint.Key != null ? null : hint.Button, hint.GamepadButton);
+        string glyph = binding == null || Localization.instance == null ? "" : Localization.instance.GetBoundKeyString(binding, true);
+        if (string.IsNullOrEmpty(glyph)) glyph = KeyText(hint);
+        if (CoreLog.On) ModLog.Verbose($"KeyHintPanels.PadGlyph: '{hint.Hint}' binding {binding ?? "<none>"} -> '{glyph}'");
+        return glyph;
+    }
+
+    static string Localized(string text)
+    {
+        string result = text != null && text.StartsWith("$", StringComparison.Ordinal) && Localization.instance != null ? Localization.instance.Localize(text) : text ?? "";
+        if (CoreLog.On) ModLog.Verbose($"KeyHintPanels.Localized: '{text}' -> '{result}'");
+        return result;
     }
 
     static string KeyText(KyKeyHint hint)
@@ -107,7 +199,7 @@ internal static class KeyHintPanels
 
     static bool SetText(Transform t, string text)
     {
-        if (t == null) { ModLog.Verbose($"KeyHintPanels.SetText: no child for '{text}' (the build-hint row changed in a game update?)"); return false; }
+        if (t == null) { ModLog.Verbose($"KeyHintPanels.SetText: no child for '{text}' (the build-hint row changed in a game update?)"); return t != null; }
         TMP_Text tmp = t.GetComponent<TMP_Text>();
         if (tmp != null) tmp.text = text;
         Text ui = tmp == null ? t.GetComponent<Text>() : null;
