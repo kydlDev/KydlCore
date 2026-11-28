@@ -6,6 +6,7 @@ Shared runtime for all KydlDev mods: one UI root and theme, the KY hub window (F
 - **KY hub (F6):** one window for every KydlDev mod. Row 1 lists the installed mods, row 2 their tabs (settings, the mod's own pages). Escape closes it; your character does not move while it is open.
 - **Settings pages:** every KydlDev mod's player settings as switches, sliders, drop-downs and key pickers, with live reload (a change applies at once).
 - **KY-Items:** the hammer category of all KydlDev build pieces and a tab listing every item and piece the installed KydlDev mods add (shown only when such a mod is installed).
+- **Gamepad:** the KY hub opens with LT + LB + Select (changeable) and works with the D-pad, A and B. Controller support is offered but has not been tested with a real controller yet.
 - **Shared look:** dark panels, gold accents, one font for every KydlDev menu.
 - **Flight recorder:** when something goes wrong (an error of a KydlDev mod, a failed self-check) KydlCore writes a short report file with what the tracked creatures and the game were doing in the last two minutes, so a bug report can include it. It only keeps this in memory until then.
 
