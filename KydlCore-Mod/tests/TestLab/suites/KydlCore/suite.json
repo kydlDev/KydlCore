@@ -22,6 +22,12 @@
     },
     {
       "guid": "com.kydldev.KydlCore",
+      "section": "General",
+      "key": "Hub Gamepad Combo",
+      "value": "JoyLTrigger+JoyLBumper+JoyBack"
+    },
+    {
+      "guid": "com.kydldev.KydlCore",
       "section": "DebugLog",
       "key": "Enable",
       "value": "true"

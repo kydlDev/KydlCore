@@ -19,6 +19,14 @@ internal static class ModSettings
     /// only in ZInput's KeyCode -> InputSystem.Key conversion table, never as a button or a Input.GetKey call (2026-10-30). Read where it is
     /// used (PROJECT_RULES 17), never cached.
     public static ConfigEntry<KeyCode> HubKey;
+    /// <summary>
+    /// D-176 (user 2026-11-28): the gamepad combo that opens / closes the hub (game button names: hold the first ones, press the last; "None" = no
+    /// combo). Default LT + LB + Select/Back: the game blocks its map on that combo and opens its console on LT + LB + Start. A list, so it is chosen
+    /// with the gamepad too.
+    /// </summary>
+    public static ConfigEntry<string> HubPadCombo;
+    /// <summary>D-176: the combos the hub's gamepad setting offers.</summary>
+    internal static readonly string[] PadCombos = { Features.Hub.Domain.PadRules.DefaultCombo, "JoyLTrigger+JoyLBumper+JoyButtonY", "JoyLStick+JoyRStick", "None" };
     // [General] how the KY-Items / Materials pages show the prefabs (user 2026-11-19, D-096): a list, or a grid of big icons
     internal static ConfigEntry<ItemsView> KyItemsView;
     /// <summary>[DebugLog] Enable: KydlCore's own verbose log lines (off by default; TestLab turns it on).</summary>
@@ -47,6 +55,11 @@ internal static class ModSettings
 
         HubKey = c.Bind("General", "HubKey", KeyCode.F6,
             "Opens / closes the KY hub, the one menu of every KydlDev mod. Pick any key from the list; None = the hub has no key. Takes effect at once.");
+        HubPadCombo = c.Bind("General", "Hub Gamepad Combo", Features.Hub.Domain.PadRules.DefaultCombo, new ConfigDescription(
+            "Opens / closes the KY hub on a gamepad: hold the first buttons and press the last one (default: hold LT + LB and press Select / Back). "
+            + "In the hub: D-pad or left stick moves, A picks, left / right change sliders, B goes back, LB / RB switch tabs, LT / RT switch mods, the right stick scrolls. "
+            + "None = no gamepad combo. Controller support has not been tested with a real controller.",
+            new AcceptableValueList<string>(PadCombos)));
         KyItemsView = c.Bind("General", "KY-Items View", ItemsView.List,
             "How the KY-Items and Materials pages of the hub show the prefabs: List (small icon, name and id per line) or Grid (four big icons per row with the name and the prefab name under each). The button at the top right of those pages switches it too.");
         DebugLog = c.Bind("DebugLog", "Enable", false,
@@ -57,7 +70,8 @@ internal static class ModSettings
 
         HubKey.SettingChanged += (s, e) => ModLog.Info($"Config: HubKey = {HubKey.Value} (read on every key check, so the change applies at once)");
         ModLog.Verbose($"Config: bound (hub key {HubKey.Value}, debug log {DebugLog.Value})");
-        return HubKey != null && KyItemsView != null && DebugLog != null;
+        HubPadCombo.SettingChanged += (s, e) => ModLog.Info($"Config: Hub Gamepad Combo = {HubPadCombo.Value} (read on every check, applies at once)");
+        return HubKey != null && HubPadCombo != null && KyItemsView != null && DebugLog != null;
     }
 }
 

@@ -1,0 +1,136 @@
+using System;
+using System.Collections.Generic;
+using KydlCore.Core;
+
+namespace KydlCore.Features.Hub.Domain;
+
+/// <summary>A direction of the gamepad's D-pad / left stick (D-176).</summary>
+internal enum PadDir
+{
+    Up,
+    Down,
+    Left,
+    Right
+}
+
+/// <summary>The screen rectangle of one control the gamepad can focus (x, y = top left, in panel pixels; y grows downwards).</summary>
+internal readonly struct PadBox
+{
+    internal PadBox(float x, float y, float w, float h) { X = x; Y = y; W = w; H = h; }
+    internal float X { get; }
+    internal float Y { get; }
+    internal float W { get; }
+    internal float H { get; }
+    internal float CenterX => X + W / 2f;
+    internal float CenterY => Y + H / 2f;
+    public override string ToString() => $"({X:0},{Y:0} {W:0}x{H:0})";
+}
+
+/// <summary>
+/// D-176 (user 2026-11-28: the KY hub must be usable with a gamepad): the game-free decisions of the hub's gamepad navigation, unit tested.
+/// Which control the D-pad moves to (the nearest one in that direction, controls that line up count as nearer), where the focus starts, the
+/// next / previous tab or mod (wrapping), and the open combo setting ("JoyLTrigger+JoyLBumper+JoyBack" = hold the first ones, press the last).
+/// </summary>
+internal static class PadRules
+{
+    /// <summary>The default open / close combo: hold LT + LB and press Select / Back (the game blocks the map on it; LT + LB + Start is its console).</summary>
+    internal const string DefaultCombo = "JoyLTrigger+JoyLBumper+JoyBack";
+
+    const float Ahead = 1f;           // a control must be at least this far (px) in the direction to count as "in that direction"
+    const float SideWeight = 2f;      // sideways distance counts double: a control straight below beats a nearer one off to the side
+
+    /// <summary>The control to start on: the top-most, then left-most one; -1 when there is none.</summary>
+    internal static int First(IReadOnlyList<PadBox> boxes)
+    {
+        int best = -1;
+        for (int i = 0; boxes != null && i < boxes.Count; i++)
+        {
+            if (best < 0 || boxes[i].Y < boxes[best].Y - Ahead || (Math.Abs(boxes[i].Y - boxes[best].Y) <= Ahead && boxes[i].X < boxes[best].X)) best = i;
+        }
+        if (CoreLog.IsOn()) CoreLog.Verbose($"PadRules.First: {(boxes == null ? 0 : boxes.Count)} control(s) -> {best}");
+        return best;
+    }
+
+    /// <summary>
+    /// The control the D-pad moves to from <paramref name="current"/>: the nearest one whose centre lies in <paramref name="dir"/>; sideways distance
+    /// counts double and is 0 for a control that overlaps the current one sideways. No control in that direction = <paramref name="current"/>.
+    /// An invalid current = <see cref="First"/>.
+    /// </summary>
+    internal static int Next(IReadOnlyList<PadBox> boxes, int current, PadDir dir)
+    {
+        if (boxes == null || boxes.Count == 0) { if (CoreLog.On) CoreLog.Every("PadRules.Next:61", 2d, $"PadRules.Next: returns -1 (line 61) - inputs (boxes={boxes}, current={current}, dir={dir})"); return -1; }
+        if (current < 0 || current >= boxes.Count) { var returnedAt62 = First(boxes); if (CoreLog.On) CoreLog.Every("PadRules.Next:62", 2d, $"PadRules.Next: returns {returnedAt62} (line 62)"); return returnedAt62; }
+        PadBox from = boxes[current];
+        int best = current;
+        float bestScore = float.MaxValue;
+        for (int i = 0; i < boxes.Count; i++)
+        {
+            if (i == current) continue;
+            float score = Score(from, boxes[i], dir);
+            if (score < bestScore) { bestScore = score; best = i; }
+        }
+        if (CoreLog.IsOn()) CoreLog.Verbose($"PadRules.Next: from {current} {from} {dir} -> {best}{(best == current ? " (nothing that way)" : $" {boxes[best]}")}");
+        return best;
+    }
+
+    // float.MaxValue = not in that direction
+    static float Score(PadBox from, PadBox to, PadDir dir)
+    {
+        if (CoreLog.On) CoreLog.Every("PadRules.Score", 2d, $"PadRules.Score(from={from}, to={to}, dir={dir})");
+        bool vertical = dir == PadDir.Up || dir == PadDir.Down;
+        float ahead = dir switch
+        {
+            PadDir.Down => to.CenterY - from.CenterY,
+            PadDir.Up => from.CenterY - to.CenterY,
+            PadDir.Right => to.CenterX - from.CenterX,
+            _ => from.CenterX - to.CenterX,
+        };
+        if (ahead < Ahead) { var returnedAt88 = float.MaxValue; if (CoreLog.On) CoreLog.Every("PadRules.Score:88", 2d, $"PadRules.Score: returns {returnedAt88} (line 88)"); return returnedAt88; }
+        bool overlaps = vertical ? to.X < from.X + from.W && from.X < to.X + to.W : to.Y < from.Y + from.H && from.Y < to.Y + to.H;
+        float side = overlaps ? 0f : Math.Abs(vertical ? to.CenterX - from.CenterX : to.CenterY - from.CenterY);
+        { var returnedAt91 = ahead + side * SideWeight; if (CoreLog.On) CoreLog.Every("PadRules.Score:91", 2d, $"PadRules.Score: returns {returnedAt91} (line 91)"); return returnedAt91; }
+    }
+
+    /// <summary>The item <paramref name="step"/> places after <paramref name="current"/> in <paramref name="items"/>, wrapping around; the first item when current is not in the list; null for an empty list.</summary>
+    internal static string Step(IReadOnlyList<string> items, string current, int step)
+    {
+        if (items == null || items.Count == 0) { if (CoreLog.On) CoreLog.Every("PadRules.Step:97", 2d, $"PadRules.Step: returns null (line 97) - inputs (items={items}, current={current}, step={step})"); return null; }
+        int at = -1;
+        for (int i = 0; i < items.Count; i++) if (string.Equals(items[i], current, StringComparison.Ordinal)) { at = i; break; }
+        string result = at < 0 ? items[0] : items[((at + step) % items.Count + items.Count) % items.Count];
+        if (CoreLog.IsOn()) CoreLog.Verbose($"PadRules.Step: '{current}' {step:+0;-0} of {items.Count} -> '{result}'");
+        return result;
+    }
+
+    /// <summary>
+    /// Reads a combo setting: game button names joined with '+'; the last one is pressed, the others are held. False (and the default combo's
+    /// parts) for an empty or one-button text; spaces are ignored.
+    /// </summary>
+    internal static bool TryParseCombo(string text, out string[] held, out string press)
+    {
+        var parts = new List<string>();
+        foreach (string p in (text ?? "").Split('+')) if (p.Trim().Length > 0) parts.Add(p.Trim());
+        bool ok = parts.Count >= 2;
+        if (!ok) { parts.Clear(); parts.AddRange(DefaultCombo.Split('+')); }
+        press = parts[parts.Count - 1];
+        parts.RemoveAt(parts.Count - 1);
+        held = parts.ToArray();
+        if (CoreLog.IsOn()) CoreLog.Verbose($"PadRules.TryParseCombo('{text}'): {(ok ? "" : "not a combo, default used - ")}hold {string.Join("+", held)}, press {press}");
+        return ok;
+    }
+
+    /// <summary>
+    /// The held-direction repeat: the first press moves at once, holding moves again after <paramref name="delay"/> s and then every
+    /// <paramref name="interval"/> s. Gives whether a move fires now, from how long the direction has been held this frame and the frame before.
+    /// </summary>
+    internal static bool RepeatFires(float heldBefore, float heldNow, float delay, float interval)
+    {
+        if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires", 2d, $"PadRules.RepeatFires(heldBefore={heldBefore}, heldNow={heldNow}, delay={delay}, interval={interval})");
+        if (heldNow <= 0f) { var returnedAt129 = heldNow > 0f; if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires:129", 2d, $"PadRules.RepeatFires: returns {returnedAt129} (line 129)"); return returnedAt129; }
+        if (heldBefore <= 0f) { var returnedAt130 = heldNow > 0f; if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires:130", 2d, $"PadRules.RepeatFires: returns {returnedAt130} (line 130)"); return returnedAt130; }
+        if (heldNow < delay || interval <= 0f) { var returnedAt131 = heldNow < 0f; if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires:131", 2d, $"PadRules.RepeatFires: returns {returnedAt131} (line 131)"); return returnedAt131; }
+        int before = heldBefore < delay ? -1 : (int)Math.Floor((heldBefore - delay) / interval);
+        int now = (int)Math.Floor((heldNow - delay) / interval);
+        { var returnedAt134 = now > before; if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires:134", 2d, $"PadRules.RepeatFires: returns {returnedAt134} (line 134)"); return returnedAt134; }
+    }
+}
