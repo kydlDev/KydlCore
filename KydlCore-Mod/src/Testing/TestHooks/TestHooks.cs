@@ -34,6 +34,10 @@ internal static class TestHooks
     [TestHook("kc.errorMark")]
     static string ErrorMark() { return $"marked, {KydlCore.Features.Diagnostics.Infrastructure.ErrorWatch.Mark("kc.errorMark hook")} dropped"; }
 
+    /// <summary>D-176: the KyKeyHints panel on screen, both sides: "item I; keys: ...; pad: ...; layouts L/N live" or "no panel shown".</summary>
+    [TestHook("kc.keyHintRows")]
+    static string KeyHintRows() { return KydlCore.Integrations.Valheim.KeyHintPanels.Describe(); }
+
     [TestHook("kc.hubOpen")]
     static bool HubOpen(string mod = null, string tab = null)
     {
