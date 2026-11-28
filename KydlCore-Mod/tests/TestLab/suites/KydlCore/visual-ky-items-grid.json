@@ -16,5 +16,6 @@
     { "do": "hook", "name": "kc.hubClose", "expect": false, "label": "close the hub" },
     { "do": "console", "command": "killall" }
   ],
-  "asserts": [ { "check": "noErrors", "source": "KydlCore" } ]
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" }, { "check": "noErrors", "source": "KydlCore" } ]
 }
