@@ -1,6 +1,10 @@
 # Changelog
 
 ## 1.2.0
+- New: gamepad support. Open the KY hub with the combo LT + LB + Select (changeable: `[General] Hub Gamepad Combo`: LT + LB + Select, LT + LB + Y, L3 + R3 or None), move between controls with the D-pad, A presses and B goes back. Key-hint panels (for example the musket's) show the gamepad button glyphs too.
+- New for mod authors: `KyKeyHint.GamepadButton`, `KyKeyHints.Redraw()`, `KydlCore.Ui.UiPad` (gamepad marks, focus ring, submit and adjust for a mod's own UI elements) and `UiScroll.Reveal`. Nothing was removed or renamed.
+- Fixed: a null reference error in the game's input-hint update each time a key-hint panel was shown.
+- Controller support is offered, but it has not been tested with a real controller yet (only with simulated button presses in the test lab).
 - Changed: KydlCore no longer needs Jotunn. It still works next to Jotunn when other mods bring it (Jotunn then loads first and keeps making the build categories).
 - New for mod authors (replacements for what the KydlDev mods used from Jotunn): `KyNetwork` (version check on joining a server and server-decided admin settings, through the built-in ServerSync), `ConfigurationManagerAttributes`, `ConfigOrder`, mod texts through the game's own localization (`Loc`), `KyPrefabs` (clone, add and find prefabs), the KY-Items game side (items, recipes and pieces added by KydlCore itself, the "KY-Items" Hammer tab made by KydlCore), `KyStatusEffects`, `KySkills` (skill numbers stay the same as with Jotunn, so skill levels are kept; `SetIcon` for an icon made later), `KyCommand` / `KyCommands` (console commands, only when KydlTools is loaded), `KyKeyHints` (key hints for a held item, keyboard and mouse), `KyIcons` (icons drawn from a prefab), `FeatureRules`, a public `GameClock`, `KyPrefabs.WhenVanillaAvailable` (runs the action at once when the vanilla prefabs are already loaded, otherwise on the next ObjectDB copy).
 - Changed for mod authors: a mod that requires KydlCore 1.2.0 no longer gets Jotunn through KydlCore; it must use these replacements or bring Jotunn itself.
