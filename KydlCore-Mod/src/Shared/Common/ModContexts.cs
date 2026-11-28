@@ -63,6 +63,9 @@ public static class ModContexts
     /// Test support: the names of all contexts created so far.
     internal static string[] Names() { lock (Gate) { var n = new List<string>(); foreach (var c in ByAssembly.Values) n.Add(c.Name); return n.ToArray(); } }
 
+    /// D-176: the assembly names of all contexts (a mod's root namespace, which its stack frames name). Expected outcome: one name per context.
+    internal static string[] AssemblyNames() { lock (Gate) { var n = new List<string>(); foreach (var c in ByAssembly.Values) n.Add(c.DefaultName); return n.ToArray(); } }
+
     /// Expected outcome: the context of the assembly that declares <paramref name="type"/> (for helpers that are handed a mod type, e.g. its InGameTests class).
     public static ModContext For(Type type) { return For(type?.Assembly); }
 }

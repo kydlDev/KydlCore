@@ -22,6 +22,18 @@ internal static class TestHooks
     [TestHook("kc.selftest")]
     static string SelfTest() { return TestLabSupport.RunInGameTests(typeof(InGameTests)); }
 
+    /// <summary>
+    /// D-176: errors of ANY KydlDev mod since this test started (the lab's "Test state reset." line or kc.errorMark), from every log source -
+    /// also Unity-log exceptions whose stack names our code, which noErrors with a source misses. "errors 0" or "errors N; first: ...".
+    /// Every template test asserts it: { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" }.
+    /// </summary>
+    [TestHook("kc.errorsThisTest")]
+    static string ErrorsThisTest() { return KydlCore.Features.Diagnostics.Infrastructure.ErrorWatch.SinceMarkText(); }
+
+    /// <summary>D-176: errors seen so far no longer count for kc.errorsThisTest (a test that causes an error on purpose marks after it). Returns "marked, N dropped".</summary>
+    [TestHook("kc.errorMark")]
+    static string ErrorMark() { return $"marked, {KydlCore.Features.Diagnostics.Infrastructure.ErrorWatch.Mark("kc.errorMark hook")} dropped"; }
+
     [TestHook("kc.hubOpen")]
     static bool HubOpen(string mod = null, string tab = null)
     {
