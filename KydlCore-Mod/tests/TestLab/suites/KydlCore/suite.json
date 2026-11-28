@@ -49,7 +49,8 @@
     "ky-items",
     "ky-items-contribute",
     "visual-ky-items-grid",
-    "flight-recorder"
+    "flight-recorder",
+    "hub-gamepad"
   ],
   "setup": {
     "timeOfDay": 0.5,
