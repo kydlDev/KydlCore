@@ -10,6 +10,11 @@ public sealed class KyKeyHint
     public string Button = "";
     /// <summary>A mod's own key setting: its current key is shown (follows the setting live).</summary>
     public ConfigEntry<KeyCode> Key;
+    /// <summary>
+    /// The game button whose GAMEPAD binding the gamepad side of the panel shows (same names as <see cref="Button"/>: "Use", "SecondaryAttack" ...;
+    /// D-176). Empty = the gamepad binding of <see cref="Button"/>; a row with only a <see cref="Key"/> and no gamepad button shows its keyboard key there.
+    /// </summary>
+    public string GamepadButton = "";
     /// <summary>What the key does, as shown next to it (English, rule 15).</summary>
     public string Hint = "";
 }
