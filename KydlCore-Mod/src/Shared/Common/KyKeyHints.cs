@@ -48,6 +48,12 @@ public static class KyKeyHints
         return panel;
     }
 
+    /// <summary>
+    /// D-176: a mod changed what its rows show (a gamepad button setting, a hint text): every panel is drawn again on its next show.
+    /// Expected outcome: the number of panels marked.
+    /// </summary>
+    public static int Redraw() { return MarkAllDirty(); }
+
     /// <summary>A key binding was saved: every panel is drawn again (the key texts may have changed). Expected outcome: the number of panels marked.</summary>
     internal static int MarkAllDirty()
     {

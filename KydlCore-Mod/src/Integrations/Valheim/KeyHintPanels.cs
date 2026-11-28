@@ -100,6 +100,27 @@ internal static class KeyHintPanels
         return !shown.activeSelf;
     }
 
+    /// <summary>
+    /// Test hook kc.keyHintRows (D-176): the panel on screen as "item I; keys: k1 | k2; pad: p1 | p2; layouts L" (the texts of both sides, also the
+    /// hidden one; L = layout entries left on the panel, each pointing at a live object), or "no panel shown".
+    /// </summary>
+    internal static string Describe()
+    {
+        foreach (KeyValuePair<string, GameObject> p in Panels)
+        {
+            if (p.Value == null || !p.Value.activeSelf) continue;
+            UIInputHint input = p.Value.GetComponent<UIInputHint>();
+            string Side(GameObject side) => side == null ? "<none>" : string.Join(" | ", side.GetComponentsInChildren<TMP_Text>(true).Select(t => t.text));
+            int live = input == null ? 0 : input.m_inputLayoutSettings.Count(e => e != null && e.m_hintObject != null);
+            int all = input == null ? 0 : input.m_inputLayoutSettings.Count;
+            string text = $"item {p.Key}; keys: {Side(input?.m_mouseKeyboardHint)}; pad: {Side(input?.m_gamepadHint)}; layouts {live}/{all} live";
+            ModLog.Verbose($"KeyHintPanels.Describe: {text}");
+            return text;
+        }
+        ModLog.Verbose($"KeyHintPanels.Describe: no panel shown ({Panels.Count} built)");
+        return "no panel shown";
+    }
+
     static string ItemInHand(KeyHints hints)
     {
         Player p = Player.m_localPlayer;
