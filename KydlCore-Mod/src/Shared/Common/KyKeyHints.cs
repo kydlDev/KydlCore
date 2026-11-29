@@ -35,6 +35,7 @@ public static class KyKeyHints
         }
         var panel = new Panel { Hints = rows, Dirty = true };
         foreach (KyKeyHint h in rows) if (h.Key != null) h.Key.SettingChanged += (_, _) => panel.Dirty = true;     // a new key shows at once (rule 17)
+        foreach (KyKeyHint h in rows) if (h.PadCombo?.Setting != null) h.PadCombo.Setting.SettingChanged += (_, _) => panel.Dirty = true;     // D-177
         Panels[itemPrefab] = panel;
         ModLog.Verbose(ctx, $"KyKeyHints: panel for '{itemPrefab}' kept - {rows.Length} row(s), panels {Panels.Count}");
         return Panels.ContainsKey(itemPrefab);

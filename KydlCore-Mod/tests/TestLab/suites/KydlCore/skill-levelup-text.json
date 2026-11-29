@@ -1,0 +1,46 @@
+{
+  "name": "skill-levelup-text",
+  "description": "A mod skill with a negative number (half of the hash numbers) shows its name in the game's level-up line: the game's text lookup used to stop at the minus sign and showed [skill_]-1977943704 (user 2026-11-29, GunPowdered grenade skill). The skills screen and the status effects use the same lookup.",
+  "timeout": 60,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "kc.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "kc.skillLevelupText",
+      "contains": "KcTestSkill: 1",
+      "label": "the level-up line names the skill (a negative number)"
+    },
+    {
+      "do": "hook",
+      "name": "kc.skillLevelupText",
+      "contains": "-2030942280 ->",
+      "label": "the skill number really is negative"
+    },
+    {
+      "do": "hook",
+      "name": "kc.skillLevelupText",
+      "contains": "| name: KcTestSkill",
+      "label": "the skills screen names the skill the same way (not [skill_])"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "KydlCore"
+    }
+  ]
+}

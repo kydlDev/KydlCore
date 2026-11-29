@@ -196,6 +196,7 @@ internal static class KeyHintPanels
     /// <summary>The gamepad glyph of a row (the game's sprite text of the bound gamepad key); the keyboard key when the row has no gamepad button.</summary>
     internal static string PadGlyph(KyKeyHint hint)
     {
+        if (hint.PadCombo != null) { string combo = hint.PadCombo.Glyphs(); if (CoreLog.On) ModLog.Verbose($"KeyHintPanels.PadGlyph: '{hint.Hint}' combo {hint.PadCombo.Id} -> '{combo}'"); return combo; }     // D-177
         string binding = KeyHintRules.PadBinding(hint.Key != null ? null : hint.Button, hint.GamepadButton);
         string glyph = binding == null || Localization.instance == null ? "" : Localization.instance.GetBoundKeyString(binding, true);
         if (string.IsNullOrEmpty(glyph)) glyph = KeyText(hint);

@@ -42,6 +42,36 @@ internal static class TestHooks
     [TestHook("kc.padCombo")]
     static bool PadCombo() { return KydlCore.Features.Hub.Infrastructure.HubPad.ComboForTests(); }
 
+    /// <summary>D-177: queues one press of a mod's gamepad combo (KyPadCombo; the full id "Mod/Section/Key" or its end "Section/Key"). Returns the full id, or "no combo ..." with the known ids.</summary>
+    [TestHook("kc.padComboPress")]
+    static string PadComboPress(string id) { return KyPadCombo.PressForTests(id); }
+
+    /// <summary>D-177: every bound gamepad combo of every mod as "id=shown" ("CargoToGo/Controls/Pack Gamepad Combo=LT + LB + Y; ...").</summary>
+    [TestHook("kc.padCombos")]
+    static string PadCombos() { return KyPadCombo.List(); }
+
+    /// <summary>The game's own level-up text for a mod skill with a NEGATIVE number (identifier "GunPowdered.Muskets" = -2030942280), looked up the way the game does ("$msg_skillup $skill_" + number + ": 1"). Expected outcome: "<number> -> Skill improved KcTestSkill: 1 | name: KcTestSkill" (the level-up line, then the skills-screen name).</summary>
+    [TestHook("kc.skillLevelupText")]
+    static string SkillLevelupText()
+    {
+        Skills.SkillType type = KySkills.Add("GunPowdered.Muskets", "KcTestSkill", "A test skill of the KydlCore lab.", null, 1f);
+        string text = Localization.instance.Localize("$msg_skillup $skill_" + type.ToString().ToLower() + ": 1");
+        string name = Localization.instance.Localize("$skill_" + type.ToString().ToLower());   // the skills screen and the status effects look the name up like this
+        return (int)type + " -> " + text + " | name: " + name;
+    }
+
+    /// <summary>D-177: how many gamepad combos of all mods (and the hub's) are the same; each one is also logged as a warning.</summary>
+    [TestHook("kc.padComboClashes")]
+    static int PadComboClashes() { return KyPadCombo.WarnClashes(); }
+
+    /// <summary>D-177: the gamepad buttons mods claim (KyPadMask) as "button=on/off (why)"; on = the game reads that control as not pressed right now.</summary>
+    [TestHook("kc.padMask")]
+    static string PadMask() { return KyPadMask.Describe(); }
+
+    /// <summary>D-177: would the game read this game button ("JoyHotbarUse", "JoyGP", "JoyDPadUp") as not pressed right now because a mod claims its control? true / false.</summary>
+    [TestHook("kc.padMaskBlocks")]
+    static bool PadMaskBlocks(string name) { return KyPadMask.Blocks(ZInput.instance, name); }
+
     /// <summary>
     /// D-176: one gamepad press on the front KydlCore window, through the same code as the controller: up, down, left, right, a, b, lb, rb, lt, rt,
     /// rsup, rsdown. Returns "&lt;cmd&gt;: focus &lt;control&gt;" (e.g. "down: focus Toggle 'Enable' on").

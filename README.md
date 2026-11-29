@@ -21,6 +21,8 @@ Shared runtime for all KydlDev mods: one UI root and theme, the KY hub window (F
 | Section | Setting | Default | What it does |
 |---------|---------|---------|--------------|
 | General | HubKey | F6 | Opens / closes the KY hub (None = no key) |
+| General | Hub Gamepad Combo | LT + LB + Select | Opens / closes the KY hub on a gamepad: LT + LB + Select, LT + LB + Y, L3 + R3 or None |
+| General | KY-Items View | List | How the KY-Items and Materials pages of the hub show the prefabs: List or Grid |
 | DebugLog | Enable | false | Detailed lines in the BepInEx log for bug reports |
 | Diagnostics | FlightSampleSeconds | 1 | Flight recorder: seconds between two samples (0.25-10) |
 | Diagnostics | FlightWindowSeconds | 120 | Flight recorder: seconds of history a report holds (30-600) |

@@ -1,17 +1,36 @@
 # Changelog
 
 ## 1.2.0
-- New: gamepad support. Open the KY hub with the combo LT + LB + Select (changeable: `[General] Hub Gamepad Combo`: LT + LB + Select, LT + LB + Y, L3 + R3 or None), move between controls with the D-pad, A presses and B goes back. Key-hint panels (for example the musket's) show the gamepad button glyphs too.
-- New for mod authors: `KyKeyHint.GamepadButton`, `KyKeyHints.Redraw()`, `KydlCore.Ui.UiPad` (gamepad marks, focus ring, submit and adjust for a mod's own UI elements) and `UiScroll.Reveal`. Nothing was removed or renamed.
-- Fixed: a null reference error in the game's input-hint update each time a key-hint panel was shown.
-- Controller support is offered, but it has not been tested with a real controller yet (only with simulated button presses in the test lab).
-- Changed: KydlCore no longer needs Jotunn. It still works next to Jotunn when other mods bring it (Jotunn then loads first and keeps making the build categories).
-- New for mod authors (replacements for what the KydlDev mods used from Jotunn): `KyNetwork` (version check on joining a server and server-decided admin settings, through the built-in ServerSync), `ConfigurationManagerAttributes`, `ConfigOrder`, mod texts through the game's own localization (`Loc`), `KyPrefabs` (clone, add and find prefabs), the KY-Items game side (items, recipes and pieces added by KydlCore itself, the "KY-Items" Hammer tab made by KydlCore), `KyStatusEffects`, `KySkills` (skill numbers stay the same as with Jotunn, so skill levels are kept; `SetIcon` for an icon made later), `KyCommand` / `KyCommands` (console commands, only when KydlTools is loaded), `KyKeyHints` (key hints for a held item, keyboard and mouse), `KyIcons` (icons drawn from a prefab), `FeatureRules`, a public `GameClock`, `KyPrefabs.WhenVanillaAvailable` (runs the action at once when the vanilla prefabs are already loaded, otherwise on the next ObjectDB copy).
-- Changed for mod authors: a mod that requires KydlCore 1.2.0 no longer gets Jotunn through KydlCore; it must use these replacements or bring Jotunn itself.
-- Unit tests: 577 passed.
-- Integration tests: 38 passed.
-- TestLab tests: 9 in the full suite, 3 complete green runs on the release DLL (kcg7, kcg8, kcg9: 27 test runs passed, 0 failed).
-- Visual tests: 1 (visual-ky-items-grid: the KY-Items grid view with the icons of the KydlDev mods, GameProbe screenshot looked at: 69 prefabs of 6 sources, icons complete and readable).
+
+### New
+- Gamepad support
+  - Open the KY hub with LT + LB + Select (changeable: `[General] Hub Gamepad Combo`: LT + LB + Select, LT + LB + Y, L3 + R3 or None). Move between controls with the D-pad, A presses and B goes back.
+  - Key-hint panels (for example the musket's) show the gamepad button glyphs too.
+  - Controller support is offered, but it has not been tested with a real controller yet (only with simulated button presses in the test lab).
+- For mod authors: gamepad
+  - `KyPadCombo` (a gamepad combo a player can change: hold LT + LB and press a button; `Bind`, `Down()`, `Held()`; two mods with the same combo are reported in the log).
+  - `KyPadMask` (a mod claims a gamepad control while it needs it, so the game does not act on it too) and `KyKeyHint.PadCombo` (key hint rows with the combo's gamepad marks).
+  - `KyKeyHint.GamepadButton`, `KyKeyHints.Redraw()`, `KydlCore.Ui.UiPad` (gamepad marks, focus ring, submit and adjust for a mod's own UI elements) and `UiScroll.Reveal`. Nothing was removed or renamed.
+- For mod authors: replacements for what the KydlDev mods used from Jotunn
+  - `KyNetwork` (version check on joining a server and server-decided admin settings, through the built-in ServerSync), `ConfigurationManagerAttributes`, `ConfigOrder` and mod texts through the game's own localization (`Loc`).
+  - `KyPrefabs` (clone, add and find prefabs; `WhenVanillaAvailable` runs the action at once when the vanilla prefabs are already loaded, otherwise on the next ObjectDB copy), `KyIcons` (icons drawn from a prefab) and the KY-Items game side (items, recipes and pieces added by KydlCore itself, the "KY-Items" Hammer tab).
+  - `KyStatusEffects`, `KySkills` (skill numbers stay the same as with Jotunn, so skill levels are kept; `SetIcon` for an icon made later), `KyKeyHints` (key hints for a held item, keyboard and mouse), `FeatureRules` and a public `GameClock`.
+
+### Changed
+- KydlCore no longer needs Jotunn. It still works next to Jotunn when other mods bring it (Jotunn then loads first and keeps making the build categories).
+- For mod authors: a mod that requires KydlCore 1.2.0 no longer gets Jotunn through KydlCore; it must use the replacements above or bring Jotunn itself.
+
+### Fixed
+- The name of a skill made with KySkills showed as `skill_-1977943704` when the skill went up a level (in the message, in the skills screen and on the skill's status effects). The name now shows in every place. The mods with their own skills (GunPowdered, WhipItUp) get the fix from this version.
+- A null reference error in the game's input-hint update each time a key-hint panel was shown.
+
+### Testing
+- Unit tests: 650 passed. Integration tests: 38 passed.
+- Property-based tests (FsCheck, included in the unit tests above): 26 property checks with generated inputs.
+- Coverage of the testable code: 98.4%. Mutation testing (Stryker): 96.3% of the mutants are caught by the tests.
+- Performance benchmarks (BenchmarkDotNet): 13.
+- Static analysis (SonarQube): no Medium or High issues.
+- In game with DrakesTestLab: the full suite of 11 tests per run (1 of them visual tests that check screenshots), run 3 times in a row on the release build, all green (the release requirement).
 
 ## 1.1.3
 - New for mod authors: ServerSync is part of KydlCore (namespace `KydlCore.ServerSync`: `ConfigSync`, `SyncedConfigEntry<T>`, `CustomSyncedValue<T>`). A config entry added with `AddConfigEntry` is synced from the server to every client, and admin-only entries need no Jotunn. A mod that uses it must require KydlCore 1.1.3.

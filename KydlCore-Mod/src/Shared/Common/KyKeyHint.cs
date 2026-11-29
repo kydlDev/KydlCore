@@ -15,6 +15,8 @@ public sealed class KyKeyHint
     /// D-176). Empty = the gamepad binding of <see cref="Button"/>; a row with only a <see cref="Key"/> and no gamepad button shows its keyboard key there.
     /// </summary>
     public string GamepadButton = "";
+    /// <summary>D-177: a gamepad combo of the mod (hold LT + LB and press ...): its glyphs are shown on the gamepad side instead of <see cref="GamepadButton"/>.</summary>
+    public KyPadCombo PadCombo;
     /// <summary>What the key does, as shown next to it (English, rule 15).</summary>
     public string Hint = "";
 }
