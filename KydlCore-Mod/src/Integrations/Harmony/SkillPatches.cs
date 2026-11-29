@@ -25,3 +25,16 @@ internal static class SkillsGetDef
         if (CoreLog.Due("SkillsGetDef", 5d)) ModLog.Every("SkillsGetDef", 5d, $"SkillsGetDef: {(int)type} -> {(__result == null ? "<none>" : "found")}");
     }
 }
+
+/// <summary>The game looks a skill's name up as "$skill_" + number; a negative number breaks the lookup (see KySkillRules.SafeSkillText), so the level-up message and the skills screen showed "[skill_]-123". The text is respelled before the lookup.</summary>
+[HarmonyPatch(typeof(Localization), nameof(Localization.Localize), new[] { typeof(string) })]
+internal static class LocalizeSkillNumbers
+{
+    static void Prefix(ref string text)
+    {
+        if (text == null || text.IndexOf("$skill_-", System.StringComparison.Ordinal) < 0) { if (CoreLog.Due("LocalizeSkillNumbers", 10d)) ModLog.Every("LocalizeSkillNumbers", 10d, $"LocalizeSkillNumbers: unchanged (text null: {text == null})"); return; }
+        string before = text;
+        text = KySkillRules.SafeSkillText(text);
+        ModLog.Verbose($"LocalizeSkillNumbers: '{before}' -> '{text}'");
+    }
+}

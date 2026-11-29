@@ -69,6 +69,7 @@ sealed class KydlCore.Common.KyKeyHint
   field KydlCore.Common.KyKeyHint::GamepadButton : System.String
   field KydlCore.Common.KyKeyHint::Hint : System.String
   field KydlCore.Common.KyKeyHint::Key : BepInEx.Configuration.ConfigEntry`1<UnityEngine.KeyCode>
+  field KydlCore.Common.KyKeyHint::PadCombo : KydlCore.Common.KyPadCombo
   method System.Void KydlCore.Common.KyKeyHint::.ctor()
 static class KydlCore.Common.KyKeyHints
   method System.Boolean KydlCore.Common.KyKeyHints::Add(System.String,KydlCore.Common.KyKeyHint[])
@@ -81,6 +82,18 @@ enum KydlCore.Common.KyNetworkLevel
   field KydlCore.Common.KyNetworkLevel::ClientOnly : KydlCore.Common.KyNetworkLevel = 0
   field KydlCore.Common.KyNetworkLevel::EveryoneMustHave : KydlCore.Common.KyNetworkLevel = 1
   field KydlCore.Common.KyNetworkLevel::value__ : System.Int32
+sealed class KydlCore.Common.KyPadCombo
+  method BepInEx.Configuration.ConfigEntry`1<System.String> KydlCore.Common.KyPadCombo::get_Setting()
+  method KydlCore.Common.KyPadCombo KydlCore.Common.KyPadCombo::Bind(BepInEx.Configuration.ConfigFile,System.String,System.String,System.String,System.String)
+  method System.Boolean KydlCore.Common.KyPadCombo::Down()
+  method System.Boolean KydlCore.Common.KyPadCombo::Held()
+  method System.String KydlCore.Common.KyPadCombo::Glyphs()
+  method System.String KydlCore.Common.KyPadCombo::get_Id()
+  method System.String KydlCore.Common.KyPadCombo::get_Shown()
+static class KydlCore.Common.KyPadMask
+  method System.Boolean KydlCore.Common.KyPadMask::Add(System.String,System.Func`1<System.Boolean>,System.String)
+  method System.Boolean KydlCore.Common.KyPadMask::RealDown(System.String)
+  method System.Boolean KydlCore.Common.KyPadMask::RealHeld(System.String)
 static class KydlCore.Common.KyPrefabs
   event KydlCore.Common.KyPrefabs::PrefabsRegistered : System.Action
   event KydlCore.Common.KyPrefabs::VanillaPrefabsAvailable : System.Action
@@ -225,6 +238,8 @@ static class KydlCore.Core.KyNetworkRules
   method System.Boolean KydlCore.Core.KyNetworkRules::ModRequired(System.Int32)
 static class KydlCore.Core.KySkillRules
   method System.Int32 KydlCore.Core.KySkillRules::TypeNumber(System.String)
+  method System.String KydlCore.Core.KySkillRules::SafeSkillText(System.String)
+  method System.String KydlCore.Core.KySkillRules::TokenFor(System.Int32)
 sealed class KydlCore.Core.ManualClock
   method System.Boolean KydlCore.Core.ManualClock::Advance(System.Single)
   method System.Single KydlCore.Core.ManualClock::get_Now()

@@ -42,6 +42,7 @@
   "resetBetweenTests": true,
   "tests": [
     "selftest",
+    "skill-levelup-text",
     "hub-open-close",
     "hub-key-f6",
     "hub-lists-ported-mods",

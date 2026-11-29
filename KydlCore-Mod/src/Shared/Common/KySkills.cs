@@ -25,7 +25,7 @@ public static class KySkills
         if (!Defs.ContainsKey(type))
         {
             Defs[type] = new Skills.SkillDef { m_skill = type, m_icon = icon, m_description = description ?? "", m_increseStep = increaseStep };
-            string token = $"skill_{(int)type}";
+            string token = KySkillRules.TokenFor((int)type);
             var table = ModContexts.For(typeof(KySkills)).English;
             table[token] = name ?? identifier;
             table[$"{token}_description"] = description ?? "";

@@ -1,0 +1,171 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using HarmonyLib;
+using KydlCore.Core;
+using UnityEngine;
+
+namespace KydlCore.Common;
+
+/// <summary>
+/// SHARED (KydlCore 1.2.0, D-177; user 2026-11-28: GunPowdered's crank turns with the D-pad "and the game gets no D-pad press then"). A mod claims
+/// a gamepad button while a condition holds (the player looks at the crank): every game button bound to the same physical control (D-pad up is
+/// also the game's hotbar-use, zoom and forsaken-power button in some layouts) then reads as not pressed / held / released for everyone, and the
+/// mod reads the real button with <see cref="RealDown"/> / <see cref="RealHeld"/>. The physical control comes from the game's own bindings
+/// (ZInput button definitions), so every controller layout is covered. Controller support has not been tested with a real controller.
+/// </summary>
+public static class KyPadMask
+{
+    sealed class Claim
+    {
+        internal ModContext Ctx;
+        internal Func<string> ButtonOf;
+        internal string Button => SafeButton(this);
+        internal Func<bool> When;
+        internal string Why;
+        internal bool WasOn;
+    }
+
+    static readonly List<Claim> Claims = new();
+    static readonly Dictionary<string, string[]> PathsByName = new(StringComparer.Ordinal);
+    static readonly HashSet<string> ActivePaths = new(StringComparer.OrdinalIgnoreCase);
+    static int _frame = -1;
+    static bool _bypass;
+    static bool _evaluating;
+    static FieldInfo _buttonsField;
+    static bool _layoutHooked;
+
+    /// <summary>
+    /// While <paramref name="when"/> is true, the physical control of the game button <paramref name="gameButton"/> ("JoyDPadUp") is the mod's:
+    /// the game and other mods see it as not pressed. <paramref name="why"/> goes into the log. Expected outcome: true when the claim is kept.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool Add(string gameButton, Func<bool> when, string why)
+    {
+        var ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        if (string.IsNullOrEmpty(gameButton) || when == null) { ModLog.Warn(ctx, $"KyPadMask.Add: not kept - button '{gameButton}', condition {(when != null)}"); return false; }
+        bool kept = AddFor(ctx, () => gameButton, when, why);
+        ModLog.Verbose(ctx, $"KyPadMask.Add: returns {kept}");
+        return kept;
+    }
+
+    /// <summary>KyPadCombo: the claimed button can change with a setting (the combo's pressed button). Expected outcome: true when kept.</summary>
+    internal static bool AddFor(ModContext ctx, Func<string> gameButton, Func<bool> when, string why)
+    {
+        lock (Claims) Claims.Add(new Claim { Ctx = ctx, ButtonOf = gameButton, When = when, Why = why ?? "" });
+        ModLog.Verbose(ctx, $"KyPadMask: {gameButton()} claimed while {why} ({Claims.Count} claim(s))");
+        return true;
+    }
+
+    static string SafeButton(Claim c)
+    {
+        string b;
+        try { b = c.ButtonOf() ?? ""; }
+        catch (Exception e) { ModLog.Warn(c.Ctx, $"KyPadMask: the button of a claim ({c.Why}) threw {e.GetType().Name}: {e.Message}"); b = ""; }
+        if (CoreLog.On) ModLog.Every("KyPadMask.SafeButton", 5d, $"KyPadMask.SafeButton: returns '{b}' ({c.Why})");
+        return b;
+    }
+
+    /// <summary>The real state of a game button, past the mask: pressed this frame. Expected outcome: what the controller did.</summary>
+    public static bool RealDown(string gameButton) { return Real(() => ZInput.GetButtonDown(gameButton), "RealDown", gameButton); }
+
+    /// <summary>The real state of a game button, past the mask: held now.</summary>
+    public static bool RealHeld(string gameButton) { return Real(() => ZInput.GetButton(gameButton), "RealHeld", gameButton); }
+
+    static bool Real(Func<bool> read, string what, string gameButton)
+    {
+        bool before = _bypass;
+        _bypass = true;
+        bool result;
+        try { result = read(); }
+        finally { _bypass = before; }
+        if (CoreLog.On) ModLog.Every("KyPadMask." + what + ":" + gameButton, 2d, $"KyPadMask.{what}({gameButton}): returns {result}");
+        return result;
+    }
+
+    /// <summary>Test hook kc.padMask: the claims as "button=on/off (why)" joined with "; ", worked out now.</summary>
+    internal static string Describe()
+    {
+        var parts = new List<string>();
+        lock (Claims) foreach (Claim c in Claims) parts.Add($"{c.Button}={(SafeWhen(c) ? "on" : "off")} ({c.Why})");
+        string text = string.Join("; ", parts);
+        if (CoreLog.On) ModLog.Every("KyPadMask.Describe", 2d, $"KyPadMask.Describe: returns '{text}'");
+        return text;
+    }
+
+    /// <summary>ZInput.TryGetButtonState prefix: is this game button's control claimed this frame? Expected outcome: true = the game reads "not pressed".</summary>
+    internal static bool Blocks(ZInput input, string name)
+    {
+        if (_bypass || _evaluating || Claims.Count == 0 || input == null || name == null) { if (CoreLog.On) ModLog.Every("KyPadMask.Blocks:none", 5d, $"KyPadMask.Blocks: {name} returns false (bypass {_bypass}, no claims {Claims.Count == 0})"); return false; }
+        Refresh(input);
+        if (ActivePaths.Count == 0) { if (CoreLog.On) ModLog.Every("KyPadMask.Blocks:off", 5d, $"KyPadMask.Blocks: {name} returns false (no claim is on)"); return false; }
+        foreach (string p in PathsOf(input, name))
+            if (ActivePaths.Contains(p))
+            {
+                if (CoreLog.On) ModLog.Every("KyPadMask.Blocks:" + name, 2d, $"KyPadMask.Blocks: {name} ({p}) is claimed - the game reads it as not pressed");
+                return true;
+            }
+        if (CoreLog.On) ModLog.Every("KyPadMask.Blocks:free", 5d, $"KyPadMask.Blocks: {name} not claimed");
+        return false;
+    }
+
+    static void Refresh(ZInput input)
+    {
+        if (_frame == Time.frameCount) { if (CoreLog.On) ModLog.Every("KyPadMask.Refresh:same", 5d, "KyPadMask.Refresh: this frame's claims are known"); return; }
+        _frame = Time.frameCount;
+        ActivePaths.Clear();
+        if (!_layoutHooked) { ZInput.OnInputLayoutChanged += () => { PathsByName.Clear(); ModLog.Verbose("KyPadMask: controller layout changed - bindings read again"); }; _layoutHooked = true; }
+        _evaluating = true;
+        try
+        {
+            lock (Claims)
+                foreach (Claim c in Claims)
+                {
+                    bool on = SafeWhen(c);
+                    if (on != c.WasOn) { c.WasOn = on; ModLog.Info(c.Ctx, $"KyPadMask: {c.Button} {(on ? "claimed" : "given back to the game")} ({c.Why})"); }
+                    string button = c.Button;
+                    if (on && button.Length > 0) foreach (string p in PathsOf(input, button)) ActivePaths.Add(p);
+                }
+        }
+        finally { _evaluating = false; }
+    }
+
+    static bool SafeWhen(Claim c)
+    {
+        try { bool on = c.When(); if (CoreLog.On) ModLog.Every("KyPadMask.SafeWhen:" + c.Button, 2d, $"KyPadMask.SafeWhen: {c.Button} ({c.Why}) returns {on}"); return on; }
+        catch (Exception e)
+        {
+            ModLog.Warn(c.Ctx, $"KyPadMask: the condition of {c.Button} ({c.Why}) threw {e.GetType().Name}: {e.Message} - not claimed");
+            return false;
+        }
+    }
+
+    /// <summary>The gamepad control paths ("&lt;Gamepad&gt;/dpad/up") a game button is bound to, from ZInput's button definition (read once per layout).</summary>
+    static string[] PathsOf(ZInput input, string name)
+    {
+        if (PathsByName.TryGetValue(name, out string[] cached)) { if (CoreLog.On) ModLog.Every("KyPadMask.PathsOf:cached", 5d, $"KyPadMask.PathsOf: {name} -> {cached.Length} path(s) (cached)"); return cached; }
+        var paths = new List<string>();
+        try
+        {
+            _buttonsField ??= AccessTools.Field(typeof(ZInput), "m_buttons");
+            if (_buttonsField?.GetValue(input) is IDictionary buttons && buttons.Contains(name))
+            {
+                object def = buttons[name];
+                object action = def?.GetType().GetProperty("ButtonAction")?.GetValue(def, null);
+                if (action?.GetType().GetProperty("bindings")?.GetValue(action, null) is IEnumerable bindings)
+                    foreach (object b in bindings)
+                    {
+                        string path = b.GetType().GetProperty("effectivePath")?.GetValue(b, null) as string;
+                        if (!string.IsNullOrEmpty(path) && path.StartsWith("<Gamepad>", StringComparison.OrdinalIgnoreCase)) paths.Add(path);
+                    }
+            }
+        }
+        catch (Exception e) { ModLog.Warn($"KyPadMask: reading the binding of '{name}' threw {e.GetType().Name}: {e.Message} - it is never claimed"); }
+        string[] result = paths.ToArray();
+        PathsByName[name] = result;
+        ModLog.Verbose($"KyPadMask: '{name}' is bound to {(result.Length == 0 ? "no gamepad control" : string.Join(", ", result))}");
+        return result;
+    }
+}
