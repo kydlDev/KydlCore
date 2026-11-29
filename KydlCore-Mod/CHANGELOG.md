@@ -25,12 +25,14 @@
 - A null reference error in the game's input-hint update each time a key-hint panel was shown.
 
 ### Testing
-- Unit tests: 650 passed. Integration tests: 38 passed.
+- Unit tests: 650 passed.
+- Integration tests: 38 passed.
 - Property-based tests (FsCheck, included in the unit tests above): 26 property checks with generated inputs.
 - Coverage of the testable code: 98.4%. Mutation testing (Stryker): 96.3% of the mutants are caught by the tests.
 - Performance benchmarks (BenchmarkDotNet): 13.
 - Static analysis (SonarQube): no Medium or High issues.
-- In game with DrakesTestLab: the full suite of 11 tests per run (1 of them visual tests that check screenshots), run 3 times in a row on the release build, all green (the release requirement).
+- TestLab tests (in game with DrakesTestLab): the full suite of 11 tests per run, run 3 times in a row on the release build, all green (the release requirement).
+- Visual tests: 1 (screenshots of icons and views, looked at in the test run).
 
 ## 1.1.3
 - New for mod authors: ServerSync is part of KydlCore (namespace `KydlCore.ServerSync`: `ConfigSync`, `SyncedConfigEntry<T>`, `CustomSyncedValue<T>`). A config entry added with `AddConfigEntry` is synced from the server to every client, and admin-only entries need no Jotunn. A mod that uses it must require KydlCore 1.1.3.
