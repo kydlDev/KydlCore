@@ -70,6 +70,6 @@ namespace KydlCore.Core
         /// A value as one short log text: line breaks become " | ", at most 160 characters (then "... (N chars)"), and "CHECK OFF" is written "CHECK_OFF" -
         /// a logged value (a flight recorder dump, a log line passed on) must not count as a real failed check (rule log check common.no-check-off).
         /// </summary>
-        internal static string Shown(object value) => KydlCore.Ui.UiLog.Shown(value);   // one body, in the kit (UiLog is self-contained, so the Unity views can use it too)
+        internal static string Shown(object value) => KydlCore.Ui.ShownText.Of(value);   // one body, in the kit (Shared/Ui is copied into the Unity projects, so the views can use it too)
     }
 }
