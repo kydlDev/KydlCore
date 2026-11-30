@@ -60,6 +60,15 @@ public static class ModContexts
         return tables;
     }
 
+    /// Expected outcome: true and the registered English text when any mod registered <paramref name="key"/> (Loc.Register); false otherwise.
+    internal static bool TryEnglish(string key, out string text)
+    {
+        text = null;
+        if (string.IsNullOrEmpty(key)) return false;
+        lock (Gate) { foreach (var c in ByAssembly.Values) if (c.English != null && c.English.TryGetValue(key, out text)) return text != null; }
+        return false;
+    }
+
     /// Test support: the names of all contexts created so far.
     internal static string[] Names() { lock (Gate) { var n = new List<string>(); foreach (var c in ByAssembly.Values) n.Add(c.Name); return n.ToArray(); } }
 

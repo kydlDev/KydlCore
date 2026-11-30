@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.1
+
+### Fixed
+- A mod's item or text could show its bare key in brackets (for example `[stevethetroll_slippers]` in the crafting menu) when the game's text table did not hold the word at that moment. The text is now taken from the mod's own table in that case, so it never shows the key.
+
+### Testing
+- New test hooks `kc.itemsLook`, `kc.itemsKnown` and `kc.craftMenu*` check every item of a mod (name, description, icon, shared icons, unlocked recipe) in the lab.
+
 ## 1.2.0
 
 ### New
