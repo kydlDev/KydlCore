@@ -1,5 +1,6 @@
 using HarmonyLib;
 using KydlCore.Common;
+using KydlCore.Core;
 using KydlCore.Integrations.Valheim;
 
 namespace KydlCore.Integrations.Harmony;
@@ -12,5 +13,19 @@ internal static class LocalizationPatch
     {
         int added = GameText.AddAll(__instance);
         ModLog.Verbose($"LocalizationPatch: SetupLanguage('{language}') loaded={__result} - {added} mod word(s) added after it");
+    }
+}
+
+/// <summary>A word of a mod's registered English table that the game's table lacks at display time (another mod replaced or cleared the table, a language change, a cached "[key]") shows as "[key]". The text is taken from the mod's own table instead, so an item never shows its bare key.</summary>
+[HarmonyPatch(typeof(Localization), nameof(Localization.Localize), new[] { typeof(string) })]
+internal static class LocalizeMissingWord
+{
+    static void Postfix(string text, ref string __result)
+    {
+        bool missing = __result != null && __result.Length >= 3 && __result[0] == '[' && __result[__result.Length - 1] == ']';
+        string english = null;
+        bool known = missing && ModContexts.TryEnglish(__result.Substring(1, __result.Length - 2), out english);
+        if (known) __result = english;
+        if (known || CoreLog.Due("LocalizeMissingWord", 10d)) ModLog.Every("LocalizeMissingWord", 10d, $"LocalizeMissingWord: '{text}' missing={missing}, from the mod's own table={known}");
     }
 }

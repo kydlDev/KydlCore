@@ -156,7 +156,7 @@ public static class KyItems
         Ready = true;
         ModLog.Verbose("KyItems: " + Model.All.Count + " prefab(s) (" + Contributed.Count + " contributed, " + Explicit.Count + " registered, " + legacy + " legacy from the game side, "
                        + category + " more in the '" + CategoryName + "' category) - " + why + (ky.HasValue ? "" : " - category not registered") + (changed ? " - changed" : ""));
-        if (changed || (first && Model.All.Count > 0)) RaiseChanged();
+        if (changed || (first && Model.All.Count > 0)) { Infrastructure.ItemLookGuard.Check(Model.All); RaiseChanged(); }
     }
 
     static KyResult Refuse(string id, string reason)
