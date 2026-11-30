@@ -1,6 +1,6 @@
 {
   "name": "flight-recorder",
-  "description": "1.1.0: FlightRecorder tracks the local player, takes a note, and a dump writes a report file that holds the tracked label and the note; Untrack drops the object",
+  "description": "1.1.0: FlightRecorder tracks the local player, takes a note, and a dump writes a report file that holds the tracked label and the note; Untrack drops the object (the note is taken right before the dump: with the debug logs of all mods on, the flight ring holds only a few seconds)",
   "timeout": 60,
   "steps": [
     {
@@ -19,6 +19,10 @@
       "label": "player tracked"
     },
     {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
       "do": "hook",
       "name": "kc.flightNote",
       "args": {
@@ -26,10 +30,6 @@
       },
       "expect": true,
       "label": "note stored"
-    },
-    {
-      "do": "wait",
-      "seconds": 3
     },
     {
       "do": "hook",
@@ -69,7 +69,11 @@
     }
   ],
   "asserts": [
-    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
     {
       "check": "noErrors",
       "source": "KydlCore"
