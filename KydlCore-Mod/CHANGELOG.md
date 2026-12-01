@@ -6,6 +6,9 @@
 - The KY-Items build category now works side by side with any other mod that adds its own Hammer categories: KydlCore numbers its category above every category the game lists, adds its names and tabs only when they are not there yet, and runs its category code after the other mods'. Each tab shows once, whoever made it. Not tested in game yet.
 - KydlCore no longer looks for or works with any particular third-party modding library; the old item scan for mods that were not yet moved to KydlCore is gone (every KydlDev mod now registers its items with KydlCore).
 
+### New
+- For mod authors: `KyRpc` - a mod's own network message (register a handler once; KydlCore puts it into every world session; send to the server, to everybody or to one player).
+
 ### Testing
 - New unit tests for the category numbers (4 tests); a new check that the built KydlCore.dll references only the game, Unity, BepInEx, Harmony and .NET.
 - Unit tests: 654 passed. Integration tests: 39 passed.
