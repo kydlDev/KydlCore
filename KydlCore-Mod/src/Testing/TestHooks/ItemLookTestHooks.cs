@@ -143,13 +143,200 @@ internal static class ItemLookTestHooks
             var drop = go != null ? go.GetComponent<ItemDrop>() : null;
             var piece = go != null ? go.GetComponent<Piece>() : null;
             string key = drop != null ? drop.m_itemData.m_shared.m_name : piece != null ? piece.m_name : null;
-            if (key == null) continue;
+            if (key == null || !Learnable(e)) continue;   // nothing to learn: an item without an enabled recipe, a piece in no build tool's table
             total++;
-            if (known.Contains(key)) got++; else missing.Append(missing.Length > 0 ? ", " : "").Append(e.Prefab);
+            if (known.Contains(key)) got++; else missing.Append(missing.Length > 0 ? ", " : "").Append(e.Prefab).Append(Why(p, go, drop));
         }
         string result = "known " + got + " of " + total + (missing.Length > 0 ? ", unknown: " + missing : "");
         ModLog.Info("ItemsKnown: " + mod + " - " + result);
         return result;
+    }
+
+    /// <summary>
+    /// The real way a player gets a recipe (user, 2026-12-01: no "nocost", spawn what the recipes need and have the player pick it up): switches the
+    /// "nocost" cheat off, spawns the crafting stations, a Hammer and every ingredient of the items / pieces of one mod next to the local player, and has the
+    /// player pick the items up with the game's own Player.Pickup (that is when the game learns the recipes and queues its "New crafting recipe" /
+    /// "New build piece" popups). Changes the test character. Expected outcome: "nocost off, picked up N: ..., stations: ...".
+    /// </summary>
+    [TestHook("kc.pickupFor")]
+    static string PickupFor(string mod)
+    {
+        var p = Player.m_localPlayer;
+        if (p == null || ObjectDB.instance == null || ZNetScene.instance == null) return "no local player";
+        var noCost = typeof(Player).GetField("m_noPlacementCost", Any);
+        if (noCost != null) noCost.SetValue(p, false);
+        var entries = KyItems.ByMod(mod).Where(x => x.Kind != KyKind.Material).ToList();
+        var ingredients = new System.Collections.Generic.Dictionary<string, int>();
+        var stations = new System.Collections.Generic.HashSet<string>();
+        var levels = new System.Collections.Generic.Dictionary<string, int>();
+        var ours = new System.Collections.Generic.HashSet<string>();
+        void Need(Piece.Requirement[] resources, CraftingStation station, int minLevel = 1)
+        {
+            if (station != null)
+            {
+                stations.Add(station.gameObject.name);
+                levels[station.m_name] = Math.Max(minLevel, levels.TryGetValue(station.m_name, out int lv) ? lv : 1);
+            }
+            if (resources == null) return;
+            foreach (var r in resources)
+                if (r != null && r.m_resItem != null) ingredients[r.m_resItem.gameObject.name] = Math.Max(r.m_amount, ingredients.TryGetValue(r.m_resItem.gameObject.name, out int have) ? have : 1);
+        }
+        foreach (var r in ObjectDB.instance.m_recipes)
+            if (r != null && r.m_item != null && entries.Any(e => e.PrefabObject == r.m_item.gameObject)) Need(r.m_resources, r.m_craftingStation, r.m_minStationLevel);
+        foreach (var e in entries)
+        {
+            var piece = e.PrefabObject != null ? e.PrefabObject.GetComponent<Piece>() : null;
+            if (piece != null) Need(piece.m_resources, piece.m_craftingStation);
+            var drop = e.PrefabObject != null ? e.PrefabObject.GetComponent<ItemDrop>() : null;
+            string key = drop != null ? drop.m_itemData.m_shared.m_name : piece != null ? piece.m_name : null;
+            if (key != null) ours.Add(key);
+        }
+        // a player who owns the stations has built them (and their extensions) before: the game's known stations carry the levels the recipes need
+        var known = typeof(Player).GetField("m_knownStations", Any)?.GetValue(p) as System.Collections.Generic.Dictionary<string, int>;
+        if (known != null) foreach (var kv in levels) known[kv.Key] = Math.Max(kv.Value, known.TryGetValue(kv.Key, out int cur) ? cur : 0);
+        p.ResetCharacterKnownItems();   // a fresh character: no learned recipes, materials, stations or pieces (user, 2026-12-01)
+        if (known != null) foreach (var kv in levels) known[kv.Key] = kv.Value;
+        UnlockQueueRecorder.OnlyShow(ours);
+        // DrakesTestLab hides the unlock popups while it runs (TestRules.HideUnlockPopups, on by default); this test is about seeing them
+        var rules = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("DrakesTestLab.Bootstrap.TestRules", false)).FirstOrDefault(x => x != null);
+        var hide = rules != null ? rules.GetField("HideUnlockPopups", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic) : null;
+        if (hide != null) hide.SetValue(null, false);
+        ModLog.Info("PickupFor: DrakesTestLab HideUnlockPopups " + (hide != null ? "set to false" : "not found"));
+
+        var pickup = typeof(Player).GetMethod("Pickup", Any, null, new[] { typeof(GameObject), typeof(bool), typeof(bool) }, null);
+        if (pickup == null) return "Player.Pickup not found";
+        Vector3 at = p.transform.position + p.transform.forward * 1.5f + Vector3.up * 0.5f;
+        int picked = 0;
+        var names = new StringBuilder();
+        foreach (var kv in new[] { new System.Collections.Generic.KeyValuePair<string, int>("Hammer", 1) }.Concat(ingredients))
+        {
+            var prefab = ObjectDB.instance.GetItemPrefab(kv.Key);
+            if (prefab == null) continue;
+            var go = UnityEngine.Object.Instantiate(prefab, at, Quaternion.identity);
+            var drop = go.GetComponent<ItemDrop>();
+            if (drop != null) drop.m_itemData.m_stack = Math.Max(1, Math.Min(kv.Value, drop.m_itemData.m_shared.m_maxStackSize));
+            if (pickup.Invoke(p, new object[] { go, false, false }) is bool ok && ok) { picked++; names.Append(names.Length > 0 ? ", " : "").Append(kv.Key).Append(" x").Append(kv.Value); }
+        }
+
+        var spawned = new StringBuilder();
+        int n = 0;
+        foreach (string st in stations)
+        {
+            var prefab = ZNetScene.instance.GetPrefab(st);
+            if (prefab == null) continue;
+            UnityEngine.Object.Instantiate(prefab, p.transform.position + p.transform.right * (3f + 3f * n++), Quaternion.identity);
+            spawned.Append(spawned.Length > 0 ? ", " : "").Append(st);
+        }
+
+        string result = $"nocost off, picked up {picked}: {names}, stations: {(spawned.Length > 0 ? spawned.ToString() : "none")}";
+        ModLog.Info("PickupFor: " + mod + " - " + result);
+        return result;
+    }
+
+    /// <summary>
+    /// The game's unlock popups ("New crafting recipe" / "New build piece", MessageHud): every MessageHud field with "unlock" in its name with its value
+    /// (queue lengths, whether the popup object is active), so a test can tell a popup is queued or on screen. Expected outcome: "name=value; ...".
+    /// </summary>
+    [TestHook("kc.unlockPopups")]
+    static string UnlockPopups()
+    {
+        var hud = MessageHud.instance;
+        if (hud == null) return "no MessageHud";
+        var sb = new StringBuilder();
+        foreach (var f in typeof(MessageHud).GetFields(Any))
+        {
+            if (f.Name.IndexOf("nlock", StringComparison.OrdinalIgnoreCase) < 0) continue;
+            object v = f.GetValue(hud);
+            string shown = v == null ? "null" : v is GameObject go ? (go.activeInHierarchy ? "active" : "inactive") : v is System.Collections.ICollection c ? "count " + c.Count + Active(c) : v.ToString();
+            sb.Append(sb.Length > 0 ? "; " : "").Append(f.Name).Append('=').Append(shown);
+        }
+        sb.Append(sb.Length > 0 ? "; " : "").Append("queued by the game since start=").Append(UnlockQueueRecorder.Count);
+        if (UnlockQueueRecorder.Recent.Length > 0) sb.Append(" [").Append(UnlockQueueRecorder.Recent).Append(']');
+        string result = sb.ToString();
+        ModLog.Info("UnlockPopups: " + result);
+        return result;
+    }
+
+    /// <summary>
+    /// True when the game has nothing left to show of its unlock popups: the unlock queue is empty and no popup slot is on screen (the last
+    /// "New crafting recipe" popup has disappeared). A test waits on this before the final screenshot. Expected outcome: true / false.
+    /// </summary>
+    [TestHook("kc.popupsIdle")]
+    static bool PopupsIdle()
+    {
+        var hud = MessageHud.instance;
+        if (hud == null)
+        {
+            ModLog.Info("PopupsIdle: no MessageHud -> true");
+            return true;
+        }
+        int queued = 0, shown = 0;
+        foreach (var f in typeof(MessageHud).GetFields(Any))
+        {
+            if (f.Name.IndexOf("nlock", StringComparison.OrdinalIgnoreCase) < 0) continue;
+            if (!(f.GetValue(hud) is System.Collections.ICollection c)) continue;
+            if (f.Name.IndexOf("Queue", StringComparison.OrdinalIgnoreCase) >= 0) queued += c.Count;
+            else foreach (object o in c) if (o is GameObject go && go != null && go.activeInHierarchy) shown++;
+        }
+        bool idle = queued == 0 && shown == 0;
+        ModLog.Info("PopupsIdle: queued=" + queued + " shown=" + shown + " -> " + idle);
+        return idle;
+    }
+
+    /// <summary>Why an unlearned item is still unknown: " [station X lvl N (known L); lacks: material, ...]" from its enabled recipe and the player's known stations / materials.</summary>
+    static string Why(Player p, GameObject go, ItemDrop drop)
+    {
+        if (drop == null || ObjectDB.instance == null)
+        {
+            ModLog.Info("Why: not an item");
+            return "";
+        }
+        var recipe = ObjectDB.instance.m_recipes.FirstOrDefault(r => r != null && r.m_enabled && r.m_item != null && r.m_item.gameObject == go);
+        if (recipe == null)
+        {
+            ModLog.Info("Why: no enabled recipe for " + go.name);
+            return "";
+        }
+        var stations = typeof(Player).GetField("m_knownStations", Any)?.GetValue(p) as System.Collections.Generic.Dictionary<string, int>;
+        var mats = typeof(Player).GetField("m_knownMaterial", Any)?.GetValue(p) as System.Collections.Generic.HashSet<string>;
+        string station = "none";
+        if (recipe.m_craftingStation != null)
+        {
+            int lvl = -1;
+            if (stations != null) stations.TryGetValue(recipe.m_craftingStation.m_name, out lvl);
+            station = recipe.m_craftingStation.name + " lvl " + recipe.m_minStationLevel + " (known " + (stations != null && stations.ContainsKey(recipe.m_craftingStation.m_name) ? lvl.ToString() : "no") + ")";
+        }
+        var lacks = new StringBuilder();
+        foreach (var r in recipe.m_resources)
+        {
+            if (r == null || r.m_resItem == null) continue;
+            string n = r.m_resItem.m_itemData.m_shared.m_name;
+            if (mats == null || !mats.Contains(n)) lacks.Append(lacks.Length > 0 ? ", " : "").Append(r.m_resItem.name);
+        }
+        string result = " [station " + station + "; unknown materials: " + (lacks.Length > 0 ? lacks.ToString() : "none") + "]";
+        ModLog.Info("Why: " + go.name + result);
+        return result;
+    }
+
+    static bool Learnable(KyEntry e)
+    {
+        var go = e.PrefabObject;
+        if (go == null || ObjectDB.instance == null) return false;
+        if (go.GetComponent<Piece>() != null)
+            return ObjectDB.instance.m_items.Any(i => i != null && i.GetComponent<ItemDrop>()?.m_itemData.m_shared.m_buildPieces != null && i.GetComponent<ItemDrop>().m_itemData.m_shared.m_buildPieces.m_pieces.Contains(go));
+        return ObjectDB.instance.m_recipes.Any(r => r != null && r.m_enabled && r.m_item != null && r.m_item.gameObject == go);
+    }
+
+    static string Active(System.Collections.ICollection c)
+    {
+        int slots = 0, shown = 0;
+        foreach (object o in c)
+        {
+            slots++;
+            var go = o as GameObject;
+            if (go != null && go.activeInHierarchy) shown++;
+        }
+        return " (" + shown + " of " + slots + " slots show a popup)";
     }
 
     static IList Recipes(InventoryGui gui)
@@ -163,5 +350,67 @@ internal static class ItemLookTestHooks
         if (pair == null) return null;
         var key = pair.GetType().GetProperty("Key");
         return key != null ? key.GetValue(pair, null) as Recipe : null;
+    }
+}
+
+/// <summary>Test only: remembers every call of the game's MessageHud.QueueUnlockMsg (topic: description), so a test can tell the game DID queue an unlock popup for an item.</summary>
+[HarmonyLib.HarmonyPatch(typeof(MessageHud), nameof(MessageHud.QueueUnlockMsg))]
+internal static class UnlockQueueRecorder
+{
+    static readonly System.Collections.Generic.List<string> Seen = new System.Collections.Generic.List<string>();
+    internal static int Count { get; private set; }
+
+    /// <summary>The last 12 queued popups, topic: description, separated by " | ".</summary>
+    internal static string Recent { get { lock (Seen) return string.Join(" | ", Seen.Skip(Math.Max(0, Seen.Count - 12))); } }
+
+    static System.Collections.Generic.HashSet<string> only;
+
+    /// <summary>From now on only popups for these item / piece names (the game's $tokens) reach the game's queue; the vanilla unlocks a Hammer and its ingredients teach would otherwise take minutes to drain and bury the mod's popups.</summary>
+    internal static void OnlyShow(System.Collections.Generic.HashSet<string> names)
+    {
+        lock (Seen) only = names;
+        ModLog.Info("UnlockQueueRecorder.OnlyShow: " + names.Count + " name(s)");
+    }
+
+    static bool Prefix(string topic, string description)
+    {
+        bool pass;
+        lock (Seen) pass = only == null || only.Contains(description);
+        if (!pass) VanillaHidden++;
+        return pass;
+    }
+
+    internal static int VanillaHidden { get; private set; }
+
+    static void Postfix(string topic, string description, bool __runOriginal)
+    {
+        lock (Seen) if (only != null && !only.Contains(description)) return;
+        Count++;
+        int q = -1;
+        try
+        {
+            var f = typeof(MessageHud).GetField("m_unlockMsgQueue", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public);
+            if (f != null && MessageHud.instance != null && f.GetValue(MessageHud.instance) is System.Collections.ICollection c) q = c.Count;
+        }
+        catch (Exception) { q = -2; }
+        string sd = "n/a";
+        try
+        {
+            var t = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("ServerDevcommands.Settings", false)).FirstOrDefault(x => x != null);
+            var prop = t != null ? t.GetProperty("DisableUnlockMessages", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic) : null;
+            if (prop != null) sd = prop.GetValue(null, null).ToString();
+        }
+        catch (Exception) { sd = "error"; }
+        string lab = "n/a";
+        try
+        {
+            var tr = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("DrakesTestLab.Bootstrap.TestRules", false)).FirstOrDefault(x => x != null);
+            var di = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("DrakesTestLab.Bootstrap.Discovery", false)).FirstOrDefault(x => x != null);
+            var all = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            lab = "hide=" + (tr?.GetField("HideUnlockPopups", all)?.GetValue(null) ?? "?") + " quiet=" + (di?.GetProperty("Quiet", all)?.GetValue(null, null) ?? "?");
+        }
+        catch (Exception) { lab = "error"; }
+        ModLog.Info("UnlockQueued #" + Count + " lab(" + lab + ") original ran=" + __runOriginal + " sdDisable=" + sd + " t=" + Time.realtimeSinceStartup.ToString("F1") + " '" + topic + ": " + description + "' queue now " + q);
+        lock (Seen) { Seen.Add(topic + ": " + description); if (Seen.Count > 200) Seen.RemoveAt(0); }
     }
 }

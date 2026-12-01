@@ -6,7 +6,7 @@
 - A mod's item or text could show its bare key in brackets (for example `[stevethetroll_slippers]` in the crafting menu) when the game's text table did not hold the word at that moment. The text is now taken from the mod's own table in that case, so it never shows the key.
 
 ### Testing
-- New test hooks `kc.itemsLook`, `kc.itemsKnown` and `kc.craftMenu*` look at every item of a mod in the lab (name, description, icon, shared icons, unlocked recipe).
+- New test hooks `kc.itemsLook`, `kc.itemsKnown`, `kc.pickupFor`, `kc.unlockPopups`, `kc.popupsIdle` and `kc.craftMenu*` look at every item of a mod in the lab (name, description, icon, shared icons) and check that the game teaches its recipes and pieces and shows its "New crafting recipe" / "New build piece" popups when a fresh character picks up the materials (no "nocost" cheat).
 - Unit tests: 650 passed.
 - Integration tests: 38 passed.
 - Coverage of the testable code: 98.4%. Mutation testing (Stryker): 96.3% of the mutants are caught by the tests.
