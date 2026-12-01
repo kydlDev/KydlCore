@@ -13,8 +13,8 @@ namespace KydlCore.Features.Items.Contracts;
 /// <summary>
 /// The KY-Items registry: the user's own items and pieces (spec 5, PLAN T-040). Public API of KydlCore. Each mod CONTRIBUTES its items with
 /// <see cref="Contribute"/> (namespaced id, owner, display name, prefab, recipe, callbacks; duplicates rejected) - MIGRATION_DECISIONS B13: the
-/// registry is Jotunn-free, the game side (adding prefabs / recipes, the build category) is the <see cref="IKyGameSide"/> adapter in
-/// src/Integrations/Jotunn. LEGACY sources stay until every mod is ported: Jotunn's ModRegistry (com.kydldev.* items / pieces), the KY-Items
+/// registry knows no game code, the game side (adding prefabs / recipes, the build category) is the <see cref="IKyGameSide"/> adapter in
+/// src/Integrations/Valheim. LEGACY sources stay until every mod is ported: the KY-Items
 /// build category and <see cref="Register"/>. One entry per prefab name (the first source wins: Contribute, Register, then legacy).
 /// </summary>
 public static class KyItems
@@ -28,7 +28,7 @@ public static class KyItems
     static readonly List<KyEntry> Explicit = new List<KyEntry>();         // legacy Register calls
     static bool _hooked;
 
-    /// <summary>The game side (Valheim, no Jotunn since 1.2.0). Internal: swapped only by tests / a later adapter.</summary>
+    /// <summary>The game side (Valheim). Internal: swapped only by tests / a later adapter.</summary>
     internal static IKyGameSide Game = new ValheimItems();
 
     /// <summary>True once the registry has read the game at least once (after the game registered the items / pieces). Before that the list is empty.</summary>
@@ -138,15 +138,13 @@ public static class KyItems
         return _hooked;
     }
 
-    /// <summary>Rebuilds the list (contributions first, then legacy Register, then the legacy game scan) and raises Changed when the set of prefabs changed.</summary>
+    /// <summary>Rebuilds the list (contributions first, then legacy Register, then the KY-Items build category) and raises Changed when the set of prefabs changed.</summary>
     internal static void Refresh(string why)
     {
         var next = new KyItemsModel();
         foreach (KyEntry e in Contributed) next.Add(e);
         foreach (KyEntry e in Explicit) next.Add(e);
-        int legacy = 0, category = 0;
-        foreach (KyFound f in Game.LegacyScan())
-            if (f.Prefab != null && KyItemRules.IsUserGuid(f.ModGuid) && next.Add(Make(f.Prefab, f.ModGuid, f.ModName, f.Kind, null, "Jotunn"))) legacy++;
+        int category = 0;
         Piece.PieceCategory? ky = Category;
         if (ky.HasValue)
             foreach (GameObject go in Game.PiecesIn(ky.Value))
@@ -154,7 +152,7 @@ public static class KyItems
         bool changed = Model.ReplaceWith(next);
         bool first = !Ready;
         Ready = true;
-        ModLog.Verbose("KyItems: " + Model.All.Count + " prefab(s) (" + Contributed.Count + " contributed, " + Explicit.Count + " registered, " + legacy + " legacy from the game side, "
+        ModLog.Verbose("KyItems: " + Model.All.Count + " prefab(s) (" + Contributed.Count + " contributed, " + Explicit.Count + " registered, "
                        + category + " more in the '" + CategoryName + "' category) - " + why + (ky.HasValue ? "" : " - category not registered") + (changed ? " - changed" : ""));
         if (changed || (first && Model.All.Count > 0)) { Infrastructure.ItemLookGuard.Check(Model.All); RaiseChanged(); }
     }

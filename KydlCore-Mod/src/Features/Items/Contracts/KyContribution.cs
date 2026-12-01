@@ -5,7 +5,7 @@ namespace KydlCore.Features.Items.Contracts;
 
 /// <summary>
 /// What a mod contributes to KY-Items (spec 5, MIGRATION_DECISIONS B13): a namespaced id, the owning mod, a display name, the prefab, recipe information
-/// and callbacks. Hand it to <see cref="KyItems.Contribute"/> from the mod's Awake / feature Start. The registry is Jotunn-free; with
+/// and callbacks. Hand it to <see cref="KyItems.Contribute"/> from the mod's Awake / feature Start. The registry knows no game code; with
 /// <see cref="RegisterInGame"/> KydlCore also adds the prefab to the game (items with their recipe, pieces to the hammer in the KY-Items category).
 /// </summary>
 public sealed class KyContribution
@@ -24,7 +24,7 @@ public sealed class KyContribution
     public KyRecipe Recipe;
     /// <summary>Free tags (may be empty).</summary>
     public string[] Tags = new string[0];
-    /// <summary>True = KydlCore adds the prefab to the game (instead of the mod calling Jotunn itself).</summary>
+    /// <summary>True = KydlCore adds the prefab to the game (instead of the mod adding it itself).</summary>
     public bool RegisterInGame;
     /// <summary>Called once the contribution is accepted (with the prefab), e.g. to attach the mod's behaviour components.</summary>
     public Action<GameObject> OnRegistered;

@@ -7,7 +7,7 @@ using KydlCore.Core;
 namespace KydlCore.Integrations.Valheim;
 
 /// <summary>
-/// Puts the mods' English texts (Loc.Register) into the game's own Localization (KydlCore 1.2.0, replaces Jotunn's LocalizationManager, D-104).
+/// Puts the mods' English texts (Loc.Register) into the game's own Localization (KydlCore 1.2.0, D-104).
 /// Localization.AddWord and its result cache are private (assembly_guiutils, decompiled 2026-11-26): reached by reflection once. The game clears its
 /// table on every SetupLanguage (startup, language change), so the patch on SetupLanguage adds every table again (English only, rule 15).
 /// </summary>

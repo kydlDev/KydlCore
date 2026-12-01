@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace KydlCore.Common;
 
-/// <summary>How <see cref="KyIcons.Render(KyIconRequest)"/> draws a prefab (KydlCore 1.2.0, replaces Jotunn's RenderManager.RenderRequest, D-104).</summary>
+/// <summary>How <see cref="KyIcons.Render(KyIconRequest)"/> draws a prefab (KydlCore 1.2.0, D-104).</summary>
 public sealed class KyIconRequest
 {
     /// <summary>The prefab to draw (only its meshes are drawn).</summary>
@@ -11,7 +11,7 @@ public sealed class KyIconRequest
     public int Width = 128;
     /// <summary>Picture height in pixels.</summary>
     public int Height = 128;
-    /// <summary>Rotation of the prefab in front of the camera (<see cref="KyIcons.Isometric"/> = Jotunn's isometric view).</summary>
+    /// <summary>Rotation of the prefab in front of the camera (<see cref="KyIcons.Isometric"/> = the isometric view).</summary>
     public Quaternion Rotation = Quaternion.identity;
     /// <summary>Camera field of view in degrees (small = almost no perspective).</summary>
     public float FieldOfView = 0.5f;

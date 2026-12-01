@@ -8,7 +8,7 @@ using KydlCore.Core;
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED (KydlCore 1.2.0, replaces Jotunn's KeyHintManager / KeyHintConfig, D-104). While the player holds the item (prefab name), the game's key
+/// SHARED (KydlCore 1.2.0, D-104). While the player holds the item (prefab name), the game's key
 /// hints (bottom right) show the mod's rows instead (Integrations/Valheim/KeyHintPanels): keyboard / mouse rows and gamepad rows (D-176,
 /// <see cref="KyKeyHint.GamepadButton"/>).
 /// </summary>

@@ -7,8 +7,8 @@ using UnityEngine;
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED (KydlCore 1.2.0, replaces Jotunn's SkillManager.AddSkill, D-104). A mod's own skill: its SkillType number is the stable hash of the
-/// identifier (the same number Jotunn gave it, so saved levels of players stay), the skills screen shows "$skill_&lt;number&gt;", which KydlCore
+/// SHARED (KydlCore 1.2.0, D-104). A mod's own skill: its SkillType number is the stable hash of the
+/// identifier (a stable number, so saved levels of players stay), the skills screen shows "$skill_&lt;number&gt;", which KydlCore
 /// registers as the display name. The game accepts the number through the Skills patches (Integrations/Harmony/SkillPatches).
 /// Not ported: the "raiseskill / resetskill &lt;name&gt;" cheat console commands for custom skills.
 /// </summary>
@@ -36,7 +36,7 @@ public static class KySkills
     }
 
     /// <summary>
-    /// Sets the icon of a skill added before (Jotunn read SkillConfig.Icon late, so mods filled it in after AddSkill, e.g. RidingCrop's rendered
+    /// Sets the icon of a skill added before (mods fill it in after AddSkill, e.g. RidingCrop's rendered
     /// crop icon). The game reads the definition when it draws the skills screen. Expected outcome: true when the skill is one of the mods' skills.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]

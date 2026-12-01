@@ -9,7 +9,7 @@ using Object = UnityEngine.Object;
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED (KydlCore 1.2.0, replaces Jotunn's PrefabManager, D-104). Clones and new prefabs live under one inactive holder object (so their
+/// SHARED (KydlCore 1.2.0, D-104). Clones and new prefabs live under one inactive holder object (so their
 /// Awake does not run while they are templates), <see cref="Add"/> puts a prefab into the game's network scene (ZNetScene) - at once when the
 /// world is loaded, else when ZNetScene wakes up (Integrations/Harmony/PrefabPatches) - and <see cref="Get"/> finds a prefab by name in the mods'
 /// own list, the network scene, ObjectDB and finally every loaded asset. Items, recipes and pieces are added through KyItems, not here.
@@ -20,10 +20,10 @@ public static class KyPrefabs
     static readonly Dictionary<Type, Dictionary<string, Object>> AssetCache = new();
     static GameObject _holder;
 
-    /// <summary>Raised every time the game copies its ObjectDB in the main menu: from then on vanilla prefabs can be cloned (Jotunn's OnVanillaPrefabsAvailable).</summary>
+    /// <summary>Raised every time the game copies its ObjectDB in the main menu: from then on vanilla prefabs can be cloned.</summary>
     public static event Action VanillaPrefabsAvailable;
 
-    /// <summary>Raised after ZNetScene woke up and every added prefab is in it (Jotunn's OnPrefabsRegistered).</summary>
+    /// <summary>Raised after ZNetScene woke up and every added prefab is in it.</summary>
     public static event Action PrefabsRegistered;
 
     /// <summary>True once the game's ObjectDB has been copied in the main menu at least once.</summary>
@@ -143,7 +143,7 @@ public static class KyPrefabs
         return found;
     }
 
-    /// <summary>Any loaded asset of type <typeparamref name="T"/> by name (materials, shaders, sprites ...), cached per type (Jotunn's PrefabManager.Cache). Expected outcome: the asset or null.</summary>
+    /// <summary>Any loaded asset of type <typeparamref name="T"/> by name (materials, shaders, sprites ...), cached per type. Expected outcome: the asset or null.</summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static T Asset<T>(string name) where T : Object
     {

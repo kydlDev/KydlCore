@@ -4,7 +4,7 @@ using KydlCore.Features.Items.Contracts;
 
 namespace KydlCore.Features.Items.Infrastructure;
 
-/// <summary>The KY-Items registry (spec 5). Always on (MIGRATION_DECISIONS B12). Start hooks the registry to the game side (Integrations/Jotunn).</summary>
+/// <summary>The KY-Items registry (spec 5). Always on (MIGRATION_DECISIONS B12). Start hooks the registry to the game side (Integrations/Valheim/ValheimItems).</summary>
 internal sealed class ItemsFeature : IFeature
 {
     internal const string FeatureId = "ky-items";

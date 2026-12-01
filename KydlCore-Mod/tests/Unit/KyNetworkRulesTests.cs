@@ -1,4 +1,4 @@
-// KyNetworkRules (D-104): the pure part of KydlCore's network check (no Jotunn) - which level needs the mod on every player, which tag means admin-only.
+// KyNetworkRules (D-104): the pure part of KydlCore's network check - which level needs the mod on every player, which tag means admin-only.
 using System;
 using System.Collections.Generic;
 using KydlCore.Core;

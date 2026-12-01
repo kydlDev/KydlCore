@@ -72,14 +72,14 @@ public class ManifestTests
     }
 
     [Test]
-    public void Manifest_Dependencies_UseFormatAndContainBepInExAndNoJotunn()
+    public void Manifest_Dependencies_UseFormatAndContainOnlyBepInEx()
     {
         var deps = Dependencies();
         foreach (var d in deps) Assert.That(DependencyFormat.IsMatch(d), Is.True, "bad dependency string: " + d);
         using (Assert.EnterMultipleScope())
         {
             Assert.That(deps.Any(d => d.IndexOf("BepInExPack_Valheim", StringComparison.OrdinalIgnoreCase) >= 0), Is.True);
-            Assert.That(deps.Any(d => d.IndexOf("Jotunn", StringComparison.OrdinalIgnoreCase) >= 0), Is.False, "D-104: KydlCore 1.2.0 has no Jotunn dependency");
+            Assert.That(deps.Where(d => d.IndexOf("BepInExPack_Valheim", StringComparison.OrdinalIgnoreCase) < 0), Is.Empty, "D-104 / D-181: KydlCore depends on BepInEx only");
         }
     }
 

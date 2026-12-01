@@ -13,7 +13,7 @@ namespace KydlCore.Tests.Integration;
 [TestFixture]
 public class ArchitectureRulesTests
 {
-    static readonly Regex ForbiddenUsing = new Regex(@"^\s*using\s+(?:(?:UnityEngine|HarmonyLib|BepInEx|Jotunn)\b|KydlCore\.(?:Common|Ui|Integrations|Bootstrap|Presentation)\b|KydlCore\s*;)", RegexOptions.Multiline);
+    static readonly Regex ForbiddenUsing = new Regex(@"^\s*using\s+(?:(?:UnityEngine|HarmonyLib|BepInEx)\b|KydlCore\.(?:Common|Ui|Integrations|Bootstrap|Presentation)\b|KydlCore\s*;)", RegexOptions.Multiline);
     static readonly Regex ForbiddenType = new Regex(@"\b(GameObject|Component|MonoBehaviour|Transform|Vector3|Quaternion|Character|Humanoid|MonsterAI|BaseAI|ZNetView|ZDO|ZNet|ZNetScene|Player|Time\.time|Physics|ModLog|KyHub)\b");
     static readonly Regex LineComment = new Regex(@"//.*$", RegexOptions.Multiline);
     static readonly Regex StringLiteral = new Regex(@"""([^""\\]|\\.)*""");
@@ -86,14 +86,22 @@ public class ArchitectureRulesTests
             Assert.That(Directory.Exists(Path.Combine(Src, "Shared", "Ui")), Is.True, "the UI kit is compiled from src/Shared/Ui (D-089)");
         }
         Assert.That(proj, Does.Not.Match(@"shared\\Kydl\.(Core|Common|Ui)\b"), "no shared source is linked from Claude\\shared any more");
-        Assert.That(plugin, Does.Contain("KyNetwork.Register(ModGuid, ModName, ModVersion, KyNetworkLevel.ClientOnly)"), "D-104: KydlCore = client-only level with equal versions through its own ServerSync (was Jotunn VersionCheckOnly + Patch)");
-        Assert.That(plugin, Does.Not.Contain("NetworkCompatibility"), "D-104: no Jotunn network attribute");
-        Assert.That(plugin, Does.Not.Contain("Jotunn.Main.ModGuid"), "D-104: no hard Jotunn dependency (only the soft load-order one)");
-        Assert.That(proj, Does.Contain("<KydlNoJotunn>true</KydlNoJotunn>"), "D-104: KydlCore is built without the Jotunn reference");
-        var jotunnUses = Directory.GetFiles(Src, "*.cs", SearchOption.AllDirectories).Where(f => Regex.IsMatch(File.ReadAllText(f), @"^\s*using\s+Jotunn\b|(?<!"")\bJotunn\.(Main|Utils|Managers|Configs|Entities)\.", RegexOptions.Multiline)).ToList();
-        Assert.That(jotunnUses, Is.Empty, "D-104: no Jotunn code in KydlCore (Jotunn is only found by reflection when another mod brings it)");
+        Assert.That(plugin, Does.Contain("KyNetwork.Register(ModGuid, ModName, ModVersion, KyNetworkLevel.ClientOnly)"), "D-104: KydlCore = client-only level with equal versions through its own ServerSync");
+        Assert.That(plugin, Does.Not.Contain("NetworkCompatibility"), "D-104: the network check is KyNetwork");
+        Assert.That(plugin, Does.Not.Contain("SoftDependency"), "D-181: KydlCore orders itself after no other mod; build categories cooperate through BuildCategoryRules");
         string settings = File.ReadAllText(Path.Combine(Src, "Configuration", "ModSettings.cs"));
         Assert.That(Regex.IsMatch(settings, @"Bind\(\s*""General""\s*,\s*""EnableAll"""), Is.False, "MIGRATION_DECISIONS B12: KydlCore can never be switched off");
+    }
+
+    /// D-181 (user 2026-12-01): the built DLL references only the game, Unity, BepInEx, Harmony and .NET - no other modding library. The list is
+    /// what is ALLOWED, so a new reference of any kind makes this red and has to be decided by the user first.
+    [Test] public void BuiltDll_ReferencesOnlyGameUnityBepInExHarmonyAndDotNet()
+    {
+        Assume.That(File.Exists(TestPaths.ModDll), "build the mod first: " + TestPaths.ModDll);
+        string[] allowed = { "mscorlib", "netstandard", "System", "UnityEngine", "Unity.", "assembly_", "BepInEx", "0Harmony", "Mono." };
+        var refs = System.Reflection.Assembly.ReflectionOnlyLoadFrom(TestPaths.ModDll).GetReferencedAssemblies().Select(a => a.Name).ToList();
+        var other = refs.Where(r => !allowed.Any(a => r == a || r.StartsWith(a.EndsWith(".") || a.EndsWith("_") ? a : a + "."))).ToList();
+        Assert.That(other, Is.Empty, "references outside the allowed list: " + string.Join(", ", other) + " (all: " + string.Join(", ", refs) + ")");
     }
 
     [Test] public void EveryFeature_HasAnAdapterImplementingIFeature()

@@ -33,8 +33,8 @@ internal enum ControlKind
 /// <summary>
 /// Pure rules of the auto "Settings" page (PLAN T-033, D-023): which control a config entry gets, how number text is read and shown, and how the
 /// BepInEx tags "Browsable = false" / "IsAdminOnly = true" are found. No Unity and no BepInEx types, no logging (like WindowStack): the page
-/// (ConfigPage) does the drawing and the writing through <c>ConfigEntryBase.BoxedValue</c>. Tags are read by member NAME, because the mods and
-/// Jotunn each ship their own <c>ConfigurationManagerAttributes</c> class (Jotunn's is internal; checked in Jotunn.dll 2026-10-30).
+/// (ConfigPage) does the drawing and the writing through <c>ConfigEntryBase.BoxedValue</c>. Tags are read by member NAME, because the mods
+/// each ship their own <c>ConfigurationManagerAttributes</c> class.
 /// </summary>
 internal static class ConfigControlMap
 {

@@ -8,8 +8,8 @@ using KydlCore.ServerSync;
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED (KydlCore 1.2.0, D-104: no Jotunn). The network side of a KydlDev mod through KydlCore.ServerSync: the version check when a player
-/// joins a server (replaces Jotunn's [NetworkCompatibility]) and the settings the server decides (replaces Jotunn's IsAdminOnly sync).
+/// SHARED (KydlCore 1.2.0, D-104). The network side of a KydlDev mod through KydlCore.ServerSync: the version check when a player
+/// joins a server and the settings the server decides.
 /// Call <see cref="Register"/> once in Awake (before the settings it shares are bound into it), then <see cref="Share{T}"/> or
 /// <see cref="ShareAdminOnly"/> for the settings a non-admin player may not change.
 /// </summary>
@@ -64,7 +64,7 @@ public static class KyNetwork
     }
 
     /// <summary>
-    /// Shares every bound entry of <paramref name="config"/> whose ConfigurationManagerAttributes tag says IsAdminOnly = true (what Jotunn's
+    /// Shares every bound entry of <paramref name="config"/> whose ConfigurationManagerAttributes tag says IsAdminOnly = true (what the configuration
     /// SynchronizationManager did by itself). Call after the last Bind. Expected outcome: the number of entries shared.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]

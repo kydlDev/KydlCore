@@ -1,10 +1,10 @@
 {
   "name": "KydlCore",
-  "description": "KydlCore: hub window, F6, mod tabs, KY-Items registry (Jotunn-free contributions, duplicate ids rejected), its own in-game checks (MIGRATION_DECISIONS C14-C21)",
+  "description": "KydlCore: hub window, F6, mod tabs, KY-Items registry (contributions, duplicate ids rejected), its own in-game checks (MIGRATION_DECISIONS C14-C21)",
   "requireMods": [
     {
       "guid": "com.kydldev.KydlCore",
-      "minVersion": "1.2.1"
+      "minVersion": "1.2.2"
     }
   ],
   "configOverrides": [

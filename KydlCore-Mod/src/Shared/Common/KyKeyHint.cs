@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace KydlCore.Common;
 
-/// <summary>One line of a <see cref="KyKeyHints"/> panel: a key and what it does (KydlCore 1.2.0, replaces Jotunn's ButtonConfig in key hints, D-104).</summary>
+/// <summary>One line of a <see cref="KyKeyHints"/> panel: a key and what it does (KydlCore 1.2.0, D-104).</summary>
 public sealed class KyKeyHint
 {
     /// <summary>A game button ("Attack", "SecondaryAttack", "Block", "Use" ...): its bound key is shown. Ignored when <see cref="Key"/> is set.</summary>

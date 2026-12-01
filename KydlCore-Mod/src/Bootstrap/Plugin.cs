@@ -17,9 +17,6 @@ namespace KydlCore.Bootstrap;
 /// Entry point. Order in Awake matters: log first, then the config (player settings), then text, then everything that uses them.
 /// </summary>
 [BepInPlugin(ModGuid, ModName, ModVersion)]
-// No Jotunn since 1.2.0 (D-104). A SOFT dependency only orders the load: when another mod brings Jotunn it loads first, so KyBuildCategory sees it
-// and leaves the build categories to it (both patching them would clash).
-[BepInDependency(Integrations.Valheim.KyBuildCategory.JotunnGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public class Plugin : BaseUnityPlugin
 {
     // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG heading (tests check it).
@@ -28,7 +25,7 @@ public class Plugin : BaseUnityPlugin
     /// <summary>The mod's name (log source, cache folder).</summary>
     public const string ModName = "KydlCore";
     /// <summary>The version; equal to manifest.json and the newest CHANGELOG heading.</summary>
-    public const string ModVersion = "1.2.1";
+    public const string ModVersion = "1.2.2";
     /// <summary>The name of the embedded AssetBundle.</summary>
     public const string BundleName = "kydlcore";
     /// UiKit.Owner: the name part of the one UI root object ("Kydl_UI_" + owner).
@@ -56,11 +53,11 @@ public class Plugin : BaseUnityPlugin
         global::KydlCore.Ui.UiKit.Owner = UiOwner;               // the one UI panel object is called Kydl_UI_Root
 
         ModSettings.Bind(Config);
-        // Network (D-104, no Jotunn): client-only level - a player with only client-only mods + KydlCore joins a server without KydlCore; when both
+        // Network (D-104, KyNetwork): client-only level - a player with only client-only mods + KydlCore joins a server without KydlCore; when both
         // sides have it the versions must be equal (a server running a gameplay mod always has KydlCore). Admin-only settings are decided by the server.
         var sync = KyNetwork.Register(ModGuid, ModName, ModVersion, KyNetworkLevel.ClientOnly);
         int shared = KyNetwork.ShareAdminOnly(sync, Config);
-        Loc.GameSink = Integrations.Valheim.GameText.AddIfLoaded;    // mod texts go into the game's own localization (no Jotunn)
+        Loc.GameSink = Integrations.Valheim.GameText.AddIfLoaded;    // mod texts go into the game's own localization
         _cfgWatcher = new ConfigReloader(Config);
         Loc.Register(Ui.UiText.En);       // Ui. = KydlCore.Ui (no using: its sort position depends on the mod name, dotnet format IMPORTS)
 
@@ -71,7 +68,7 @@ public class Plugin : BaseUnityPlugin
         ModLog.Verbose($"Plugin: UI owner '{(global::KydlCore.Ui.UiKit.Owner)}' (root object Kydl_UI_{(global::KydlCore.Ui.UiKit.Owner)}), input lock {(UiInputLock.Install(ModGuid) ? "installed" : "NOT installed")} (the character does not move while a Core window is open)");
         var harmony = new Harmony(ModGuid);
         harmony.PatchAll(Assembly.GetExecutingAssembly());
-        int categoryPatches = Integrations.Harmony.BuildCategoryPatchInfo.Install(harmony);     // only without Jotunn (D-106)
+        int categoryPatches = Integrations.Harmony.BuildCategoryPatchInfo.Install(harmony);     // always on, cooperating with other category mods (D-106, D-181)
         ModLog.Verbose($"Plugin: Awake finished (architecture {Core.Architecture.Tag}, {shared} admin-only setting(s) shared, Harmony patches applied (+{categoryPatches} build-category patches), features {(installed ? "started" : "had failures")}, bundle {(Bundle != null ? "loaded" : "none")})");
     }
 

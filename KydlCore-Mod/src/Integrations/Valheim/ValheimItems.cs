@@ -12,10 +12,9 @@ using UnityEngine;
 namespace KydlCore.Integrations.Valheim;
 
 /// <summary>
-/// The Valheim side of KY-Items without Jotunn (KydlCore 1.2.0, D-104; replaces Integrations/Jotunn/JotunnItems). A contribution's prefab goes into
-/// the network scene (KyPrefabs), items and their recipes into ObjectDB (every time an ObjectDB wakes up or copies the menu one), pieces into the
-/// Hammer's table in the KY-Items build category (KyBuildCategory). LEGACY: prefabs that not-yet-migrated mods still add through Jotunn are read
-/// from Jotunn's ModRegistry by reflection when Jotunn is installed. Game code: tested in game (TestLab KydlCore suite).
+/// The Valheim side of KY-Items (KydlCore 1.2.0, D-104). A contribution's prefab goes into the network scene (KyPrefabs), items and their
+/// recipes into ObjectDB (every time an ObjectDB wakes up or copies the menu one), pieces into the Hammer's table in the KY-Items build
+/// category (KyBuildCategory). Game code: tested in game (TestLab KydlCore suite).
 /// </summary>
 internal sealed class ValheimItems : IKyGameSide
 {
@@ -39,41 +38,6 @@ internal sealed class ValheimItems : IKyGameSide
             if (CoreLog.Due("ValheimItems.Category", 5d)) ModLog.Every("ValheimItems.Category", 5d, $"ValheimItems.Category: '{KyItems.CategoryName}' = {(cat.HasValue ? ((int)cat.Value).ToString() : "<none>")}");
             return cat;
         }
-    }
-
-    public IEnumerable<KyFound> LegacyScan()
-    {
-        var found = new List<KyFound>();
-        Type registry = KyBuildCategory.JotunnPresent ? AccessTools.TypeByName("Jotunn.Utils.ModRegistry") : null;
-        if (registry != null)
-        {
-            Read(registry, "GetItems", "ItemPrefab", KyKind.Item, found);
-            Read(registry, "GetPieces", "PiecePrefab", KyKind.Piece, found);
-        }
-        ModLog.Verbose($"ValheimItems.LegacyScan: Jotunn {(registry == null ? "not installed - nothing to read" : "installed")} - {found.Count} prefab(s) of any mod (the registry keeps the com.kydldev.* ones)");
-        return found;
-    }
-
-    static int Read(Type registry, string method, string prefabProperty, KyKind kind, List<KyFound> found)
-    {
-        int read = 0;
-        try
-        {
-            var all = AccessTools.Method(registry, method, Type.EmptyTypes)?.Invoke(null, null) as IEnumerable;
-            if (all != null)
-                foreach (object entry in all)
-                {
-                    var t = Traverse.Create(entry);
-                    var prefab = t.Property(prefabProperty).GetValue<GameObject>();
-                    object source = t.Property("SourceMod").GetValue();
-                    var guid = source == null ? null : Traverse.Create(source).Property("GUID").GetValue<string>();
-                    var name = source == null ? null : Traverse.Create(source).Property("Name").GetValue<string>();
-                    if (prefab != null && guid != null) { found.Add(new KyFound(prefab, guid, name, kind)); read++; }
-                }
-        }
-        catch (TargetInvocationException e) { ModLog.Warn($"ValheimItems: Jotunn's ModRegistry.{method} failed ({e.InnerException?.GetType().FullName}: {e.InnerException?.Message}) - legacy {kind}s not listed"); }
-        ModLog.Verbose($"ValheimItems.Read: ModRegistry.{method} -> {read} {kind}(s)");
-        return read;
     }
 
     public IEnumerable<GameObject> PiecesIn(Piece.PieceCategory category)
