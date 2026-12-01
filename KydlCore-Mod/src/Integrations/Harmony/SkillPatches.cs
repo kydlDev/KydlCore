@@ -4,7 +4,7 @@ using KydlCore.Core;
 
 namespace KydlCore.Integrations.Harmony;
 
-/// <summary>The game checks a skill number with Enum.IsDefined: a mod skill (KySkills) is valid too, so saved levels load and Raise works (Jotunn SkillManager before 1.2.0).</summary>
+/// <summary>The game checks a skill number with Enum.IsDefined: a mod skill (KySkills) is valid too, so saved levels load and Raise works.</summary>
 [HarmonyPatch(typeof(Skills), "IsSkillValid")]
 internal static class SkillsIsValid
 {

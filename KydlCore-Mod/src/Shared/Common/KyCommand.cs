@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED (KydlCore 1.2.0, replaces Jotunn's ConsoleCommand, D-104). A mod's console command: derive from it and hand an instance to
+/// SHARED (KydlCore 1.2.0, D-104). A mod's console command: derive from it and hand an instance to
 /// <see cref="KyCommands.Add"/>. Rule 33: commands exist only in a game where KydlTools is loaded (KyCommands checks it).
 /// </summary>
 public abstract class KyCommand

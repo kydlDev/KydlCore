@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using BepInEx.Bootstrap;
 using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
+using KydlCore.Features.Items.Domain;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,40 +12,26 @@ using UnityEngine.UI;
 namespace KydlCore.Integrations.Valheim;
 
 /// <summary>
-/// Custom Hammer build categories (the shared "KY-Items" tab, rule 10) without Jotunn (KydlCore 1.2.0, D-104 / D-106). Ported from Jotunn 2.30.2
-/// PieceManager (only the parts a category needs): a PieceCategory number above the game's own ones, Enum.GetValues / GetNames that list it, one more
-/// Hud tab, PieceTable arrays sized for it, and the "by usage" build list (ByUsagePieceList) showing it as a tag.
-/// When Jotunn is installed (other mods of the player still bring it), Jotunn already patches all of this: KydlCore then asks Jotunn's PieceManager
-/// for the category (by reflection, no reference) and its own patches stay off, so the two never fight over the numbers or the tabs.
+/// Custom Hammer build categories (the shared "KY-Items" tab, rule 10; D-104 / D-106): a PieceCategory number above every listed one,
+/// Enum.GetValues / GetNames that list it, one more Hud tab, PieceTable arrays sized for it, and the "by usage" build list (ByUsagePieceList)
+/// showing it as a tag.
+/// Cooperation with any other mod that adds build categories (D-181): KydlCore never looks for a particular mod. Every number, size and tab
+/// count is taken from what the game lists at that moment (BuildCategoryRules), its list patches add only what is not listed yet, and the tab
+/// patch runs last and only adds missing tabs, so each category appears once whoever made it.
 /// Game code: tested in game (TestLab KydlCore suite, the Hammer's KY-Items tab).
 /// </summary>
 internal static class KyBuildCategory
 {
-    internal const string JotunnGuid = "com.jotunn.jotunn";
     const string TokenPrefix = "kydlcore_cat_";
     static readonly Dictionary<string, Piece.PieceCategory> Own = new();
     static readonly Dictionary<Piece.PieceCategory, string> VanillaLabels = new();
     static readonly Dictionary<object, Dictionary<int, Piece.PieceCategory>> CustomTags = new();
-    static bool? _jotunn;
     static bool _refreshNeeded = true;
 
     static readonly AccessTools.FieldRef<ByUsagePieceList, Piece.UsageTagFlags[]> UsageTags = AccessTools.FieldRefAccess<ByUsagePieceList, Piece.UsageTagFlags[]>("m_usageTags");
     static readonly AccessTools.FieldRef<Player, PieceTable> BuildPieces = AccessTools.FieldRefAccess<Player, PieceTable>("m_buildPieces");
     static readonly System.Reflection.MethodInfo UpdateAvailablePieces = AccessTools.Method(typeof(Player), "UpdateAvailablePiecesList");
     static readonly AccessTools.FieldRef<ByUsagePieceList, List<int>> AvailableTags = AccessTools.FieldRefAccess<ByUsagePieceList, List<int>>("m_availableTags");
-
-    /// <summary>True when Jotunn is loaded: then Jotunn makes the categories and KydlCore's patches stay off (decided once).</summary>
-    internal static bool JotunnPresent
-    {
-        get
-        {
-            _jotunn ??= Chainloader.PluginInfos.ContainsKey(JotunnGuid);
-            return _jotunn.Value;
-        }
-    }
-
-    /// <summary>KydlCore's own category patches run only without Jotunn.</summary>
-    internal static bool OwnPatches => !JotunnPresent;
 
     /// <summary>The game's "All" category value (100 in Valheim 1.0.21; read by name so a renumbering does not break it).</summary>
     static Piece.PieceCategory AllCategory => Enum.TryParse("All", out Piece.PieceCategory all) ? all : (Piece.PieceCategory)100;
@@ -58,10 +44,7 @@ internal static class KyBuildCategory
     {
         Piece.PieceCategory? known = Find(name);
         if (known.HasValue) { ModLog.Verbose($"KyBuildCategory.GetOrCreate: '{name}' exists = {(int)known.Value}"); return known.Value; }
-        if (JotunnPresent) return ViaJotunn(name);
-        int count = Enum.GetValues(typeof(Piece.PieceCategory)).Length;        // includes the custom ones (patched GetValues)
-        var made = (Piece.PieceCategory)(count - 1);
-        if (made >= AllCategory) made++;
+        var made = (Piece.PieceCategory)BuildCategoryRules.NextNumber(Listed(), (int)AllCategory);    // above every listed one, other mods' included
         Own[name] = made;
         string token = Token(name);
         var table = ModContexts.For(typeof(KyBuildCategory)).English;
@@ -73,7 +56,7 @@ internal static class KyBuildCategory
         return made;
     }
 
-    /// <summary>The category's number when it exists (a game one by name, KydlCore's, or Jotunn's). Expected outcome: the number or null.</summary>
+    /// <summary>The category's number when it exists (a game one by name, KydlCore's, or another mod's). Expected outcome: the number or null.</summary>
     internal static Piece.PieceCategory? Find(string name)
     {
         Piece.PieceCategory? found = null;
@@ -90,14 +73,14 @@ internal static class KyBuildCategory
         return found;
     }
 
-    static Piece.PieceCategory ViaJotunn(string name)
+    /// <summary>Every category number the game lists now (Enum.GetValues, extended by KydlCore and by any other category mod).</summary>
+    static int[] Listed()
     {
-        Type manager = AccessTools.TypeByName("Jotunn.Managers.PieceManager");
-        object instance = manager == null ? null : AccessTools.Property(manager, "Instance")?.GetValue(null, null);
-        var add = manager == null ? null : AccessTools.Method(manager, "AddPieceCategory", new[] { typeof(string) });
-        var result = add == null || instance == null ? Piece.PieceCategory.Misc : (Piece.PieceCategory)add.Invoke(instance, new object[] { name });
-        ModLog.State("KyBuildCategory", "<none>", name, $"made by Jotunn (installed by another mod) = {(int)result}, method found={add != null}");
-        return result;
+        Array values = Enum.GetValues(typeof(Piece.PieceCategory));
+        var listed = new int[values.Length];
+        for (int i = 0; i < values.Length; i++) listed[i] = Convert.ToInt32(values.GetValue(i));
+        if (CoreLog.Due("KyBuildCategory.Listed", 5d)) ModLog.Every("KyBuildCategory.Listed", 5d, $"KyBuildCategory.Listed: {listed.Length} category number(s) listed by the game (custom={Own.Count})");
+        return listed;
     }
 
     static string Token(string name)
@@ -110,8 +93,7 @@ internal static class KyBuildCategory
     /// <summary>Number of category slots the game's arrays must have (vanilla count + the custom ones). Called from transpiled game code.</summary>
     internal static int MaxCategory()
     {
-        int max = Enum.GetValues(typeof(Piece.PieceCategory)).Length - 1;
-        if (max >= (int)AllCategory) max++;
+        int max = BuildCategoryRules.Slots(Listed(), (int)AllCategory);          // the highest listed number + 1, other mods' categories included
         if (CoreLog.Due("KyBuildCategory.MaxCategory", 5d)) ModLog.Every("KyBuildCategory.MaxCategory", 5d, $"KyBuildCategory.MaxCategory: returns {max} (custom={Own.Count})"); 
         return max;
     }
@@ -121,17 +103,24 @@ internal static class KyBuildCategory
     internal static Array WithOwnValues(Array values)
     {
         if (Own.Count == 0) { if (CoreLog.Due("KyBuildCategory.WithOwnValues:0", 5d)) ModLog.Every("KyBuildCategory.WithOwnValues:0", 5d, $"KyBuildCategory.WithOwnValues: no custom category - {values.Length} value(s) unchanged"); return values; }
-        var all = new Piece.PieceCategory[values.Length + Own.Count];
+        var listed = new int[values.Length];
+        for (int i = 0; i < values.Length; i++) listed[i] = Convert.ToInt32(values.GetValue(i));
+        var own = new List<int>();
+        foreach (Piece.PieceCategory c in Own.Values) own.Add((int)c);
+        List<int> missing = BuildCategoryRules.MissingValues(listed, own);           // another mod's list patch may already hold them
+        if (missing.Count == 0) { if (CoreLog.Due("KyBuildCategory.WithOwnValues:listed", 5d)) ModLog.Every("KyBuildCategory.WithOwnValues:listed", 5d, $"KyBuildCategory.WithOwnValues: all {Own.Count} custom value(s) already listed - {values.Length} value(s) unchanged"); return values; }
+        var all = new Piece.PieceCategory[values.Length + missing.Count];
         values.CopyTo(all, 0);
-        Own.Values.CopyTo(all, values.Length);
-        if (CoreLog.Due("KyBuildCategory.WithOwnValues", 5d)) ModLog.Every("KyBuildCategory.WithOwnValues", 5d, $"KyBuildCategory.WithOwnValues: {values.Length} + {Own.Count} custom = {all.Length} value(s)"); 
+        for (int i = 0; i < missing.Count; i++) all[values.Length + i] = (Piece.PieceCategory)missing[i];
+        if (CoreLog.Due("KyBuildCategory.WithOwnValues", 5d)) ModLog.Every("KyBuildCategory.WithOwnValues", 5d, $"KyBuildCategory.WithOwnValues: {values.Length} + {missing.Count} missing custom = {all.Length} value(s) (custom={Own.Count})");
         return all;
     }
 
     internal static string[] WithOwnNames(string[] names)
     {
-        string[] all = Own.Count == 0 ? names : names.AddRangeToArray(Own.Keys.ToArray());
-        if (CoreLog.Due("KyBuildCategory.WithOwnNames", 5d)) ModLog.Every("KyBuildCategory.WithOwnNames", 5d, $"KyBuildCategory.WithOwnNames: {names.Length} -> {all.Length} name(s)"); 
+        List<string> missing = Own.Count == 0 ? new List<string>() : BuildCategoryRules.MissingNames(names, Own.Keys.ToList());   // never a name twice
+        string[] all = missing.Count == 0 ? names : names.AddRangeToArray(missing.ToArray());
+        if (CoreLog.Due("KyBuildCategory.WithOwnNames", 5d)) ModLog.Every("KyBuildCategory.WithOwnNames", 5d, $"KyBuildCategory.WithOwnNames: {names.Length} -> {all.Length} name(s) ({missing.Count} added, custom={Own.Count})"); 
         return all;
     }
 
@@ -230,7 +219,7 @@ internal static class KyBuildCategory
 
     internal static void MarkRefresh() { _refreshNeeded = true; ModLog.Verbose($"KyBuildCategory.MarkRefresh: refresh needed={_refreshNeeded}"); }
 
-    /// <summary>Hud tabs for every custom category, and the local player's Hammer table showing the categories it has pieces in (Jotunn RefreshCategories, tab layout included).</summary>
+    /// <summary>Hud tabs for every custom category, and the local player's Hammer table showing the categories it has pieces in (tab layout included).</summary>
     internal static int Refresh()
     {
         int tabs = CreateTabs();

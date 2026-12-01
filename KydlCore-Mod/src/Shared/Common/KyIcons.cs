@@ -7,15 +7,15 @@ using UnityEngine;
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED (KydlCore 1.2.0, replaces Jotunn's RenderManager.Render, D-104). Draws a prefab's meshes into a sprite with a transparent background: a
+/// SHARED (KydlCore 1.2.0, D-104). Draws a prefab's meshes into a sprite with a transparent background: a
 /// copy that holds only the meshes (no scripts, so nothing wakes up) is put on layer 31 in front of a temporary camera and light, rendered once and
-/// destroyed. Main thread only. Not ported: particle systems and Jotunn's icon file cache.
+/// destroyed. Main thread only. Not ported: particle systems and an icon file cache.
 /// </summary>
 public static class KyIcons
 {
     const int Layer = 31;
 
-    /// <summary>Jotunn's isometric icon rotation (23, 51, 25.8 degrees).</summary>
+    /// <summary>The isometric icon rotation (23, 51, 25.8 degrees).</summary>
     public static readonly Quaternion Isometric = Quaternion.Euler(23f, 51f, 25.8f);
 
     /// <summary>The prefab with the default settings. Expected outcome: the sprite, or null when the prefab has no mesh.</summary>

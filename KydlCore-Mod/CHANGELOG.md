@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.2
+
+### Changed
+- The KY-Items build category now works side by side with any other mod that adds its own Hammer categories: KydlCore numbers its category above every category the game lists, adds its names and tabs only when they are not there yet, and runs its category code after the other mods'. Each tab shows once, whoever made it. Not tested in game yet.
+- KydlCore no longer looks for or works with any particular third-party modding library; the old item scan for mods that were not yet moved to KydlCore is gone (every KydlDev mod now registers its items with KydlCore).
+
+### Testing
+- New unit tests for the category numbers (4 tests); a new check that the built KydlCore.dll references only the game, Unity, BepInEx, Harmony and .NET.
+- Unit tests: 654 passed. Integration tests: 39 passed.
+- TestLab tests: not run for this version yet.
+
 ## 1.2.1
 
 ### Fixed
@@ -25,14 +36,14 @@
   - `KyPadCombo` (a gamepad combo a player can change: hold LT + LB and press a button; `Bind`, `Down()`, `Held()`; two mods with the same combo are reported in the log).
   - `KyPadMask` (a mod claims a gamepad control while it needs it, so the game does not act on it too) and `KyKeyHint.PadCombo` (key hint rows with the combo's gamepad marks).
   - `KyKeyHint.GamepadButton`, `KyKeyHints.Redraw()`, `KydlCore.Ui.UiPad` (gamepad marks, focus ring, submit and adjust for a mod's own UI elements) and `UiScroll.Reveal`. Nothing was removed or renamed.
-- For mod authors: replacements for what the KydlDev mods used from Jotunn
+- For mod authors: KydlCore's own versions of what the KydlDev mods used from a third-party modding library
   - `KyNetwork` (version check on joining a server and server-decided admin settings, through the built-in ServerSync), `ConfigurationManagerAttributes`, `ConfigOrder` and mod texts through the game's own localization (`Loc`).
   - `KyPrefabs` (clone, add and find prefabs; `WhenVanillaAvailable` runs the action at once when the vanilla prefabs are already loaded, otherwise on the next ObjectDB copy), `KyIcons` (icons drawn from a prefab) and the KY-Items game side (items, recipes and pieces added by KydlCore itself, the "KY-Items" Hammer tab).
-  - `KyStatusEffects`, `KySkills` (skill numbers stay the same as with Jotunn, so skill levels are kept; `SetIcon` for an icon made later), `KyKeyHints` (key hints for a held item, keyboard and mouse), `FeatureRules` and a public `GameClock`.
+  - `KyStatusEffects`, `KySkills` (skill numbers stay the same as before, so skill levels are kept; `SetIcon` for an icon made later), `KyKeyHints` (key hints for a held item, keyboard and mouse), `FeatureRules` and a public `GameClock`.
 
 ### Changed
-- KydlCore no longer needs Jotunn. It still works next to Jotunn when other mods bring it (Jotunn then loads first and keeps making the build categories).
-- For mod authors: a mod that requires KydlCore 1.2.0 no longer gets Jotunn through KydlCore; it must use the replacements above or bring Jotunn itself.
+- KydlCore no longer needs a third-party modding library.
+- For mod authors: a mod that requires KydlCore 1.2.0 no longer gets that library through KydlCore; it must use the replacements above.
 
 ### Fixed
 - The name of a skill made with KySkills showed as `skill_-1977943704` when the skill went up a level (in the message, in the skills screen and on the skill's status effects). The name now shows in every place. The mods with their own skills (GunPowdered, WhipItUp) get the fix from this version.
@@ -49,7 +60,7 @@
 - Visual tests: 1 (screenshots of icons and views, looked at in the test run).
 
 ## 1.1.3
-- New for mod authors: ServerSync is part of KydlCore (namespace `KydlCore.ServerSync`: `ConfigSync`, `SyncedConfigEntry<T>`, `CustomSyncedValue<T>`). A config entry added with `AddConfigEntry` is synced from the server to every client, and admin-only entries need no Jotunn. A mod that uses it must require KydlCore 1.1.3.
+- New for mod authors: ServerSync is part of KydlCore (namespace `KydlCore.ServerSync`: `ConfigSync`, `SyncedConfigEntry<T>`, `CustomSyncedValue<T>`). A config entry added with `AddConfigEntry` is synced from the server to every client, and admin-only entries need no other library. A mod that uses it must require KydlCore 1.1.3.
 
 ## 1.1.2
 - New: KY-Items has a grid view (4 square icons per row with name and prefab) next to the list; switch at the top right, remembered in `[General] KY-Items View`.
@@ -96,5 +107,5 @@
 - New for mod authors: PieceLearning (learn a build piece with the game's normal "new piece" message, check known pieces / items).
 - Settings pages: a setting name that is too long is cut with "..." instead of running under its slider, long text values
   (webhook URLs) stay inside their box, and sliders are about 10 % shorter with a gap to the name. New mod icon.
-- KydlDev spec layout; KY-Items: Jotunn-free registry with namespaced contributions (KyItems.Contribute / Withdraw / FindById), duplicates rejected; KyHub.HasTab; KydlCore can no longer be switched off (no EnableAll); exact network version, joins servers without KydlCore (VersionCheckOnly). Checked in game on 2026-11-04 (clean start and quit with all mods loaded, no errors from this mod).
+- KydlDev spec layout; KY-Items: registry with namespaced contributions (KyItems.Contribute / Withdraw / FindById), duplicates rejected; KyHub.HasTab; KydlCore can no longer be switched off (no EnableAll); exact network version, joins servers without KydlCore (VersionCheckOnly). Checked in game on 2026-11-04 (clean start and quit with all mods loaded, no errors from this mod).
 - First version (project created 2026-10-29). Checked in game on 2026-11-04 (clean start and quit with all mods loaded, no errors from this mod).

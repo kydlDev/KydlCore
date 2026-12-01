@@ -5,7 +5,7 @@ namespace KydlCore.Common;
 
 /// <summary>
 /// SHARED. The build menu category of every buildable piece of the user's mods (user, 2026-10-21: "KY-Items" for all current and future
-/// items of my mods). Jotunn makes one custom category per NAME, so every mod that uses exactly this string ends up in the same entry of the
+/// items of my mods). KydlCore makes one custom category per NAME, so every mod that uses exactly this string ends up in the same entry of the
 /// hammer's build menu. Never change the string.
 /// </summary>
 public static class KyCategory

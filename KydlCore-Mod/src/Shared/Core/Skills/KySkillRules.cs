@@ -1,6 +1,6 @@
 namespace KydlCore.Core;
 
-/// <summary>The pure part of KySkills (unit-tested): the skill number of an identifier = the game's stable string hash (Jotunn's rule, so saved levels keep their skill).</summary>
+/// <summary>The pure part of KySkills (unit-tested): the skill number of an identifier = the game's stable string hash (so saved levels keep their skill).</summary>
 public static class KySkillRules
 {
     /// <summary>Valheim's GetStableHashCode, copied (pure): same text, same number on every machine. Expected outcome: the number (null is read as "").</summary>

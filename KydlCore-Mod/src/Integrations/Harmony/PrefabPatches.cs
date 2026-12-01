@@ -3,7 +3,7 @@ using KydlCore.Common;
 
 namespace KydlCore.Integrations.Harmony;
 
-/// <summary>ZNetScene wakes up when a world loads: every prefab a mod added (KyPrefabs.Add) goes into it (Jotunn PrefabManager's job before 1.2.0, D-104).</summary>
+/// <summary>ZNetScene wakes up when a world loads: every prefab a mod added (KyPrefabs.Add) goes into it (D-104).</summary>
 [HarmonyPatch(typeof(ZNetScene), "Awake")]
 internal static class ZNetSceneAwakePrefabs
 {
@@ -16,7 +16,7 @@ internal static class ZNetSceneAwakePrefabs
 }
 
 /// <summary>
-/// The main menu copied the game's ObjectDB (FejdStartup): vanilla prefabs can be cloned from now on (Jotunn's OnVanillaPrefabsAvailable). This is a
+/// The main menu copied the game's ObjectDB (FejdStartup): vanilla prefabs can be cloned from now on. This is a
 /// POSTFIX, last in line: as a prefix the signal came before the menu ObjectDB held any item, so a listener that looked up a vanilla item prefab
 /// (GunPowdered's "BoltIron") found nothing (2026-11-28, GameProbe B04 in every session) and a "create once" listener never got a second chance.
 /// </summary>
@@ -31,7 +31,7 @@ internal static class ObjectDBCopyVanilla
     }
 }
 
-/// <summary>A world's ObjectDB woke up: KY-Items contributions (items, recipes, pieces) go in (ValheimItems; Jotunn's ItemManager / PieceManager before 1.2.0).</summary>
+/// <summary>A world's ObjectDB woke up: KY-Items contributions (items, recipes, pieces) go in (ValheimItems).</summary>
 [HarmonyPatch(typeof(ObjectDB), "Awake")]
 internal static class ObjectDBAwakeItems
 {

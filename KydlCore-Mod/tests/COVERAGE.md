@@ -9,6 +9,6 @@
 | Public API stable (mods do not break) | - | PublicApi (approved file) | ecosystem run | - | Automated |
 | KY-Items registry (legacy sources) | KyItems (model) | - | ky-items | - | Automated |
 | KY-Items contributions: ids, duplicates, withdraw | KyContributionRules | - | ky-items-contribute | - | Automated |
-| KY-Items RegisterInGame (Jotunn adds prefab / recipe) | - | - | - | - | Gap (first mod that uses it) |
+| KY-Items RegisterInGame (ValheimItems adds prefab / recipe) | - | - | - | - | Gap (first mod that uses it) |
 | No EnableAll, VersionCheckOnly + Patch | - | Architecture | - | - | Automated |
 | Multiplayer (server without KydlCore, exact version) | - | - | - | real 2-player | Gap |

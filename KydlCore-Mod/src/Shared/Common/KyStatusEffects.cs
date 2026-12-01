@@ -6,7 +6,7 @@ using KydlCore.Core;
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED (KydlCore 1.2.0, replaces Jotunn's CustomStatusEffect + ItemManager.AddStatusEffect, D-104). A mod hands its StatusEffect (a ScriptableObject,
+/// SHARED (KydlCore 1.2.0, D-104). A mod hands its StatusEffect (a ScriptableObject,
 /// usually ScriptableObject.CreateInstance or a clone) to <see cref="Add"/> once; KydlCore puts it into every ObjectDB that wakes up or copies the menu one
 /// (Integrations/Harmony/PrefabPatches), so ObjectDB.GetStatusEffect(name hash) finds it in the menu and in every world.
 /// </summary>

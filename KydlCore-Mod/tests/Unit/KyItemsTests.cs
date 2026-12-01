@@ -8,7 +8,7 @@ namespace KydlCore.Tests.Unit;
 
 /// <summary>
 /// KY-Items registry (PLAN T-040, DESIGN 6): the pure rules in <c>KyItemsModel</c> (one entry per prefab name, lookups, replace + changed flag,
-/// which GUID is the user's). Finding the prefabs in the game (Jotunn, hammer, Register) is game code, tested in game. Reached in the BUILT mod DLL
+/// which GUID is the user's). Finding the prefabs in the game (hammer, Register) is game code, tested in game. Reached in the BUILT mod DLL
 /// by reflection (like WindowStack).
 /// </summary>
 [TestFixture]

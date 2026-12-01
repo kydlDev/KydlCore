@@ -62,7 +62,7 @@ public sealed class KyEntry
     }
     /// <summary>Free tags the registering mod gave (may be empty).</summary>
     public IReadOnlyList<string> Tags = new string[0];
-    /// <summary>How the registry found it: "Contribute" (the spec API), "Register", "Jotunn" / "category" (legacy, until every mod contributes).</summary>
+    /// <summary>How the registry found it: "Contribute" (the spec API), "Register" / "category" (legacy, until every mod contributes).</summary>
     public string Source = "";
 
     /// <summary>The name shown to the player: the token localised when the game's text is ready, else the token or the prefab name.</summary>

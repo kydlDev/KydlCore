@@ -1,4 +1,4 @@
-// KySkillRules (D-104): a mod skill's number is Valheim's GetStableHashCode of its identifier (Jotunn's rule), so saved skill levels keep their skill.
+// KySkillRules (D-104): a mod skill's number is Valheim's GetStableHashCode of its identifier, so saved skill levels keep their skill.
 using KydlCore.Core;
 
 namespace KydlCore.Tests.Unit;

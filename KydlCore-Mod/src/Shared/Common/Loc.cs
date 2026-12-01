@@ -7,7 +7,7 @@ using KydlCore.Core;
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED (KydlCore.dll). Player-facing text of a mod, English only (user, 2026-10-22: no German / other languages), put into the game's own localization (KydlCore 1.2.0: no Jotunn, D-104). Every key starts with the mod's own prefix
+/// SHARED (KydlCore.dll). Player-facing text of a mod, English only (user, 2026-10-22: no German / other languages), put into the game's own localization (KydlCore 1.2.0, D-104). Every key starts with the mod's own prefix
 /// (e.g. "epl_"), so two mods never fight over a key. The table is kept per CALLING mod (<see cref="ModContext"/>). Keep the tables in the mod's Unity UI folder (UiText.cs) when the Unity preview
 /// shows them too.
 /// </summary>

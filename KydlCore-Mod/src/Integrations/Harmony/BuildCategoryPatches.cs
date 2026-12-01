@@ -10,19 +10,19 @@ using KydlCore.Integrations.Valheim;
 namespace KydlCore.Integrations.Harmony;
 
 /// <summary>
-/// The game patches behind KyBuildCategory (custom Hammer categories without Jotunn, D-106; ported from Jotunn 2.30.2 PieceManager.Patches).
-/// Applied by hand (BuildCategoryPatchInfo.Install) only when Jotunn is not installed: Jotunn already patches the same methods.
+/// The game patches behind KyBuildCategory (custom Hammer categories, D-106). Always applied (D-181): they only add what the game does not list
+/// yet, so they work next to any other mod that patches the same methods for its own categories.
 /// Written against Valheim 1.0.21; the targets are in PatchTargetsTests (run game-api-diff after every game update).
 /// </summary>
 internal static class BuildCategoryPatchInfo
 {
     /// <summary>
-    /// Applied by hand from Plugin.Awake (not [HarmonyPatch]) so they exist only when KydlCore makes the categories itself: with Jotunn installed it already
-    /// patches the same methods (and GameProbe's B06 would expect attribute patches that are off on purpose). Expected outcome: the number of methods patched.
+    /// Applied by hand from Plugin.Awake (not [HarmonyPatch]): some targets are found at run time (HudCategoryRefresh.Targets) and the Hud refresh
+    /// runs after every other mod's patch on the same method (Priority.Last), so it only adds tabs that are still missing. Expected outcome: the
+    /// number of methods patched.
     /// </summary>
     internal static int Install(HarmonyLib.Harmony harmony)
     {
-        if (!KyBuildCategory.OwnPatches) { ModLog.Verbose("BuildCategoryPatches: not applied - Jotunn is installed and makes the build categories"); return 0; }
         int done = 0;
         done += Patch(harmony, AccessTools.Method(typeof(Enum), nameof(Enum.GetValues)), typeof(EnumGetValuesCategories), post: true);
         done += Patch(harmony, AccessTools.Method(typeof(Enum), nameof(Enum.GetNames)), typeof(EnumGetNamesCategories), post: true);
@@ -32,14 +32,15 @@ internal static class BuildCategoryPatchInfo
         done += Patch(harmony, AccessTools.Method(typeof(ByUsagePieceList), nameof(ByUsagePieceList.GetAvailablePiecesWithTag)), typeof(ByUsagePiecesWithTag), post: true, trans: true);
         done += Patch(harmony, AccessTools.Method(typeof(ByUsagePieceList), "GetTagById"), typeof(ByUsageGetTagById), pre: true);
         foreach (MethodBase m in HudCategoryRefresh.Targets()) done += Patch(harmony, m, typeof(HudCategoryRefresh), post: true);
-        ModLog.Verbose($"BuildCategoryPatches: {done} game method(s) patched by KydlCore (no Jotunn installed)");
+        ModLog.Verbose($"BuildCategoryPatches: {done} game method(s) patched by KydlCore (cooperating with any other category mod, D-181)");
         return done;
     }
 
     static int Patch(HarmonyLib.Harmony harmony, MethodBase target, Type patches, bool pre = false, bool post = false, bool trans = false)
     {
         if (target == null) { ModLog.Warn($"BuildCategoryPatches: a target of {patches.Name} is missing (game update?) - the KY-Items tab may not show"); return 0; }
-        HarmonyMethod Hm(string name) => new HarmonyMethod(AccessTools.Method(patches, name));
+        // Priority.Last (D-181): after any other mod's patch on the same method, so the list / tab code sees what the others already added
+        HarmonyMethod Hm(string name) => new HarmonyMethod(AccessTools.Method(patches, name)) { priority = Priority.Last };
         harmony.Patch(target, pre ? Hm("Prefix") : null, post ? Hm("Postfix") : null, trans ? Hm("Transpiler") : null);
         if (CoreLog.On) ModLog.Verbose($"BuildCategoryPatches.Patch: {target.DeclaringType?.Name}.{target.Name} <- {patches.Name}");
         return 1;

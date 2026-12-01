@@ -25,7 +25,7 @@ public static class KyNetworkRules
         return required;
     }
 
-    /// <summary>True when one of the tags has a field or property IsAdminOnly = true (any class named ConfigurationManagerAttributes: KydlCore's, Jotunn's or a mod's own).</summary>
+    /// <summary>True when one of the tags has a field or property IsAdminOnly = true (any class named ConfigurationManagerAttributes: KydlCore's or a mod's own).</summary>
     public static bool IsAdminOnly(IEnumerable<object> tags)
     {
         bool admin = false;

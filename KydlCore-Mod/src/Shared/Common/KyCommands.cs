@@ -9,7 +9,7 @@ using KydlCore.Core;
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED (KydlCore 1.2.0, replaces Jotunn's CommandManager, D-104). Registers a mod's <see cref="KyCommand"/> as a game console command
+/// SHARED (KydlCore 1.2.0, D-104). Registers a mod's <see cref="KyCommand"/> as a game console command
 /// (Terminal.ConsoleCommand registers itself in the game's command list). Rule 33: refused when KydlTools is not loaded, so no player gets a mod
 /// command. The game builds its own list in Terminal.InitTerminal: KydlCore registers every command again after it (Integrations/Harmony/CommandPatches).
 /// </summary>
