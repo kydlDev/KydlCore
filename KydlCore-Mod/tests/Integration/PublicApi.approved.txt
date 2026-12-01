@@ -110,6 +110,12 @@ static class KydlCore.Common.KyPrefabs
   method UnityEngine.GameObject KydlCore.Common.KyPrefabs::CreateEmpty(System.String,System.Boolean)
   method UnityEngine.GameObject KydlCore.Common.KyPrefabs::Get(System.String)
   method UnityEngine.Transform KydlCore.Common.KyPrefabs::get_Holder()
+static class KydlCore.Common.KyRpc
+  method System.Boolean KydlCore.Common.KyRpc::Register(System.String,System.Action`2<System.Int64,ZPackage>)
+  method System.Boolean KydlCore.Common.KyRpc::ToEverybody(System.String,ZPackage)
+  method System.Boolean KydlCore.Common.KyRpc::ToPeer(System.Int64,System.String,ZPackage)
+  method System.Boolean KydlCore.Common.KyRpc::ToServer(System.String,ZPackage)
+  method System.Boolean KydlCore.Common.KyRpc::get_IsServer()
 static class KydlCore.Common.KySkills
   method Skills/SkillType KydlCore.Common.KySkills::Add(System.String,System.String,System.String,UnityEngine.Sprite,System.Single)
   method System.Boolean KydlCore.Common.KySkills::SetIcon(Skills/SkillType,UnityEngine.Sprite)
