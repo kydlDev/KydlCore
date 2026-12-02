@@ -1,6 +1,6 @@
 {
   "name": "hub-gamepad",
-  "description": "D-176 (user 2026-11-28): the KY hub with a gamepad, through the same code as the controller (no controller in the lab): the combo opens it, the D-pad moves the focus, A opens a drop-down and picks an option, A flips a switch, LB / RB switch tabs, B closes the hub. Not tested with a real controller.",
+  "description": "D-176 (user 2026-11-28): the KY hub with a gamepad, through the same code as the controller (no controller in the lab): the combo opens it, the D-pad moves the focus, A opens a drop-down and picks an option, A flips a switch, LB / RB switch tabs, B closes the hub. Not tested with a real controller. 2026-12-02: the second page (DebugLog) is opened on a fresh hub (B, then the combo): a page switch from a hook leaves the focus on the nearest control, which is a tab in the tab column once the profile has many mods, so the test no longer depends on how many tabs there are.",
   "timeout": 90,
   "steps": [
     { "do": "hook", "name": "kc.arena", "contains": "arena at", "label": "start on the arena spot" },
@@ -16,8 +16,12 @@
     { "do": "hook", "name": "kc.pad", "args": { "cmd": "a" }, "label": "A picks Grid" },
     { "do": "wait", "seconds": 0.5 },
     { "do": "check", "check": "config", "guid": "com.kydldev.KydlCore", "section": "General", "key": "KY-Items View", "expect": "Grid", "label": "the setting changed" },
-    { "do": "hook", "name": "kc.hubOpen", "args": { "mod": "com.kydldev.KydlCore", "tab": "settings\u001fDebugLog" }, "expect": true, "label": "KydlCore's DebugLog settings" },
+    { "do": "hook", "name": "kc.pad", "args": { "cmd": "b" }, "label": "B closes the hub (a fresh start for the next page)" },
+    { "do": "hook", "name": "kc.hubIsOpen", "expect": false, "label": "the hub is closed" },
+    { "do": "hook", "name": "kc.padCombo", "expect": true, "label": "the gamepad combo opens it again" },
     { "do": "wait", "seconds": 1 },
+    { "do": "hook", "name": "kc.hubOpen", "args": { "mod": "com.kydldev.KydlCore", "tab": "settings\u001fDebugLog" }, "expect": true, "label": "KydlCore's DebugLog settings" },
+    { "do": "wait", "seconds": 1.5 },
     { "do": "hook", "name": "kc.padFind", "args": { "text": "Toggle 'Enable' on", "cmd": "down", "max": 10 }, "contains": "found after", "label": "the D-pad reaches the Enable switch" },
     { "do": "hook", "name": "kc.pad", "args": { "cmd": "a" }, "contains": "Toggle 'Enable' off", "label": "A switches it off" },
     { "do": "check", "check": "config", "guid": "com.kydldev.KydlCore", "section": "DebugLog", "key": "Enable", "expect": "false" },
