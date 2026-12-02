@@ -39,6 +39,7 @@ The KydlDev gameplay mods themselves must be on every player and the server (eac
 ## For mod makers (KydlDev mods)
 Hub tabs: `KyHub.AddTab / AddPage / RemoveTab / HasTab / ConfigEntries`. KY-Items: `KyItems.Contribute(new KyContribution { Id = "<modid>:<item>", ... })`
 (duplicate ids are rejected), `KyItems.Withdraw(id)`, `KyItems.All / FindById / Changed`.
+Config menu: `ConfigManagerRefresh.Rebuild()` makes the F1 configuration manager list a setting the mod bound or removed while its window is open (call it from your own Update, not from OnGUI; the KY hub page refreshes itself). Network: `KyRpc` is a mod's own message (register a handler once, send to the server, everybody or one player).
 Diagnostics: `FlightRecorder.Track(component, label, () => facts)` for every creature or object the mod moves, `FlightRecorder.Dump(reason)` from a watchdog,
 `FlightRecorder.Note / Untrack`; `ModLog.State / Decision / Every / IsDue` write debug lines and feed the recorder's timeline.
 
