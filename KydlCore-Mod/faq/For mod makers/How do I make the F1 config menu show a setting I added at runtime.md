@@ -1,0 +1,3 @@
+﻿How do I make the F1 config menu show a setting I added at runtime?
+
+The F1 configuration manager copies every plugin's settings when its window opens, so a setting you bind or remove later stays invisible until the window is closed and opened again. Call `ConfigManagerRefresh.Rebuild()` (KydlCore 1.2.2 or newer) from your own Update, on a frame after the change, and the manager rebuilds its list at once. It works with the BepInEx, Valheim and shudnal configuration managers and returns false (with a warning in the log) when none is installed. Do not call it from inside the manager's own OnGUI. The KY hub settings page needs nothing: it redraws by itself when settings are added or removed.

@@ -7,7 +7,7 @@
 - KydlCore no longer looks for or works with any particular third-party modding library; the old item scan for mods that were not yet moved to KydlCore is gone (every KydlDev mod now registers its items with KydlCore).
 
 ### New
-- For mod authors: `ConfigManagerRefresh.Rebuild()` - makes the F1 configuration manager list a setting your mod bound or removed while its window is open (no close and reopen). Works with the BepInEx, Valheim and shudnal managers. Call it from your own Update, not from OnGUI. Tested only through SuperSoundSliderThingPlus in game.
+- For mod authors: `ConfigManagerRefresh.Rebuild()` - makes the F1 configuration manager list a setting your mod bound or removed while its window is open (no close and reopen). Works with the BepInEx, Valheim and shudnal managers. Call it from your own Update, not from OnGUI. Tested in game through SuperSoundSliderThingPlus (its TestLab suite and by hand); it has no KydlCore test of its own.
 - For mod authors: `KyRpc` - a mod's own network message (register a handler once; KydlCore puts it into every world session; send to the server, to everybody or to one player).
 
 ### Testing
