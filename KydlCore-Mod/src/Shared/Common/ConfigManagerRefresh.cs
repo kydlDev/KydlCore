@@ -44,7 +44,7 @@ public static class ConfigManagerRefresh
             ModLog.Warn(ctx, $"ConfigManagerRefresh: {guid} has no BuildSettingList method, its list is not refreshed");
             return false;
         }
-        try { build.Invoke(manager, null); return true; }
+        try { build.Invoke(manager, null); { if (CoreLog.On) ModLog.Verbose(ctx, $"ConfigManagerRefresh.Invoke: returns true ({guid} list rebuilt)"); return true; } }
         catch (TargetInvocationException e)
         {
             ModLog.Warn(ctx, $"ConfigManagerRefresh: {guid} BuildSettingList failed ({e.InnerException?.GetType().Name}: {e.InnerException?.Message}), its list is not refreshed");

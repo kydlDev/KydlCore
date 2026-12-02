@@ -4,6 +4,9 @@ class KydlCore.Bootstrap.Plugin
   field KydlCore.Bootstrap.Plugin::ModName : System.String = KydlCore
   field KydlCore.Bootstrap.Plugin::ModVersion : System.String
   method System.Void KydlCore.Bootstrap.Plugin::.ctor()
+static class KydlCore.Common.ConfigManagerRefresh
+  method System.Boolean KydlCore.Common.ConfigManagerRefresh::Rebuild()
+  method System.String[] KydlCore.Common.ConfigManagerRefresh::get_KnownGuids()
 static class KydlCore.Common.ConfigOrder
   field KydlCore.Common.ConfigOrder::FirstOrder : System.Int32 = 1000
   field KydlCore.Common.ConfigOrder::LastOrder : System.Int32 = -1000
