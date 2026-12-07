@@ -1,3 +1,5 @@
+// CommandDispatcher.cs - routes a command to the one handler registered for its type.
+
 using System;
 using System.Collections.Generic;
 

@@ -1,3 +1,5 @@
+// IFeature.cs - one separate functionality of a mod, registered in the FeatureRegistry.
+
 namespace KydlCore.Core;
 
 /// <summary>

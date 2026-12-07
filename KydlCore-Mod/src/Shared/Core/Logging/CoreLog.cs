@@ -1,3 +1,5 @@
+// CoreLog.cs - debug logging for KydlCore's pure code, connected to ModLog in game.
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

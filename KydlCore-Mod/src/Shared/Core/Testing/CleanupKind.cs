@@ -1,3 +1,5 @@
+// CleanupKind.cs - what a world object is for the TestLab start-of-test cleanup.
+
 namespace KydlCore.Core;
 
 /// <summary>

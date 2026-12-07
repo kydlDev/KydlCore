@@ -1,3 +1,5 @@
+// OperationPipeline.cs - runs validation steps, then the deciding step, of one operation.
+
 using System;
 using System.Collections.Generic;
 

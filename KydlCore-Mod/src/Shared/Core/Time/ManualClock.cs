@@ -1,3 +1,5 @@
+// ManualClock.cs - a clock that tests move by hand.
+
 namespace KydlCore.Core;
 
 /// <summary>A clock tests move by hand.</summary>

@@ -1,3 +1,5 @@
+// KySkillRules.cs - pure part of KySkills: the stable skill number of an identifier.
+
 using System;
 using System.Text.RegularExpressions;
 

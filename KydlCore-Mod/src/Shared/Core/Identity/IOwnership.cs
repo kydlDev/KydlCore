@@ -1,3 +1,5 @@
+// IOwnership.cs - network ownership of one object, checked first by every executor.
+
 namespace KydlCore.Core;
 
 /// <summary>

@@ -1,3 +1,5 @@
+// KyNetworkRules.cs - pure decisions of KyNetwork: required-on-every-player levels, admin-only tags.
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;

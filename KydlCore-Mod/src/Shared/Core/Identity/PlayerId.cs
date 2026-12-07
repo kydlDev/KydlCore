@@ -1,3 +1,5 @@
+// PlayerId.cs - a player as pure code sees it: game player id and a name for logs.
+
 namespace KydlCore.Core;
 
 /// <summary>
