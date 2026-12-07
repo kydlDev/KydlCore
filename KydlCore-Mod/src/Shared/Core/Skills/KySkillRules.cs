@@ -1,9 +1,18 @@
+using System;
+using System.Text.RegularExpressions;
+
 namespace KydlCore.Core;
 
-/// <summary>The pure part of KySkills (unit-tested): the skill number of an identifier = the game's stable string hash (so saved levels keep their skill).</summary>
+/// <summary>
+///     The pure part of KySkills (unit-tested): the skill number of an identifier = the game's stable string hash (so
+///     saved levels keep their skill).
+/// </summary>
 public static class KySkillRules
 {
-    /// <summary>Valheim's GetStableHashCode, copied (pure): same text, same number on every machine. Expected outcome: the number (null is read as "").</summary>
+    /// <summary>
+    ///     Valheim's GetStableHashCode, copied (pure): same text, same number on every machine. Expected outcome: the
+    ///     number (null is read as "").
+    /// </summary>
     public static int TypeNumber(string identifier)
     {
         string text = identifier ?? "";
@@ -14,37 +23,64 @@ public static class KySkillRules
             for (int i = 0; i < text.Length && text[i] != '\0'; i += 2)
             {
                 h1 = ((h1 << 5) + h1) ^ text[i];
-                if (i == text.Length - 1 || text[i + 1] == '\0') break;
+                if (i == text.Length - 1 || text[i + 1] == '\0')
+                {
+                    break;
+                }
+
                 h2 = ((h2 << 5) + h2) ^ text[i + 1];
             }
+
             number = h1 + h2 * 1566083941;
         }
-        if (CoreLog.On) CoreLog.Verbose($"KySkillRules.TypeNumber: '{identifier}' -> {number}");
+
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KySkillRules.TypeNumber: '{identifier}' -> {number}");
+        }
+
         return number;
     }
 
     /// <summary>
-    /// The game writes a skill's name as "$skill_" + the skill number, and its text lookup stops a word at the minus sign: a NEGATIVE number (half of the
-    /// hash numbers) leaves "$skill_" (unknown, shown as "[skill_]") and a stray "-123". The safe spelling replaces the minus with an "n": "$skill_-5" -> "$skill_n5".
-    /// Expected outcome: the text with every "$skill_-digits" respelled (the same text when there is none).
+    ///     The game writes a skill's name as "$skill_" + the skill number, and its text lookup stops a word at the
+    ///     minus sign: a NEGATIVE number (half of the hash numbers) leaves "$skill_" (unknown, shown as "[skill_]") and
+    ///     a stray "-123". The safe spelling replaces the minus with an "n": "$skill_-5" -> "$skill_n5". Expected
+    ///     outcome: the text with every "$skill_-digits" respelled (the same text when there is none).
     /// </summary>
     public static string SafeSkillText(string text)
     {
-        if (string.IsNullOrEmpty(text) || text.IndexOf("$skill_-", System.StringComparison.Ordinal) < 0)
+        if (string.IsNullOrEmpty(text) || text.IndexOf("$skill_-", StringComparison.Ordinal) < 0)
         {
-            if (CoreLog.On) CoreLog.Verbose($"KySkillRules.SafeSkillText: unchanged '{text}'");
+            if (CoreLog.On)
+            {
+                CoreLog.Verbose($"KySkillRules.SafeSkillText: unchanged '{text}'");
+            }
+
             return text;
         }
-        string fixedText = System.Text.RegularExpressions.Regex.Replace(text, @"\$skill_-(\d)", "$$skill_n$1");
-        if (CoreLog.On) CoreLog.Verbose($"KySkillRules.SafeSkillText: '{text}' -> '{fixedText}'");
+
+        string fixedText = Regex.Replace(text, @"\$skill_-(\d)", "$$skill_n$1");
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KySkillRules.SafeSkillText: '{text}' -> '{fixedText}'");
+        }
+
         return fixedText;
     }
 
-    /// <summary>The translation key of a skill number: "skill_123", and "skill_n123" for a negative number (see SafeSkillText).</summary>
+    /// <summary>
+    ///     The translation key of a skill number: "skill_123", and "skill_n123" for a negative number (see
+    ///     SafeSkillText).
+    /// </summary>
     public static string TokenFor(int number)
     {
-        string token = number < 0 ? "skill_n" + (-(long)number) : "skill_" + number;
-        if (CoreLog.On) CoreLog.Verbose($"KySkillRules.TokenFor: {number} -> '{token}'");
+        string token = number < 0 ? "skill_n" + -(long)number : "skill_" + number;
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KySkillRules.TokenFor: {number} -> '{token}'");
+        }
+
         return token;
     }
 }

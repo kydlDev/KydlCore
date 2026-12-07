@@ -1,75 +1,120 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using ShownText = KydlCore.Ui.ShownText;
 
-namespace KydlCore.Core
+namespace KydlCore.Core;
+
+/// <summary>
+///     Debug logging for KydlCore's pure code (Shared/Core and the features' Domain / Application / Execution):
+///     PROJECT_RULES 8 "every method logs" (user 2026-11-20). The pure code is also compiled into the unit tests of
+///     KydlCore and of every mod (they link Shared/Core), which run without the game, BepInEx or ModLog, so it cannot
+///     call ModLog itself. KydlCore's Plugin.Awake connects this to ModLog (Sink / DebugOn); anywhere else nothing is
+///     connected and every call does nothing. Internal on purpose: each assembly that compiles Shared/Core gets its own
+///     copy and no public API changes.
+/// </summary>
+internal static class CoreLog
 {
+    private static readonly Dictionary<string, long> LastWritten = new();
+    private static readonly Stopwatch Clock = Stopwatch.StartNew();
+    private static readonly Dictionary<string, long> DueLast = new();
+
+    /// <summary>Where the lines go (ModLog.Verbose in KydlCore; null elsewhere).</summary>
+    internal static Action<string> Sink { get; set; }
+
+    /// <summary>Whether debug logging is on (KydlCore's [DebugLog] switch; null = off).</summary>
+    internal static Func<bool> DebugOn { get; set; }
+
     /// <summary>
-    /// Debug logging for KydlCore's pure code (Shared/Core and the features' Domain / Application / Execution): PROJECT_RULES 8 "every method logs"
-    /// (user 2026-11-20). The pure code is also compiled into the unit tests of KydlCore and of every mod (they link Shared/Core), which run without the
-    /// game, BepInEx or ModLog, so it cannot call ModLog itself. KydlCore's Plugin.Awake connects this to ModLog (Sink / DebugOn); anywhere else nothing
-    /// is connected and every call does nothing. Internal on purpose: each assembly that compiles Shared/Core gets its own copy and no public API changes.
+    ///     True when a line would be written: callers check it before building the text, so nothing is paid with debug
+    ///     logging off.
     /// </summary>
-    internal static class CoreLog
+    internal static bool On => Sink != null && DebugOn != null && DebugOn();
+
+    /// <summary>
+    ///     Same as <see cref="On" /> as a method, so Stryker's ignore-methods can leave the log guards of the tested
+    ///     rules alone (KydlCore 1.1.2, G14).
+    /// </summary>
+    internal static bool IsOn()
     {
-        static readonly Dictionary<string, long> LastWritten = new Dictionary<string, long>();
-        static readonly Stopwatch Clock = Stopwatch.StartNew();
+        return On;
+    }
 
-        /// <summary>Where the lines go (ModLog.Verbose in KydlCore; null elsewhere).</summary>
-        internal static Action<string> Sink { get; set; }
-
-        /// <summary>Whether debug logging is on (KydlCore's [DebugLog] switch; null = off).</summary>
-        internal static Func<bool> DebugOn { get; set; }
-
-        /// <summary>True when a line would be written: callers check it before building the text, so nothing is paid with debug logging off.</summary>
-        internal static bool On => Sink != null && DebugOn != null && DebugOn();
-
-        /// <summary>Same as <see cref="On"/> as a method, so Stryker's ignore-methods can leave the log guards of the tested rules alone (KydlCore 1.1.2, G14).</summary>
-        internal static bool IsOn() => On;
-
-        /// <summary>Writes the line when debug logging is on.</summary>
-        internal static void Verbose(string message)
+    /// <summary>Writes the line when debug logging is on.</summary>
+    internal static void Verbose(string message)
+    {
+        if (On)
         {
-            if (On) Sink(message);
-        }
-
-        /// <summary>Writes the line at most once per <paramref name="seconds"/> for this key (code that runs every frame). Expected outcome: true when written.</summary>
-        internal static bool Every(string key, double seconds, string message)
-        {
-            if (!On) return false;
-            long now = Clock.ElapsedMilliseconds;
-            lock (LastWritten)
-            {
-                if (LastWritten.TryGetValue(key, out long last) && now - last < seconds * 1000d) return false;
-                LastWritten[key] = now;
-            }
             Sink(message);
-            return true;
         }
-        static readonly Dictionary<string, long> DueLast = new Dictionary<string, long>();
+    }
 
-        /// <summary>
-        /// The guard for a log line in per-frame code (GunPowdered D-147, user 2026-11-21: stutter; PROJECT_RULES 38): true at most once per
-        /// <paramref name="seconds"/> per key and only with debug logging on - the caller builds the text and calls ModLog / CoreLog only then (no text, no
-        /// stack walk every frame). Its own table, so the Every call it guards still writes. Expected outcome: true when due.
-        /// </summary>
-        internal static bool Due(string key, double seconds)
+    /// <summary>
+    ///     Writes the line at most once per <paramref name="seconds" /> for this key (code that runs every frame).
+    ///     Expected outcome: true when written.
+    /// </summary>
+    internal static bool Every(string key, double seconds, string message)
+    {
+        if (!On)
         {
-            if (!On) return false;
-            long now = Clock.ElapsedMilliseconds;
-            lock (DueLast)
-            {
-                if (DueLast.TryGetValue(key, out long last) && now - last < seconds * 1000d) return false;
-                if (DueLast.Count > 4000) DueLast.Clear();
-                DueLast[key] = now;
-            }
-            return true;
+            return false;
         }
 
-        /// <summary>
-        /// A value as one short log text: line breaks become " | ", at most 160 characters (then "... (N chars)"), and "CHECK OFF" is written "CHECK_OFF" -
-        /// a logged value (a flight recorder dump, a log line passed on) must not count as a real failed check (rule log check common.no-check-off).
-        /// </summary>
-        internal static string Shown(object value) => KydlCore.Ui.ShownText.Of(value);   // one body, in the kit (Shared/Ui is copied into the Unity projects, so the views can use it too)
+        long now = Clock.ElapsedMilliseconds;
+        lock (LastWritten)
+        {
+            if (LastWritten.TryGetValue(key, out long last) && now - last < seconds * 1000d)
+            {
+                return false;
+            }
+
+            LastWritten[key] = now;
+        }
+
+        Sink(message);
+        return true;
+    }
+
+    /// <summary>
+    ///     The guard for a log line in per-frame code (GunPowdered D-147, user 2026-11-21: stutter; PROJECT_RULES 38):
+    ///     true at most once per <paramref name="seconds" /> per key and only with debug logging on - the caller builds
+    ///     the text and calls ModLog / CoreLog only then (no text, no stack walk every frame). Its own table, so the
+    ///     Every call it guards still writes. Expected outcome: true when due.
+    /// </summary>
+    internal static bool Due(string key, double seconds)
+    {
+        if (!On)
+        {
+            return false;
+        }
+
+        long now = Clock.ElapsedMilliseconds;
+        lock (DueLast)
+        {
+            if (DueLast.TryGetValue(key, out long last) && now - last < seconds * 1000d)
+            {
+                return false;
+            }
+
+            if (DueLast.Count > 4000)
+            {
+                DueLast.Clear();
+            }
+
+            DueLast[key] = now;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    ///     A value as one short log text: line breaks become " | ", at most 160 characters (then "... (N chars)"), and
+    ///     "CHECK OFF" is written "CHECK_OFF" - a logged value (a flight recorder dump, a log line passed on) must not
+    ///     count as a real failed check (rule log check common.no-check-off).
+    /// </summary>
+    internal static string Shown(object value)
+    {
+        return ShownText.Of(value);
+        // one body, in the kit (Shared/Ui is copied into the Unity projects, so the views can use it too)
     }
 }

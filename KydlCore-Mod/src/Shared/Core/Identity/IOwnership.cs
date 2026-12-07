@@ -1,8 +1,8 @@
 namespace KydlCore.Core;
 
 /// <summary>
-/// Network ownership of one object (its ZDO). Executors check <see cref="IsOwner"/> FIRST and answer Rejected("not the owner")
-/// otherwise: only the owner acts, everyone else reads (Architecture V2, owner-gated executors).
+///     Network ownership of one object (its ZDO). Executors check <see cref="IsOwner" /> FIRST and answer Rejected("not
+///     the owner") otherwise: only the owner acts, everyone else reads (Architecture V2, owner-gated executors).
 /// </summary>
 public interface IOwnership
 {
