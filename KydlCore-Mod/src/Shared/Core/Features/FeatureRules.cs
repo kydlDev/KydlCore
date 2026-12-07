@@ -1,3 +1,5 @@
+// FeatureRules.cs - pure rules of the Enable Mod / Enable <category> feature switches.
+
 namespace KydlCore.Core;
 
 /// <summary>SHARED pure rules of the feature switches (D-105: was Functions.IsOn in 4+ mods; unit-tested).</summary>

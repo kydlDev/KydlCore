@@ -1,3 +1,5 @@
+// TestCleanupRules.cs - which world objects the TestLab start-of-test cleanup removes.
+
 using System;
 
 namespace KydlCore.Core;

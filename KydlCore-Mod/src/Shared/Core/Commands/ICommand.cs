@@ -1,3 +1,5 @@
+// ICommand.cs - a request whose handler answers with a typed OperationResponse.
+
 namespace KydlCore.Core;
 
 /// <summary>

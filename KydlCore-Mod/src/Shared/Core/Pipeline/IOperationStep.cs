@@ -1,3 +1,5 @@
+// IOperationStep.cs - the deciding step of a pipeline: facts in, typed decision out.
+
 namespace KydlCore.Core;
 
 /// <summary>

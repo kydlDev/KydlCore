@@ -1,3 +1,5 @@
+// OperationResponse.cs - the typed answer of a decision or command: status, value and reason.
+
 namespace KydlCore.Core;
 
 /// <summary>

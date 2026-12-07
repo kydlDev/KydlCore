@@ -1,3 +1,5 @@
+// ResponseStatus.cs - how an operation ended: Success, Rejected, Ignored or Failed.
+
 namespace KydlCore.Core;
 
 /// <summary>

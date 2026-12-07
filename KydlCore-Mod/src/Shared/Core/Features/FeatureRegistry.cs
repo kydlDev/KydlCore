@@ -1,3 +1,5 @@
+// FeatureRegistry.cs - the mod's list of features, started and stopped by their gates.
+
 using System;
 using System.Collections.Generic;
 

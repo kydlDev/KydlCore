@@ -1,3 +1,5 @@
+// ICommandHandler.cs - the contract of the handler of one command type.
+
 namespace KydlCore.Core;
 
 /// <summary>

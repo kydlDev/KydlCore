@@ -1,3 +1,5 @@
+// IClock.cs - game time for pure code, read through an adapter or a test clock.
+
 namespace KydlCore.Core;
 
 /// <summary>

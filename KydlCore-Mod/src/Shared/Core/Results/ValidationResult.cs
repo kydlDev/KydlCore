@@ -1,3 +1,5 @@
+// ValidationResult.cs - the answer of one validation step of a pipeline.
+
 namespace KydlCore.Core;
 
 /// <summary>
