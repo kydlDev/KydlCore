@@ -1,19 +1,28 @@
 namespace KydlCore.Core;
 
 /// <summary>
-/// Kydl.Core (Architecture V2, SteveTheTroll D-169): the typed answer of a decision or command - a status, the typed value (meaningful on Success, default otherwise) and a reason for the log.
-/// A readonly struct so per-frame decisions (recovery, farming) allocate nothing; game-free (no Unity / Valheim types), so every rule that returns one is unit-testable.
+///     Kydl.Core (Architecture V2, SteveTheTroll D-169): the typed answer of a decision or command - a status, the
+///     typed value (meaningful on Success, default otherwise) and a reason for the log. A readonly struct so per-frame
+///     decisions (recovery, farming) allocate nothing; game-free (no Unity / Valheim types), so every rule that returns
+///     one is unit-testable.
 /// </summary>
 public readonly struct OperationResponse<T>
 {
     public ResponseStatus Status { get; }
     public T Value { get; }
+
     /// Why it ended like this (constant strings in hot paths; never null).
     public string Reason { get; }
 
     public OperationResponse(ResponseStatus status, T value, string reason)
     {
-        if (CoreLog.Due("OperationResponse.OperationResponse", 2d)) CoreLog.Verbose($"OperationResponse.OperationResponse (one in 2 s, D-147)(status={CoreLog.Shown(status)}, value={CoreLog.Shown(value)}, reason={CoreLog.Shown(reason)})");
+        if (CoreLog.Due("OperationResponse.OperationResponse", 2d))
+        {
+            CoreLog.Verbose(
+                $"OperationResponse.OperationResponse (one in 2 s, D-147)(status={CoreLog.Shown(status)}, " +
+                    $"value={CoreLog.Shown(value)}, reason={CoreLog.Shown(reason)})");
+        }
+
         Status = status;
         Value = value;
         Reason = reason ?? "";
@@ -21,13 +30,70 @@ public readonly struct OperationResponse<T>
 
     public bool IsSuccess => Status == ResponseStatus.Success;
 
-    public static OperationResponse<T> Success(T value, string reason = "") { return new OperationResponse<T>(ResponseStatus.Success, value, reason); }
-    public static OperationResponse<T> Rejected(string reason) { return new OperationResponse<T>(ResponseStatus.Rejected, default(T), reason); }
-    public static OperationResponse<T> Ignored(string reason) { return new OperationResponse<T>(ResponseStatus.Ignored, default(T), reason); }
-    public static OperationResponse<T> Failed(string reason) { return new OperationResponse<T>(ResponseStatus.Failed, default(T), reason); }
+    public static OperationResponse<T> Success(T value, string reason = "")
+    {
+        if (CoreLog.Due("OperationResponse.Success", 2d))
+        {
+            CoreLog.Verbose(
+                $"OperationResponse.Success (one in 2 s, D-147): returns Success(value={CoreLog.Shown(value)}, " +
+                    $"reason={CoreLog.Shown(reason)})");
+        }
 
-    /// The same outcome with another value type (a rejected validation passed on by a pipeline). Expected outcome: same status and reason, default value.
-    public OperationResponse<TOther> As<TOther>() { return new OperationResponse<TOther>(Status, default(TOther), Reason); }
+        return new OperationResponse<T>(ResponseStatus.Success, value, reason);
+    }
 
-    public override string ToString() { return Reason.Length == 0 ? Status.ToString() : $"{Status}: {Reason}"; }
+    public static OperationResponse<T> Rejected(string reason)
+    {
+        if (CoreLog.Due("OperationResponse.Rejected", 2d))
+        {
+            CoreLog.Verbose($"OperationResponse.Rejected (one in 2 s, D-147): returns Rejected(reason={reason})");
+        }
+
+        return new OperationResponse<T>(ResponseStatus.Rejected, default, reason);
+    }
+
+    public static OperationResponse<T> Ignored(string reason)
+    {
+        if (CoreLog.Due("OperationResponse.Ignored", 2d))
+        {
+            CoreLog.Verbose($"OperationResponse.Ignored (one in 2 s, D-147): returns Ignored(reason={reason})");
+        }
+
+        return new OperationResponse<T>(ResponseStatus.Ignored, default, reason);
+    }
+
+    public static OperationResponse<T> Failed(string reason)
+    {
+        if (CoreLog.Due("OperationResponse.Failed", 2d))
+        {
+            CoreLog.Verbose($"OperationResponse.Failed (one in 2 s, D-147): returns Failed(reason={reason})");
+        }
+
+        return new OperationResponse<T>(ResponseStatus.Failed, default, reason);
+    }
+
+    /// The same outcome with another value type (a rejected validation passed on by a pipeline). Expected outcome: same
+    /// status and reason, default value.
+    public OperationResponse<TOther> As<TOther>()
+    {
+        if (CoreLog.Due("OperationResponse.As", 2d))
+        {
+            CoreLog.Verbose(
+                $"OperationResponse.As (one in 2 s, D-147): returns {Status} as {typeof(TOther).Name} " +
+                    $"(reason={Reason})");
+        }
+
+        return new OperationResponse<TOther>(Status, default, Reason);
+    }
+
+    public override string ToString()
+    {
+        // the fields themselves, never CoreLog.Shown(this): Shown calls ToString and would loop
+        if (CoreLog.Due("OperationResponse.ToString", 2d))
+        {
+            CoreLog.Verbose($"OperationResponse.ToString (one in 2 s, D-147): status={Status}, reason={Reason}");
+        }
+
+        return Reason.Length == 0 ? Status.ToString() : $"{Status}: {Reason}";
+    }
 }

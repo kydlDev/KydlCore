@@ -101,9 +101,26 @@ public class LoggingRulesTests
                 {
                     string code = Code(lines[k]);
                     if (!Return.IsMatch(code) || code.Contains("yield") || code.Contains("=>")) continue;
-                    if (!Logs(code) && !Logs(lines[k - 1])) silent.Add(Path.GetFileName(f) + ":" + (k + 1) + " in " + m.Name);
+                    if (!Logs(code) && !Logs(StatementAbove(lines, k))) silent.Add(Path.GetFileName(f) + ":" + (k + 1) + " in " + m.Name);
                 }
         }
         Assert.That(silent, Is.Empty, "returns without a log line on them or right above (PROJECT_RULES 8: no method stops silently)");
     }
+
+    /// <summary>
+    /// The whole statement right above <paramref name="line"/> (GrabAndClimbIt D-022, user 2026-12-07): blank lines and the closing brace
+    /// of a guard such as `if (CoreLog.On) { ... }` are skipped, because the Rider Full Cleanup puts the guarded log in braces and a blank
+    /// line before the return; a log call wrapped over several lines counts as one statement.
+    /// </summary>
+    static string StatementAbove(string[] lines, int line)
+    {
+        int last = line - 1;
+        while (last >= 0 && Code(lines[last]).Trim() is "" or "}") last--;
+        if (last < 0) return "";
+        int first = last;
+        while (first > 0 && !EndsStatement(Code(lines[first - 1]).Trim())) first--;
+        return string.Join("\n", lines.Skip(first).Take(last - first + 1).Select(Code));
+    }
+
+    static bool EndsStatement(string code) => code.Length == 0 || code.EndsWith(";") || code.EndsWith("{") || code.EndsWith("}");
 }
