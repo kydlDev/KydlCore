@@ -1,5 +1,7 @@
 // ValidationResult.cs - the answer of one validation step of a pipeline.
 
+using System;
+
 namespace KydlCore.Core;
 
 /// <summary>
@@ -7,7 +9,7 @@ namespace KydlCore.Core;
 ///     the pipeline go on; otherwise it stops with Rejected (a rule refused) or Ignored (does not apply now). Readonly
 ///     struct: no allocation per check.
 /// </summary>
-public readonly struct ValidationResult
+public readonly struct ValidationResult : IEquatable<ValidationResult>
 {
     /// Success = valid; Rejected / Ignored = the pipeline stops with this status.
     public ResponseStatus Status { get; }
@@ -84,5 +86,62 @@ public readonly struct ValidationResult
         }
 
         return IsValid ? "Valid" : $"{Status}: {Reason}";
+    }
+
+    /// Same fields, same value (S3898: no boxing when a caller compares two of them). Expected outcome: true when every
+    /// field is equal.
+    public bool Equals(ValidationResult other)
+    {
+        bool same = (Status, Reason).Equals((other.Status, other.Reason));
+        if (CoreLog.Due("ValidationResult.Equals", 2d))
+        {
+            CoreLog.Verbose($"ValidationResult.Equals (one in 2 s, D-147): returns {same}");
+        }
+
+        return same;
+    }
+
+    public override bool Equals(object obj)
+    {
+        bool same = obj is ValidationResult other && Equals(other);
+        if (CoreLog.Due("ValidationResult.Equals(object)", 2d))
+        {
+            CoreLog.Verbose($"ValidationResult.Equals(object) (one in 2 s, D-147): returns {same}");
+        }
+
+        return same;
+    }
+
+    public override int GetHashCode()
+    {
+        int hash = (Status, Reason).GetHashCode();
+        if (CoreLog.Due("ValidationResult.GetHashCode", 2d))
+        {
+            CoreLog.Verbose($"ValidationResult.GetHashCode (one in 2 s, D-147): returns {hash}");
+        }
+
+        return hash;
+    }
+
+    public static bool operator ==(ValidationResult left, ValidationResult right)
+    {
+        bool same = left.Equals(right);
+        if (CoreLog.Due("ValidationResult.operator==", 2d))
+        {
+            CoreLog.Verbose($"ValidationResult.operator== (one in 2 s, D-147): returns {same}");
+        }
+
+        return same;
+    }
+
+    public static bool operator !=(ValidationResult left, ValidationResult right)
+    {
+        bool differ = !left.Equals(right);
+        if (CoreLog.Due("ValidationResult.operator!=", 2d))
+        {
+            CoreLog.Verbose($"ValidationResult.operator!= (one in 2 s, D-147): returns {differ}");
+        }
+
+        return differ;
     }
 }

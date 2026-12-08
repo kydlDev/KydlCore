@@ -81,85 +81,82 @@ public sealed class CommandDispatcher
             CoreLog.Verbose($"CommandDispatcher.Dispatch(command={CoreLog.Shown(command)})");
         }
 
-        if (command == null)
+        OperationResponse<TResult> response = command == null
+            ? Done("null", OperationResponse<TResult>.Failed("no command given"))
+            : Route(command);
+        if (CoreLog.On)
         {
-            OperationResponse<TResult> returnedAt39 =
-                Done("null", OperationResponse<TResult>.Failed("no command given"));
-            if (CoreLog.On)
-            {
-                CoreLog.Verbose($"CommandDispatcher.Dispatch: returns {CoreLog.Shown(returnedAt39)} (line 39)");
-            }
-
-            return returnedAt39;
+            CoreLog.Verbose($"CommandDispatcher.Dispatch: returns {CoreLog.Shown(response)}");
         }
 
+        return response;
+    }
+
+    /// Finds the handler of the command's type and runs it. Expected outcome: the handler's response; Failed when no
+    /// handler of this result type is registered.
+    private OperationResponse<TResult> Route<TResult>(ICommand<TResult> command)
+    {
         Type type = command.GetType();
-        object entry;
-        if (!_handlers.TryGetValue(type, out entry))
-        {
-            OperationResponse<TResult> returnedAt42 = Done(type.Name,
-                OperationResponse<TResult>.Failed($"no handler registered for {type.Name}"));
-            if (CoreLog.On)
-            {
-                CoreLog.Verbose($"CommandDispatcher.Dispatch: returns {CoreLog.Shown(returnedAt42)} (line 42)");
-            }
-
-            return returnedAt42;
-        }
-
+        _handlers.TryGetValue(type, out object entry);
         var route = entry as Func<ICommand<TResult>, OperationResponse<TResult>>;
-        if (route == null)
+        OperationResponse<TResult> response;
+        if (entry == null)
         {
-            OperationResponse<TResult> returnedAt44 = Done(type.Name,
+            response = Done(type.Name, OperationResponse<TResult>.Failed($"no handler registered for {type.Name}"));
+        }
+        else if (route == null)
+        {
+            response = Done(type.Name,
                 OperationResponse<TResult>.Failed($"the handler of {type.Name} answers another result type"));
-            if (CoreLog.On)
-            {
-                CoreLog.Verbose($"CommandDispatcher.Dispatch: returns {CoreLog.Shown(returnedAt44)} (line 44)");
-            }
-
-            return returnedAt44;
+        }
+        else
+        {
+            response = Run(type, route, command);
         }
 
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose(
+                $"CommandDispatcher.Route: type={type.Name}, handler={(entry == null ? "<none>" : "<set>")}, " +
+                    $"returns {CoreLog.Shown(response)}");
+        }
+
+        return response;
+    }
+
+    /// Runs one handler. Expected outcome: the handler's response; Failed when it threw (the reason names the
+    /// exception).
+    private OperationResponse<TResult> Run<TResult>(Type type,
+        Func<ICommand<TResult>, OperationResponse<TResult>> route, ICommand<TResult> command)
+    {
+        OperationResponse<TResult> response;
         try
         {
-            {
-                OperationResponse<TResult> returnedAt47 = Done(type.Name, route(command));
-                if (CoreLog.On)
-                {
-                    CoreLog.Verbose($"CommandDispatcher.Dispatch: returns {CoreLog.Shown(returnedAt47)} (line 47)");
-                }
-
-                return returnedAt47;
-            }
+            response = Done(type.Name, route(command));
         }
         catch (InvalidCastException e)
         {
-            {
-                OperationResponse<TResult> returnedAt51 = Done(type.Name,
-                    OperationResponse<TResult>.Failed(
-                        $"handler of {type.Name} got the wrong command type: {e.Message}"));
-                if (CoreLog.On)
-                {
-                    CoreLog.Verbose($"CommandDispatcher.Dispatch: returns {CoreLog.Shown(returnedAt51)} (line 51)");
-                }
-
-                return returnedAt51;
-            }
+            CoreLog.Verbose(
+                $"CommandDispatcher.Run: {e.GetType().FullName} in the handler of {type.Name}: {e.Message} - " +
+                    "answering Failed");
+            response = Done(type.Name,
+                OperationResponse<TResult>.Failed($"handler of {type.Name} got the wrong command type: {e.Message}"));
         }
-        catch (Exception
-               e) // last resort: a handler bug must not escape into the game loop; the reason names the exception
+        catch (Exception e) // last resort: a handler bug must not escape into the game loop
         {
-            {
-                OperationResponse<TResult> returnedAt55 = Done(type.Name,
-                    OperationResponse<TResult>.Failed($"handler of {type.Name} threw {e.GetType().Name}: {e.Message}"));
-                if (CoreLog.On)
-                {
-                    CoreLog.Verbose($"CommandDispatcher.Dispatch: returns {CoreLog.Shown(returnedAt55)} (line 55)");
-                }
-
-                return returnedAt55;
-            }
+            CoreLog.Verbose(
+                $"CommandDispatcher.Run: {e.GetType().FullName} in the handler of {type.Name}: {e.Message} - " +
+                    "answering Failed");
+            response = Done(type.Name,
+                OperationResponse<TResult>.Failed($"handler of {type.Name} threw {e.GetType().Name}: {e.Message}"));
         }
+
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"CommandDispatcher.Run: returns {CoreLog.Shown(response)}");
+        }
+
+        return response;
     }
 
     private OperationResponse<TResult> Done<TResult>(string command, OperationResponse<TResult> response)

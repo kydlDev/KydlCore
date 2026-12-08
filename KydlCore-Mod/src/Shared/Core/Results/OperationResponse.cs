@@ -1,5 +1,7 @@
 // OperationResponse.cs - the typed answer of a decision or command: status, value and reason.
 
+using System;
+
 namespace KydlCore.Core;
 
 /// <summary>
@@ -8,7 +10,7 @@ namespace KydlCore.Core;
 ///     decisions (recovery, farming) allocate nothing; game-free (no Unity / Valheim types), so every rule that returns
 ///     one is unit-testable.
 /// </summary>
-public readonly struct OperationResponse<T>
+public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
 {
     public ResponseStatus Status { get; }
     public T Value { get; }
@@ -97,5 +99,62 @@ public readonly struct OperationResponse<T>
         }
 
         return Reason.Length == 0 ? Status.ToString() : $"{Status}: {Reason}";
+    }
+
+    /// Same fields, same value (S3898: no boxing when a caller compares two of them). Expected outcome: true when every
+    /// field is equal.
+    public bool Equals(OperationResponse<T> other)
+    {
+        bool same = (Status, Value, Reason).Equals((other.Status, other.Value, other.Reason));
+        if (CoreLog.Due("OperationResponse.Equals", 2d))
+        {
+            CoreLog.Verbose($"OperationResponse.Equals (one in 2 s, D-147): returns {same}");
+        }
+
+        return same;
+    }
+
+    public override bool Equals(object obj)
+    {
+        bool same = obj is OperationResponse<T> other && Equals(other);
+        if (CoreLog.Due("OperationResponse.Equals(object)", 2d))
+        {
+            CoreLog.Verbose($"OperationResponse.Equals(object) (one in 2 s, D-147): returns {same}");
+        }
+
+        return same;
+    }
+
+    public override int GetHashCode()
+    {
+        int hash = (Status, Value, Reason).GetHashCode();
+        if (CoreLog.Due("OperationResponse.GetHashCode", 2d))
+        {
+            CoreLog.Verbose($"OperationResponse.GetHashCode (one in 2 s, D-147): returns {hash}");
+        }
+
+        return hash;
+    }
+
+    public static bool operator ==(OperationResponse<T> left, OperationResponse<T> right)
+    {
+        bool same = left.Equals(right);
+        if (CoreLog.Due("OperationResponse.operator==", 2d))
+        {
+            CoreLog.Verbose($"OperationResponse.operator== (one in 2 s, D-147): returns {same}");
+        }
+
+        return same;
+    }
+
+    public static bool operator !=(OperationResponse<T> left, OperationResponse<T> right)
+    {
+        bool differ = !left.Equals(right);
+        if (CoreLog.Due("OperationResponse.operator!=", 2d))
+        {
+            CoreLog.Verbose($"OperationResponse.operator!= (one in 2 s, D-147): returns {differ}");
+        }
+
+        return differ;
     }
 }
