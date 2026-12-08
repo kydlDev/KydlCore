@@ -34,7 +34,18 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
 
     public bool IsSuccess => Status == ResponseStatus.Success;
 
-    public static OperationResponse<T> Success(T value, string reason = "")
+    /// Success without a reason.
+    public static OperationResponse<T> Success(T value)
+    {
+        if (CoreLog.Due("OperationResponse.Success(value)", 2d))
+        {
+            CoreLog.Verbose($"OperationResponse.Success (one in 2 s, D-147): value={CoreLog.Shown(value)}, no reason");
+        }
+
+        return Success(value, "");
+    }
+
+    public static OperationResponse<T> Success(T value, string reason)
     {
         if (CoreLog.Due("OperationResponse.Success", 2d))
         {

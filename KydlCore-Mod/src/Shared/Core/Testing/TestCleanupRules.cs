@@ -13,10 +13,13 @@ public static class TestCleanupRules
 {
     /// Objects farther than this from the test spot are never touched (the lab house and the rest of the world are not
     /// the arena's business).
-    public const float RangeMetres = 90f, ZoneMetres = 32f;
+    public static float RangeMetres { get; } = 90f;
+
+    /// Margin added to <see cref="RangeMetres" /> for terrain compilers, which sit at their zone's centre.
+    public static float ZoneMetres { get; } = 32f;
 
     /// Side of one Valheim zone in metres (ZoneSystem.c_ZoneSize); a terrain compiler sits at its zone's centre.
-    public const float ZoneSizeMetres = 64f;
+    public static float ZoneSizeMetres { get; } = 64f;
 
     /// Should this object be removed? Drops and creatures always (no template object of those kinds matters); logs,
     /// stumps and pieces only when they are not part of the template snapshot taken at the first call (`inTemplate`);

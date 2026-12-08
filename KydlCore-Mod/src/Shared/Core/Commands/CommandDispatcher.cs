@@ -16,7 +16,16 @@ public sealed class CommandDispatcher
     private readonly Dictionary<Type, object> _handlers = new();
     private readonly Action<string> _trace;
 
-    public CommandDispatcher(Action<string> trace = null)
+    /// A dispatcher without a trace sink (its lines go to the debug log only).
+    public CommandDispatcher() : this(null)
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose("CommandDispatcher.CommandDispatcher(): trace=<none>");
+        }
+    }
+
+    public CommandDispatcher(Action<string> trace)
     {
         if (CoreLog.On)
         {
