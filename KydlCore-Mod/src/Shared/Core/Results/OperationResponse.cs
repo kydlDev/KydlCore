@@ -24,7 +24,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
         {
             CoreLog.Verbose(
                 $"OperationResponse.OperationResponse (one in 2 s, D-147)(status={CoreLog.Shown(status)}, " +
-                    $"value={CoreLog.Shown(value)}, reason={CoreLog.Shown(reason)})");
+                $"value={CoreLog.Shown(value)}, reason={CoreLog.Shown(reason)})");
         }
 
         Status = status;
@@ -51,7 +51,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
         {
             CoreLog.Verbose(
                 $"OperationResponse.Success (one in 2 s, D-147): returns Success(value={CoreLog.Shown(value)}, " +
-                    $"reason={CoreLog.Shown(reason)})");
+                $"reason={CoreLog.Shown(reason)})");
         }
 
         return new OperationResponse<T>(ResponseStatus.Success, value, reason);
@@ -95,7 +95,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
         {
             CoreLog.Verbose(
                 $"OperationResponse.As (one in 2 s, D-147): returns {Status} as {typeof(TOther).Name} " +
-                    $"(reason={Reason})");
+                $"(reason={Reason})");
         }
 
         return new OperationResponse<TOther>(Status, default, Reason);

@@ -30,7 +30,7 @@ public static class TestCleanupRules
         {
             CoreLog.Verbose(
                 $"TestCleanupRules.ShouldRemove(kind={CoreLog.Shown(kind)}, inTemplate={CoreLog.Shown(inTemplate)}, " +
-                    $"distance={CoreLog.Shown(distance)})");
+                $"distance={CoreLog.Shown(distance)})");
         }
 
         bool remove;
