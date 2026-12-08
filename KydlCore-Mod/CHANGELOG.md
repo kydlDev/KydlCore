@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.3
+
+### Changed
+- For mod authors: `PlayerId`, `OperationResponse<T>` and `ValidationResult` compare by value (`==`, `!=`, `Equals`) without boxing.
+- For mod authors: `CommandDispatcher`, `FeatureRegistry`, `ManualClock` and `OperationResponse<T>.Success` have overloads instead of optional parameters, and the three `TestCleanupRules` distances are read-only properties instead of constants. Existing mods keep working; a mod rebuilt against 1.2.3 needs no code change.
+- The shared code is tidier and logs more with the debug log on (throttled, so the game does not slow down). Nothing changes for players.
+
+### Testing
+- Unit tests: 655 passed.
+- Integration tests: 39 passed.
+- TestLab tests: not run on this version yet.
+- Visual tests: 0 (no icon or view changed).
+
 ## 1.2.2
 
 ### Changed
