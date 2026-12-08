@@ -15,4 +15,3 @@ public interface ICommand<TResult>
 {
 }
 #pragma warning restore S2326
-

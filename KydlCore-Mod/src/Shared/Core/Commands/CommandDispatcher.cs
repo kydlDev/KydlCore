@@ -57,7 +57,7 @@ public sealed class CommandDispatcher
         _handlers[typeof(TCommand)] = route;
         Trace(
             $"CommandDispatcher: {(replaced ? "replaced" : "registered")} the handler of {typeof(TCommand).Name} " +
-                $"({_handlers.Count} command types)");
+            $"({_handlers.Count} command types)");
         {
             bool returnedAt30 = Handles(typeof(TCommand));
             if (CoreLog.On)
@@ -127,7 +127,7 @@ public sealed class CommandDispatcher
         {
             CoreLog.Verbose(
                 $"CommandDispatcher.Route: type={type.Name}, handler={(entry == null ? "<none>" : "<set>")}, " +
-                    $"returns {CoreLog.Shown(response)}");
+                $"returns {CoreLog.Shown(response)}");
         }
 
         return response;
@@ -147,7 +147,7 @@ public sealed class CommandDispatcher
         {
             CoreLog.Verbose(
                 $"CommandDispatcher.Run: {e.GetType().FullName} in the handler of {type.Name}: {e.Message} - " +
-                    "answering Failed");
+                "answering Failed");
             response = Done(type.Name,
                 OperationResponse<TResult>.Failed($"handler of {type.Name} got the wrong command type: {e.Message}"));
         }
@@ -155,7 +155,7 @@ public sealed class CommandDispatcher
         {
             CoreLog.Verbose(
                 $"CommandDispatcher.Run: {e.GetType().FullName} in the handler of {type.Name}: {e.Message} - " +
-                    "answering Failed");
+                "answering Failed");
             response = Done(type.Name,
                 OperationResponse<TResult>.Failed($"handler of {type.Name} threw {e.GetType().Name}: {e.Message}"));
         }

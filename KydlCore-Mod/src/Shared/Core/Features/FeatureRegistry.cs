@@ -157,14 +157,6 @@ public sealed class FeatureRegistry
         return response;
     }
 
-    /// What <see cref="SwitchIfChanged" /> did with one feature.
-    private enum Switched
-    {
-        None,
-        Changed,
-        Failed
-    }
-
     /// Starts or stops one feature when its gate and its running state differ. Expected outcome: None when they agree,
     /// Changed when it was switched, Failed when Start / Stop threw or did not finish.
     private Switched SwitchIfChanged(IFeature f)
@@ -199,7 +191,7 @@ public sealed class FeatureRegistry
         {
             CoreLog.Verbose(
                 $"FeatureRegistry.SwitchIfChanged (one in 2 s, D-147): id={f.Id}, want={want}, running={running} " +
-                    $"-> {result}");
+                $"-> {result}");
         }
 
         return result;
@@ -335,5 +327,13 @@ public sealed class FeatureRegistry
         {
             // no trace sink and debug logging off: the line is dropped
         }
+    }
+
+    /// What <see cref="SwitchIfChanged" /> did with one feature.
+    private enum Switched
+    {
+        None,
+        Changed,
+        Failed
     }
 }

@@ -58,7 +58,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
         {
             CoreLog.Verbose(
                 $"ValidationResult.RejectUnless (one in 2 s, D-147): condition={condition} -> " +
-                    $"{(condition ? "Valid" : "Rejected")} (reason={reason})");
+                $"{(condition ? "Valid" : "Rejected")} (reason={reason})");
         }
 
         return condition ? Valid : Reject(reason);
@@ -71,7 +71,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
         {
             CoreLog.Verbose(
                 $"ValidationResult.IgnoreUnless (one in 2 s, D-147): condition={condition} -> " +
-                    $"{(condition ? "Valid" : "Ignored")} (reason={reason})");
+                $"{(condition ? "Valid" : "Ignored")} (reason={reason})");
         }
 
         return condition ? Valid : Ignore(reason);

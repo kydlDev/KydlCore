@@ -69,7 +69,7 @@ public static class KyNetworkRules
         {
             CoreLog.Verbose(
                 $"KyNetworkRules.IsAdminOnly: tags={(tags == null ? "<none>" : CoreLog.Shown(tags))} -> " +
-                    $"admin-only={admin}");
+                $"admin-only={admin}");
         }
 
         return admin;
@@ -85,7 +85,7 @@ public static class KyNetworkRules
         {
             CoreLog.Verbose(
                 $"KyNetworkRules.ReadBool: {tag.GetType().Name}.{name} " +
-                    $"= {(read.HasValue ? read.Value.ToString() : "<none>")}");
+                $"= {(read.HasValue ? read.Value.ToString() : "<none>")}");
         }
 
         return read;
