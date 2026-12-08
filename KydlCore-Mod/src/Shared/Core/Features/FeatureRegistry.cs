@@ -113,27 +113,66 @@ public sealed class FeatureRegistry
     {
         if (CoreLog.Due("FeatureRegistry.Refresh", 2d))
         {
-            CoreLog.Every("FeatureRegistry.Refresh", 2d, "FeatureRegistry.Refresh()");
+            CoreLog.Every("FeatureRegistry.Refresh", 2d, $"FeatureRegistry.Refresh(features={_features.Count})");
         }
 
         int changed = 0;
         string failed = null;
         foreach (IFeature f in _features)
         {
-            bool want = SafeGate(f);
-            bool running = _running.Contains(f.Id);
-            if (want == running)
+            Switched result = SwitchIfChanged(f);
+            if (result == Switched.Changed)
             {
-                continue;
+                changed++;
             }
-
-            bool ok = want ? Run(f, true) : Run(f, false);
-            if (!ok)
+            else if (result == Switched.Failed)
             {
                 failed = failed == null ? f.Id : $"{failed}, {f.Id}";
-                continue;
             }
+            else
+            {
+                // gate and running state agree: nothing to do for this feature
+            }
+        }
 
+        string done = changed == 0 ? "no change" : $"{changed} feature(s) switched";
+        OperationResponse<int> response = failed != null
+            ? OperationResponse<int>.Failed($"could not switch: {failed}")
+            : OperationResponse<int>.Success(changed, done);
+        if (CoreLog.Due("FeatureRegistry.Refresh:returns", 2d))
+        {
+            CoreLog.Every("FeatureRegistry.Refresh:returns", 2d,
+                $"FeatureRegistry.Refresh: returns {CoreLog.Shown(response)}");
+        }
+
+        return response;
+    }
+
+    /// What <see cref="SwitchIfChanged" /> did with one feature.
+    private enum Switched
+    {
+        None,
+        Changed,
+        Failed
+    }
+
+    /// Starts or stops one feature when its gate and its running state differ. Expected outcome: None when they agree,
+    /// Changed when it was switched, Failed when Start / Stop threw or did not finish.
+    private Switched SwitchIfChanged(IFeature f)
+    {
+        bool want = SafeGate(f);
+        bool running = _running.Contains(f.Id);
+        Switched result;
+        if (want == running)
+        {
+            result = Switched.None;
+        }
+        else if (!Run(f, want))
+        {
+            result = Switched.Failed;
+        }
+        else
+        {
             if (want)
             {
                 _running.Add(f.Id);
@@ -143,33 +182,18 @@ public sealed class FeatureRegistry
                 _running.Remove(f.Id);
             }
 
-            changed++;
             Trace($"FeatureRegistry: '{f.Id}' {(want ? "started" : "stopped")}");
+            result = Switched.Changed;
         }
 
-        if (failed != null)
+        if (CoreLog.Due("FeatureRegistry.SwitchIfChanged", 2d))
         {
-            var returnedAt58 = OperationResponse<int>.Failed($"could not switch: {failed}");
-            if (CoreLog.Due("FeatureRegistry.Refresh:58", 2d))
-            {
-                CoreLog.Every("FeatureRegistry.Refresh:58", 2d,
-                    $"FeatureRegistry.Refresh: returns {CoreLog.Shown(returnedAt58)} (line 58)");
-            }
-
-            return returnedAt58;
+            CoreLog.Verbose(
+                $"FeatureRegistry.SwitchIfChanged (one in 2 s, D-147): id={f.Id}, want={want}, running={running} " +
+                    $"-> {result}");
         }
 
-        {
-            var returnedAt59 =
-                OperationResponse<int>.Success(changed, changed == 0 ? "no change" : $"{changed} feature(s) switched");
-            if (CoreLog.Due("FeatureRegistry.Refresh:59", 2d))
-            {
-                CoreLog.Every("FeatureRegistry.Refresh:59", 2d,
-                    $"FeatureRegistry.Refresh: returns {CoreLog.Shown(returnedAt59)} (line 59)");
-            }
-
-            return returnedAt59;
-        }
+        return result;
     }
 
     /// Stops every running feature (mod unload). Expected outcome: Success with the number stopped; Failed when one
