@@ -20,7 +20,16 @@ public sealed class FeatureRegistry
     private readonly HashSet<string> _running = new(StringComparer.OrdinalIgnoreCase);
     private readonly Action<string> _trace;
 
-    public FeatureRegistry(Action<string> trace = null)
+    /// A registry without a trace sink (its lines go to the debug log only).
+    public FeatureRegistry() : this(null)
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose("FeatureRegistry.FeatureRegistry(): trace=<none>");
+        }
+    }
+
+    public FeatureRegistry(Action<string> trace)
     {
         if (CoreLog.On)
         {

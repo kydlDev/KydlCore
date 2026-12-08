@@ -215,6 +215,7 @@ sealed class KydlCore.Core.CommandDispatcher
   method System.Boolean KydlCore.Core.CommandDispatcher::Handles(System.Type)
   method System.Boolean KydlCore.Core.CommandDispatcher::Register(KydlCore.Core.ICommandHandler`2<TCommand,TResult>)
   method System.Int32 KydlCore.Core.CommandDispatcher::get_Count()
+  method System.Void KydlCore.Core.CommandDispatcher::.ctor()
   method System.Void KydlCore.Core.CommandDispatcher::.ctor(System.Action`1<System.String>)
 sealed class KydlCore.Core.FeatureRegistry
   method KydlCore.Core.OperationResponse`1<System.Int32> KydlCore.Core.FeatureRegistry::Add(KydlCore.Core.IFeature)
@@ -223,6 +224,7 @@ sealed class KydlCore.Core.FeatureRegistry
   method System.Boolean KydlCore.Core.FeatureRegistry::IsRunning(System.String)
   method System.Collections.Generic.IReadOnlyList`1<KydlCore.Core.IFeature> KydlCore.Core.FeatureRegistry::get_All()
   method System.Int32 KydlCore.Core.FeatureRegistry::get_Count()
+  method System.Void KydlCore.Core.FeatureRegistry::.ctor()
   method System.Void KydlCore.Core.FeatureRegistry::.ctor(System.Action`1<System.String>)
 static class KydlCore.Core.FeatureRules
   method System.Boolean KydlCore.Core.FeatureRules::IsOn(System.Boolean,System.Boolean)
@@ -252,6 +254,7 @@ static class KydlCore.Core.KySkillRules
 sealed class KydlCore.Core.ManualClock
   method System.Boolean KydlCore.Core.ManualClock::Advance(System.Single)
   method System.Single KydlCore.Core.ManualClock::get_Now()
+  method System.Void KydlCore.Core.ManualClock::.ctor()
   method System.Void KydlCore.Core.ManualClock::.ctor(System.Single)
 sealed class KydlCore.Core.OperationPipeline`2
   method KydlCore.Core.OperationPipeline`2<TInput,TOutput> KydlCore.Core.OperationPipeline`2::Validate(System.String,System.Func`2<TInput,KydlCore.Core.ValidationResult>)
@@ -265,6 +268,7 @@ struct KydlCore.Core.OperationResponse`1
   method KydlCore.Core.OperationResponse`1<T> KydlCore.Core.OperationResponse`1::Failed(System.String)
   method KydlCore.Core.OperationResponse`1<T> KydlCore.Core.OperationResponse`1::Ignored(System.String)
   method KydlCore.Core.OperationResponse`1<T> KydlCore.Core.OperationResponse`1::Rejected(System.String)
+  method KydlCore.Core.OperationResponse`1<T> KydlCore.Core.OperationResponse`1::Success(T)
   method KydlCore.Core.OperationResponse`1<T> KydlCore.Core.OperationResponse`1::Success(T,System.String)
   method KydlCore.Core.OperationResponse`1<TOther> KydlCore.Core.OperationResponse`1::As()
   method KydlCore.Core.ResponseStatus KydlCore.Core.OperationResponse`1::get_Status()
@@ -297,11 +301,11 @@ enum KydlCore.Core.ResponseStatus
   field KydlCore.Core.ResponseStatus::Success : KydlCore.Core.ResponseStatus = 0
   field KydlCore.Core.ResponseStatus::value__ : System.Int32
 static class KydlCore.Core.TestCleanupRules
-  field KydlCore.Core.TestCleanupRules::RangeMetres : System.Single = 90
-  field KydlCore.Core.TestCleanupRules::ZoneMetres : System.Single = 32
-  field KydlCore.Core.TestCleanupRules::ZoneSizeMetres : System.Single = 64
   method System.Boolean KydlCore.Core.TestCleanupRules::ShouldRemove(KydlCore.Core.CleanupKind,System.Boolean,System.Single)
   method System.Boolean KydlCore.Core.TestCleanupRules::TerrainChanged(System.Byte[],System.Byte[])
+  method System.Single KydlCore.Core.TestCleanupRules::get_RangeMetres()
+  method System.Single KydlCore.Core.TestCleanupRules::get_ZoneMetres()
+  method System.Single KydlCore.Core.TestCleanupRules::get_ZoneSizeMetres()
   method System.ValueTuple`2<System.Int32,System.Int32> KydlCore.Core.TestCleanupRules::TerrainKey(System.Single,System.Single)
 struct KydlCore.Core.ValidationResult
   field KydlCore.Core.ValidationResult::Valid : KydlCore.Core.ValidationResult
