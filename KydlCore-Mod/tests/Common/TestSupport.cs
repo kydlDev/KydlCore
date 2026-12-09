@@ -203,12 +203,16 @@ internal static class ModAssembly
 /// Makes the test process find game / BepInEx assemblies in the ref folder, and KydlCore.dll in KydlCore's build
 /// folder, when something asks for them.
 [SetUpFixture]
-public sealed class GameAssemblyResolver
+public sealed partial class GameAssemblyResolver
 {
+    // the unit tests switch KydlCore's debug log on here, so the log lines of the code under test run too
+    static partial void DebugLogOn();
+
     [OneTimeSetUp]
     public void Install()
     {
         AppDomain.CurrentDomain.AssemblyResolve += Resolve;
+        DebugLogOn();
     }
 
     [OneTimeTearDown]
