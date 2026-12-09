@@ -1,0 +1,193 @@
+using System.Collections.Generic;
+using System.Globalization;
+using KydlCore.Common;
+using KydlCore.Core;
+using KydlCore.Features.Diagnostics.Domain;
+using UnityEngine;
+
+namespace KydlCore.Features.Diagnostics.Infrastructure;
+
+internal static partial class FlightHost
+{
+    private static void Sample(double now)
+    {
+        if (CoreLog.Due("Entry.Sample", 2d))
+        {
+            ModLog.Every("Entry.Sample", 2d, $"Entry.Sample(now={CoreLog.Shown(now)})");
+        }
+
+        List<KeyValuePair<string, Entry>> list;
+        lock (Gate)
+        {
+            int cap = Capacity();
+            if (cap != _capacity)
+            {
+                Rebuild(cap, now);
+            }
+
+            list = new List<KeyValuePair<string, Entry>>(Entries);
+        }
+
+        double fps = now > _lastEnv ? _frames / (now - _lastEnv) : 0;
+        _frames = 0;
+        _lastEnv = now;
+        string env = FlightSampler.Environment(fps, list.Count);
+        var samples = new List<KeyValuePair<string, FlightSample>>(list.Count);
+        var gone = new List<KeyValuePair<string, string>>();
+        foreach (KeyValuePair<string, Entry> kv in list)
+        {
+            if (TrySample(kv.Value, now, out FlightSample s))
+            {
+                samples.Add(new KeyValuePair<string, FlightSample>(kv.Key, s));
+            }
+            else if (!kv.Value.Gone)
+            {
+                kv.Value.Gone = true;
+                gone.Add(new KeyValuePair<string, string>(kv.Key, kv.Value.Mod));
+            }
+        }
+
+        Store(now, env, samples, gone);
+    }
+
+    private static void Store(double now, string env, List<KeyValuePair<string, FlightSample>> samples,
+        List<KeyValuePair<string, string>> gone)
+    {
+        if (CoreLog.Due("Entry.Store", 2d))
+        {
+            ModLog.Every("Entry.Store", 2d,
+                $"Entry.Store(now={CoreLog.Shown(now)}, samples={samples.Count}, gone={gone.Count})");
+        }
+
+        lock (Gate)
+        {
+            _book.Env(new FlightNote(now, "env", env));
+            foreach (KeyValuePair<string, FlightSample> s in samples)
+            {
+                _book.Add(s.Key, s.Value);
+            }
+
+            foreach (KeyValuePair<string, string> g in gone)
+            {
+                _book.MarkGone(g.Key, now);
+                _book.Note(new FlightNote(now, g.Value, $"gone: {g.Key} (no object and no saved data left)"));
+            }
+
+            if (_book.Prune(now, GoneKeepSeconds) > 0)
+            {
+                var dropped = new List<string>();
+                foreach (KeyValuePair<string, Entry> kv in Entries)
+                {
+                    if (!_book.IsTracked(kv.Key))
+                    {
+                        dropped.Add(kv.Key);
+                    }
+                }
+
+                foreach (string k in dropped)
+                {
+                    Entries.Remove(k);
+                }
+            }
+        }
+    }
+
+    // A changed window or interval (KydlTools) starts a fresh recording; the tracked objects stay tracked.
+    private static void Rebuild(int capacity, double now)
+    {
+        if (CoreLog.Due("Entry.Rebuild", 2d))
+        {
+            ModLog.Every("Entry.Rebuild", 2d,
+                $"Entry.Rebuild(capacity={CoreLog.Shown(capacity)}, now={CoreLog.Shown(now)})");
+        }
+
+        _capacity = capacity;
+        _book = new FlightBook(capacity, NotesKept, capacity);
+        foreach (KeyValuePair<string, Entry> kv in Entries)
+        {
+            _book.Start(kv.Key, kv.Value.Mod, kv.Value.Label, now);
+        }
+
+        _book.Note(new FlightNote(now, "KydlCore",
+            $"recording restarted: window {Window()} s, sample " +
+            $"every {Interval().ToString("0.##", CultureInfo.InvariantCulture)} s"));
+    }
+
+    private static bool TrySample(Entry e, double now, out FlightSample sample)
+    {
+        if (CoreLog.Due("Entry.TrySample", 2d))
+        {
+            ModLog.Every("Entry.TrySample", 2d, $"Entry.TrySample(e={CoreLog.Shown(e)}, now={CoreLog.Shown(now)})");
+        }
+
+        if (e.Target != null) // Unity's check: false once the object is destroyed or unloaded
+        {
+            Vector3 p = e.Target.transform.position;
+            sample = new FlightSample(now, p.x, p.y, p.z, Speed(e, p, now),
+                FlightSampler.Facts(e.Character, e.Ai, e.View, p) + FlightSampler.ModFacts(e.Facts));
+            {
+                bool returnedAt342 = sample.Time >= 0;
+                if (CoreLog.Due("Entry.TrySample:342", 2d))
+                {
+                    ModLog.Every("Entry.TrySample:342", 2d,
+                        $"Entry.TrySample: returns {CoreLog.Shown(returnedAt342)} (line 342)");
+                }
+
+                return returnedAt342;
+            }
+        }
+
+        // not loaded any more: its saved data still says where it is (a far troll that froze in an unloaded zone,
+        // 2026-11-05)
+        ZDO zdo = e.HasId && ZDOMan.instance != null ? ZDOMan.instance.GetZDO(e.Id) : null;
+        if (zdo != null)
+        {
+            Vector3 p = zdo.GetPosition();
+            sample = new FlightSample(now, p.x, p.y, p.z, Speed(e, p, now), FlightSampler.UnloadedFacts(zdo, p));
+            {
+                bool returnedAt351 = sample.Time >= 0;
+                if (CoreLog.Due("Entry.TrySample:351", 2d))
+                {
+                    ModLog.Every("Entry.TrySample:351", 2d,
+                        $"Entry.TrySample: returns {CoreLog.Shown(returnedAt351)} (line 351)");
+                }
+
+                return returnedAt351;
+            }
+        }
+
+        sample = default;
+        {
+            bool returnedAt355 = zdo != null;
+            if (CoreLog.Due("Entry.TrySample:355", 2d))
+            {
+                ModLog.Every("Entry.TrySample:355", 2d,
+                    $"Entry.TrySample: returns {CoreLog.Shown(returnedAt355)} (line 355)");
+            }
+
+            return returnedAt355;
+        }
+    }
+
+    private static double Speed(Entry e, Vector3 p, double now)
+    {
+        if (CoreLog.Due("Entry.Speed", 2d))
+        {
+            ModLog.Every("Entry.Speed", 2d,
+                $"Entry.Speed(e={CoreLog.Shown(e)}, p={CoreLog.Shown(p)}, now={CoreLog.Shown(now)})");
+        }
+
+        double speed = e.LastTime >= 0 && now > e.LastTime ? Vector3.Distance(p, e.LastPos) / (now - e.LastTime) : 0;
+        e.LastPos = p;
+        e.LastTime = now;
+        {
+            double returnedAt364 = speed;
+            if (CoreLog.Due("Entry.Speed:364", 2d))
+            {
+                ModLog.Every("Entry.Speed:364", 2d, $"Entry.Speed: returns {CoreLog.Shown(returnedAt364)} (line 364)");
+            }
+
+            return returnedAt364;
+        }
+    }
+}
