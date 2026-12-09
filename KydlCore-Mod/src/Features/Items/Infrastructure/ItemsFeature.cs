@@ -17,6 +17,7 @@ internal sealed class ItemsFeature : IFeature
 
     public bool IsEnabled()
     {
+        ModLog.Every("ItemsFeature.IsEnabled:20", 2d, "ItemsFeature.IsEnabled returns");
         return AlwaysOn;
     }
 

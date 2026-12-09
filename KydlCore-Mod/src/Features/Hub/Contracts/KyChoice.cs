@@ -1,3 +1,5 @@
+using KydlCore.Common;
+
 namespace KydlCore.Features.Hub.Contracts;
 
 /// <summary>One entry of a drop-down.</summary>
@@ -6,6 +8,7 @@ public sealed class KyChoice
     /// <summary>Makes a choice.</summary>
     public KyChoice(string id, string text)
     {
+        ModLog.Every("KyChoice.KyChoice:8", 2d, "KyChoice.KyChoice");
         Id = id ?? "";
         Text = text ?? "";
     }

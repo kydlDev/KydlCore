@@ -102,6 +102,7 @@ public sealed class UiScroll
     /// <summary>Scrolls by d px (positive = down); the offset stays inside the content.</summary>
     public void ScrollBy(float d)
     {
+        UiLog.Verbose("UiScroll.ScrollBy");
         _offset += d;
         Clamp();
     }
@@ -109,6 +110,7 @@ public sealed class UiScroll
     /// <summary>Scrolls to y px from the top; the offset stays inside the content.</summary>
     public void ScrollTo(float y)
     {
+        UiLog.Verbose("UiScroll.ScrollTo");
         _offset = y;
         Clamp();
     }

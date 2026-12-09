@@ -129,6 +129,7 @@ internal static class BuildCategoryRules
 
     private static int Count(IReadOnlyList<int> list)
     {
+        CoreLog.Every("BuildCategoryRules.Count:132", 2d, "BuildCategoryRules.Count returns");
         return list == null ? 0 : list.Count;
     }
 }

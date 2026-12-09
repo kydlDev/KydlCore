@@ -46,6 +46,7 @@ internal static class KyItemRules
     /// The id namespace of a mod: its GUID after the prefix, lowercase ("" for a GUID that is not the user's).
     internal static string ModId(string guid)
     {
+        CoreLog.Every("KyItemRules.ModId:49", 2d, "KyItemRules.ModId returns");
         return IsUserGuid(guid) ? guid.Substring(GuidPrefix.Length).ToLowerInvariant() : "";
     }
 
@@ -131,11 +132,13 @@ internal static class KyItemRules
 
     private static bool ShapeIsBad(string lower, int colon)
     {
+        CoreLog.Every("KyItemRules.ShapeIsBad:134", 2d, "KyItemRules.ShapeIsBad returns");
         return colon <= 0 || colon == lower.Length - 1 || lower.IndexOf(':', colon + 1) >= 0;
     }
 
     private static bool GoodChar(char ch)
     {
+        CoreLog.Every("KyItemRules.GoodChar:139", 2d, "KyItemRules.GoodChar returns");
         return (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_' || ch == '-' || ch == '.';
     }
 }

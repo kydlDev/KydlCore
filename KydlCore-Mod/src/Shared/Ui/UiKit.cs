@@ -273,11 +273,13 @@ public static partial class UiKit
 
     private static string Describe(Font f, FontAsset a)
     {
+        UiLog.Verbose("UiKit.Describe returns");
         return f == null ? "MISSING" : $"'{f.name}'{FontKind(a)}";
     }
 
     private static string FontKind(FontAsset a)
     {
+        UiLog.Verbose("UiKit.FontKind returns");
         return a != null ? " (font asset made)" : " (legacy font, no emoji fallback)";
     }
 

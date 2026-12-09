@@ -181,6 +181,7 @@ internal static class ConfigGroups
     {
         internal Group(string name)
         {
+            ModLog.Every("ConfigGroups.Group:183", 2d, "ConfigGroups.Group");
             Name = name;
         }
 

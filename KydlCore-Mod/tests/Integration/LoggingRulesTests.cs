@@ -37,6 +37,9 @@ public class LoggingRulesTests
         public int Open;
     }
 
+    // /src/Features/Diagnostics/ (the flight recorder) sits behind the log listener and is fed by every log line: a log
+    // line inside it would feed itself; its one-line members stay expression bodies and the Rider cleanup writes them
+    // as blocks (same loop risk as the listeners, see IsLogListener)
     // /Harmony/ServerSync/ is the vendored third-party ServerSync library (blaxxun/Tykea, kept identical to upstream);
     // user decision 2026-11-25: exempt from rule 8, like Sonar
     private static IEnumerable<string> SourceFiles()
@@ -44,6 +47,7 @@ public class LoggingRulesTests
         return Directory.GetFiles(TestPaths.Src, "*.cs", SearchOption.AllDirectories)
             .Where(f => !IsLogListener(f) && !f.Replace('\\', '/').Contains("/src/Testing/") &&
                         !f.Replace('\\', '/').Contains("/Harmony/ServerSync/") &&
+                        !f.Replace('\\', '/').Contains("/src/Features/Diagnostics/") &&
                         !LoggerFiles.Contains(Path.GetFileName(f)));
     }
 

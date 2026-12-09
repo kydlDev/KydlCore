@@ -38,6 +38,7 @@ public static class ModCache
     /// touched).
     public static string File(string modName, string fileName)
     {
+        ModLog.Every("ModCache.File:41", 2d, "ModCache.File returns");
         return Path.Combine(Dir(modName), fileName);
     }
 }

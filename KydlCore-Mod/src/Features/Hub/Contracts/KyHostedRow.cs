@@ -1,4 +1,5 @@
 using System;
+using KydlCore.Common;
 using UnityEngine.UIElements;
 
 namespace KydlCore.Features.Hub.Contracts;
@@ -8,6 +9,7 @@ public sealed class KyHostedRow : KyRow
 {
     internal KyHostedRow(Func<VisualElement> build) : base("")
     {
+        ModLog.Every("KyHostedRow.KyHostedRow:10", 2d, "KyHostedRow.KyHostedRow");
         Build = build;
     }
 

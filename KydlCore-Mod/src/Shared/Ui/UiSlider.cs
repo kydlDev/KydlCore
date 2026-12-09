@@ -263,6 +263,7 @@ public sealed class UiSlider
 
     private string Text(float v)
     {
+        UiLog.Verbose("UiSlider.Text returns");
         return v.ToString(_format, CultureInfo.InvariantCulture);
     }
 
@@ -310,6 +311,7 @@ public sealed class UiSlider
 
     private void FromX(float x)
     {
+        UiLog.Verbose("UiSlider.FromX");
         float w = _hit.resolvedStyle.width;
         if (w > 1f)
         {

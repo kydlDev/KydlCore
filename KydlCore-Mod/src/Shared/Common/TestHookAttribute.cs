@@ -12,6 +12,7 @@ public sealed class TestHookAttribute : Attribute
 {
     public TestHookAttribute(string name)
     {
+        ModLog.Every("TestHookAttribute.TestHookAttribute:14", 2d, "TestHookAttribute.TestHookAttribute");
         Name = name;
     }
 

@@ -210,6 +210,7 @@ internal static class KeyHintPanels
 
             string Side(GameObject side)
             {
+                ModLog.Every("KeyHintPanels.Side:212", 2d, "KeyHintPanels.Side");
                 return side == null
                     ? "<none>"
                     : string.Join(" | ", side.GetComponentsInChildren<TMP_Text>(true).Select(t => t.text));

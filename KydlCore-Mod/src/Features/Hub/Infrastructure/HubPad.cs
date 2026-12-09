@@ -351,6 +351,7 @@ internal static class HubPad
     internal static string FocusText()
     {
         Revalidate();
+        ModLog.Every("HubPad.FocusText:354", 2d, "HubPad.FocusText returns");
         return UiPad.Describe(_focus);
     }
 
@@ -380,6 +381,7 @@ internal static class HubPad
             scope.RemoveFromHierarchy();
             ModLog.Verbose("HubPad: B closed the open list");
             _focus = null;
+            ModLog.Every("HubPad.Back:383", 2d, "HubPad.Back returns");
             return;
         }
 

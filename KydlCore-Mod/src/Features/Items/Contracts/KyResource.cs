@@ -1,3 +1,5 @@
+using KydlCore.Common;
+
 namespace KydlCore.Features.Items.Contracts;
 
 /// <summary>One resource of a recipe.</summary>
@@ -18,11 +20,13 @@ public sealed class KyResource
     /// <summary>An empty resource; set the fields.</summary>
     public KyResource()
     {
+        ModLog.Every("KyResource.KyResource:20", 2d, "KyResource.KyResource");
     }
 
     /// <summary>A resource of <paramref name="amount" /> x <paramref name="item" /> (a null item becomes "").</summary>
     public KyResource(string item, int amount)
     {
+        ModLog.Every("KyResource.KyResource:25", 2d, "KyResource.KyResource");
         Item = item ?? "";
         Amount = amount;
     }

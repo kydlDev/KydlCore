@@ -191,6 +191,7 @@ internal static class HubHost
 
     private static string OpenFor()
     {
+        ModLog.Every("HubHost.OpenFor:194", 2d, "HubHost.OpenFor returns");
         return (Time.time - _openedAt).ToString("F1");
     } // own method: Time.time cannot be compiled outside Unity, so Close() with nothing open stays unit-testable
 

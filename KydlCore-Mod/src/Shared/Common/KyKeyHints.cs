@@ -73,6 +73,7 @@ public static class KyKeyHints
     /// </summary>
     public static int Redraw()
     {
+        ModLog.Every("KyKeyHints.Redraw:76", 2d, "KyKeyHints.Redraw returns");
         return MarkAllDirty();
     }
 

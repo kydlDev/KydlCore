@@ -42,6 +42,7 @@ internal static class KyPageView
 
             if (page == null)
             {
+                ModLog.Every("KyPageView.Host:45", 2d, "KyPageView.Host returns");
                 return;
             }
 
@@ -350,12 +351,14 @@ internal static class KyPageView
 
     private static float ColWidth(int column)
     {
+        ModLog.Every("KyPageView.ColWidth:353", 2d, "KyPageView.ColWidth returns");
         return column == 0 ? 170f : 100f;
     }
 
     private static Label Track(Label l, List<Label> live)
     {
         live.Add(l);
+        ModLog.Every("KyPageView.Track:359", 2d, "KyPageView.Track returns");
         return l;
     }
 
@@ -452,6 +455,7 @@ internal static class KyPageView
         Button drop = UiControls.Dropdown(ids, selected, id =>
         {
             string t;
+            ModLog.Every("KyPageView.DropCell:455", 2d, "KyPageView.DropCell returns");
             return text.TryGetValue(id, out t) ? t : id;
         }, id =>
         {
@@ -523,6 +527,7 @@ internal static class KyPageView
         b.style.width = 90f;
         b.style.flexShrink = 0;
         b.style.marginRight = 4;
+        ModLog.Every("KyPageView.Sized:526", 2d, "KyPageView.Sized returns");
         return b;
     }
 
@@ -661,6 +666,7 @@ internal static class KyPageView
         Button drop = UiControls.Dropdown(ids, selected, id =>
         {
             string t;
+            ModLog.Every("KyPageView.ChoiceLine:664", 2d, "KyPageView.ChoiceLine returns");
             return text.TryGetValue(id, out t) ? t : id;
         }, id =>
         {

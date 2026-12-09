@@ -1,4 +1,5 @@
 using System;
+using KydlCore.Common;
 
 namespace KydlCore.Features.Hub.Contracts;
 
@@ -7,6 +8,7 @@ public sealed class KyToggleRow : KyRow
 {
     internal KyToggleRow(string label, bool on, Action<bool> changed) : base(label)
     {
+        ModLog.Every("KyToggleRow.KyToggleRow:9", 2d, "KyToggleRow.KyToggleRow");
         On = on;
         Changed = changed;
     }

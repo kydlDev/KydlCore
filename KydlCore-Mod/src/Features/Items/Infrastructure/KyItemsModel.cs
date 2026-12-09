@@ -150,6 +150,7 @@ internal sealed class KyItemsModel
     /// </summary>
     internal static bool IsUserGuid(string guid)
     {
+        ModLog.Every("KyItemsModel.IsUserGuid:153", 2d, "KyItemsModel.IsUserGuid returns");
         return KyItemRules.IsUserGuid(guid);
     }
 }

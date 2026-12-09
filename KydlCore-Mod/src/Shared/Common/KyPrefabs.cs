@@ -107,6 +107,7 @@ public static class KyPrefabs
             return null;
         }
 
+        ModLog.Every("KyPrefabs.Clone:110", 2d, "KyPrefabs.Clone returns");
         return CloneOf(ctx, name, source);
     }
 
@@ -124,6 +125,7 @@ public static class KyPrefabs
             return null;
         }
 
+        ModLog.Every("KyPrefabs.Clone:127", 2d, "KyPrefabs.Clone returns");
         return CloneOf(ctx, name, source);
     }
 

@@ -145,6 +145,7 @@ public static class PieceLearning
 
     private static MethodInfo AddKnown()
     {
+        ModLog.Every("PieceLearning.AddKnown:148", 2d, "PieceLearning.AddKnown returns");
         return _addKnownPiece ??= AccessTools.Method(typeof(Player), "AddKnownPiece", new[] { typeof(Piece) });
     }
 

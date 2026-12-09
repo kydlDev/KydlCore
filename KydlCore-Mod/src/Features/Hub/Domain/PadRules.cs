@@ -20,6 +20,7 @@ internal readonly struct PadBox
 {
     internal PadBox(float x, float y, float w, float h)
     {
+        CoreLog.Every("PadRules.PadBox:22", 2d, "PadRules.PadBox");
         X = x;
         Y = y;
         W = w;
@@ -35,6 +36,7 @@ internal readonly struct PadBox
 
     public override string ToString()
     {
+        CoreLog.Every("PadRules.ToString:38", 2d, "PadRules.ToString returns");
         return $"({X:0},{Y:0} {W:0}x{H:0})";
     }
 }

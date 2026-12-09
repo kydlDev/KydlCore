@@ -64,6 +64,7 @@ public static class UiPad
     /// <summary>Does left / right change this control (a slider, a choice) instead of moving the focus?</summary>
     public static bool CanAdjust(VisualElement element)
     {
+        UiLog.Verbose("UiPad.CanAdjust returns");
         return element != null && Table.TryGetValue(element, out Actions a) && a.OnAdjust != null;
     }
 
@@ -296,16 +297,19 @@ public static class UiPad
 
     private static bool NotUsable(VisualElement e)
     {
+        UiLog.Verbose("UiPad.NotUsable returns");
         return e == null || e.panel == null || !e.enabledInHierarchy;
     }
 
     private static bool TooSmall(Rect r)
     {
+        UiLog.Verbose("UiPad.TooSmall returns");
         return float.IsNaN(r.width) || r.width < 1f || r.height < 1f;
     }
 
     private static bool Hidden(VisualElement p)
     {
+        UiLog.Verbose("UiPad.Hidden");
         return p.resolvedStyle.display == DisplayStyle.None || p.resolvedStyle.visibility == Visibility.Hidden ||
                p.resolvedStyle.opacity < 0.05f;
     }
