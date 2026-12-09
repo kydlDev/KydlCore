@@ -153,19 +153,19 @@ public static class UiPad
     public static bool Shown(VisualElement e)
     {
         if (UiLog.On) UiLog.Verbose($"Actions.Shown(e={e})");
-        if (e == null || e.panel == null || !e.enabledInHierarchy)
+        if (NotUsable(e))
         {
             if (UiLog.On) UiLog.Verbose($"Actions.Shown: returns false (line 112) - inputs (e={e})");
             return false;
         }
         Rect r = e.worldBound;
-        if (float.IsNaN(r.width) || r.width < 1f || r.height < 1f)
+        if (TooSmall(r))
         {
             if (UiLog.On) UiLog.Verbose($"Actions.Shown: returns false (line 114) - inputs (e={e})");
             return false;
         }
         for (VisualElement p = e; p != null; p = p.parent)
-            if (p.resolvedStyle.display == DisplayStyle.None || p.resolvedStyle.visibility == Visibility.Hidden || p.resolvedStyle.opacity < 0.05f)
+            if (Hidden(p))
             {
                 if (UiLog.On) UiLog.Verbose($"Actions.Shown: returns false (line 116) - inputs (e={e})");
                 return false;
@@ -175,6 +175,12 @@ public static class UiPad
             return true;
         }
     }
+
+    static bool NotUsable(VisualElement e) => e == null || e.panel == null || !e.enabledInHierarchy;
+
+    static bool TooSmall(Rect r) => float.IsNaN(r.width) || r.width < 1f || r.height < 1f;
+
+    static bool Hidden(VisualElement p) => p.resolvedStyle.display == DisplayStyle.None || p.resolvedStyle.visibility == Visibility.Hidden || p.resolvedStyle.opacity < 0.05f;
 
     /// <summary>Draws the gold focus ring around <paramref name="target"/> (null hides it). Returns whether the ring is shown.</summary>
     public static bool Ring(VisualElement target)

@@ -22,17 +22,23 @@ internal static class DetailsView
         int rows = 0;
         if (groups != null)
         {
-            foreach (var g in groups)
-            {
-                box.Add(UiControls.Heading(g.Title));
-                bool hasMax = false;
-                foreach (var r in g.Rows) if (r.HasMax) { hasMax = true; break; }
-                if (hasMax) box.Add(ColumnHeader(qualityHeader, maxQualityHeader));
-                foreach (var r in g.Rows) { box.Add(StatRow(r, hasMax)); rows++; }
-            }
+            foreach (var g in groups) rows += AddGroup(box, g, qualityHeader, maxQualityHeader);
         }
         UiLog.Verbose("DetailsView: " + (groups != null ? groups.Count : 0) + " group(s), " + rows + " row(s)");
         return box;
+    }
+
+    // one group: heading, the column header when a row has a max, the rows. Returns the number of rows
+    static int AddGroup(VisualElement box, DetailGroup g, string qualityHeader, string maxQualityHeader)
+    {
+        box.Add(UiControls.Heading(g.Title));
+        bool hasMax = false;
+        foreach (var r in g.Rows) if (r.HasMax) { hasMax = true; break; }
+        if (hasMax) box.Add(ColumnHeader(qualityHeader, maxQualityHeader));
+        int added = 0;
+        foreach (var r in g.Rows) { box.Add(StatRow(r, hasMax)); added++; }
+        UiLog.Verbose($"DetailsView.AddGroup: '{g.Title}' {added} row(s)");
+        return added;
     }
 
     static VisualElement ColumnHeader(string q, string max)
