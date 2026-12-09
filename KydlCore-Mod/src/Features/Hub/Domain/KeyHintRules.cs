@@ -19,7 +19,8 @@ internal static class KeyHintRules
     {
         if (CoreLog.IsOn()) CoreLog.Verbose($"KeyHintRules.PadBinding(button={CoreLog.Shown(button)}, gamepadButton={CoreLog.Shown(gamepadButton)})");
         string name = !string.IsNullOrWhiteSpace(gamepadButton) ? gamepadButton.Trim() : (button ?? "").Trim();
-        string result = name.Length == 0 ? null : name.StartsWith(JoyPrefix, System.StringComparison.Ordinal) ? name : JoyPrefix + name;
+        string prefixed = name.StartsWith(JoyPrefix, System.StringComparison.Ordinal) ? name : JoyPrefix + name;
+        string result = name.Length == 0 ? null : prefixed;
         if (CoreLog.IsOn()) CoreLog.Verbose($"KeyHintRules.PadBinding: returns {CoreLog.Shown(result)}");
         return result;
     }

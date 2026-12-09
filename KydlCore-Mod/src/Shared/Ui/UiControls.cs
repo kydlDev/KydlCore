@@ -34,7 +34,8 @@ public static class UiControls
         bool hovered = false, pressed = false;
         Action show = () =>
         {
-            b.style.backgroundColor = pressed ? Color.Lerp(hot, Color.black, PressDim) : hovered ? hot : bg;
+            var idle = hovered ? hot : bg;
+            b.style.backgroundColor = pressed ? Color.Lerp(hot, Color.black, PressDim) : idle;
             UiKit.Borders(b, 1, hovered ? UiKit.TabColor : UiKit.Border);
         };
         b.RegisterCallback<PointerEnterEvent>(e => { hovered = true; show(); });
@@ -311,7 +312,8 @@ public static class UiControls
     {
         float range = Mathf.Abs(max - min), step = range / 20f;
         bool whole = format == "0" || format == "F0" || format == "N0";
-        float result = whole ? Mathf.Max(1f, Mathf.Round(step)) : (step > 0f ? step : 1f);
+        float fine = step > 0f ? step : 1f;
+        float result = whole ? Mathf.Max(1f, Mathf.Round(step)) : fine;
         if (UiLog.On) UiLog.Verbose($"UiControls.PadStep(min={min}, max={max}, format={format}): returns {result}");
         return result;
     }

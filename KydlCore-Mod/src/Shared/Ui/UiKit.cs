@@ -154,7 +154,9 @@ public static class UiKit
         }
     }
 
-    static string Describe(Font f, FontAsset a) { return f == null ? "MISSING" : $"'{f.name}'{(a != null ? " (font asset made)" : " (legacy font, no emoji fallback)")}"; }
+    static string Describe(Font f, FontAsset a) => f == null ? "MISSING" : $"'{f.name}'{FontKind(a)}";
+
+    static string FontKind(FontAsset a) => a != null ? " (font asset made)" : " (legacy font, no emoji fallback)";
 
     /// A TextCore font asset made from a game font, with `fallback` for the glyphs it does not have (emoji). null = the legacy font is used.
     static FontAsset MakeAsset(Font f, FontAsset fallback)
@@ -378,7 +380,8 @@ public static class UiKit
     {
         if (UiLog.On) UiLog.Verbose($"UiKit.TabText(tab={UiLog.Shown(tab)}, active={UiLog.Shown(active)}, hover={UiLog.Shown(hover)})");
         tab.style.fontSize = ButtonSize;
-        tab.style.color = active ? Gold : hover ? Text : TextDim;
+        var rest = hover ? Text : TextDim;
+            tab.style.color = active ? Gold : rest;
     }
 
     /// <summary>A chip that offers a text colour to choose (a sign's text colour): its letter is shown in that colour, at the chip size.</summary>

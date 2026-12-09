@@ -101,7 +101,8 @@ internal static class PadRules
             return returnedAt88;
         }
         bool overlaps = vertical ? to.X < from.X + from.W && from.X < to.X + to.W : to.Y < from.Y + from.H && from.Y < to.Y + to.H;
-        float side = overlaps ? 0f : Math.Abs(vertical ? to.CenterX - from.CenterX : to.CenterY - from.CenterY);
+        float centreGap = vertical ? to.CenterX - from.CenterX : to.CenterY - from.CenterY;
+        float side = overlaps ? 0f : Math.Abs(centreGap);
         {
             var returnedAt91 = ahead + side * SideWeight;
             if (CoreLog.On) CoreLog.Every("PadRules.Score:91", 2d, $"PadRules.Score: returns {returnedAt91} (line 91)");
