@@ -48,22 +48,22 @@ internal sealed class ValheimItems : IKyGameSide
         return pieces;
     }
 
-    public KyResult Register(KyContribution c, string id)
+    public KyResult Register(KyContribution contribution, string id)
     {
-        if (c.Kind == KyKind.Material && c.Prefab.GetComponent<ItemDrop>() == null)
+        if (contribution.Kind == KyKind.Material && contribution.Prefab.GetComponent<ItemDrop>() == null)
         {
             ModLog.Verbose($"ValheimItems.Register: {id} rejected - a material without an ItemDrop");
             return KyResult.Rejected(id, "a material added to the game by KydlCore must be an item (ItemDrop); a deposit is added by its mod (RegisterInGame = false)");
         }
-        if (c.Kind == KyKind.Piece && c.Prefab.GetComponent<Piece>() == null)
+        if (contribution.Kind == KyKind.Piece && contribution.Prefab.GetComponent<Piece>() == null)
         {
             ModLog.Verbose($"ValheimItems.Register: {id} rejected - a piece without a Piece component");
             return KyResult.Rejected(id, "a piece must have a Piece component");
         }
-        KyPrefabs.Add(c.Prefab);
-        Pending.Add(new KeyValuePair<string, KyContribution>(id, c));
+        KyPrefabs.Add(contribution.Prefab);
+        Pending.Add(new KeyValuePair<string, KyContribution>(id, contribution));
         int applied = ObjectDB.instance != null && ObjectDB.instance.m_items.Count > 0 ? Apply(ObjectDB.instance, true) : 0;
-        ModLog.Verbose($"ValheimItems.Register: {id} ({c.Kind}) kept for the game - pending={Pending.Count}, applied now={applied}");
+        ModLog.Verbose($"ValheimItems.Register: {id} ({contribution.Kind}) kept for the game - pending={Pending.Count}, applied now={applied}");
         return KyResult.Ok(id);
     }
 

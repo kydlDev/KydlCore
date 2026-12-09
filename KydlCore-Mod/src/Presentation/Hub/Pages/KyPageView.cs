@@ -70,7 +70,13 @@ internal static class KyPageView
                 else if (sl != null) host.Add(UiControls.Row(sl.Label, UiControls.Slider(sl.Min, sl.Max, sl.Value, sl.Format, v => { if (sl.Changed != null) sl.Changed(v); })));
                 else if (tx != null) host.Add(UiControls.Row(tx.Label, UiControls.TextField(tx.Value, tx.MaxLength, v => { if (tx.Changed != null) tx.Changed(v); })));
                 else if (li != null) AddList(host, li);
-                else if (h != null) { VisualElement el = null; try { el = h.Build != null ? h.Build() : null; } catch (Exception e) { ModLog.Warn($"KyPageView: a hosted element threw {e.GetType().Name}: {e.Message}"); } if (el != null) host.Add(el); }
+                else if (h != null)
+                {
+                    VisualElement el = null;
+                    try { el = h.Build != null ? h.Build() : null; }
+                    catch (Exception e) { ModLog.Warn($"KyPageView: a hosted element threw {e.GetType().Name}: {e.Message}"); }
+                    if (el != null) host.Add(el);
+                }
                 else if (k != null) host.Add(ColumnsLine(k));
                 else if (t != null) AddTable(host, t, rebuild, live);
                 else if (v != null) host.Add(ValueLine(v));

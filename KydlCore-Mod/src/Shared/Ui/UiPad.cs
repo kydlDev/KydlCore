@@ -20,9 +20,9 @@ public static class UiPad
 
     sealed class Actions
     {
-        public Action Submit;
-        public Action<int> Adjust;
-        public Func<string> Describe;
+        public Action OnSubmit;
+        public Action<int> OnAdjust;
+        public Func<string> OnDescribe;
     }
 
     static readonly ConditionalWeakTable<VisualElement, Actions> Table = new ConditionalWeakTable<VisualElement, Actions>();
@@ -43,7 +43,7 @@ public static class UiPad
         }
         element.AddToClassList(PadClass);
         Table.Remove(element);
-        Table.Add(element, new Actions { Submit = submit, Adjust = adjust, Describe = describe });
+        Table.Add(element, new Actions { OnSubmit = submit, OnAdjust = adjust, OnDescribe = describe });
         {
             var returnedAt42 = element;
             if (UiLog.On) UiLog.Verbose($"Actions.Mark: returns {returnedAt42} (line 42)");
@@ -52,7 +52,7 @@ public static class UiPad
     }
 
     /// <summary>Does left / right change this control (a slider, a choice) instead of moving the focus?</summary>
-    public static bool CanAdjust(VisualElement element) => element != null && Table.TryGetValue(element, out Actions a) && a.Adjust != null;
+    public static bool CanAdjust(VisualElement element) => element != null && Table.TryGetValue(element, out Actions a) && a.OnAdjust != null;
 
     /// <summary>A on the control: its own action, else a click on a plain Button, else the keyboard focus for a text field. Returns whether something ran.</summary>
     public static bool Submit(VisualElement element)
@@ -64,7 +64,7 @@ public static class UiPad
             if (UiLog.On) UiLog.Verbose($"Actions.Submit: returns {returnedAt52} (line 52)");
             return returnedAt52;
         }
-        if (Table.TryGetValue(element, out Actions a) && a.Submit != null) { a.Submit(); ran = true; }
+        if (Table.TryGetValue(element, out Actions a) && a.OnSubmit != null) { a.OnSubmit(); ran = true; }
         else if (element is Button b)
         {
             using (NavigationSubmitEvent ev = NavigationSubmitEvent.GetPooled())
@@ -82,8 +82,8 @@ public static class UiPad
     /// <summary>Left (-1) / right (+1) on an adjustable control. Returns whether it changed something.</summary>
     public static bool Adjust(VisualElement element, int dir)
     {
-        bool ran = element != null && Table.TryGetValue(element, out Actions a) && a.Adjust != null;
-        if (ran && Table.TryGetValue(element, out Actions act)) act.Adjust(dir < 0 ? -1 : 1);
+        bool ran = element != null && Table.TryGetValue(element, out Actions a) && a.OnAdjust != null;
+        if (ran && Table.TryGetValue(element, out Actions act)) act.OnAdjust(dir < 0 ? -1 : 1);
         UiLog.Verbose($"UiPad: {(dir < 0 ? "left" : "right")} on {Describe(element)} - {(ran ? "adjusted" : "not adjustable")}");
         return ran;
     }
@@ -97,9 +97,9 @@ public static class UiPad
             if (UiLog.On) UiLog.Verbose($"Actions.Describe: returns \"nothing\" (line 81) - inputs (element={element})");
             return "nothing";
         }
-        if (Table.TryGetValue(element, out Actions a) && a.Describe != null)
+        if (Table.TryGetValue(element, out Actions a) && a.OnDescribe != null)
         {
-            var returnedAt82 = a.Describe();
+            var returnedAt82 = a.OnDescribe();
             if (UiLog.On) UiLog.Verbose($"Actions.Describe: returns {returnedAt82} (line 82)");
             return returnedAt82;
         }

@@ -5,6 +5,7 @@ using HarmonyLib;
 using UnityEngine;
 using KydlCore.Core;
 using KydlCore.Common;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Features.Diagnostics.Infrastructure;
 
@@ -138,6 +139,8 @@ internal static class FlightSampler
         $"({v.x.ToString("0", CultureInfo.InvariantCulture)}, {v.y.ToString("0", CultureInfo.InvariantCulture)}, {v.z.ToString("0", CultureInfo.InvariantCulture)})";
 
     /// <summary>A mod's own facts (its function may throw: that is written into the sample, never thrown on).</summary>
+    [SuppressMessage("Major Code Smell", "S1696:NullReferenceException should not be caught",
+        Justification = "The value comes from a game or config object that can go away while it is read; one null check cannot cover the whole chain, and the failure is logged")]
     internal static string ModFacts(Func<string> facts)
     {
         if (CoreLog.Due("FlightSampler.ModFacts", 2d)) ModLog.Every("FlightSampler.ModFacts", 2d, $"FlightSampler.ModFacts(facts={CoreLog.Shown(facts)})");

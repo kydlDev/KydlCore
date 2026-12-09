@@ -27,7 +27,8 @@ internal sealed class ModelViewerRig : IModelScene
     readonly Action<string> _log;
     readonly int _layer;
     readonly string _rigName;
-    GameObject _root, _pivot, _model;
+    GameObject _root, _model;
+    readonly GameObject _pivot;
     Camera _camera;
     readonly System.Collections.Generic.List<Light> _lights = new System.Collections.Generic.List<Light>();   // switched on only while the viewer camera renders (F-1 / F-2, D-077)
     RenderTexture _texture;

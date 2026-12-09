@@ -8,6 +8,7 @@ using KydlCore.Ui;
 using UnityEngine;
 using UnityEngine.UIElements;
 using KydlCore.Core;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Presentation.Hub.Pages;
 
@@ -236,6 +237,8 @@ internal sealed partial class ConfigPage
         }
     }
 
+    [SuppressMessage("Major Code Smell", "S1168:Empty arrays and collections should be returned instead of null",
+        Justification = "null means no such list or the file could not be read; callers tell that apart from an empty list")]
     static IList<string> ListOf(ConfigEntryBase entry)
     {
         if (CoreLog.Due("ConfigPage.ListOf", 2d)) ModLog.Every("ConfigPage.ListOf", 2d, $"ConfigPage.ListOf(entry={CoreLog.Shown(entry)})");

@@ -236,8 +236,9 @@ public static class KyPrefabs
             if (CoreLog.On) ModLog.Verbose($"KyPrefabs.Raise: {what} has no listeners - returns {failed}");
             return failed;
         }
-        foreach (Action h in handlers.GetInvocationList())
+        foreach (Delegate d in handlers.GetInvocationList())
         {
+            var h = (Action)d;
             try { h(); }
             catch (Exception e)       // a mod's handler: KydlCore keeps calling the others and names the mod's method
             {

@@ -27,6 +27,8 @@ public static class ConfigTools
     static readonly Regex CommaNumber = new(@"^\s*(?<k>[^=#]+?)\s*=\s*(?<v>-?\d+,\d+)\s*$");
 
     /// The config file's lines as they were before binding (null when there is no file yet). Call BEFORE the first Bind.
+    [SuppressMessage("Major Code Smell", "S1168:Empty arrays and collections should be returned instead of null",
+        Justification = "null means no such list or the file could not be read; callers tell that apart from an empty list")]
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static string[] Capture(ConfigFile c)
     {
