@@ -110,8 +110,10 @@ public partial class ConfigSync
             int fieldCount = package.ReadInt();
             if (fieldCount != fields.Length)
             {
-                throw new InvalidDeserializationTypeException
-                    { received = $"(field count: {fieldCount})", expected = $"(field count: {fields.Length})" };
+                var error = new InvalidDeserializationTypeException();
+                error.received = $"(field count: {fieldCount})";
+                error.expected = $"(field count: {fields.Length})";
+                throw error;
             }
 
             object value = FormatterServices.GetUninitializedObject(type);
@@ -120,8 +122,11 @@ public partial class ConfigSync
                 string typeName = package.ReadString();
                 if (typeName != GetZPackageTypeString(field.FieldType))
                 {
-                    throw new InvalidDeserializationTypeException
-                        { received = typeName, expected = GetZPackageTypeString(field.FieldType), field = field.Name };
+                    var error = new InvalidDeserializationTypeException();
+                    error.received = typeName;
+                    error.expected = GetZPackageTypeString(field.FieldType);
+                    error.field = field.Name;
+                    throw error;
                 }
 
                 field.SetValue(value, ReadValueWithTypeFromZPackage(package, field.FieldType));

@@ -114,11 +114,8 @@ internal static class TestHooks
         Skills.SkillType type =
             KySkills.Add("GunPowdered.Muskets", "KcTestSkill", "A test skill of the KydlCore lab.", null);
         string text = Localization.instance.Localize("$msg_skillup $skill_" + type.ToString().ToLower() + ": 1");
-        string name =
-            Localization.instance.Localize("$skill_" +
-                                           type.ToString()
-                                               // the skills screen and the status effects look the name up like this
-                                               .ToLower());
+        // the skills screen and the status effects look the name up like this
+        string name = Localization.instance.Localize("$skill_" + type.ToString().ToLower());
         return (int)type + " -> " + text + " | name: " + name;
     }
 

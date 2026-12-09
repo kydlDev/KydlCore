@@ -376,10 +376,9 @@ public static partial class ModLog
                 return;
             }
 
-            Source(c).Log(level,
-                // synchronous on purpose: BepInEx's UnityLogListener calls Unity's native log, which must not run off
-                // the game thread (a background writer froze a relog, GunPowdered a16full2, 2026-11-21)
-                Line(message));
+            // synchronous on purpose: BepInEx's UnityLogListener calls Unity's native log, which must not run off the
+            // game thread (a background writer froze a relog, GunPowdered a16full2, 2026-11-21)
+            Source(c).Log(level, Line(message));
         }
         catch (ObjectDisposedException)
         {

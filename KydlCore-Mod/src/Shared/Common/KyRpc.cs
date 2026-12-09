@@ -182,9 +182,8 @@ public static class KyRpc
                 $"message is dropped\n{e.StackTrace}");
         }
 
-        ModLog.Verbose(entry.Owner,
-            // mod messages are rare (a request, a reply): no throttle needed
-            $"KyRpc.Dispatch: '{name}' from {sender} handled");
+        // mod messages are rare (a request, a reply): no throttle needed
+        ModLog.Verbose(entry.Owner, $"KyRpc.Dispatch: '{name}' from {sender} handled");
     }
 
     private sealed class Entry

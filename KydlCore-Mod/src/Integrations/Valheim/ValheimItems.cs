@@ -248,8 +248,12 @@ internal sealed class ValheimItems : IKyGameSide
                 continue;
             }
 
-            list.Add(new Piece.Requirement
-                { m_resItem = drop, m_amount = x.Amount, m_amountPerLevel = x.AmountPerLevel, m_recover = x.Recover });
+            var requirement = new Piece.Requirement();
+            requirement.m_resItem = drop;
+            requirement.m_amount = x.Amount;
+            requirement.m_amountPerLevel = x.AmountPerLevel;
+            requirement.m_recover = x.Recover;
+            list.Add(requirement);
         }
 
         ModLog.Verbose(
