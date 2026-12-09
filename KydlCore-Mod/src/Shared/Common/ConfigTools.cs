@@ -8,6 +8,7 @@ using System.Text.RegularExpressions;
 using BepInEx.Configuration;
 using UnityEngine;
 using KydlCore.Core;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Common;
 
@@ -18,6 +19,8 @@ namespace KydlCore.Common;
 ///  * Watcher: BepInEx does not watch the .cfg file; edits on disk are reloaded live (SettingChanged fires for every changed entry).
 /// Rule (user): config descriptions never mention older versions, old names or old values.
 /// </summary>
+[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
+    Justification = "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is null-checked and logged")]
 public static class ConfigTools
 {
     static readonly Regex Section = new(@"^\s*\[(?<s>[^\]]+)\]\s*$");

@@ -7,6 +7,7 @@ using System.Text;
 using KydlCore.Common;
 using KydlCore.Features.Items.Contracts;
 using UnityEngine;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Testing.TestHooks;
 
@@ -14,6 +15,8 @@ namespace KydlCore.Testing.TestHooks;
 /// Hooks that look at what a PLAYER sees of a mod's items (user, 2026-11-30: slippers shown as the bare key, whips shown with the mod logo): the name
 /// the game displays for every item / piece a mod contributes, its description and its icon, and the real crafting menu at a workbench.
 /// </summary>
+[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
+    Justification = "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is null-checked and logged")]
 internal static class ItemLookTestHooks
 {
     const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
@@ -354,6 +357,10 @@ internal static class ItemLookTestHooks
 }
 
 /// <summary>Test only: remembers every call of the game's MessageHud.QueueUnlockMsg (topic: description), so a test can tell the game DID queue an unlock popup for an item.</summary>
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
+[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
+    Justification = "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is null-checked and logged")]
 [HarmonyLib.HarmonyPatch(typeof(MessageHud), nameof(MessageHud.QueueUnlockMsg))]
 internal static class UnlockQueueRecorder
 {

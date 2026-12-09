@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Reflection;
 using KydlCore.Core;
 using KydlCore.Common;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Presentation.Hub.Pages;
 
@@ -36,6 +37,8 @@ internal enum ControlKind
 /// (ConfigPage) does the drawing and the writing through <c>ConfigEntryBase.BoxedValue</c>. Tags are read by member NAME, because the mods
 /// each ship their own <c>ConfigurationManagerAttributes</c> class.
 /// </summary>
+[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
+    Justification = "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is null-checked and logged")]
 internal static class ConfigControlMap
 {
     const string BrowsableName = "Browsable", AdminOnlyName = "IsAdminOnly", ReadOnlyName = "ReadOnly", ColorTypeName = "UnityEngine.Color";

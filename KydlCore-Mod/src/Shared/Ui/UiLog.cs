@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Ui;
 
@@ -9,6 +10,8 @@ namespace KydlCore.Ui;
 /// (<see cref="Within{T}"/>) and every control remembers it for its callbacks (<see cref="Wrap"/>), so a sink can tag the line with the mod
 /// and use that mod's own debug switch. Null = no mod (the kit itself, KydlCore's own pages, Unity).
 /// </summary>
+[SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
+    Justification = "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 public static class UiLog
 {
     // Stryker disable once all : the default sink only writes to the Unity console (Unity itself, not reachable from the unit tests)

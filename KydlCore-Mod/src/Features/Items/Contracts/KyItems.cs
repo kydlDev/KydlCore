@@ -7,6 +7,7 @@ using KydlCore.Features.Items.Infrastructure;
 using KydlCore.Integrations.Valheim;
 using UnityEngine;
 using KydlCore.Core;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Features.Items.Contracts;
 
@@ -17,6 +18,8 @@ namespace KydlCore.Features.Items.Contracts;
 /// src/Integrations/Valheim. LEGACY sources stay until every mod is ported: the KY-Items
 /// build category and <see cref="Register"/>. One entry per prefab name (the first source wins: Contribute, Register, then legacy).
 /// </summary>
+[SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
+    Justification = "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 public static class KyItems
 {
     /// <summary>The build menu category of the user's pieces; never change the string.</summary>

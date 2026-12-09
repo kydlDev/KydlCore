@@ -6,6 +6,7 @@ using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
 using KydlCore.Integrations.Valheim;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Integrations.Harmony;
 
@@ -47,6 +48,8 @@ internal static class BuildCategoryPatchInfo
     }
 }
 
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class EnumGetValuesCategories
 {
     static void Postfix(Type enumType, ref Array __result)
@@ -56,6 +59,8 @@ internal static class EnumGetValuesCategories
     }
 }
 
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class EnumGetNamesCategories
 {
     static void Postfix(Type enumType, ref string[] __result)
@@ -65,6 +70,8 @@ internal static class EnumGetNamesCategories
     }
 }
 
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class PieceTableUpdateAvailableCategories
 {
     static void Prefix(PieceTable __instance) { int added = KyBuildCategory.ExpandAvailable(__instance); if (CoreLog.Due("PieceTableUpdateAvailableCategories.Prefix", 5d)) ModLog.Every("PieceTableUpdateAvailableCategories.Prefix", 5d, $"PieceTableUpdateAvailableCategories: {__instance?.name} - {added} list(s) added"); }
@@ -89,11 +96,15 @@ internal static class PieceTableUpdateAvailableCategories
     }
 }
 
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class ByUsageUpdateTags
 {
     static void Postfix(ByUsagePieceList __instance, PieceTable pieceTable) { int added = KyBuildCategory.AddUsageTags(__instance, pieceTable); if (CoreLog.Due("ByUsageUpdateTags", 5d)) ModLog.Every("ByUsageUpdateTags", 5d, $"ByUsageUpdateTags: {added} custom tag(s) for {pieceTable?.name}"); }
 }
 
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class ByUsageTagName
 {
     static bool Prefix(ByUsagePieceList __instance, int index, ref string __result)
@@ -106,6 +117,8 @@ internal static class ByUsageTagName
     }
 }
 
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class ByUsagePiecesWithTag
 {
     static void Postfix(ByUsagePieceList __instance, int tagId, PieceTable pieceTable, IList<Piece> resultOut) { int added = KyBuildCategory.PiecesWithTag(__instance, tagId, pieceTable, resultOut); if (CoreLog.Due("ByUsagePiecesWithTag.Postfix", 5d)) ModLog.Every("ByUsagePiecesWithTag.Postfix", 5d, $"ByUsagePiecesWithTag: tag {tagId} - {added} custom piece(s), {resultOut?.Count} total"); }
@@ -125,6 +138,8 @@ internal static class ByUsagePiecesWithTag
     }
 }
 
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class ByUsageGetTagById
 {
     static bool Prefix(ByUsagePieceList __instance, int id, ref Piece.UsageTagFlags __result)
@@ -136,6 +151,8 @@ internal static class ByUsageGetTagById
     }
 }
 
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class HudCategoryRefresh
 {
 

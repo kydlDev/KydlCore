@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using BepInEx;
 using BepInEx.Bootstrap;
 using KydlCore.Core;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Common;
 
@@ -13,6 +14,8 @@ namespace KydlCore.Common;
 /// The manager keeps its own copy of every plugin's entries and rebuilds it only when it is opened, so a setting added at runtime stays invisible until the window is closed and opened again.
 /// Call <see cref="Rebuild"/> from the main thread, on a frame of your own (Update), NOT from inside the manager's OnGUI. The F6 hub page already refreshes itself.
 /// </summary>
+[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
+    Justification = "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is null-checked and logged")]
 public static class ConfigManagerRefresh
 {
     static readonly string[] Guids = { "com.bepis.bepinex.configurationmanager", "_shudnal.ConfigurationManager" };
