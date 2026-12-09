@@ -47,14 +47,8 @@ internal static class HubPad
                 return returnedAt41;
             }
         }
-        bool used = false;
         float dt = Time.unscaledDeltaTime;
-        for (int i = 0; i < 4; i++)
-        {
-            float before = Held[i];
-            Held[i] = Pressed(DirButtons[i]) ? before + Math.Max(dt, 0.0001f) : 0f;
-            if (PadRules.RepeatFires(before, Held[i], RepeatDelay, RepeatInterval)) { Command(((PadDir)i).ToString().ToLowerInvariant()); used = true; }
-        }
+        bool used = Repeats(dt);
         if (ZInput.GetButtonDown("JoyButtonA")) { Command("a"); used = true; }
         if (ZInput.GetButtonDown("JoyButtonB")) { Command("b"); used = true; }
         used |= Shoulders();
@@ -64,6 +58,20 @@ internal static class HubPad
         if (pad) Revalidate();
         UiPad.Ring(pad ? _focus : null);
         if (used && CoreLog.Due("HubPad.Tick", 2d)) ModLog.Every("HubPad.Tick", 2d, $"HubPad.Tick: gamepad used, focus {UiPad.Describe(_focus)}");
+        return used;
+    }
+
+    // the four directions: a held button repeats after a delay
+    static bool Repeats(float dt)
+    {
+        bool used = false;
+        for (int i = 0; i < 4; i++)
+        {
+            float before = Held[i];
+            Held[i] = Pressed(DirButtons[i]) ? before + Math.Max(dt, 0.0001f) : 0f;
+            if (PadRules.RepeatFires(before, Held[i], RepeatDelay, RepeatInterval)) { Command(((PadDir)i).ToString().ToLowerInvariant()); used = true; }
+        }
+        if (CoreLog.Due("HubPad.Repeats", 2d)) ModLog.Every("HubPad.Repeats", 2d, $"HubPad.Repeats: returns {used}");
         return used;
     }
 

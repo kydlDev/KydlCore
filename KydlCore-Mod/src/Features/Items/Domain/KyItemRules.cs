@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using KydlCore.Core;
 
@@ -52,7 +53,7 @@ internal static class KyItemRules
         }
         string lower = id.Trim().ToLowerInvariant();
         int colon = lower.IndexOf(':');
-        if (colon <= 0 || colon == lower.Length - 1 || lower.IndexOf(':', colon + 1) >= 0)
+        if (ShapeIsBad(lower, colon))
         {
             var returnedAt36 = OperationResponse<string>.Rejected(BadShape);
             if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.ValidateId: returns {CoreLog.Shown(returnedAt36)} (line 36)");
@@ -66,8 +67,7 @@ internal static class KyItemRules
             if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.ValidateId: returns {CoreLog.Shown(returnedAt39)} (line 39)");
             return returnedAt39;
         }
-        foreach (char ch in item)
-            if (!((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_' || ch == '-' || ch == '.'))
+        if (item.Any(ch => !GoodChar(ch)))
             {
                 var returnedAt41 = OperationResponse<string>.Rejected(BadChars);
                 if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.ValidateId: returns {CoreLog.Shown(returnedAt41)} (line 41)");
@@ -79,4 +79,8 @@ internal static class KyItemRules
             return returnedAt42;
         }
     }
+
+    static bool ShapeIsBad(string lower, int colon) => colon <= 0 || colon == lower.Length - 1 || lower.IndexOf(':', colon + 1) >= 0;
+
+    static bool GoodChar(char ch) => (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_' || ch == '-' || ch == '.';
 }

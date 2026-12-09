@@ -53,25 +53,36 @@ internal static class KeyCaptureRules
             if (CoreLog.Due("KeyCaptureRules.Decide:45", 2d)) ModLog.Every("KeyCaptureRules.Decide:45", 2d, $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt45)} (line 45)");
             return returnedAt45;
         }
+        main = PickMain(pressed, held, withModifiers, modifiers);
+        {
+            var returnedAt56 = main != KeyCode.None ? CaptureStep.Done : CaptureStep.Waiting;
+            if (CoreLog.Due("KeyCaptureRules.Decide:56", 2d)) ModLog.Every("KeyCaptureRules.Decide:56", 2d, $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt56)} (line 56)");
+            return returnedAt56;
+        }
+    }
+
+    // the first key that counts (Escape is decided before); the held modifiers join it. KeyCode.None = keep waiting
+    static KeyCode PickMain(IList<KeyCode> pressed, IList<KeyCode> held, bool withModifiers, List<KeyCode> modifiers)
+    {
+        if (CoreLog.Due("KeyCaptureRules.PickMain", 2d)) ModLog.Every("KeyCaptureRules.PickMain", 2d, $"KeyCaptureRules.PickMain(pressed={CoreLog.Shown(pressed)}, withModifiers={CoreLog.Shown(withModifiers)})");
         foreach (KeyCode key in pressed)
         {
             if (key == KeyCode.None || key == KeyCode.Mouse0) continue;
             if (withModifiers && IsModifier(key)) continue;
-            main = key;
-            if (withModifiers && held != null)
-                foreach (KeyCode m in held)
-                    if (m != key && IsModifier(m) && !modifiers.Contains(m)) modifiers.Add(m);
-            {
-                var returnedAt54 = CaptureStep.Done;
-                if (CoreLog.Due("KeyCaptureRules.Decide:54", 2d)) ModLog.Every("KeyCaptureRules.Decide:54", 2d, $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt54)} (line 54)");
-                return returnedAt54;
-            }
+            AddHeldModifiers(held, key, withModifiers, modifiers);
+            if (CoreLog.Due("KeyCaptureRules.PickMain:key", 2d)) ModLog.Every("KeyCaptureRules.PickMain:key", 2d, $"KeyCaptureRules.PickMain: returns {key}");
+            return key;
         }
-        {
-            var returnedAt56 = CaptureStep.Waiting;
-            if (CoreLog.Due("KeyCaptureRules.Decide:56", 2d)) ModLog.Every("KeyCaptureRules.Decide:56", 2d, $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt56)} (line 56)");
-            return returnedAt56;
-        }
+        if (CoreLog.Due("KeyCaptureRules.PickMain:none", 2d)) ModLog.Every("KeyCaptureRules.PickMain:none", 2d, "KeyCaptureRules.PickMain: returns None");
+        return KeyCode.None;
+    }
+
+    static void AddHeldModifiers(IList<KeyCode> held, KeyCode key, bool withModifiers, List<KeyCode> modifiers)
+    {
+        if (CoreLog.Due("KeyCaptureRules.AddHeldModifiers", 2d)) ModLog.Every("KeyCaptureRules.AddHeldModifiers", 2d, $"KeyCaptureRules.AddHeldModifiers(key={key})");
+        if (!withModifiers || held == null) return;
+        foreach (KeyCode m in held)
+            if (m != key && IsModifier(m) && !modifiers.Contains(m)) modifiers.Add(m);
     }
 
     /// <summary>A key as the button shows it: the digit row as 0..9, nothing as "(none)", every other key by its name.</summary>

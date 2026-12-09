@@ -72,6 +72,34 @@ public static class KyItems
     /// </summary>
     public static KyResult Contribute(KyContribution c)
     {
+        string id;
+        var refusal = Admit(c, out id);
+        if (refusal != null)
+        {
+            var returnedAt68 = refusal;
+            if (CoreLog.On) ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(returnedAt68)} (line 68)");
+            return returnedAt68;
+        }
+        KyEntry entry = Make(c.Prefab, c.ModGuid, c.ModGuid, c.Kind, c.Tags, "Contribute");
+        entry.Id = id;
+        if (!string.IsNullOrEmpty(c.DisplayName)) entry.NameToken = c.DisplayName;
+        Contributed.Add(entry);
+        bool listed = Model.Add(entry);
+        ModLog.Verbose($"KyItems: contribution '{id}' ({c.Kind} '{c.Prefab.name}') from {c.ModGuid}{(c.RegisterInGame ? ", added to the game" : "")}{(listed ? "" : " (prefab already listed by a legacy source)")}");
+        try { if (c.OnRegistered != null) c.OnRegistered(c.Prefab); }
+        catch (Exception e) { ModLog.Warn($"KyItems: the OnRegistered callback of '{id}' threw: {e}"); }        // last resort: a mod's callback must not break the registry
+        if (Ready) RaiseChanged();
+        {
+            var returnedAt89 = KyResult.Ok(id, listed ? "" : "listed already");
+            if (CoreLog.On) ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(returnedAt89)} (line 89)");
+            return returnedAt89;
+        }
+    }
+
+    // null = the contribution may go in (its id in `id`); otherwise the refusal to hand back
+    static KyResult Admit(KyContribution c, out string id)
+    {
+        id = c == null ? "" : c.Id;
         if (c == null)
         {
             var returnedAt68 = Refuse("", "no contribution");
@@ -91,7 +119,7 @@ public static class KyItems
             if (CoreLog.On) ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(returnedAt71)} (line 71)");
             return returnedAt71;
         }
-        string id = valid.Value;
+        id = valid.Value;
         var added = Book.Add(new ContributionRecord(id, c.ModGuid, c.Prefab.name));
         if (!added.IsSuccess)
         {
@@ -112,20 +140,8 @@ public static class KyItems
                 }
             }
         }
-        KyEntry entry = Make(c.Prefab, c.ModGuid, c.ModGuid, c.Kind, c.Tags, "Contribute");
-        entry.Id = id;
-        if (!string.IsNullOrEmpty(c.DisplayName)) entry.NameToken = c.DisplayName;
-        Contributed.Add(entry);
-        bool listed = Model.Add(entry);
-        ModLog.Verbose($"KyItems: contribution '{id}' ({c.Kind} '{c.Prefab.name}') from {c.ModGuid}{(c.RegisterInGame ? ", added to the game" : "")}{(listed ? "" : " (prefab already listed by a legacy source)")}");
-        try { if (c.OnRegistered != null) c.OnRegistered(c.Prefab); }
-        catch (Exception e) { ModLog.Warn($"KyItems: the OnRegistered callback of '{id}' threw: {e}"); }        // last resort: a mod's callback must not break the registry
-        if (Ready) RaiseChanged();
-        {
-            var returnedAt89 = KyResult.Ok(id, listed ? "" : "listed already");
-            if (CoreLog.On) ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(returnedAt89)} (line 89)");
-            return returnedAt89;
-        }
+        if (CoreLog.On) ModLog.Verbose($"KyItems.Admit: '{id}' may go in");
+        return null;
     }
 
     /// <summary>Removes a contribution (a mod's feature was switched off: no stale entry stays). Expected outcome: true when the id is not listed any more.</summary>

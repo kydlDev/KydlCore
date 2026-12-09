@@ -59,21 +59,31 @@ public static class ConfigTools
             if (sm.Success) { section = sm.Groups["s"].Value.Trim(); continue; }
             var m = CommaNumber.Match(line);
             if (!m.Success) continue;
-            var def = new ConfigDefinition(section, m.Groups["k"].Value);
-            if (!c.ContainsKey(def)) continue;
-            var entry = c[def];
-            if (entry.SettingType != typeof(float) && entry.SettingType != typeof(double)) continue;
-            double meant;
-            if (!double.TryParse(m.Groups["v"].Value.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out meant)) continue;
+            fixedCount += FixOne(c, section, m, ctx);
+        }
+        ModLog.Verbose(ctx, $"ConfigTools: comma check done, {fixedCount} value(s) corrected");
+        return fixedCount;
+    }
+
+    // one saved line that reads like a number with a comma: 1 when the entry was corrected, else 0
+    static int FixOne(ConfigFile c, string section, System.Text.RegularExpressions.Match m, ModContext ctx)
+    {
+        var def = new ConfigDefinition(section, m.Groups["k"].Value);
+        var entry = c.ContainsKey(def) ? c[def] : null;
+        bool floating = entry != null && (entry.SettingType == typeof(float) || entry.SettingType == typeof(double));
+        double meant = 0;
+        int fixedNow = 0;
+        if (floating && double.TryParse(m.Groups["v"].Value.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out meant))
+        {
             var was = entry.BoxedValue;
             entry.BoxedValue = entry.SettingType == typeof(float) ? (object)(float)meant : meant;
-            fixedCount++;
+            fixedNow = 1;
             ModLog.Warn(ctx, "Config [" + section + "] " + def.Key + " = " + m.Groups["v"].Value + ": a comma is read as the decimal point -> " +
                         Convert.ToString(entry.BoxedValue, CultureInfo.InvariantCulture) + " (BepInEx had read " +
                         Convert.ToString(was, CultureInfo.InvariantCulture) + "). Please use a dot in the config file.");
         }
-        ModLog.Verbose(ctx, $"ConfigTools: comma check done, {fixedCount} value(s) corrected");
-        return fixedCount;
+        ModLog.Verbose(ctx, $"ConfigTools.FixOne: [{section}] {def.Key} -> {fixedNow}");
+        return fixedNow;
     }
 
     /// Entries that are not bound any more are dropped from the file. Returns the number of dropped entries.
