@@ -46,21 +46,29 @@ internal static class ItemLookGuard
         foreach (KyEntry e in entries)
         {
             if (e.Kind == KyKind.Material || e.PrefabObject == null) continue;
-            string token = e.NameToken ?? "", desc = "";
-            ItemDrop drop = e.PrefabObject.GetComponent<ItemDrop>();
-            Piece piece = e.PrefabObject.GetComponent<Piece>();
-            if (drop != null) desc = drop.m_itemData.m_shared.m_description; else if (piece != null) desc = piece.m_description;
-            if (BadText(loc.Localize(token), token)) problems += Report(e, "name", "shows '" + loc.Localize(token) + "' (token " + token + ")");
-            if (!string.IsNullOrEmpty(desc) && BadText(loc.Localize(desc), desc)) problems += Report(e, "description", "shows '" + loc.Localize(desc) + "' (token " + desc + ")");
-            if (BadIcon(e.Icon)) { problems += Report(e, "icon", "is missing, under " + MinIconPx + " px or a logo"); continue; }
-            string key = e.ModGuid + "|" + e.Icon.name;
-            string other;
-            if (iconOwner.TryGetValue(key, out other)) problems += Report(e, "icon", "is the same picture (" + e.Icon.name + ") as " + other);
-            else iconOwner[key] = e.Prefab;
+            problems += CheckEntry(loc, e, iconOwner);
         }
 
         ModLog.Verbose($"ItemLookGuard.Check: {entries.Count} entr(ies) looked at, {problems} problem(s)");
         return problems;
+    }
+
+    static int CheckEntry(Localization loc, KyEntry e, Dictionary<string, string> iconOwner)
+    {
+        int found = 0;
+        string token = e.NameToken ?? "", desc = "";
+        ItemDrop drop = e.PrefabObject.GetComponent<ItemDrop>();
+        Piece piece = e.PrefabObject.GetComponent<Piece>();
+        if (drop != null) desc = drop.m_itemData.m_shared.m_description; else if (piece != null) desc = piece.m_description;
+        if (BadText(loc.Localize(token), token)) found += Report(e, "name", "shows '" + loc.Localize(token) + "' (token " + token + ")");
+        if (!string.IsNullOrEmpty(desc) && BadText(loc.Localize(desc), desc)) found += Report(e, "description", "shows '" + loc.Localize(desc) + "' (token " + desc + ")");
+        if (BadIcon(e.Icon)) { found += Report(e, "icon", "is missing, under " + MinIconPx + " px or a logo"); ModLog.Verbose($"ItemLookGuard.CheckEntry: {e.Prefab} {found} problem(s) (icon)"); return found; }
+        string key = e.ModGuid + "|" + e.Icon.name;
+        string other;
+        if (iconOwner.TryGetValue(key, out other)) found += Report(e, "icon", "is the same picture (" + e.Icon.name + ") as " + other);
+        else iconOwner[key] = e.Prefab;
+        ModLog.Verbose($"ItemLookGuard.CheckEntry: {e.Prefab} {found} problem(s)");
+        return found;
     }
 
     static int Report(KyEntry e, string what, string detail)

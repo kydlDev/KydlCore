@@ -48,66 +48,25 @@ internal static class ConfigControlMap
     public static ControlKind Classify(Type valueType, bool hasRange, bool hasList)
     {
         if (CoreLog.Due("ConfigControlMap.Classify", 2d)) ModLog.Every("ConfigControlMap.Classify", 2d, $"ConfigControlMap.Classify(valueType={CoreLog.Shown(valueType)}, hasRange={CoreLog.Shown(hasRange)}, hasList={CoreLog.Shown(hasList)})");
-        if (valueType == null)
-        {
-            var returnedAt48 = ControlKind.Unsupported;
-            if (CoreLog.Due("ConfigControlMap.Classify:48", 2d)) ModLog.Every("ConfigControlMap.Classify:48", 2d, $"ConfigControlMap.Classify: returns {CoreLog.Shown(returnedAt48)} (line 48)");
-            return returnedAt48;
-        }
-        if (valueType == typeof(bool))
-        {
-            var returnedAt49 = ControlKind.Toggle;
-            if (CoreLog.Due("ConfigControlMap.Classify:49", 2d)) ModLog.Every("ConfigControlMap.Classify:49", 2d, $"ConfigControlMap.Classify: returns {CoreLog.Shown(returnedAt49)} (line 49)");
-            return returnedAt49;
-        }
-        if (valueType.FullName == KeyCodeTypeName)
-        {
-            var returnedAt50 = ControlKind.Key;
-            if (CoreLog.Due("ConfigControlMap.Classify:50", 2d)) ModLog.Every("ConfigControlMap.Classify:50", 2d, $"ConfigControlMap.Classify: returns {CoreLog.Shown(returnedAt50)} (line 50)");
-            return returnedAt50;
-        }  // before the enums: a key is pressed, not picked from ~300 names
-        if (valueType.FullName == ShortcutTypeName)
-        {
-            var returnedAt51 = ControlKind.Shortcut;
-            if (CoreLog.Due("ConfigControlMap.Classify:51", 2d)) ModLog.Every("ConfigControlMap.Classify:51", 2d, $"ConfigControlMap.Classify: returns {CoreLog.Shown(returnedAt51)} (line 51)");
-            return returnedAt51;
-        }
-        if (valueType.IsEnum)
-        {
-            var returnedAt52 = ControlKind.Dropdown;
-            if (CoreLog.Due("ConfigControlMap.Classify:52", 2d)) ModLog.Every("ConfigControlMap.Classify:52", 2d, $"ConfigControlMap.Classify: returns {CoreLog.Shown(returnedAt52)} (line 52)");
-            return returnedAt52;
-        }
-        if (valueType == typeof(string))
-        {
-            var returnedAt53 = hasList ? ControlKind.Dropdown : ControlKind.Text;
-            if (CoreLog.Due("ConfigControlMap.Classify:53", 2d)) ModLog.Every("ConfigControlMap.Classify:53", 2d, $"ConfigControlMap.Classify: returns {CoreLog.Shown(returnedAt53)} (line 53)");
-            return returnedAt53;
-        }
-        if (valueType == typeof(long))
-        {
-            var returnedAt54 = ControlKind.Number;
-            if (CoreLog.Due("ConfigControlMap.Classify:54", 2d)) ModLog.Every("ConfigControlMap.Classify:54", 2d, $"ConfigControlMap.Classify: returns {CoreLog.Shown(returnedAt54)} (line 54)");
-            return returnedAt54;
-        }
-        if (valueType == typeof(int) || valueType == typeof(float) || valueType == typeof(double))
-        {
-            var returnedAt55 = hasRange ? ControlKind.Slider : ControlKind.Number;
-            if (CoreLog.Due("ConfigControlMap.Classify:55", 2d)) ModLog.Every("ConfigControlMap.Classify:55", 2d, $"ConfigControlMap.Classify: returns {CoreLog.Shown(returnedAt55)} (line 55)");
-            return returnedAt55;
-        }
-        if (valueType.FullName == ColorTypeName)
-        {
-            var returnedAt56 = ControlKind.Color;
-            if (CoreLog.Due("ConfigControlMap.Classify:56", 2d)) ModLog.Every("ConfigControlMap.Classify:56", 2d, $"ConfigControlMap.Classify: returns {CoreLog.Shown(returnedAt56)} (line 56)");
-            return returnedAt56;
-        }
-        {
-            var returnedAt57 = ControlKind.Unsupported;
-            if (CoreLog.Due("ConfigControlMap.Classify:57", 2d)) ModLog.Every("ConfigControlMap.Classify:57", 2d, $"ConfigControlMap.Classify: returns {CoreLog.Shown(returnedAt57)} (line 57)");
-            return returnedAt57;
-        }
+        ControlKind kind = KindOf(valueType, hasRange, hasList);
+        if (CoreLog.Due("ConfigControlMap.Classify:kind", 2d)) ModLog.Every("ConfigControlMap.Classify:kind", 2d, $"ConfigControlMap.Classify: returns {CoreLog.Shown(kind)}");
+        return kind;
     }
+
+    // before the enums a key is pressed, not picked from ~300 names
+    static ControlKind KindOf(Type t, bool hasRange, bool hasList) => t switch
+    {
+        null => ControlKind.Unsupported,
+        _ when t == typeof(bool) => ControlKind.Toggle,
+        _ when t.FullName == KeyCodeTypeName => ControlKind.Key,
+        _ when t.FullName == ShortcutTypeName => ControlKind.Shortcut,
+        _ when t.IsEnum => ControlKind.Dropdown,
+        _ when t == typeof(string) => hasList ? ControlKind.Dropdown : ControlKind.Text,
+        _ when t == typeof(long) => ControlKind.Number,
+        _ when t == typeof(int) || t == typeof(float) || t == typeof(double) => hasRange ? ControlKind.Slider : ControlKind.Number,
+        _ when t.FullName == ColorTypeName => ControlKind.Color,
+        _ => ControlKind.Unsupported
+    };
 
     /// <summary>True for the number types of the page: int, long, float, double.</summary>
     public static bool IsNumber(Type valueType)
@@ -179,17 +138,20 @@ internal static class ConfigControlMap
             if (CoreLog.Due("ConfigControlMap.Parse:94", 2d)) ModLog.Every("ConfigControlMap.Parse:94", 2d, "ConfigControlMap.Parse: returns null (line 94)");
             return null;
         }
-        if (valueType == typeof(float))
         {
-            var returnedAt95 = Math.Abs(d) > float.MaxValue ? null : (object)(float)d;
+            var returnedAt95 = ParseFloating(valueType, d);
             if (CoreLog.Due("ConfigControlMap.Parse:95", 2d)) ModLog.Every("ConfigControlMap.Parse:95", 2d, $"ConfigControlMap.Parse: returns {CoreLog.Shown(returnedAt95)} (line 95)");
             return returnedAt95;
         }
-        {
-            var returnedAt96 = d;
-            if (CoreLog.Due("ConfigControlMap.Parse:96", 2d)) ModLog.Every("ConfigControlMap.Parse:96", 2d, $"ConfigControlMap.Parse: returns {CoreLog.Shown(returnedAt96)} (line 96)");
-            return returnedAt96;
-        }
+    }
+
+    // a float that does not fit is no value (null); a double always is
+    static object ParseFloating(Type valueType, double d)
+    {
+        object result = d;
+        if (valueType == typeof(float)) result = Math.Abs(d) > float.MaxValue ? null : (object)(float)d;
+        if (CoreLog.Due("ConfigControlMap.ParseFloating", 2d)) ModLog.Every("ConfigControlMap.ParseFloating", 2d, $"ConfigControlMap.ParseFloating: returns {CoreLog.Shown(result)}");
+        return result;
     }
 
     /// <summary>`value` limited to min..max (the entry's range) and turned into `valueType`; whole-number types round to the nearest integer.</summary>

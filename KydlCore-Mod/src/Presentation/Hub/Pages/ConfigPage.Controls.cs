@@ -22,53 +22,39 @@ internal sealed partial class ConfigPage
         double min, max;
         bool hasRange = Range(entry, out min, out max);
         IList<string> list = ListOf(entry);
+        VisualElement made;
         switch (ConfigControlMap.Classify(type, hasRange, list != null))
         {
             case ControlKind.Toggle:
-            {
-                var returnedAt277 = Toggle(entry, key);
-                if (CoreLog.Due("ConfigPage.Make:277", 2d)) ModLog.Every("ConfigPage.Make:277", 2d, $"ConfigPage.Make: returns {CoreLog.Shown(returnedAt277)} (line 277)");
-                return returnedAt277;
-            }
+                made = Toggle(entry, key);
+                break;
             case ControlKind.Slider:
-            {
-                var returnedAt278 = Slider(entry, min, max);
-                if (CoreLog.Due("ConfigPage.Make:278", 2d)) ModLog.Every("ConfigPage.Make:278", 2d, $"ConfigPage.Make: returns {CoreLog.Shown(returnedAt278)} (line 278)");
-                return returnedAt278;
-            }
-            case ControlKind.Number: return Sized(Follow(entry, UiControls.TextField(ConfigControlMap.Format(type, entry.BoxedValue), TextMax, t => Write(entry, ConfigControlMap.Parse(type, t))), () => ConfigControlMap.Format(type, entry.BoxedValue)), 160f, "kydl-text");
-            case ControlKind.Text: return Sized(Follow(entry, UiControls.TextField((string)entry.BoxedValue, TextMax, t => Write(entry, t)), () => (string)entry.BoxedValue), 360f, "kydl-text");
+                made = Slider(entry, min, max);
+                break;
+            case ControlKind.Number:
+                made = Sized(Follow(entry, UiControls.TextField(ConfigControlMap.Format(type, entry.BoxedValue), TextMax, t => Write(entry, ConfigControlMap.Parse(type, t))), () => ConfigControlMap.Format(type, entry.BoxedValue)), 160f, "kydl-text");
+                break;
+            case ControlKind.Text:
+                made = Sized(Follow(entry, UiControls.TextField((string)entry.BoxedValue, TextMax, t => Write(entry, t)), () => (string)entry.BoxedValue), 360f, "kydl-text");
+                break;
             case ControlKind.Dropdown:
-            {
-                var returnedAt281 = Dropdown(entry, list);
-                if (CoreLog.Due("ConfigPage.Make:281", 2d)) ModLog.Every("ConfigPage.Make:281", 2d, $"ConfigPage.Make: returns {CoreLog.Shown(returnedAt281)} (line 281)");
-                return returnedAt281;
-            }
+                made = Dropdown(entry, list);
+                break;
             case ControlKind.Color:
-            {
-                var returnedAt282 = ColorEditor(entry);
-                if (CoreLog.Due("ConfigPage.Make:282", 2d)) ModLog.Every("ConfigPage.Make:282", 2d, $"ConfigPage.Make: returns {CoreLog.Shown(returnedAt282)} (line 282)");
-                return returnedAt282;
-            }
+                made = ColorEditor(entry);
+                break;
             case ControlKind.Key:
-            {
-                var returnedAt283 = RebindButton(entry, false);
-                if (CoreLog.Due("ConfigPage.Make:283", 2d)) ModLog.Every("ConfigPage.Make:283", 2d, $"ConfigPage.Make: returns {CoreLog.Shown(returnedAt283)} (line 283)");
-                return returnedAt283;
-            }
+                made = RebindButton(entry, false);
+                break;
             case ControlKind.Shortcut:
-            {
-                var returnedAt284 = RebindButton(entry, true);
-                if (CoreLog.Due("ConfigPage.Make:284", 2d)) ModLog.Every("ConfigPage.Make:284", 2d, $"ConfigPage.Make: returns {CoreLog.Shown(returnedAt284)} (line 284)");
-                return returnedAt284;
-            }
+                made = RebindButton(entry, true);
+                break;
             default:
-            {
-                var returnedAt285 = UiControls.Note(entry.GetSerializedValue());
-                if (CoreLog.Due("ConfigPage.Make:285", 2d)) ModLog.Every("ConfigPage.Make:285", 2d, $"ConfigPage.Make: returns {CoreLog.Shown(returnedAt285)} (line 285)");
-                return returnedAt285;
-            }
+                made = UiControls.Note(entry.GetSerializedValue());
+                break;
         }
+        if (CoreLog.Due("ConfigPage.Make:made", 2d)) ModLog.Every("ConfigPage.Make:made", 2d, $"ConfigPage.Make: returns {CoreLog.Shown(made)}");
+        return made;
     }
 
     // Registers a text box as the follower of its entry: the box shows the entry's value again when the mod changed it during a write of this page.

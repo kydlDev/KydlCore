@@ -59,36 +59,69 @@ internal static class KyPageView
 
     static void Fill(VisualElement host, KyPage page, Action rebuild, List<Label> live)
     {
+        if (CoreLog.On) ModLog.Verbose($"KyPageView.Fill(page={CoreLog.Shown(page)})");
         foreach (var s in page.Sections)
         {
             if (s.Title.Length > 0) host.Add(UiControls.Heading(s.Title));
             foreach (var row in s.Rows)
             {
-                var v = row as KyValueRow; var n = row as KyNoteRow; var c = row as KyChoiceRow; var b = row as KyButtonRow; var t = row as KyTableRow; var k = row as KyColumnsRow; var h = row as KyHostedRow;
-                var tg = row as KyToggleRow; var sl = row as KySliderRow; var tx = row as KyTextRow; var li = row as KyListRow;
-                if (tg != null) host.Add(UiControls.Toggle(tg.Label, tg.On, on => { if (tg.Changed != null) tg.Changed(on); }));
-                else if (sl != null) host.Add(UiControls.Row(sl.Label, UiControls.Slider(sl.Min, sl.Max, sl.Value, sl.Format, v => { if (sl.Changed != null) sl.Changed(v); })));
-                else if (tx != null) host.Add(UiControls.Row(tx.Label, UiControls.TextField(tx.Value, tx.MaxLength, v => { if (tx.Changed != null) tx.Changed(v); })));
-                else if (li != null) AddList(host, li);
-                else if (h != null)
-                {
-                    VisualElement el = null;
-                    try { el = h.Build != null ? h.Build() : null; }
-                    catch (Exception e) { ModLog.Warn($"KyPageView: a hosted element threw {e.GetType().Name}: {e.Message}"); }
-                    if (el != null) host.Add(el);
-                }
-                else if (k != null) host.Add(ColumnsLine(k));
-                else if (t != null) AddTable(host, t, rebuild, live);
-                else if (v != null) host.Add(ValueLine(v));
-                else if (n != null) host.Add(UiControls.Note(n.Label));
-                else if (c != null) host.Add(ChoiceLine(c, rebuild));
-                else if (b != null) host.Add(UiControls.Button(b.Label, () =>
-            {
-                if (b.Clicked != null) b.Clicked();
-                rebuild();
-            }));
+                AddRow(host, row, rebuild, live);
             }
         }
+    }
+
+    static void AddRow(VisualElement host, KyRow row, Action rebuild, List<Label> live)
+    {
+        if (CoreLog.On) ModLog.Verbose($"KyPageView.AddRow(row={CoreLog.Shown(row)})");
+        switch (row)
+        {
+            case KyToggleRow tg:
+                host.Add(UiControls.Toggle(tg.Label, tg.On, on => { if (tg.Changed != null) tg.Changed(on); }));
+                break;
+            case KySliderRow sl:
+                host.Add(UiControls.Row(sl.Label, UiControls.Slider(sl.Min, sl.Max, sl.Value, sl.Format, val => { if (sl.Changed != null) sl.Changed(val); })));
+                break;
+            case KyTextRow tx:
+                host.Add(UiControls.Row(tx.Label, UiControls.TextField(tx.Value, tx.MaxLength, val => { if (tx.Changed != null) tx.Changed(val); })));
+                break;
+            case KyListRow li:
+                AddList(host, li);
+                break;
+            case KyHostedRow h:
+                AddHosted(host, h);
+                break;
+            case KyColumnsRow k:
+                host.Add(ColumnsLine(k));
+                break;
+            case KyTableRow t:
+                AddTable(host, t, rebuild, live);
+                break;
+            case KyValueRow v:
+                host.Add(ValueLine(v));
+                break;
+            case KyNoteRow n:
+                host.Add(UiControls.Note(n.Label));
+                break;
+            case KyChoiceRow c:
+                host.Add(ChoiceLine(c, rebuild));
+                break;
+            case KyButtonRow b:
+                host.Add(UiControls.Button(b.Label, () =>
+                {
+                    if (b.Clicked != null) b.Clicked();
+                    rebuild();
+                }));
+                break;
+        }
+    }
+
+    static void AddHosted(VisualElement host, KyHostedRow h)
+    {
+        if (CoreLog.On) ModLog.Verbose($"KyPageView.AddHosted(h={CoreLog.Shown(h)})");
+        VisualElement el = null;
+        try { el = h.Build != null ? h.Build() : null; }
+        catch (Exception e) { ModLog.Warn($"KyPageView: a hosted element threw {e.GetType().Name}: {e.Message}"); }
+        if (el != null) host.Add(el);
     }
 
     /// <summary>The text cells of a page, in the order Fill adds them (the order UpdateTexts walks).</summary>
@@ -100,9 +133,15 @@ internal static class KyPageView
             {
                 var t = row as KyTableRow;
                 if (t == null) continue;
-                foreach (var h in t.Headers) yield return h;
-                foreach (var r in t.Cells) foreach (var c in r) if (c.Kind == KyCell.Kinds.Text) yield return c.Text;
+                foreach (var text in TableTexts(t)) yield return text;
             }
+    }
+
+    static IEnumerable<string> TableTexts(KyTableRow t)
+    {
+        if (CoreLog.On) ModLog.Verbose($"KyPageView.TableTexts(t={CoreLog.Shown(t)})");
+        foreach (var h in t.Headers) yield return h;
+        foreach (var r in t.Cells) foreach (var c in r) if (c.Kind == KyCell.Kinds.Text) yield return c.Text;
     }
 
     /// <summary>Same State: only the texts may differ; set the ones that did (no rebuild, so nothing flickers and an open confirmation stays).</summary>
@@ -166,32 +205,59 @@ internal static class KyPageView
         if (CoreLog.Due("KyPageView.CellElement", 2d)) ModLog.Every("KyPageView.CellElement", 2d, $"KyPageView.CellElement(c={CoreLog.Shown(c)}, column={CoreLog.Shown(column)}, rebuild={CoreLog.Shown(rebuild)}, live={CoreLog.Shown(live)})");
         if (c.Kind == KyCell.Kinds.Text)
         {
-            var label = Cell(c.Text, ColWidth(column), UiKit.Text);
-            if (c.IsRich) label.enableRichText = true;
             {
-                var returnedAt138 = Track(label, live);
+                var returnedAt138 = TextCell(c, column, live);
                 if (CoreLog.Due("KyPageView.CellElement:138", 2d)) ModLog.Every("KyPageView.CellElement:138", 2d, $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt138)} (line 138)");
                 return returnedAt138;
             }
         }
         if (c.Kind == KyCell.Kinds.Drop)
         {
-            var ids = new List<string>(); var text = new Dictionary<string, string>();
-            foreach (var ch in c.Choices) { ids.Add(ch.Id); text[ch.Id] = ch.Text; }
-            string firstId = ids.Count > 0 ? ids[0] : "";
-            string selected = ids.Contains(c.Selected) ? c.Selected : firstId;
-            var drop = UiControls.Dropdown(ids, selected, id => { string t; return text.TryGetValue(id, out t) ? t : id; }, id =>
-            {
-                if (c.Chosen != null) c.Chosen(id);
-                rebuild();
-            });
-            drop.style.width = 180f; drop.style.flexShrink = 0; drop.style.marginRight = 4;
+            var drop = DropCell(c, rebuild);
             {
                 var returnedAt147 = drop;
                 if (CoreLog.Due("KyPageView.CellElement:147", 2d)) ModLog.Every("KyPageView.CellElement:147", 2d, $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt147)} (line 147)");
                 return returnedAt147;
             }
         }
+        var box = ButtonCell(c, rebuild);
+        {
+            var returnedAt167 = box;
+            if (CoreLog.Due("KyPageView.CellElement:167", 2d)) ModLog.Every("KyPageView.CellElement:167", 2d, $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt167)} (line 167)");
+            return returnedAt167;
+        }
+    }
+
+    static VisualElement TextCell(KyCell c, int column, List<Label> live)
+    {
+        if (CoreLog.On) ModLog.Verbose($"KyPageView.TextCell(c={CoreLog.Shown(c)}, column={column})");
+        var label = Cell(c.Text, ColWidth(column), UiKit.Text);
+        if (c.IsRich) label.enableRichText = true;
+        var tracked = Track(label, live);
+        if (CoreLog.On) ModLog.Verbose($"KyPageView.TextCell: returns {CoreLog.Shown(tracked)}");
+        return tracked;
+    }
+
+    static VisualElement DropCell(KyCell c, Action rebuild)
+    {
+        if (CoreLog.On) ModLog.Verbose($"KyPageView.DropCell(c={CoreLog.Shown(c)})");
+        var ids = new List<string>(); var text = new Dictionary<string, string>();
+        foreach (var ch in c.Choices) { ids.Add(ch.Id); text[ch.Id] = ch.Text; }
+        string firstId = ids.Count > 0 ? ids[0] : "";
+        string selected = ids.Contains(c.Selected) ? c.Selected : firstId;
+        var drop = UiControls.Dropdown(ids, selected, id => { string t; return text.TryGetValue(id, out t) ? t : id; }, id =>
+        {
+            if (c.Chosen != null) c.Chosen(id);
+            rebuild();
+        });
+        drop.style.width = 180f; drop.style.flexShrink = 0; drop.style.marginRight = 4;
+        if (CoreLog.On) ModLog.Verbose($"KyPageView.DropCell: returns {CoreLog.Shown(drop)}");
+        return drop;
+    }
+
+    static VisualElement ButtonCell(KyCell c, Action rebuild)
+    {
+        if (CoreLog.On) ModLog.Verbose($"KyPageView.ButtonCell(c={CoreLog.Shown(c)})");
         var box = new VisualElement();
         box.style.flexDirection = FlexDirection.Row; box.style.alignItems = Align.Center; box.style.flexShrink = 0;
         Action normal = null;
@@ -214,11 +280,8 @@ internal static class KyPageView
             ConfigPage.ScaleFonts(box);
         };
         normal();
-        {
-            var returnedAt167 = box;
-            if (CoreLog.Due("KyPageView.CellElement:167", 2d)) ModLog.Every("KyPageView.CellElement:167", 2d, $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt167)} (line 167)");
-            return returnedAt167;
-        }
+        if (CoreLog.On) ModLog.Verbose($"KyPageView.ButtonCell: returns {CoreLog.Shown(box)}");
+        return box;
     }
 
     static Button Sized(Button b) { b.style.width = 90f; b.style.flexShrink = 0; b.style.marginRight = 4; return b; }

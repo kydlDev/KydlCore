@@ -71,17 +71,14 @@ internal static class KeyCapture
             return false;
         }  // the click that started it is not the key
         var pressed = Pressed;         // reused every frame of a capture (rule 38: per-frame paths allocate nothing); Decide only reads it
-        pressed.Clear();
-        foreach (KeyCode key in AllKeys)
-            if (key != KeyCode.None && Input.GetKeyDown(key) && !pressed.Contains(key)) pressed.Add(key);
+        ReadPressed(pressed);
         if (pressed.Count == 0)
         {
             if (CoreLog.Due("KeyCapture.Tick:65", 2d)) ModLog.Every("KeyCapture.Tick:65", 2d, "KeyCapture.Tick: returns false (line 65)");
             return false;
         }
         var held = Held;
-        held.Clear();
-        foreach (KeyCode m in Modifiers) if (Input.GetKey(m)) held.Add(m);
+        ReadHeld(held);
 
         KeyCode main;
         List<KeyCode> mods;
@@ -91,6 +88,32 @@ internal static class KeyCapture
             if (CoreLog.Due("KeyCapture.Tick:73", 2d)) ModLog.Every("KeyCapture.Tick:73", 2d, "KeyCapture.Tick: returns false (line 73)");
             return false;
         }
+        Finish(step, main, mods);
+        {
+            if (CoreLog.Due("KeyCapture.Tick:87", 2d)) ModLog.Every("KeyCapture.Tick:87", 2d, "KeyCapture.Tick: returns true (line 87)");
+            return true;
+        }
+    }
+
+    static void ReadPressed(List<KeyCode> pressed)
+    {
+        if (CoreLog.Due("KeyCapture.ReadPressed", 2d)) ModLog.Every("KeyCapture.ReadPressed", 2d, "KeyCapture.ReadPressed");
+        pressed.Clear();
+        foreach (KeyCode key in AllKeys)
+            if (key != KeyCode.None && Input.GetKeyDown(key) && !pressed.Contains(key)) pressed.Add(key);
+    }
+
+    static void ReadHeld(List<KeyCode> held)
+    {
+        if (CoreLog.Due("KeyCapture.ReadHeld", 2d)) ModLog.Every("KeyCapture.ReadHeld", 2d, "KeyCapture.ReadHeld");
+        held.Clear();
+        foreach (KeyCode m in Modifiers) if (Input.GetKey(m)) held.Add(m);
+    }
+
+    // the capture ends: forget it first, then tell the caller (a callback may start a new capture)
+    static void Finish(CaptureStep step, KeyCode main, List<KeyCode> mods)
+    {
+        ModLog.Verbose($"KeyCapture.Finish({step})");
         var done = _done;
         var cancelled = _cancelled;
         Clear();
@@ -103,10 +126,6 @@ internal static class KeyCapture
         {
             ModLog.Verbose($"KeyCapture: {KeyCaptureRules.ShortcutText(main, mods)}");
             if (done != null) done(main, mods);
-        }
-        {
-            if (CoreLog.Due("KeyCapture.Tick:87", 2d)) ModLog.Every("KeyCapture.Tick:87", 2d, "KeyCapture.Tick: returns true (line 87)");
-            return true;
         }
     }
 

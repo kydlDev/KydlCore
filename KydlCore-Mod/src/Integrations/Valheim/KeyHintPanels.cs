@@ -84,7 +84,7 @@ internal static class KeyHintPanels
         KyKeyHints.Panel panel = item == null ? null : KyKeyHints.For(item);
         if (panel == null || _baseKey == null || _owner != hints)
         {
-            foreach (GameObject go in Panels.Values) if (go != null && go.activeSelf) go.SetActive(false);
+            HideOthers(null);
             if (CoreLog.Due("KeyHintPanels.Update", 5d)) ModLog.Every("KeyHintPanels.Update", 5d, $"KeyHintPanels.Update: item {item ?? "<none>"} - game hints (panel={panel != null}, template={_baseKey != null})");
             return panel == null || _baseKey == null || _owner != hints;
         }
@@ -94,19 +94,29 @@ internal static class KeyHintPanels
             shown = Build(hints, item, panel);
             Panels[item] = shown;
         }
-        if (!shown.activeSelf)
-        {
-            hints.m_buildHints.SetActive(false);
-            hints.m_combatHints.SetActive(false);
-            hints.m_inventoryHints.SetActive(false);
-            hints.m_inventoryWithContainerHints.SetActive(false);
-            hints.m_fishingHints.SetActive(false);
-            foreach (GameObject go in Panels.Values) if (go != null && go != shown) go.SetActive(false);
-            shown.SetActive(true);
-            ModLog.Verbose($"KeyHintPanels: panel for '{item}' shown ({panel.Hints.Length} key(s), gamepad active {ZInput.IsGamepadActive()})");
-        }
+        if (!shown.activeSelf) Activate(hints, item, panel, shown);
         if (CoreLog.Due("KeyHintPanels.Update:own", 5d)) ModLog.Every("KeyHintPanels.Update:own", 5d, $"KeyHintPanels.Update: own panel for '{item}' - game hints skipped");
         return !shown.activeSelf;
+    }
+
+    // every panel of ours except `keep` goes away (keep = null: all of them)
+    static void HideOthers(GameObject keep)
+    {
+        if (CoreLog.Due("KeyHintPanels.HideOthers", 5d)) ModLog.Every("KeyHintPanels.HideOthers", 5d, "KeyHintPanels.HideOthers");
+        foreach (GameObject go in Panels.Values) if (go != null && go != keep) go.SetActive(false);
+    }
+
+    // our panel takes the place of the game hints
+    static void Activate(KeyHints hints, string item, KyKeyHints.Panel panel, GameObject shown)
+    {
+        hints.m_buildHints.SetActive(false);
+        hints.m_combatHints.SetActive(false);
+        hints.m_inventoryHints.SetActive(false);
+        hints.m_inventoryWithContainerHints.SetActive(false);
+        hints.m_fishingHints.SetActive(false);
+        HideOthers(shown);
+        shown.SetActive(true);
+        ModLog.Verbose($"KeyHintPanels: panel for '{item}' shown ({panel.Hints.Length} key(s), gamepad active {ZInput.IsGamepadActive()})");
     }
 
     /// <summary>
