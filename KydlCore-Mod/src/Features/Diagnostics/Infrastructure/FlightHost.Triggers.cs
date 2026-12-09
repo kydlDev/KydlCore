@@ -180,7 +180,9 @@ internal static partial class FlightHost
 
     // a failed test always gets its dump; repeated CHECK OFF / errors of one mod at most one per minute
     static double Gap(string kind) =>
-        kind.StartsWith("testlab", StringComparison.Ordinal) ? 0 : kind.StartsWith("manual", StringComparison.Ordinal) ? 5 : 60;
+        kind.StartsWith("testlab", StringComparison.Ordinal) ? 0 : ManualGap(kind);
+
+    static double ManualGap(string kind) => kind.StartsWith("manual", StringComparison.Ordinal) ? 5 : 60;
 
     static void WarnSoon(string text)
     {

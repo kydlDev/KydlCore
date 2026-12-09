@@ -129,7 +129,10 @@ internal static class KyWindows
     internal static VisualElement FrontElement()
     {
         string top = Stack.Top;
-        VisualElement front = top == null ? null : top == KyWindowId.Hub ? HubHost.ViewRoot : Windows.TryGetValue(top, out KyWindow w) ? w.Element : null;
+        KyWindow w = null;
+        bool known = top != null && top != KyWindowId.Hub && Windows.TryGetValue(top, out w);
+        VisualElement own = known ? w.Element : null;
+        VisualElement front = top == KyWindowId.Hub ? HubHost.ViewRoot : own;
         if (CoreLog.Due("KyWindows.FrontElement", 5d)) ModLog.Every("KyWindows.FrontElement", 5d, $"KyWindows.FrontElement: top '{top ?? "<none>"}' -> {(front != null ? front.name : "<none>")}");
         return front;
     }

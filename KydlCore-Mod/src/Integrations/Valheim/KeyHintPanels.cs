@@ -231,7 +231,9 @@ internal static class KeyHintPanels
 
     static string KeyText(KyKeyHint hint)
     {
-        string text = hint.Key != null ? hint.Key.Value.ToString() : ZInput.instance == null ? hint.Button : ZInput.instance.GetBoundKeyString(hint.Button, true);
+        string text;
+        if (hint.Key != null) text = hint.Key.Value.ToString();
+        else text = ZInput.instance == null ? hint.Button : ZInput.instance.GetBoundKeyString(hint.Button, true);
         if (string.IsNullOrEmpty(text)) text = hint.Button;
         if (text.StartsWith("$", StringComparison.Ordinal) && Localization.instance != null) text = Localization.instance.Localize(text);
         if (CoreLog.On) ModLog.Verbose($"KeyHintPanels.KeyText: button '{hint.Button}', key setting={(hint.Key != null)} -> '{text}'");

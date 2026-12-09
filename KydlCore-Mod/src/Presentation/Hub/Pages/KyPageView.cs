@@ -178,7 +178,8 @@ internal static class KyPageView
         {
             var ids = new List<string>(); var text = new Dictionary<string, string>();
             foreach (var ch in c.Choices) { ids.Add(ch.Id); text[ch.Id] = ch.Text; }
-            string selected = ids.Contains(c.Selected) ? c.Selected : (ids.Count > 0 ? ids[0] : "");
+            string firstId = ids.Count > 0 ? ids[0] : "";
+            string selected = ids.Contains(c.Selected) ? c.Selected : firstId;
             var drop = UiControls.Dropdown(ids, selected, id => { string t; return text.TryGetValue(id, out t) ? t : id; }, id =>
             {
                 if (c.Chosen != null) c.Chosen(id);
@@ -282,7 +283,8 @@ internal static class KyPageView
         var ids = new System.Collections.Generic.List<string>();
         var text = new System.Collections.Generic.Dictionary<string, string>();
         foreach (var ch in row.Choices) { ids.Add(ch.Id); text[ch.Id] = ch.Text; }
-        string selected = ids.Contains(row.Selected) ? row.Selected : (ids.Count > 0 ? ids[0] : "");
+        string firstId = ids.Count > 0 ? ids[0] : "";
+        string selected = ids.Contains(row.Selected) ? row.Selected : firstId;
         var drop = UiControls.Dropdown(ids, selected, id => { string t; return text.TryGetValue(id, out t) ? t : id; }, id =>
             {
                 if (row.Chosen != null) row.Chosen(id);
