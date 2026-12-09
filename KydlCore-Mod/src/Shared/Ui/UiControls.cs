@@ -248,7 +248,7 @@ public static class UiControls
 
         float v = Mathf.Clamp(value, min, max);
         bool editing = false;
-        void Show() => SliderLook(fill, handle, input, min, max, v, format, editing);
+        void Show() => SliderLook(fill, handle, input, min, max, v, editing ? null : v.ToString(format));
         void Set(float nv) { v = Mathf.Clamp(nv, min, max); Show(); changed?.Invoke(v); }
         void FromX(float x) { float w = hit.resolvedStyle.width; if (w > 1f) Set(Mathf.Lerp(min, max, Mathf.Clamp01(x / w))); }
         void Commit() => CommitTyped(input, () => v, format, Set, Show);
@@ -276,13 +276,13 @@ public static class UiControls
 
     static bool IsEnter(KeyCode k) => k == KeyCode.Return || k == KeyCode.KeypadEnter;
 
-    static void SliderLook(VisualElement fill, VisualElement handle, TextField input, float min, float max, float v, string format, bool editing)
+    static void SliderLook(VisualElement fill, VisualElement handle, TextField input, float min, float max, float v, string text)
     {
         if (UiLog.On) UiLog.Verbose("UiControls.SliderLook()");
         float t = max > min ? Mathf.InverseLerp(min, max, v) : 0f;
         fill.style.width = Length.Percent(t * 100f);
         handle.style.left = Length.Percent(t * 100f);
-        if (!editing) input.SetValueWithoutNotify(v.ToString(format));
+        if (text != null) input.SetValueWithoutNotify(text);
     }
 
     // what was typed into the box: a number is taken, anything else is thrown away
@@ -419,8 +419,7 @@ public static class UiControls
     {
         changed = UiLog.Wrap(changed);
         var box = new VisualElement(); box.style.flexShrink = 0;
-        Color c;
-        if (!ColorUtility.TryParseHtmlString(hex ?? "#FFFFFF", out c)) c = Color.white;
+        Color c = ParsedOrWhite(hex ?? "#FFFFFF");
         var preview = new VisualElement(); preview.style.height = 26; UiKit.Radius(preview, 4); UiKit.Borders(preview, 1, UiKit.Border);
         box.Add(preview);
 
@@ -439,7 +438,7 @@ public static class UiControls
             // T-65 (user: the Red / Green / Blue sliders did not slide like the spacing one): `field.value = h` inside a drag sends its change
             // event LATER (UI Toolkit queues events sent while one is handled), so the hex box rebuilt the sliders
             // and the slider being dragged was thrown away after the first step. SetValueWithoutNotify sends nothing.
-            if (!fromField && field != null) field.SetValueWithoutNotify(h);
+            MirrorHex(field, fromField, h);
             changed?.Invoke(h);
         }
         void RebuildSliders()
@@ -454,14 +453,11 @@ public static class UiControls
         field = TextField($"#{ColorUtility.ToHtmlStringRGB(c)}", 7, v =>
         {
             Color p;
-            if (!HexColor(v, out p))
+            if (HexChanged(v, c, out p))
             {
-                if (UiLog.On) UiLog.Verbose("UiControls.ColorPicker: returns (line 360)");
-                return;
+                c = p; RebuildSliders(); Apply(true);
+                UiLog.Verbose($"Ui: colour typed {v}, sliders set");
             }
-            if (ColorUtility.ToHtmlStringRGB(p) == ColorUtility.ToHtmlStringRGB(c)) { UiLog.Verbose($"Ui: colour hex {v} = current colour, sliders kept"); return; }
-            c = p; RebuildSliders(); Apply(true);
-            UiLog.Verbose($"Ui: colour typed {v}, sliders set");
         });
         field.style.width = 130; field.style.flexGrow = 0;
         var hexRow = Row("Hex", field); field.style.flexGrow = 0;
@@ -474,6 +470,28 @@ public static class UiControls
             if (UiLog.On) UiLog.Verbose($"UiControls.ColorPicker: returns {UiLog.Shown(returnedAt371)} (line 371)");
             return returnedAt371;
         }
+    }
+
+    static Color ParsedOrWhite(string hex)
+    {
+        Color c;
+        if (UiLog.On) UiLog.Verbose($"UiControls.ParsedOrWhite({hex})");
+        return ColorUtility.TryParseHtmlString(hex, out c) ? c : Color.white;
+    }
+
+    // the hex box shows the colour the sliders made; a colour typed in it is not written back (T-65)
+    static void MirrorHex(TextField field, bool fromField, string h)
+    {
+        if (UiLog.On) UiLog.Verbose($"UiControls.MirrorHex({h})");
+        if (!fromField && field != null) field.SetValueWithoutNotify(h);
+    }
+
+    // a typed hex that is a usable colour and not the one already shown
+    static bool HexChanged(string v, Color current, out Color p)
+    {
+        bool changed = HexColor(v, out p) && ColorUtility.ToHtmlStringRGB(p) != ColorUtility.ToHtmlStringRGB(current);
+        UiLog.Verbose($"Ui: colour hex {v} {(changed ? "is a new colour" : "is not usable or the current colour, sliders kept")}");
+        return changed;
     }
 
     // six hex digits, with or without the hash

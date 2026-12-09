@@ -99,27 +99,12 @@ public static class KyItems
     // null = the contribution may go in (its id in `id`); otherwise the refusal to hand back
     static KyResult Admit(KyContribution c, out string id)
     {
-        id = c == null ? "" : c.Id;
-        if (c == null)
+        var refused = Vet(c, out id);
+        if (refused != null)
         {
-            var returnedAt68 = Refuse("", "no contribution");
-            if (CoreLog.On) ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(returnedAt68)} (line 68)");
-            return returnedAt68;
+            if (CoreLog.On) ModLog.Verbose($"KyItems.Admit: returns {CoreLog.Shown(refused)} (vetting)");
+            return refused;
         }
-        if (c.Prefab == null)
-        {
-            var returnedAt69 = Refuse(c.Id, ContributionBook.NoPrefab);
-            if (CoreLog.On) ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(returnedAt69)} (line 69)");
-            return returnedAt69;
-        }
-        var valid = KyItemRules.ValidateId(c.Id, c.ModGuid);
-        if (!valid.IsSuccess)
-        {
-            var returnedAt71 = Refuse(c.Id, valid.Reason);
-            if (CoreLog.On) ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(returnedAt71)} (line 71)");
-            return returnedAt71;
-        }
-        id = valid.Value;
         var added = Book.Add(new ContributionRecord(id, c.ModGuid, c.Prefab.name));
         if (!added.IsSuccess)
         {
@@ -127,21 +112,43 @@ public static class KyItems
             if (CoreLog.On) ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(returnedAt74)} (line 74)");
             return returnedAt74;
         }
+        refused = RegisterGame(c, id);
+        if (CoreLog.On) ModLog.Verbose($"KyItems.Admit: '{id}' result {CoreLog.Shown(refused)}");
+        return refused;
+    }
+
+    // nothing, no prefab or a bad id: the refusal; null when the contribution may go on
+    static KyResult Vet(KyContribution c, out string id)
+    {
+        id = c == null ? "" : c.Id;
+        KyResult refused = null;
+        if (c == null) refused = Refuse("", "no contribution");
+        else if (c.Prefab == null) refused = Refuse(c.Id, ContributionBook.NoPrefab);
+        else
+        {
+            var valid = KyItemRules.ValidateId(c.Id, c.ModGuid);
+            if (valid.IsSuccess) id = valid.Value;
+            else refused = Refuse(c.Id, valid.Reason);
+        }
+        if (CoreLog.On) ModLog.Verbose($"KyItems.Vet: id '{id}' result {CoreLog.Shown(refused)}");
+        return refused;
+    }
+
+    // the game side: when it refuses, the book entry is taken back; null when it took it (or none was asked)
+    static KyResult RegisterGame(KyContribution c, string id)
+    {
+        KyResult refused = null;
         if (c.RegisterInGame)
         {
             KyResult game = Game.Register(c, id);
             if (!game.Accepted)
             {
                 Book.Remove(id);
-                {
-                    var returnedAt78 = Refuse(id, $"the game side refused it: {game.Reason}");
-                    if (CoreLog.On) ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(returnedAt78)} (line 78)");
-                    return returnedAt78;
-                }
+                refused = Refuse(id, $"the game side refused it: {game.Reason}");
             }
         }
-        if (CoreLog.On) ModLog.Verbose($"KyItems.Admit: '{id}' may go in");
-        return null;
+        if (CoreLog.On) ModLog.Verbose($"KyItems.RegisterGame('{id}'): result {CoreLog.Shown(refused)}");
+        return refused;
     }
 
     /// <summary>Removes a contribution (a mod's feature was switched off: no stale entry stays). Expected outcome: true when the id is not listed any more.</summary>
