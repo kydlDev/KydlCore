@@ -63,14 +63,21 @@ internal sealed partial class ConfigPage : IDisposable
     void OnSettingChanged(object sender, SettingChangedEventArgs e)
     {
         if (CoreLog.On) ModLog.Verbose($"ConfigPage.OnSettingChanged(sender={CoreLog.Shown(sender)}, e={CoreLog.Shown(e)})");
-        if (_writing && ReferenceEquals(e.ChangedSetting, _writingEntry)) { if (CoreLog.On) ModLog.Verbose("ConfigPage.OnSettingChanged: returns (line 66)"); return; }      // our own write: the control already shows the value
+        if (_writing && ReferenceEquals(e.ChangedSetting, _writingEntry))
+        {
+            if (CoreLog.On) ModLog.Verbose("ConfigPage.OnSettingChanged: returns (line 66)");
+            return;
+        }  // our own write: the control already shows the value
         if (_writing)
         {
             // another entry changed BECAUSE of our write (the mod keeps two entries in step): show its new value
             Action follow;
             if (_followers.TryGetValue(e.ChangedSetting, out follow)) follow();
             else _dirty = true;
-            { if (CoreLog.On) ModLog.Verbose("ConfigPage.OnSettingChanged: returns (line 73)"); return; }
+            {
+                if (CoreLog.On) ModLog.Verbose("ConfigPage.OnSettingChanged: returns (line 73)");
+                return;
+            }
         }
         _dirty = true;
     }
@@ -89,14 +96,22 @@ internal sealed partial class ConfigPage : IDisposable
                 IEnumerable<object> tags = Tags(_file[def]);
                 sb.Append(ConfigControlMap.IsReadOnly(tags) ? '1' : '0').Append(ConfigControlMap.IsHidden(tags) ? 'h' : 's');   // a tag may change a flag while the game runs
             }
-        { var returnedAt92 = sb.ToString(); if (CoreLog.Due("ConfigPage.LockSignature:92", 2d)) ModLog.Every("ConfigPage.LockSignature:92", 2d, $"ConfigPage.LockSignature: returns {CoreLog.Shown(returnedAt92)} (line 92)"); return returnedAt92; }
+        {
+            var returnedAt92 = sb.ToString();
+            if (CoreLog.Due("ConfigPage.LockSignature:92", 2d)) ModLog.Every("ConfigPage.LockSignature:92", 2d, $"ConfigPage.LockSignature: returns {CoreLog.Shown(returnedAt92)} (line 92)");
+            return returnedAt92;
+        }
     }
 
     void Poll()
     {
         string sig = LockSignature();
         if (sig != _lockSignature) _dirty = true;
-        if (!_dirty) { if (CoreLog.On) ModLog.Verbose("ConfigPage.Poll: returns (line 99)"); return; }
+        if (!_dirty)
+        {
+            if (CoreLog.On) ModLog.Verbose("ConfigPage.Poll: returns (line 99)");
+            return;
+        }
         _dirty = false;
         ModLog.Verbose("ConfigPage: a setting changed outside the page, redrawing");
         Fill();
@@ -128,13 +143,21 @@ internal sealed partial class ConfigPage : IDisposable
     bool InSections(string section)
     {
         if (CoreLog.Due("ConfigPage.InSections", 2d)) ModLog.Every("ConfigPage.InSections", 2d, $"ConfigPage.InSections(section={CoreLog.Shown(section)})");
-        { var returnedAt131 = _sections == null || Array.IndexOf(_sections, section) >= 0; if (CoreLog.Due("ConfigPage.InSections:131", 2d)) ModLog.Every("ConfigPage.InSections:131", 2d, $"ConfigPage.InSections: returns {CoreLog.Shown(returnedAt131)} (line 131)"); return returnedAt131; }
+        {
+            var returnedAt131 = _sections == null || Array.IndexOf(_sections, section) >= 0;
+            if (CoreLog.Due("ConfigPage.InSections:131", 2d)) ModLog.Every("ConfigPage.InSections:131", 2d, $"ConfigPage.InSections: returns {CoreLog.Shown(returnedAt131)} (line 131)");
+            return returnedAt131;
+        }
     }
 
     static IEnumerable<object> Tags(ConfigEntryBase entry)
     {
         if (CoreLog.Due("ConfigPage.Tags", 2d)) ModLog.Every("ConfigPage.Tags", 2d, $"ConfigPage.Tags(entry={CoreLog.Shown(entry)})");
-        { var returnedAt137 = entry.Description == null ? null : entry.Description.Tags; if (CoreLog.Due("ConfigPage.Tags:137", 2d)) ModLog.Every("ConfigPage.Tags:137", 2d, $"ConfigPage.Tags: returns {CoreLog.Shown(returnedAt137)} (line 137)"); return returnedAt137; }
+        {
+            var returnedAt137 = entry.Description == null ? null : entry.Description.Tags;
+            if (CoreLog.Due("ConfigPage.Tags:137", 2d)) ModLog.Every("ConfigPage.Tags:137", 2d, $"ConfigPage.Tags: returns {CoreLog.Shown(returnedAt137)} (line 137)");
+            return returnedAt137;
+        }
     }
 
     VisualElement Control(ConfigEntryBase entry)
@@ -179,7 +202,11 @@ internal sealed partial class ConfigPage : IDisposable
         if (!stretch) { control.style.alignSelf = Align.FlexStart; control.style.marginLeft = StyleKeyword.Auto; }   // value fields sit at the right edge (D-062)
         else control.style.marginLeft = Length.Percent(SliderGapPercent);      // user 2026-11-04: ~10 % shorter sliders and a gap to the name (percent of the row ~ 10 % of the slider)
         r.Add(control);
-        { var returnedAt182 = r; if (CoreLog.Due("ConfigPage.Row:182", 2d)) ModLog.Every("ConfigPage.Row:182", 2d, $"ConfigPage.Row: returns {CoreLog.Shown(returnedAt182)} (line 182)"); return returnedAt182; }
+        {
+            var returnedAt182 = r;
+            if (CoreLog.Due("ConfigPage.Row:182", 2d)) ModLog.Every("ConfigPage.Row:182", 2d, $"ConfigPage.Row: returns {CoreLog.Shown(returnedAt182)} (line 182)");
+            return returnedAt182;
+        }
     }
 
     // The text in the value fields (number / text box, drop-down, colour editor) has the size of the drop-down text (the "F9" of PoolMenuKey, the
@@ -218,7 +245,11 @@ internal sealed partial class ConfigPage : IDisposable
     internal static void EnforceText(VisualElement root)
     {
         if (CoreLog.On) ModLog.Verbose($"ConfigPage.EnforceText(root={CoreLog.Shown(root)})");
-        if (root == null) { if (CoreLog.On) ModLog.Verbose("ConfigPage.EnforceText: returns (line 221)"); return; }
+        if (root == null)
+        {
+            if (CoreLog.On) ModLog.Verbose("ConfigPage.EnforceText: returns (line 221)");
+            return;
+        }
         ScaleFonts(root);
         root.Query<VisualElement>().ForEach(e =>
         {
@@ -237,8 +268,15 @@ internal sealed partial class ConfigPage : IDisposable
     {
         if (CoreLog.On) ModLog.Verbose($"ConfigPage.InsideInput(e={CoreLog.Shown(e)})");
         for (VisualElement at = e; at != null; at = at.parent)
-            if (at is TextField) { if (CoreLog.On) ModLog.Verbose("ConfigPage.InsideInput: returns true (line 240)"); return true; }
-        { if (CoreLog.On) ModLog.Verbose("ConfigPage.InsideInput: returns false (line 241)"); return false; }
+            if (at is TextField)
+            {
+                if (CoreLog.On) ModLog.Verbose("ConfigPage.InsideInput: returns true (line 240)");
+                return true;
+            }
+        {
+            if (CoreLog.On) ModLog.Verbose("ConfigPage.InsideInput: returns false (line 241)");
+            return false;
+        }
     }
 
     internal static void ScaleFonts(VisualElement root)
@@ -246,7 +284,11 @@ internal sealed partial class ConfigPage : IDisposable
         if (CoreLog.Due("ConfigPage.ScaleFonts", 2d)) ModLog.Every("ConfigPage.ScaleFonts", 2d, $"ConfigPage.ScaleFonts(root={CoreLog.Shown(root)})");
         root.Query<VisualElement>().ForEach(e =>
         {
-            if (e.ClassListContains(ScaledClass)) { if (CoreLog.Due("ConfigPage.ScaleFonts:249", 2d)) ModLog.Every("ConfigPage.ScaleFonts:249", 2d, "ConfigPage.ScaleFonts: returns (line 249)"); return; }
+            if (e.ClassListContains(ScaledClass))
+            {
+                if (CoreLog.Due("ConfigPage.ScaleFonts:249", 2d)) ModLog.Every("ConfigPage.ScaleFonts:249", 2d, "ConfigPage.ScaleFonts: returns (line 249)");
+                return;
+            }
             StyleLength fs = e.style.fontSize;
             if (fs.keyword == StyleKeyword.Undefined && fs.value.value > 0f) { e.style.fontSize = fs.value.value * FontScale; e.AddToClassList(ScaledClass); }
         });
@@ -256,13 +298,21 @@ internal sealed partial class ConfigPage : IDisposable
     static bool MayEditAdminOnly()
     {
         if (CoreLog.Due("ConfigPage.MayEditAdminOnly", 2d)) ModLog.Every("ConfigPage.MayEditAdminOnly", 2d, $"ConfigPage.MayEditAdminOnly()");
-        { var returnedAt259 = ZNet.instance == null || ZNet.instance.IsServer(); if (CoreLog.Due("ConfigPage.MayEditAdminOnly:259", 2d)) ModLog.Every("ConfigPage.MayEditAdminOnly:259", 2d, $"ConfigPage.MayEditAdminOnly: returns {CoreLog.Shown(returnedAt259)} (line 259)"); return returnedAt259; }
+        {
+            var returnedAt259 = ZNet.instance == null || ZNet.instance.IsServer();
+            if (CoreLog.Due("ConfigPage.MayEditAdminOnly:259", 2d)) ModLog.Every("ConfigPage.MayEditAdminOnly:259", 2d, $"ConfigPage.MayEditAdminOnly: returns {CoreLog.Shown(returnedAt259)} (line 259)");
+            return returnedAt259;
+        }
     }
 
     static VisualElement LockedValue(ConfigEntryBase entry)
     {
         if (CoreLog.Due("ConfigPage.LockedValue", 2d)) ModLog.Every("ConfigPage.LockedValue", 2d, $"ConfigPage.LockedValue(entry={CoreLog.Shown(entry)})");
-        { var returnedAt265 = UiControls.Note(entry.GetSerializedValue()); if (CoreLog.Due("ConfigPage.LockedValue:265", 2d)) ModLog.Every("ConfigPage.LockedValue:265", 2d, $"ConfigPage.LockedValue: returns {CoreLog.Shown(returnedAt265)} (line 265)"); return returnedAt265; }
+        {
+            var returnedAt265 = UiControls.Note(entry.GetSerializedValue());
+            if (CoreLog.Due("ConfigPage.LockedValue:265", 2d)) ModLog.Every("ConfigPage.LockedValue:265", 2d, $"ConfigPage.LockedValue: returns {CoreLog.Shown(returnedAt265)} (line 265)");
+            return returnedAt265;
+        }
     }
 
 }

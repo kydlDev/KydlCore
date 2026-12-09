@@ -43,6 +43,10 @@ internal sealed class DumpGate
             Refused++;
         }
 
-        { var returnedAt46 = allowed; if (CoreLog.Due("DumpGate.Allow:46", 2d)) CoreLog.Every("DumpGate.Allow:46", 2d, $"DumpGate.Allow: returns {CoreLog.Shown(returnedAt46)} (line 46)"); return returnedAt46; }
+        {
+            var returnedAt46 = allowed;
+            if (CoreLog.Due("DumpGate.Allow:46", 2d)) CoreLog.Every("DumpGate.Allow:46", 2d, $"DumpGate.Allow: returns {CoreLog.Shown(returnedAt46)} (line 46)");
+            return returnedAt46;
+        }
     }
 }

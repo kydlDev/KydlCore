@@ -46,23 +46,39 @@ internal static class KeyCapture
     /// <summary>Ends a running capture without a result (the page closed or was redrawn). Expected outcome: not active afterwards.</summary>
     internal static bool Cancel(string why)
     {
-        if (!Active) { if (CoreLog.Due("KeyCapture.Cancel:49", 2d)) ModLog.Every("KeyCapture.Cancel:49", 2d, "KeyCapture.Cancel: returns true (line 49)"); return true; }
+        if (!Active)
+        {
+            if (CoreLog.Due("KeyCapture.Cancel:49", 2d)) ModLog.Every("KeyCapture.Cancel:49", 2d, "KeyCapture.Cancel: returns true (line 49)");
+            return true;
+        }
         var cancelled = _cancelled;
         Clear();
         ModLog.Verbose($"KeyCapture: cancelled ({why})");
         if (cancelled != null) cancelled();
-        { var returnedAt54 = !Active; if (CoreLog.Due("KeyCapture.Cancel:54", 2d)) ModLog.Every("KeyCapture.Cancel:54", 2d, $"KeyCapture.Cancel: returns {CoreLog.Shown(returnedAt54)} (line 54)"); return returnedAt54; }
+        {
+            var returnedAt54 = !Active;
+            if (CoreLog.Due("KeyCapture.Cancel:54", 2d)) ModLog.Every("KeyCapture.Cancel:54", 2d, $"KeyCapture.Cancel: returns {CoreLog.Shown(returnedAt54)} (line 54)");
+            return returnedAt54;
+        }
     }
 
     /// <summary>Every frame (Plugin.Update, first). Expected outcome: true when this frame ended the capture.</summary>
     internal static bool Tick()
     {
-        if (!Active || Time.frameCount == _startFrame) { if (CoreLog.Due("KeyCapture.Tick:60", 2d)) ModLog.Every("KeyCapture.Tick:60", 2d, "KeyCapture.Tick: returns false (line 60)"); return false; }     // the click that started it is not the key
+        if (!Active || Time.frameCount == _startFrame)
+        {
+            if (CoreLog.Due("KeyCapture.Tick:60", 2d)) ModLog.Every("KeyCapture.Tick:60", 2d, "KeyCapture.Tick: returns false (line 60)");
+            return false;
+        }  // the click that started it is not the key
         var pressed = Pressed;         // reused every frame of a capture (rule 38: per-frame paths allocate nothing); Decide only reads it
         pressed.Clear();
         foreach (KeyCode key in AllKeys)
             if (key != KeyCode.None && Input.GetKeyDown(key) && !pressed.Contains(key)) pressed.Add(key);
-        if (pressed.Count == 0) { if (CoreLog.Due("KeyCapture.Tick:65", 2d)) ModLog.Every("KeyCapture.Tick:65", 2d, "KeyCapture.Tick: returns false (line 65)"); return false; }
+        if (pressed.Count == 0)
+        {
+            if (CoreLog.Due("KeyCapture.Tick:65", 2d)) ModLog.Every("KeyCapture.Tick:65", 2d, "KeyCapture.Tick: returns false (line 65)");
+            return false;
+        }
         var held = Held;
         held.Clear();
         foreach (KeyCode m in Modifiers) if (Input.GetKey(m)) held.Add(m);
@@ -70,7 +86,11 @@ internal static class KeyCapture
         KeyCode main;
         List<KeyCode> mods;
         CaptureStep step = KeyCaptureRules.Decide(pressed, held, _withModifiers, out main, out mods);
-        if (step == CaptureStep.Waiting) { if (CoreLog.Due("KeyCapture.Tick:73", 2d)) ModLog.Every("KeyCapture.Tick:73", 2d, "KeyCapture.Tick: returns false (line 73)"); return false; }
+        if (step == CaptureStep.Waiting)
+        {
+            if (CoreLog.Due("KeyCapture.Tick:73", 2d)) ModLog.Every("KeyCapture.Tick:73", 2d, "KeyCapture.Tick: returns false (line 73)");
+            return false;
+        }
         var done = _done;
         var cancelled = _cancelled;
         Clear();
@@ -84,7 +104,10 @@ internal static class KeyCapture
             ModLog.Verbose($"KeyCapture: {KeyCaptureRules.ShortcutText(main, mods)}");
             if (done != null) done(main, mods);
         }
-        { if (CoreLog.Due("KeyCapture.Tick:87", 2d)) ModLog.Every("KeyCapture.Tick:87", 2d, "KeyCapture.Tick: returns true (line 87)"); return true; }
+        {
+            if (CoreLog.Due("KeyCapture.Tick:87", 2d)) ModLog.Every("KeyCapture.Tick:87", 2d, "KeyCapture.Tick: returns true (line 87)");
+            return true;
+        }
     }
 
     static void Clear()

@@ -31,9 +31,15 @@ public static class ConfigManagerRefresh
             PluginInfo info;
             if (!Chainloader.PluginInfos.TryGetValue(guid, out info) || info.Instance == null) continue;
             bool ok = Invoke(ctx, guid, info.Instance);
-            { if (CoreLog.On) ModLog.Verbose(ctx, $"ConfigManagerRefresh.Rebuild: returns {ok} ({guid})"); return ok; }
+            {
+                if (CoreLog.On) ModLog.Verbose(ctx, $"ConfigManagerRefresh.Rebuild: returns {ok} ({guid})");
+                return ok;
+            }
         }
-        { if (CoreLog.On) ModLog.Verbose(ctx, $"ConfigManagerRefresh.Rebuild: returns false (line 38) - no configuration manager among {Chainloader.PluginInfos.Count} plugin(s)"); return false; }
+        {
+            if (CoreLog.On) ModLog.Verbose(ctx, $"ConfigManagerRefresh.Rebuild: returns false (line 38) - no configuration manager among {Chainloader.PluginInfos.Count} plugin(s)");
+            return false;
+        }
     }
 
     static bool Invoke(ModContext ctx, string guid, object manager)
@@ -44,7 +50,14 @@ public static class ConfigManagerRefresh
             ModLog.Warn(ctx, $"ConfigManagerRefresh: {guid} has no BuildSettingList method, its list is not refreshed");
             return false;
         }
-        try { build.Invoke(manager, null); { if (CoreLog.On) ModLog.Verbose(ctx, $"ConfigManagerRefresh.Invoke: returns true ({guid} list rebuilt)"); return true; } }
+        try
+        {
+            build.Invoke(manager, null);
+            {
+                if (CoreLog.On) ModLog.Verbose(ctx, $"ConfigManagerRefresh.Invoke: returns true ({guid} list rebuilt)");
+                return true;
+            }
+        }
         catch (TargetInvocationException e)
         {
             ModLog.Warn(ctx, $"ConfigManagerRefresh: {guid} BuildSettingList failed ({e.InnerException?.GetType().Name}: {e.InnerException?.Message}), its list is not refreshed");

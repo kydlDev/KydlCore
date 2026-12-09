@@ -15,7 +15,11 @@ public static class TestLabSupport
     /// </summary>
     public static string RunInGameTests(Type tests, bool includeStartup = true)
     {
-        if (tests == null) { if (CoreLog.On) ModLog.Verbose("TestLabSupport.RunInGameTests: returns \"FAIL: no InGameTests class\" (line 29)"); return "FAIL: no InGameTests class"; }
+        if (tests == null)
+        {
+            if (CoreLog.On) ModLog.Verbose("TestLabSupport.RunInGameTests: returns \"FAIL: no InGameTests class\" (line 29)");
+            return "FAIL: no InGameTests class";
+        }
         var ctx = ModContexts.For(tests);
         int pass = 0, skip = 0, fail = 0;
         var bad = new StringBuilder();
@@ -33,7 +37,16 @@ public static class TestLabSupport
             else { fail++; if (bad.Length < 600) bad.Append(bad.Length > 0 ? "; " : "").Append(m.Name).Append(": ").Append(r.Length > 160 ? r.Substring(0, 160) : r); }
             ModLog.Info(ctx, $"TestLab self-test {m.Name} -> {(r.Length > 200 ? r.Substring(0, 200) : r)}");
         }
-        if (pass + skip + fail == 0) { var returnedAt47 = $"FAIL: {tests.Name} has no Startup_* / World_* methods"; if (CoreLog.On) ModLog.Verbose($"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(returnedAt47)} (line 47)"); return returnedAt47; }
-        { var returnedAt48 = fail == 0 ? $"PASS: {pass} passed, {skip} skipped" : $"FAIL: {fail} of {(pass + skip + fail)} failed - {bad}"; if (CoreLog.On) ModLog.Verbose($"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(returnedAt48)} (line 48)"); return returnedAt48; }
+        if (pass + skip + fail == 0)
+        {
+            var returnedAt47 = $"FAIL: {tests.Name} has no Startup_* / World_* methods";
+            if (CoreLog.On) ModLog.Verbose($"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(returnedAt47)} (line 47)");
+            return returnedAt47;
+        }
+        {
+            var returnedAt48 = fail == 0 ? $"PASS: {pass} passed, {skip} skipped" : $"FAIL: {fail} of {(pass + skip + fail)} failed - {bad}";
+            if (CoreLog.On) ModLog.Verbose($"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(returnedAt48)} (line 48)");
+            return returnedAt48;
+        }
     }
 }

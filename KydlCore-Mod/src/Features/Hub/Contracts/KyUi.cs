@@ -29,7 +29,11 @@ public static class KyUi
     public static KyWindow Open(string modGuid, string id, VisualElement window, Action onClosed = null)
     {
         if (CoreLog.Due("KyUi.Open", 2d)) ModLog.Every("KyUi.Open", 2d, $"KyUi.Open(modGuid={CoreLog.Shown(modGuid)}, id={CoreLog.Shown(id)}, window={CoreLog.Shown(window)}, onClosed={CoreLog.Shown(onClosed)})");
-        { var returnedAt32 = KyWindows.Add(modGuid, id, window, onClosed); if (CoreLog.Due("KyUi.Open:32", 2d)) ModLog.Every("KyUi.Open:32", 2d, $"KyUi.Open: returns {CoreLog.Shown(returnedAt32)} (line 32)"); return returnedAt32; }
+        {
+            var returnedAt32 = KyWindows.Add(modGuid, id, window, onClosed);
+            if (CoreLog.Due("KyUi.Open:32", 2d)) ModLog.Every("KyUi.Open:32", 2d, $"KyUi.Open: returns {CoreLog.Shown(returnedAt32)} (line 32)");
+            return returnedAt32;
+        }
     }
 
     /// <summary>
@@ -56,6 +60,10 @@ public static class KyUi
     {
         if (CoreLog.Due("KyUi.IsOpen", 2d)) ModLog.Every("KyUi.IsOpen", 2d, $"KyUi.IsOpen(modGuid={CoreLog.Shown(modGuid)}, id={CoreLog.Shown(id)})");
         string full = KyWindowId.Make(modGuid, id);
-        { var returnedAt59 = full != null && KyWindows.Stack.IsOpen(full); if (CoreLog.Due("KyUi.IsOpen:59", 2d)) ModLog.Every("KyUi.IsOpen:59", 2d, $"KyUi.IsOpen: returns {CoreLog.Shown(returnedAt59)} (line 59)"); return returnedAt59; }
+        {
+            var returnedAt59 = full != null && KyWindows.Stack.IsOpen(full);
+            if (CoreLog.Due("KyUi.IsOpen:59", 2d)) ModLog.Every("KyUi.IsOpen:59", 2d, $"KyUi.IsOpen: returns {CoreLog.Shown(returnedAt59)} (line 59)");
+            return returnedAt59;
+        }
     }
 }

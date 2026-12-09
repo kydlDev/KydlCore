@@ -72,10 +72,18 @@ public sealed class UiScroll
     /// <summary>KydlCore D-176 (gamepad focus): scrolls just enough that <paramref name="element"/> (inside the content) is fully in view, with a small margin.</summary>
     public void Reveal(VisualElement element)
     {
-        if (element == null) { if (UiLog.On) UiLog.Verbose($"UiScroll.Reveal: returns (line 75) - inputs (element={element})"); return; }
+        if (element == null)
+        {
+            if (UiLog.On) UiLog.Verbose($"UiScroll.Reveal: returns (line 75) - inputs (element={element})");
+            return;
+        }
         Rect view = _viewport.worldBound, e = element.worldBound;
         const float margin = 12f;
-        if (float.IsNaN(view.height) || float.IsNaN(e.height)) { if (UiLog.On) UiLog.Verbose($"UiScroll.Reveal: returns (line 78) - inputs (element={element})"); return; }
+        if (float.IsNaN(view.height) || float.IsNaN(e.height))
+        {
+            if (UiLog.On) UiLog.Verbose($"UiScroll.Reveal: returns (line 78) - inputs (element={element})");
+            return;
+        }
         if (e.yMax > view.yMax - margin) ScrollBy(e.yMax - view.yMax + margin);
         else if (e.yMin < view.yMin + margin) ScrollBy(e.yMin - view.yMin - margin);
         if (UiLog.On) UiLog.Verbose($"UiScroll '{_name}': revealed '{element.name}' (offset {_offset.ToString("0")} of {Max.ToString("0")})");
@@ -90,9 +98,17 @@ public sealed class UiScroll
         Content.style.top = -_offset;
         bool needed = max > 0.5f;
         _bar.style.display = needed ? DisplayStyle.Flex : DisplayStyle.None;
-        if (!needed) { if (UiLog.On) UiLog.Verbose("UiScroll.Clamp: returns (line 93)"); return; }
+        if (!needed)
+        {
+            if (UiLog.On) UiLog.Verbose("UiScroll.Clamp: returns (line 93)");
+            return;
+        }
         float track = _bar.layout.height;
-        if (float.IsNaN(track) || track <= 0f) { if (UiLog.On) UiLog.Verbose("UiScroll.Clamp: returns (line 95)"); return; }
+        if (float.IsNaN(track) || track <= 0f)
+        {
+            if (UiLog.On) UiLog.Verbose("UiScroll.Clamp: returns (line 95)");
+            return;
+        }
         float h = Mathf.Max(MinThumb, track * ViewH / Mathf.Max(1f, ContentH));
         _thumb.style.height = h;
         _thumb.style.top = (track - h) * (_offset / max);
@@ -103,26 +119,42 @@ public sealed class UiScroll
         bool dragging = false; float startY = 0f, startOffset = 0f;
         _thumb.RegisterCallback<PointerDownEvent>(e =>
         {
-            if (e.button != 0) { if (UiLog.On) UiLog.Verbose("UiScroll.Drag: returns (line 106)"); return; }
+            if (e.button != 0)
+            {
+                if (UiLog.On) UiLog.Verbose("UiScroll.Drag: returns (line 106)");
+                return;
+            }
             dragging = true; startY = e.position.y; startOffset = _offset;
             _thumb.CapturePointer(e.pointerId); e.StopPropagation();
         });
         _thumb.RegisterCallback<PointerMoveEvent>(e =>
         {
-            if (!dragging) { if (UiLog.On) UiLog.Verbose("UiScroll.Drag: returns (line 112)"); return; }
+            if (!dragging)
+            {
+                if (UiLog.On) UiLog.Verbose("UiScroll.Drag: returns (line 112)");
+                return;
+            }
             float track = _bar.layout.height - _thumb.layout.height;
             if (track > 1f) ScrollTo(startOffset + (e.position.y - startY) / track * Max);
         });
         _thumb.RegisterCallback<PointerUpEvent>(e =>
         {
-            if (!dragging) { if (UiLog.On) UiLog.Verbose("UiScroll.Drag: returns (line 118)"); return; }
+            if (!dragging)
+            {
+                if (UiLog.On) UiLog.Verbose("UiScroll.Drag: returns (line 118)");
+                return;
+            }
             dragging = false; _thumb.ReleasePointer(e.pointerId);
             UiLog.Verbose($"UiScroll '{_name}': dragged to {_offset.ToString("0")} of {Max.ToString("0")}");
         });
         // a click on the track pages up / down
         _bar.RegisterCallback<PointerDownEvent>(e =>
         {
-            if (e.target != _bar) { if (UiLog.On) UiLog.Verbose("UiScroll.Drag: returns (line 125)"); return; }
+            if (e.target != _bar)
+            {
+                if (UiLog.On) UiLog.Verbose("UiScroll.Drag: returns (line 125)");
+                return;
+            }
             ScrollBy(e.localPosition.y < _thumb.layout.y ? -ViewH * 0.9f : ViewH * 0.9f);
         });
     }

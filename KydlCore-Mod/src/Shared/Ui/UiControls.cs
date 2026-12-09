@@ -41,7 +41,11 @@ public static class UiControls
         b.RegisterCallback<PointerLeaveEvent>(e => { hovered = false; pressed = false; show(); });
         b.RegisterCallback<PointerDownEvent>(e => { pressed = true; show(); UiLog.Verbose($"Ui: button '{text}' down, dimmed {(PressDim * 100f).ToString("0")}% for at least {PressFeedbackMs} ms"); });
         b.RegisterCallback<PointerUpEvent>(e => b.schedule.Execute(() => { pressed = false; show(); }).StartingIn(PressFeedbackMs));
-        { var returnedAt43 = b; if (UiLog.On) UiLog.Verbose($"UiControls.Button: returns {UiLog.Shown(returnedAt43)} (line 43)"); return returnedAt43; }
+        {
+            var returnedAt43 = b;
+            if (UiLog.On) UiLog.Verbose($"UiControls.Button: returns {UiLog.Shown(returnedAt43)} (line 43)");
+            return returnedAt43;
+        }
     }
 
     /// A button that looks like an input field (dark, text on the left): the closed drop-down.
@@ -57,7 +61,11 @@ public static class UiControls
         UiKit.Fade(b, "border-top-color", "border-bottom-color", "border-left-color", "border-right-color");
         b.RegisterCallback<PointerEnterEvent>(e => UiKit.Borders(b, 1, UiKit.Gold));
         b.RegisterCallback<PointerLeaveEvent>(e => UiKit.Borders(b, 1, UiKit.Border));
-        { var returnedAt57 = b; if (UiLog.On) UiLog.Verbose($"UiControls.Field: returns {UiLog.Shown(returnedAt57)} (line 57)"); return returnedAt57; }
+        {
+            var returnedAt57 = b;
+            if (UiLog.On) UiLog.Verbose($"UiControls.Field: returns {UiLog.Shown(returnedAt57)} (line 57)");
+            return returnedAt57;
+        }
     }
 
     // --- text -------------------------------------------------------------------------------------------------------------
@@ -71,7 +79,11 @@ public static class UiControls
         s.Add(head);
         var line = new VisualElement(); line.style.height = 1; line.style.backgroundColor = UiKit.Border; line.style.marginTop = 4;
         s.Add(line);
-        { var returnedAt71 = s; if (UiLog.On) UiLog.Verbose($"UiControls.Heading: returns {UiLog.Shown(returnedAt71)} (line 71)"); return returnedAt71; }
+        {
+            var returnedAt71 = s;
+            if (UiLog.On) UiLog.Verbose($"UiControls.Heading: returns {UiLog.Shown(returnedAt71)} (line 71)");
+            return returnedAt71;
+        }
     }
 
     /// A small dim wrapping text line (hints, explanations).
@@ -80,7 +92,11 @@ public static class UiControls
         if (UiLog.On) UiLog.Verbose($"UiControls.Note(text={UiLog.Shown(text)})");
         var l = UiKit.Label(text, UiKit.SmallSize, UiKit.TextDim);
         l.style.whiteSpace = WhiteSpace.Normal; l.style.flexShrink = 0; l.style.marginTop = 2; l.style.marginBottom = 2;
-        { var returnedAt80 = l; if (UiLog.On) UiLog.Verbose($"UiControls.Note: returns {UiLog.Shown(returnedAt80)} (line 80)"); return returnedAt80; }
+        {
+            var returnedAt80 = l;
+            if (UiLog.On) UiLog.Verbose($"UiControls.Note: returns {UiLog.Shown(returnedAt80)} (line 80)");
+            return returnedAt80;
+        }
     }
 
     /// A row: label on the left (fixed width), control on the right.
@@ -94,7 +110,11 @@ public static class UiControls
         r.Add(l);
         control.style.flexGrow = 1; control.style.flexShrink = 1;
         r.Add(control);
-        { var returnedAt94 = r; if (UiLog.On) UiLog.Verbose($"UiControls.Row: returns {UiLog.Shown(returnedAt94)} (line 94)"); return returnedAt94; }
+        {
+            var returnedAt94 = r;
+            if (UiLog.On) UiLog.Verbose($"UiControls.Row: returns {UiLog.Shown(returnedAt94)} (line 94)");
+            return returnedAt94;
+        }
     }
 
     /// Puts the items side by side in one wrapping line.
@@ -104,7 +124,11 @@ public static class UiControls
         var r = new VisualElement();
         r.style.flexDirection = FlexDirection.Row; r.style.flexWrap = Wrap.Wrap; r.style.alignItems = Align.Center; r.style.flexShrink = 0;
         foreach (var i in items) r.Add(i);
-        { var returnedAt104 = r; if (UiLog.On) UiLog.Verbose($"UiControls.Line: returns {UiLog.Shown(returnedAt104)} (line 104)"); return returnedAt104; }
+        {
+            var returnedAt104 = r;
+            if (UiLog.On) UiLog.Verbose($"UiControls.Line: returns {UiLog.Shown(returnedAt104)} (line 104)");
+            return returnedAt104;
+        }
     }
 
     // --- text field -----------------------------------------------------------------------------------------------------
@@ -117,7 +141,11 @@ public static class UiControls
         StyleInput(f, UiKit.FontSize);
         f.RegisterValueChangedCallback(e => changed?.Invoke(e.newValue));
         UiPad.Mark(f, () => f.Focus(), null, () => $"TextField '{f.value}'");     // D-176: A on a gamepad puts the typing focus in it
-        { var returnedAt116 = f; if (UiLog.On) UiLog.Verbose($"UiControls.TextField: returns {UiLog.Shown(returnedAt116)} (line 116)"); return returnedAt116; }
+        {
+            var returnedAt116 = f;
+            if (UiLog.On) UiLog.Verbose($"UiControls.TextField: returns {UiLog.Shown(returnedAt116)} (line 116)");
+            return returnedAt116;
+        }
     }
 
     static void StyleInput(TextField f, int size)
@@ -178,13 +206,21 @@ public static class UiControls
         }
         row.RegisterCallback(Owned<PointerDownEvent>(e =>
         {
-            if (e.button != 0) { if (UiLog.On) UiLog.Verbose("UiControls.Toggle: returns (line 171)"); return; }
+            if (e.button != 0)
+            {
+                if (UiLog.On) UiLog.Verbose("UiControls.Toggle: returns (line 171)");
+                return;
+            }
             Flip();
         }));
         var owner = UiLog.Owner;
         UiPad.Mark(row, () => UiLog.Within(owner, () => { Flip(); return state; }), null, () => $"Toggle '{text}' {(state ? "on" : "off")}");   // D-176
         Show();
-        { var returnedAt177 = row; if (UiLog.On) UiLog.Verbose($"UiControls.Toggle: returns {UiLog.Shown(returnedAt177)} (line 177)"); return returnedAt177; }
+        {
+            var returnedAt177 = row;
+            if (UiLog.On) UiLog.Verbose($"UiControls.Toggle: returns {UiLog.Shown(returnedAt177)} (line 177)");
+            return returnedAt177;
+        }
     }
 
     // --- slider -----------------------------------------------------------------------------------------------------------
@@ -241,7 +277,11 @@ public static class UiControls
         input.RegisterCallback(Owned<FocusOutEvent>(e => { editing = false; Commit(); }));
         input.RegisterCallback(Owned<KeyDownEvent>(e =>
         {
-            if (e.keyCode != KeyCode.Return && e.keyCode != KeyCode.KeypadEnter) { if (UiLog.On) UiLog.Verbose("UiControls.Slider: returns (line 234)"); return; }
+            if (e.keyCode != KeyCode.Return && e.keyCode != KeyCode.KeypadEnter)
+            {
+                if (UiLog.On) UiLog.Verbose("UiControls.Slider: returns (line 234)");
+                return;
+            }
             e.StopPropagation(); editing = false; Commit(); input.Blur();
         }));
         float step = PadStep(min, max, format);
@@ -250,7 +290,11 @@ public static class UiControls
             d => UiLog.Within(padOwner, () => { Set(v + d * step, "pad"); UiLog.Verbose($"Ui: slider set to {v.ToString(format)} (gamepad)"); return v; }),
             () => $"Slider {v.ToString(format)}");
         Show();
-        { var returnedAt238 = box; if (UiLog.On) UiLog.Verbose($"UiControls.Slider: returns {UiLog.Shown(returnedAt238)} (line 238)"); return returnedAt238; }
+        {
+            var returnedAt238 = box;
+            if (UiLog.On) UiLog.Verbose($"UiControls.Slider: returns {UiLog.Shown(returnedAt238)} (line 238)");
+            return returnedAt238;
+        }
     }
 
     /// <summary>D-176: one gamepad left / right step of a slider: a 20th of its range, at least 1 for a whole-number format ("0").</summary>
@@ -277,7 +321,11 @@ public static class UiControls
         {
             // the list goes into UiKit.Root (it carries the font); the panel's own visualTree has none (T-56R: empty lines in game)
             var root = UiKit.Root;
-            if (root == null) { if (UiLog.On) UiLog.Verbose("UiControls.Dropdown: returns (line 255)"); return; }
+            if (root == null)
+            {
+                if (UiLog.On) UiLog.Verbose("UiControls.Dropdown: returns (line 255)");
+                return;
+            }
             var shade = new VisualElement { name = "kydl-dropdown" };
             shade.style.position = Position.Absolute; shade.style.left = 0; shade.style.top = 0; shade.style.right = 0; shade.style.bottom = 0;
             shade.style.backgroundColor = new Color(0, 0, 0, 0.35f);
@@ -308,7 +356,11 @@ public static class UiControls
                 }
                 item.RegisterCallback(Owned<PointerDownEvent>(e =>
                 {
-                    if (e.button != 0) { if (UiLog.On) UiLog.Verbose("UiControls.Dropdown: returns (line 280)"); return; }
+                    if (e.button != 0)
+                    {
+                        if (UiLog.On) UiLog.Verbose("UiControls.Dropdown: returns (line 280)");
+                        return;
+                    }
                     Choose();
                 }));
                 string itemOwner = UiLog.Owner;
@@ -329,11 +381,19 @@ public static class UiControls
         {
             var left = openList;
             openList = null;
-            if (left == null || left.parent == null) { if (UiLog.On) UiLog.Verbose("UiControls.Dropdown: returns (line 301)"); return; }
+            if (left == null || left.parent == null)
+            {
+                if (UiLog.On) UiLog.Verbose("UiControls.Dropdown: returns (line 301)");
+                return;
+            }
             left.RemoveFromHierarchy();
             UiLog.Verbose("Ui: drop-down closed because its field left the panel");
         }));
-        { var returnedAt305 = b; if (UiLog.On) UiLog.Verbose($"UiControls.Dropdown: returns {UiLog.Shown(returnedAt305)} (line 305)"); return returnedAt305; }
+        {
+            var returnedAt305 = b;
+            if (UiLog.On) UiLog.Verbose($"UiControls.Dropdown: returns {UiLog.Shown(returnedAt305)} (line 305)");
+            return returnedAt305;
+        }
     }
 
     // --- colour -----------------------------------------------------------------------------------------------------------
@@ -390,7 +450,11 @@ public static class UiControls
         field = TextField($"#{ColorUtility.ToHtmlStringRGB(c)}", 7, v =>
         {
             Color p;
-            if (v.TrimStart('#').Length != 6 || !ColorUtility.TryParseHtmlString(v.StartsWith("#") ? v : $"#{v}", out p)) { if (UiLog.On) UiLog.Verbose("UiControls.ColorPicker: returns (line 360)"); return; }
+            if (v.TrimStart('#').Length != 6 || !ColorUtility.TryParseHtmlString(v.StartsWith("#") ? v : $"#{v}", out p))
+            {
+                if (UiLog.On) UiLog.Verbose("UiControls.ColorPicker: returns (line 360)");
+                return;
+            }
             if (ColorUtility.ToHtmlStringRGB(p) == ColorUtility.ToHtmlStringRGB(c)) { UiLog.Verbose($"Ui: colour hex {v} = current colour, sliders kept"); return; }
             c = p; RebuildSliders(); Apply(true);
             UiLog.Verbose($"Ui: colour typed {v}, sliders set");
@@ -401,6 +465,10 @@ public static class UiControls
         RebuildSliders();
         preview.style.backgroundColor = c;
         set = h => { Color p; if (ColorUtility.TryParseHtmlString(h, out p)) { c = p; RebuildSliders(); field.SetValueWithoutNotify(h); preview.style.backgroundColor = c; } };
-        { var returnedAt371 = box; if (UiLog.On) UiLog.Verbose($"UiControls.ColorPicker: returns {UiLog.Shown(returnedAt371)} (line 371)"); return returnedAt371; }
+        {
+            var returnedAt371 = box;
+            if (UiLog.On) UiLog.Verbose($"UiControls.ColorPicker: returns {UiLog.Shown(returnedAt371)} (line 371)");
+            return returnedAt371;
+        }
     }
 }

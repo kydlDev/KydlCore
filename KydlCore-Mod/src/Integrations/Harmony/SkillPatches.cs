@@ -32,7 +32,11 @@ internal static class LocalizeSkillNumbers
 {
     static void Prefix(ref string text)
     {
-        if (text == null || text.IndexOf("$skill_-", System.StringComparison.Ordinal) < 0) { if (CoreLog.Due("LocalizeSkillNumbers", 10d)) ModLog.Every("LocalizeSkillNumbers", 10d, $"LocalizeSkillNumbers: unchanged (text null: {text == null})"); return; }
+        if (text == null || text.IndexOf("$skill_-", System.StringComparison.Ordinal) < 0)
+        {
+            if (CoreLog.Due("LocalizeSkillNumbers", 10d)) ModLog.Every("LocalizeSkillNumbers", 10d, $"LocalizeSkillNumbers: unchanged (text null: {text == null})");
+            return;
+        }
         string before = text;
         text = KySkillRules.SafeSkillText(text);
         ModLog.Verbose($"LocalizeSkillNumbers: '{before}' -> '{text}'");

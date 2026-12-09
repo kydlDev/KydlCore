@@ -27,9 +27,18 @@ internal static class ConfigGroups
     internal static string NameOf(string section)
     {
         if (CoreLog.Due("Group.NameOf", 2d)) ModLog.Every("Group.NameOf", 2d, $"Group.NameOf(section={CoreLog.Shown(section)})");
-        if (string.IsNullOrEmpty(section)) { var returnedAt30 = section; if (CoreLog.Due("Group.NameOf:30", 2d)) ModLog.Every("Group.NameOf:30", 2d, $"Group.NameOf: returns {CoreLog.Shown(returnedAt30)} (line 30)"); return returnedAt30; }
+        if (string.IsNullOrEmpty(section))
+        {
+            var returnedAt30 = section;
+            if (CoreLog.Due("Group.NameOf:30", 2d)) ModLog.Every("Group.NameOf:30", 2d, $"Group.NameOf: returns {CoreLog.Shown(returnedAt30)} (line 30)");
+            return returnedAt30;
+        }
         int cut = section.IndexOf(Separator, StringComparison.Ordinal);
-        { var returnedAt32 = cut > 0 ? section.Substring(0, cut) : section; if (CoreLog.Due("Group.NameOf:32", 2d)) ModLog.Every("Group.NameOf:32", 2d, $"Group.NameOf: returns {CoreLog.Shown(returnedAt32)} (line 32)"); return returnedAt32; }
+        {
+            var returnedAt32 = cut > 0 ? section.Substring(0, cut) : section;
+            if (CoreLog.Due("Group.NameOf:32", 2d)) ModLog.Every("Group.NameOf:32", 2d, $"Group.NameOf: returns {CoreLog.Shown(returnedAt32)} (line 32)");
+            return returnedAt32;
+        }
     }
 
     /// <summary>
@@ -40,7 +49,12 @@ internal static class ConfigGroups
     {
         if (CoreLog.Due("Group.Of", 2d)) ModLog.Every("Group.Of", 2d, $"Group.Of(sections={CoreLog.Shown(sections)})");
         var groups = new List<Group>();
-        if (sections == null) { var returnedAt43 = groups; if (CoreLog.Due("Group.Of:43", 2d)) ModLog.Every("Group.Of:43", 2d, $"Group.Of: returns {CoreLog.Shown(returnedAt43)} (line 43)"); return returnedAt43; }
+        if (sections == null)
+        {
+            var returnedAt43 = groups;
+            if (CoreLog.Due("Group.Of:43", 2d)) ModLog.Every("Group.Of:43", 2d, $"Group.Of: returns {CoreLog.Shown(returnedAt43)} (line 43)");
+            return returnedAt43;
+        }
         foreach (string section in sections)
         {
             if (string.IsNullOrEmpty(section)) continue;
@@ -52,7 +66,11 @@ internal static class ConfigGroups
 
         Move(groups, First, 0);
         Move(groups, Last, groups.Count - 1);
-        { var returnedAt55 = groups; if (CoreLog.Due("Group.Of:55", 2d)) ModLog.Every("Group.Of:55", 2d, $"Group.Of: returns {CoreLog.Shown(returnedAt55)} (line 55)"); return returnedAt55; }
+        {
+            var returnedAt55 = groups;
+            if (CoreLog.Due("Group.Of:55", 2d)) ModLog.Every("Group.Of:55", 2d, $"Group.Of: returns {CoreLog.Shown(returnedAt55)} (line 55)");
+            return returnedAt55;
+        }
     }
 
     /// <summary>
@@ -63,17 +81,30 @@ internal static class ConfigGroups
     {
         if (CoreLog.On) ModLog.Verbose($"Group.Shown(sections={CoreLog.Shown(sections)}, replaced={CoreLog.Shown(replaced)})");
         var shown = new List<string>();
-        if (sections == null) { var returnedAt66 = shown; if (CoreLog.On) ModLog.Verbose($"Group.Shown: returns {CoreLog.Shown(returnedAt66)} (line 66)"); return returnedAt66; }
+        if (sections == null)
+        {
+            var returnedAt66 = shown;
+            if (CoreLog.On) ModLog.Verbose($"Group.Shown: returns {CoreLog.Shown(returnedAt66)} (line 66)");
+            return returnedAt66;
+        }
         foreach (string section in sections)
             if (replaced == null || !replaced(section)) shown.Add(section);
-        { var returnedAt69 = shown; if (CoreLog.On) ModLog.Verbose($"Group.Shown: returns {CoreLog.Shown(returnedAt69)} (line 69)"); return returnedAt69; }
+        {
+            var returnedAt69 = shown;
+            if (CoreLog.On) ModLog.Verbose($"Group.Shown: returns {CoreLog.Shown(returnedAt69)} (line 69)");
+            return returnedAt69;
+        }
     }
 
     static void Move(List<Group> groups, string name, int to)
     {
         if (CoreLog.Due("Group.Move", 2d)) ModLog.Every("Group.Move", 2d, $"Group.Move(groups={CoreLog.Shown(groups)}, name={CoreLog.Shown(name)}, to={CoreLog.Shown(to)})");
         Group group = groups.Find(g => g.Name == name);
-        if (group == null) { if (CoreLog.Due("Group.Move:76", 2d)) ModLog.Every("Group.Move:76", 2d, "Group.Move: returns (line 76)"); return; }
+        if (group == null)
+        {
+            if (CoreLog.Due("Group.Move:76", 2d)) ModLog.Every("Group.Move:76", 2d, "Group.Move: returns (line 76)");
+            return;
+        }
         groups.Remove(group);
         groups.Insert(Math.Min(to, groups.Count), group);
     }

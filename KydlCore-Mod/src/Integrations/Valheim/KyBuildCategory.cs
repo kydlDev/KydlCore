@@ -102,13 +102,21 @@ internal static class KyBuildCategory
 
     internal static Array WithOwnValues(Array values)
     {
-        if (Own.Count == 0) { if (CoreLog.Due("KyBuildCategory.WithOwnValues:0", 5d)) ModLog.Every("KyBuildCategory.WithOwnValues:0", 5d, $"KyBuildCategory.WithOwnValues: no custom category - {values.Length} value(s) unchanged"); return values; }
+        if (Own.Count == 0)
+        {
+            if (CoreLog.Due("KyBuildCategory.WithOwnValues:0", 5d)) ModLog.Every("KyBuildCategory.WithOwnValues:0", 5d, $"KyBuildCategory.WithOwnValues: no custom category - {values.Length} value(s) unchanged");
+            return values;
+        }
         var listed = new int[values.Length];
         for (int i = 0; i < values.Length; i++) listed[i] = Convert.ToInt32(values.GetValue(i));
         var own = new List<int>();
         foreach (Piece.PieceCategory c in Own.Values) own.Add((int)c);
         List<int> missing = BuildCategoryRules.MissingValues(listed, own);           // another mod's list patch may already hold them
-        if (missing.Count == 0) { if (CoreLog.Due("KyBuildCategory.WithOwnValues:listed", 5d)) ModLog.Every("KyBuildCategory.WithOwnValues:listed", 5d, $"KyBuildCategory.WithOwnValues: all {Own.Count} custom value(s) already listed - {values.Length} value(s) unchanged"); return values; }
+        if (missing.Count == 0)
+        {
+            if (CoreLog.Due("KyBuildCategory.WithOwnValues:listed", 5d)) ModLog.Every("KyBuildCategory.WithOwnValues:listed", 5d, $"KyBuildCategory.WithOwnValues: all {Own.Count} custom value(s) already listed - {values.Length} value(s) unchanged");
+            return values;
+        }
         var all = new Piece.PieceCategory[values.Length + missing.Count];
         values.CopyTo(all, 0);
         for (int i = 0; i < missing.Count; i++) all[values.Length + i] = (Piece.PieceCategory)missing[i];
@@ -154,7 +162,11 @@ internal static class KyBuildCategory
     internal static int AddUsageTags(ByUsagePieceList list, PieceTable table)
     {
         int added = 0;
-        if (table == null || Own.Count == 0) { if (CoreLog.Due("KyBuildCategory.AddUsageTags:0", 5d)) ModLog.Every("KyBuildCategory.AddUsageTags:0", 5d, $"KyBuildCategory.AddUsageTags: nothing to add - table={table != null}, custom={Own.Count}"); return added; }
+        if (table == null || Own.Count == 0)
+        {
+            if (CoreLog.Due("KyBuildCategory.AddUsageTags:0", 5d)) ModLog.Every("KyBuildCategory.AddUsageTags:0", 5d, $"KyBuildCategory.AddUsageTags: nothing to add - table={table != null}, custom={Own.Count}");
+            return added;
+        }
         var byCategory = new Dictionary<Piece.PieceCategory, int>();
         var tags = new Dictionary<int, Piece.PieceCategory>();
         List<int> available = AvailableTags(list);
@@ -186,7 +198,11 @@ internal static class KyBuildCategory
     internal static int PiecesWithTag(ByUsagePieceList list, int tagId, PieceTable table, IList<Piece> result)
     {
         int added = 0;
-        if (table == null || !CustomTags.TryGetValue(list, out Dictionary<int, Piece.PieceCategory> tags) || !tags.TryGetValue(tagId, out Piece.PieceCategory cat)) { if (CoreLog.Due("KyBuildCategory.PiecesWithTag:0", 5d)) ModLog.Every("KyBuildCategory.PiecesWithTag:0", 5d, $"KyBuildCategory.PiecesWithTag: tag {tagId} is not a custom one - nothing added"); return added; }
+        if (table == null || !CustomTags.TryGetValue(list, out Dictionary<int, Piece.PieceCategory> tags) || !tags.TryGetValue(tagId, out Piece.PieceCategory cat))
+        {
+            if (CoreLog.Due("KyBuildCategory.PiecesWithTag:0", 5d)) ModLog.Every("KyBuildCategory.PiecesWithTag:0", 5d, $"KyBuildCategory.PiecesWithTag: tag {tagId} is not a custom one - nothing added");
+            return added;
+        }
         foreach (Piece piece in table.m_availablePieces)
             if (piece != null && piece.m_category == cat && !result.Contains(piece)) { result.Add(piece); added++; }
         if (CoreLog.On) ModLog.Verbose($"KyBuildCategory.PiecesWithTag: tag {tagId} = category {(int)cat} - {added} piece(s)");
@@ -225,7 +241,11 @@ internal static class KyBuildCategory
         int tabs = CreateTabs();
         Player player = Player.m_localPlayer;
         PieceTable table = player == null ? null : BuildPieces(player);
-        if (table == null || Hud.instance == null) { if (CoreLog.On) ModLog.Verbose($"KyBuildCategory.Refresh: tabs={tabs}, no build table yet"); return tabs; }
+        if (table == null || Hud.instance == null)
+        {
+            if (CoreLog.On) ModLog.Verbose($"KyBuildCategory.Refresh: tabs={tabs}, no build table yet");
+            return tabs;
+        }
         var visible = new HashSet<Piece.PieceCategory>();
         foreach (GameObject go in table.m_pieces) { Piece p = go == null ? null : go.GetComponent<Piece>(); if (p != null) visible.Add(p.m_category); }
         UpdateTableCategories(table, visible);
@@ -237,7 +257,11 @@ internal static class KyBuildCategory
     static int CreateTabs()
     {
         Hud hud = Hud.instance;
-        if (hud == null || hud.m_pieceCategoryTabs == null || hud.m_pieceCategoryTabs.Length == 0) { if (CoreLog.Due("KyBuildCategory.CreateTabs:0", 5d)) ModLog.Every("KyBuildCategory.CreateTabs:0", 5d, $"KyBuildCategory.CreateTabs: no Hud tabs yet - hud={hud != null}"); return 0; }
+        if (hud == null || hud.m_pieceCategoryTabs == null || hud.m_pieceCategoryTabs.Length == 0)
+        {
+            if (CoreLog.Due("KyBuildCategory.CreateTabs:0", 5d)) ModLog.Every("KyBuildCategory.CreateTabs:0", 5d, $"KyBuildCategory.CreateTabs: no Hud tabs yet - hud={hud != null}");
+            return 0;
+        }
         int made = 0;
         for (int i = hud.m_pieceCategoryTabs.Length; i < MaxCategory(); i++)
         {

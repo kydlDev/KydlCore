@@ -24,7 +24,11 @@ public sealed class KySection
     {
         if (CoreLog.On) ModLog.Verbose($"KySection.Value(label={CoreLog.Shown(label)}, value={CoreLog.Shown(value)}, maxValue={CoreLog.Shown(maxValue)})");
         _rows.Add(new KyValueRow(label, value, maxValue));
-        { var returnedAt27 = this; if (CoreLog.On) ModLog.Verbose($"KySection.Value: returns {CoreLog.Shown(returnedAt27)} (line 27)"); return returnedAt27; }
+        {
+            var returnedAt27 = this;
+            if (CoreLog.On) ModLog.Verbose($"KySection.Value: returns {CoreLog.Shown(returnedAt27)} (line 27)");
+            return returnedAt27;
+        }
     }
 
     /// <summary>A small header over the value columns of the rows below (e.g. "Quality 1" | "Quality 4"). Use it before rows that have a maxValue.</summary>
@@ -32,7 +36,11 @@ public sealed class KySection
     {
         if (CoreLog.On) ModLog.Verbose($"KySection.Columns(value={CoreLog.Shown(value)}, maxValue={CoreLog.Shown(maxValue)})");
         _rows.Add(new KyColumnsRow(value, maxValue));
-        { var returnedAt35 = this; if (CoreLog.On) ModLog.Verbose($"KySection.Columns: returns {CoreLog.Shown(returnedAt35)} (line 35)"); return returnedAt35; }
+        {
+            var returnedAt35 = this;
+            if (CoreLog.On) ModLog.Verbose($"KySection.Columns: returns {CoreLog.Shown(returnedAt35)} (line 35)");
+            return returnedAt35;
+        }
     }
 
     /// <summary>
@@ -43,7 +51,11 @@ public sealed class KySection
     {
         if (CoreLog.On) ModLog.Verbose($"KySection.Hosted(build={CoreLog.Shown(build)})");
         _rows.Add(new KyHostedRow(build));
-        { var returnedAt46 = this; if (CoreLog.On) ModLog.Verbose($"KySection.Hosted: returns {CoreLog.Shown(returnedAt46)} (line 46)"); return returnedAt46; }
+        {
+            var returnedAt46 = this;
+            if (CoreLog.On) ModLog.Verbose($"KySection.Hosted: returns {CoreLog.Shown(returnedAt46)} (line 46)");
+            return returnedAt46;
+        }
     }
 
     /// <summary>A line of explaining text.</summary>
@@ -51,7 +63,11 @@ public sealed class KySection
     {
         if (CoreLog.Due("KySection.Note", 2d)) ModLog.Every("KySection.Note", 2d, $"KySection.Note(text={CoreLog.Shown(text)})");
         _rows.Add(new KyNoteRow(text));
-        { var returnedAt54 = this; if (CoreLog.Due("KySection.Note:54", 2d)) ModLog.Every("KySection.Note:54", 2d, $"KySection.Note: returns {CoreLog.Shown(returnedAt54)} (line 54)"); return returnedAt54; }
+        {
+            var returnedAt54 = this;
+            if (CoreLog.Due("KySection.Note:54", 2d)) ModLog.Every("KySection.Note:54", 2d, $"KySection.Note: returns {CoreLog.Shown(returnedAt54)} (line 54)");
+            return returnedAt54;
+        }
     }
 
     /// <summary>A label and a drop-down of choices; `chosen` gets the id of the picked one (the page is built again right after).</summary>
@@ -59,7 +75,11 @@ public sealed class KySection
     {
         if (CoreLog.On) ModLog.Verbose($"KySection.Choice(label={CoreLog.Shown(label)}, choices={CoreLog.Shown(choices)}, selected={CoreLog.Shown(selected)}, chosen={CoreLog.Shown(chosen)})");
         _rows.Add(new KyChoiceRow(label, choices, selected, chosen));
-        { var returnedAt62 = this; if (CoreLog.On) ModLog.Verbose($"KySection.Choice: returns {CoreLog.Shown(returnedAt62)} (line 62)"); return returnedAt62; }
+        {
+            var returnedAt62 = this;
+            if (CoreLog.On) ModLog.Verbose($"KySection.Choice: returns {CoreLog.Shown(returnedAt62)} (line 62)");
+            return returnedAt62;
+        }
     }
 
     /// <summary>A table: a header line and one line per row, each cell a text, a button or a drop-down (see <see cref="KyCell"/>). Texts may change between builds without the State changing (they are updated in place); the rows and cell kinds may not.</summary>
@@ -67,7 +87,11 @@ public sealed class KySection
     {
         if (CoreLog.On) ModLog.Verbose($"KySection.Table(headers={CoreLog.Shown(headers)}, rows={CoreLog.Shown(rows)})");
         _rows.Add(new KyTableRow(headers, rows));
-        { var returnedAt70 = this; if (CoreLog.On) ModLog.Verbose($"KySection.Table: returns {CoreLog.Shown(returnedAt70)} (line 70)"); return returnedAt70; }
+        {
+            var returnedAt70 = this;
+            if (CoreLog.On) ModLog.Verbose($"KySection.Table: returns {CoreLog.Shown(returnedAt70)} (line 70)");
+            return returnedAt70;
+        }
     }
 
     /// <summary>A switch with a label; `changed` gets the new state. The page is NOT rebuilt by the change (the switch shows it); put what the switch changes into the page State.</summary>
@@ -75,7 +99,11 @@ public sealed class KySection
     {
         if (CoreLog.Due("KySection.Toggle", 2d)) ModLog.Every("KySection.Toggle", 2d, $"KySection.Toggle(label={CoreLog.Shown(label)}, on={CoreLog.Shown(on)}, changed={CoreLog.Shown(changed)})");
         _rows.Add(new KyToggleRow(label, on, changed));
-        { var returnedAt78 = this; if (CoreLog.Due("KySection.Toggle:78", 2d)) ModLog.Every("KySection.Toggle:78", 2d, $"KySection.Toggle: returns {CoreLog.Shown(returnedAt78)} (line 78)"); return returnedAt78; }
+        {
+            var returnedAt78 = this;
+            if (CoreLog.Due("KySection.Toggle:78", 2d)) ModLog.Every("KySection.Toggle:78", 2d, $"KySection.Toggle: returns {CoreLog.Shown(returnedAt78)} (line 78)");
+            return returnedAt78;
+        }
     }
 
     /// <summary>A slider with a label; `format` is the .NET number format of the shown value (e.g. "0.0"). `changed` is called while it is dragged; the page is NOT rebuilt by it.</summary>
@@ -83,7 +111,11 @@ public sealed class KySection
     {
         if (CoreLog.Due("KySection.Slider", 2d)) ModLog.Every("KySection.Slider", 2d, $"KySection.Slider(label={CoreLog.Shown(label)}, min={CoreLog.Shown(min)}, max={CoreLog.Shown(max)}, value={CoreLog.Shown(value)}, format={CoreLog.Shown(format)}, changed={CoreLog.Shown(changed)})");
         _rows.Add(new KySliderRow(label, min, max, value, format, changed));
-        { var returnedAt86 = this; if (CoreLog.Due("KySection.Slider:86", 2d)) ModLog.Every("KySection.Slider:86", 2d, $"KySection.Slider: returns {CoreLog.Shown(returnedAt86)} (line 86)"); return returnedAt86; }
+        {
+            var returnedAt86 = this;
+            if (CoreLog.Due("KySection.Slider:86", 2d)) ModLog.Every("KySection.Slider:86", 2d, $"KySection.Slider: returns {CoreLog.Shown(returnedAt86)} (line 86)");
+            return returnedAt86;
+        }
     }
 
     /// <summary>A text box with a label; `changed` gets the new text. The page is NOT rebuilt by the change.</summary>
@@ -91,7 +123,11 @@ public sealed class KySection
     {
         if (CoreLog.On) ModLog.Verbose($"KySection.TextBox(label={CoreLog.Shown(label)}, value={CoreLog.Shown(value)}, maxLength={CoreLog.Shown(maxLength)}, changed={CoreLog.Shown(changed)})");
         _rows.Add(new KyTextRow(label, value, maxLength, changed));
-        { var returnedAt94 = this; if (CoreLog.On) ModLog.Verbose($"KySection.TextBox: returns {CoreLog.Shown(returnedAt94)} (line 94)"); return returnedAt94; }
+        {
+            var returnedAt94 = this;
+            if (CoreLog.On) ModLog.Verbose($"KySection.TextBox: returns {CoreLog.Shown(returnedAt94)} (line 94)");
+            return returnedAt94;
+        }
     }
 
     /// <summary>A list of text lines (one bullet each); `title` is a small caption above it ("" = none).</summary>
@@ -99,7 +135,11 @@ public sealed class KySection
     {
         if (CoreLog.On) ModLog.Verbose($"KySection.List(title={CoreLog.Shown(title)}, items={CoreLog.Shown(items)})");
         _rows.Add(new KyListRow(title, items));
-        { var returnedAt102 = this; if (CoreLog.On) ModLog.Verbose($"KySection.List: returns {CoreLog.Shown(returnedAt102)} (line 102)"); return returnedAt102; }
+        {
+            var returnedAt102 = this;
+            if (CoreLog.On) ModLog.Verbose($"KySection.List: returns {CoreLog.Shown(returnedAt102)} (line 102)");
+            return returnedAt102;
+        }
     }
 
     /// <summary>A button with a label.</summary>
@@ -107,6 +147,10 @@ public sealed class KySection
     {
         if (CoreLog.Due("KySection.Button", 2d)) ModLog.Every("KySection.Button", 2d, $"KySection.Button(label={CoreLog.Shown(label)}, clicked={CoreLog.Shown(clicked)})");
         _rows.Add(new KyButtonRow(label, clicked));
-        { var returnedAt110 = this; if (CoreLog.Due("KySection.Button:110", 2d)) ModLog.Every("KySection.Button:110", 2d, $"KySection.Button: returns {CoreLog.Shown(returnedAt110)} (line 110)"); return returnedAt110; }
+        {
+            var returnedAt110 = this;
+            if (CoreLog.Due("KySection.Button:110", 2d)) ModLog.Every("KySection.Button:110", 2d, $"KySection.Button: returns {CoreLog.Shown(returnedAt110)} (line 110)");
+            return returnedAt110;
+        }
     }
 }

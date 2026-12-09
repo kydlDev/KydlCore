@@ -8,8 +8,20 @@ internal static class PageRules
     internal static bool NeedsRebuild(string shown, string next)
     {
         if (CoreLog.IsOn()) CoreLog.Verbose($"PageRules.NeedsRebuild(shown={CoreLog.Shown(shown)}, next={CoreLog.Shown(next)})");
-        if (shown == null) { if (CoreLog.IsOn()) CoreLog.Verbose("PageRules.NeedsRebuild: returns true (line 11)"); return true; }
-        if (string.IsNullOrEmpty(next)) { if (CoreLog.IsOn()) CoreLog.Verbose("PageRules.NeedsRebuild: returns true (line 12)"); return true; }
-        { var returnedAt13 = !string.Equals(shown, next, System.StringComparison.Ordinal); if (CoreLog.IsOn()) CoreLog.Verbose($"PageRules.NeedsRebuild: returns {CoreLog.Shown(returnedAt13)} (line 13)"); return returnedAt13; }
+        if (shown == null)
+        {
+            if (CoreLog.IsOn()) CoreLog.Verbose("PageRules.NeedsRebuild: returns true (line 11)");
+            return true;
+        }
+        if (string.IsNullOrEmpty(next))
+        {
+            if (CoreLog.IsOn()) CoreLog.Verbose("PageRules.NeedsRebuild: returns true (line 12)");
+            return true;
+        }
+        {
+            var returnedAt13 = !string.Equals(shown, next, System.StringComparison.Ordinal);
+            if (CoreLog.IsOn()) CoreLog.Verbose($"PageRules.NeedsRebuild: returns {CoreLog.Shown(returnedAt13)} (line 13)");
+            return returnedAt13;
+        }
     }
 }

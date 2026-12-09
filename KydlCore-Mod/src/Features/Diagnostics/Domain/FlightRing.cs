@@ -49,7 +49,11 @@ internal sealed class FlightRing<T>
             _count++;
         }
 
-        { var returnedAt52 = _count; if (CoreLog.Due("FlightRing.Add:52", 2d)) CoreLog.Every("FlightRing.Add:52", 2d, $"FlightRing.Add: returns {CoreLog.Shown(returnedAt52)} (line 52)"); return returnedAt52; }
+        {
+            var returnedAt52 = _count;
+            if (CoreLog.Due("FlightRing.Add:52", 2d)) CoreLog.Every("FlightRing.Add:52", 2d, $"FlightRing.Add: returns {CoreLog.Shown(returnedAt52)} (line 52)");
+            return returnedAt52;
+        }
     }
 
     /// <summary>The items, oldest first, that pass <paramref name="keep"/> (null = all). A copy: changing it changes nothing.</summary>
@@ -66,6 +70,10 @@ internal sealed class FlightRing<T>
             }
         }
 
-        { var returnedAt69 = list; if (CoreLog.Due("FlightRing.Items:69", 2d)) CoreLog.Every("FlightRing.Items:69", 2d, $"FlightRing.Items: returns {CoreLog.Shown(returnedAt69)} (line 69)"); return returnedAt69; }
+        {
+            var returnedAt69 = list;
+            if (CoreLog.Due("FlightRing.Items:69", 2d)) CoreLog.Every("FlightRing.Items:69", 2d, $"FlightRing.Items: returns {CoreLog.Shown(returnedAt69)} (line 69)");
+            return returnedAt69;
+        }
     }
 }

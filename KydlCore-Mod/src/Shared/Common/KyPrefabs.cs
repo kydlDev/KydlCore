@@ -157,9 +157,17 @@ public static class KyPrefabs
     {
         if (string.IsNullOrEmpty(name)) { ModLog.Verbose($"KyPrefabs.Find: no name given ('{name}') - returns <none>"); return null; }
         int hash = name.GetStableHashCode();
-        if (Added.TryGetValue(hash, out GameObject own) && own != null) { if (CoreLog.On) ModLog.Verbose($"KyPrefabs.Find: '{name}' -> added by a mod (hash {hash})"); return own; }
+        if (Added.TryGetValue(hash, out GameObject own) && own != null)
+        {
+            if (CoreLog.On) ModLog.Verbose($"KyPrefabs.Find: '{name}' -> added by a mod (hash {hash})");
+            return own;
+        }
         GameObject scene = ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(hash) : null;
-        if (scene != null) { if (CoreLog.On) ModLog.Verbose($"KyPrefabs.Find: '{name}' -> network scene prefab '{scene.name}'"); return scene; }
+        if (scene != null)
+        {
+            if (CoreLog.On) ModLog.Verbose($"KyPrefabs.Find: '{name}' -> network scene prefab '{scene.name}'");
+            return scene;
+        }
         GameObject item = ObjectDB.instance != null ? ObjectDB.instance.GetItemPrefab(hash) : null;
         GameObject found = item != null ? item : AssetOf(typeof(GameObject), name) as GameObject;
         if (CoreLog.On) ModLog.Verbose($"KyPrefabs.Find: '{name}' -> {(found == null ? "<none>" : found.name)} (scene={scene != null}, objectdb item={item != null})");
@@ -223,7 +231,11 @@ public static class KyPrefabs
     static int Raise(Action handlers, string what)
     {
         int failed = 0;
-        if (handlers == null) { if (CoreLog.On) ModLog.Verbose($"KyPrefabs.Raise: {what} has no listeners - returns {failed}"); return failed; }
+        if (handlers == null)
+        {
+            if (CoreLog.On) ModLog.Verbose($"KyPrefabs.Raise: {what} has no listeners - returns {failed}");
+            return failed;
+        }
         foreach (Action h in handlers.GetInvocationList())
         {
             try { h(); }

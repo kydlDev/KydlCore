@@ -41,8 +41,18 @@ internal static class KeyCaptureRules
         if (CoreLog.Due("KeyCaptureRules.Decide", 2d)) ModLog.Every("KeyCaptureRules.Decide", 2d, $"KeyCaptureRules.Decide(pressed={CoreLog.Shown(pressed)}, held={CoreLog.Shown(held)}, withModifiers={CoreLog.Shown(withModifiers)})");
         main = KeyCode.None;
         modifiers = new List<KeyCode>();
-        if (pressed == null) { var returnedAt44 = CaptureStep.Waiting; if (CoreLog.Due("KeyCaptureRules.Decide:44", 2d)) ModLog.Every("KeyCaptureRules.Decide:44", 2d, $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt44)} (line 44)"); return returnedAt44; }
-        if (pressed.Contains(KeyCode.Escape)) { var returnedAt45 = CaptureStep.Cancelled; if (CoreLog.Due("KeyCaptureRules.Decide:45", 2d)) ModLog.Every("KeyCaptureRules.Decide:45", 2d, $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt45)} (line 45)"); return returnedAt45; }
+        if (pressed == null)
+        {
+            var returnedAt44 = CaptureStep.Waiting;
+            if (CoreLog.Due("KeyCaptureRules.Decide:44", 2d)) ModLog.Every("KeyCaptureRules.Decide:44", 2d, $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt44)} (line 44)");
+            return returnedAt44;
+        }
+        if (pressed.Contains(KeyCode.Escape))
+        {
+            var returnedAt45 = CaptureStep.Cancelled;
+            if (CoreLog.Due("KeyCaptureRules.Decide:45", 2d)) ModLog.Every("KeyCaptureRules.Decide:45", 2d, $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt45)} (line 45)");
+            return returnedAt45;
+        }
         foreach (KeyCode key in pressed)
         {
             if (key == KeyCode.None || key == KeyCode.Mouse0) continue;
@@ -51,28 +61,57 @@ internal static class KeyCaptureRules
             if (withModifiers && held != null)
                 foreach (KeyCode m in held)
                     if (m != key && IsModifier(m) && !modifiers.Contains(m)) modifiers.Add(m);
-            { var returnedAt54 = CaptureStep.Done; if (CoreLog.Due("KeyCaptureRules.Decide:54", 2d)) ModLog.Every("KeyCaptureRules.Decide:54", 2d, $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt54)} (line 54)"); return returnedAt54; }
+            {
+                var returnedAt54 = CaptureStep.Done;
+                if (CoreLog.Due("KeyCaptureRules.Decide:54", 2d)) ModLog.Every("KeyCaptureRules.Decide:54", 2d, $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt54)} (line 54)");
+                return returnedAt54;
+            }
         }
-        { var returnedAt56 = CaptureStep.Waiting; if (CoreLog.Due("KeyCaptureRules.Decide:56", 2d)) ModLog.Every("KeyCaptureRules.Decide:56", 2d, $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt56)} (line 56)"); return returnedAt56; }
+        {
+            var returnedAt56 = CaptureStep.Waiting;
+            if (CoreLog.Due("KeyCaptureRules.Decide:56", 2d)) ModLog.Every("KeyCaptureRules.Decide:56", 2d, $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt56)} (line 56)");
+            return returnedAt56;
+        }
     }
 
     /// <summary>A key as the button shows it: the digit row as 0..9, nothing as "(none)", every other key by its name.</summary>
     public static string KeyName(KeyCode key)
     {
         if (CoreLog.Due("KeyCaptureRules.KeyName", 2d)) ModLog.Every("KeyCaptureRules.KeyName", 2d, $"KeyCaptureRules.KeyName(key={CoreLog.Shown(key)})");
-        if (key == KeyCode.None) { if (CoreLog.Due("KeyCaptureRules.KeyName:63", 2d)) ModLog.Every("KeyCaptureRules.KeyName:63", 2d, "KeyCaptureRules.KeyName: returns \"(none)\" (line 63)"); return "(none)"; }
-        if (key >= KeyCode.Alpha0 && key <= KeyCode.Alpha9) { var returnedAt64 = ((int)key - (int)KeyCode.Alpha0).ToString(); if (CoreLog.Due("KeyCaptureRules.KeyName:64", 2d)) ModLog.Every("KeyCaptureRules.KeyName:64", 2d, $"KeyCaptureRules.KeyName: returns {CoreLog.Shown(returnedAt64)} (line 64)"); return returnedAt64; }
-        { var returnedAt65 = key.ToString(); if (CoreLog.Due("KeyCaptureRules.KeyName:65", 2d)) ModLog.Every("KeyCaptureRules.KeyName:65", 2d, $"KeyCaptureRules.KeyName: returns {CoreLog.Shown(returnedAt65)} (line 65)"); return returnedAt65; }
+        if (key == KeyCode.None)
+        {
+            if (CoreLog.Due("KeyCaptureRules.KeyName:63", 2d)) ModLog.Every("KeyCaptureRules.KeyName:63", 2d, "KeyCaptureRules.KeyName: returns \"(none)\" (line 63)");
+            return "(none)";
+        }
+        if (key >= KeyCode.Alpha0 && key <= KeyCode.Alpha9)
+        {
+            var returnedAt64 = ((int)key - (int)KeyCode.Alpha0).ToString();
+            if (CoreLog.Due("KeyCaptureRules.KeyName:64", 2d)) ModLog.Every("KeyCaptureRules.KeyName:64", 2d, $"KeyCaptureRules.KeyName: returns {CoreLog.Shown(returnedAt64)} (line 64)");
+            return returnedAt64;
+        }
+        {
+            var returnedAt65 = key.ToString();
+            if (CoreLog.Due("KeyCaptureRules.KeyName:65", 2d)) ModLog.Every("KeyCaptureRules.KeyName:65", 2d, $"KeyCaptureRules.KeyName: returns {CoreLog.Shown(returnedAt65)} (line 65)");
+            return returnedAt65;
+        }
     }
 
     /// <summary>A shortcut as the button shows it: the modifiers, then the key, joined with " + " ("LeftControl + K").</summary>
     public static string ShortcutText(KeyCode main, IList<KeyCode> modifiers)
     {
         if (CoreLog.Due("KeyCaptureRules.ShortcutText", 2d)) ModLog.Every("KeyCaptureRules.ShortcutText", 2d, $"KeyCaptureRules.ShortcutText(main={CoreLog.Shown(main)}, modifiers={CoreLog.Shown(modifiers)})");
-        if (main == KeyCode.None) { if (CoreLog.Due("KeyCaptureRules.ShortcutText:72", 2d)) ModLog.Every("KeyCaptureRules.ShortcutText:72", 2d, "KeyCaptureRules.ShortcutText: returns \"(none)\" (line 72)"); return "(none)"; }
+        if (main == KeyCode.None)
+        {
+            if (CoreLog.Due("KeyCaptureRules.ShortcutText:72", 2d)) ModLog.Every("KeyCaptureRules.ShortcutText:72", 2d, "KeyCaptureRules.ShortcutText: returns \"(none)\" (line 72)");
+            return "(none)";
+        }
         var parts = new List<string>();
         if (modifiers != null) foreach (KeyCode m in modifiers) parts.Add(KeyName(m));
         parts.Add(KeyName(main));
-        { var returnedAt76 = string.Join(" + ", parts.ToArray()); if (CoreLog.Due("KeyCaptureRules.ShortcutText:76", 2d)) ModLog.Every("KeyCaptureRules.ShortcutText:76", 2d, $"KeyCaptureRules.ShortcutText: returns {CoreLog.Shown(returnedAt76)} (line 76)"); return returnedAt76; }
+        {
+            var returnedAt76 = string.Join(" + ", parts.ToArray());
+            if (CoreLog.Due("KeyCaptureRules.ShortcutText:76", 2d)) ModLog.Every("KeyCaptureRules.ShortcutText:76", 2d, $"KeyCaptureRules.ShortcutText: returns {CoreLog.Shown(returnedAt76)} (line 76)");
+            return returnedAt76;
+        }
     }
 }

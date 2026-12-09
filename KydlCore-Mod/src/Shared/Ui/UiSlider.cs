@@ -66,7 +66,11 @@ public sealed class UiSlider
         _input.RegisterCallback<FocusOutEvent>(e => { _editing = false; UiKit.Borders(inner, 1, UiKit.Border); Commit(); });
         _input.RegisterCallback<KeyDownEvent>(e =>
         {
-            if (e.keyCode != KeyCode.Return && e.keyCode != KeyCode.KeypadEnter) { if (UiLog.On) UiLog.Verbose("UiSlider.UiSlider: returns (line 70)"); return; }
+            if (e.keyCode != KeyCode.Return && e.keyCode != KeyCode.KeypadEnter)
+            {
+                if (UiLog.On) UiLog.Verbose("UiSlider.UiSlider: returns (line 70)");
+                return;
+            }
             e.StopPropagation(); _editing = false; Commit(); _input.Blur();
         });
         Root.Add(_input);
@@ -94,7 +98,11 @@ public sealed class UiSlider
         hit.RegisterCallback<PointerLeaveEvent>(e => dot.style.backgroundColor = UiKit.TextDim);
         hit.RegisterCallback<PointerDownEvent>(e =>
         {
-            if (e.button != 0 || !_enabled) { if (UiLog.On) UiLog.Verbose("UiSlider.AddMark: returns (line 94)"); return; }
+            if (e.button != 0 || !_enabled)
+            {
+                if (UiLog.On) UiLog.Verbose("UiSlider.AddMark: returns (line 94)");
+                return;
+            }
             e.StopPropagation();
             UiLog.Verbose($"UiSlider: mark {(fraction * 100f).ToString("0", CultureInfo.InvariantCulture)}% clicked");
             Set(Mathf.Lerp(_min, _max, fraction));
@@ -117,7 +125,14 @@ public sealed class UiSlider
     {
         if (UiLog.On) UiLog.Verbose($"UiSlider.Set(v={UiLog.Shown(v)})");
         float nv = Mathf.Clamp(v, _min, _max);
-        if (Mathf.Approximately(nv, _value)) { Show(); { if (UiLog.On) UiLog.Verbose("UiSlider.Set: returns (line 117)"); return; } }
+        if (Mathf.Approximately(nv, _value))
+        {
+            Show();
+            {
+                if (UiLog.On) UiLog.Verbose("UiSlider.Set: returns (line 117)");
+                return;
+            }
+        }
         _value = nv; Show();
         _changed?.Invoke(_value);
     }
@@ -138,7 +153,11 @@ public sealed class UiSlider
         if (UiLog.On) UiLog.Verbose($"UiSlider.SetValueWithoutNotify(v={UiLog.Shown(v)})");
         _value = Mathf.Clamp(v, _min, _max);
         Show();
-        { var returnedAt138 = Mathf.Approximately(_value, Mathf.Clamp(v, _min, _max)); if (UiLog.On) UiLog.Verbose($"UiSlider.SetValueWithoutNotify: returns {UiLog.Shown(returnedAt138)} (line 138)"); return returnedAt138; }
+        {
+            var returnedAt138 = Mathf.Approximately(_value, Mathf.Clamp(v, _min, _max));
+            if (UiLog.On) UiLog.Verbose($"UiSlider.SetValueWithoutNotify: returns {UiLog.Shown(returnedAt138)} (line 138)");
+            return returnedAt138;
+        }
     }
 
     /// New range; the value is clamped into it (no callback). Expected outcome: Min <= Value <= Max.
@@ -148,7 +167,11 @@ public sealed class UiSlider
         _min = Mathf.Min(min, max); _max = Mathf.Max(min, max);
         _value = Mathf.Clamp(_value, _min, _max);
         Show();
-        { var returnedAt148 = _value >= _min && _value <= _max; if (UiLog.On) UiLog.Verbose($"UiSlider.SetRange: returns {UiLog.Shown(returnedAt148)} (line 148)"); return returnedAt148; }
+        {
+            var returnedAt148 = _value >= _min && _value <= _max;
+            if (UiLog.On) UiLog.Verbose($"UiSlider.SetRange: returns {UiLog.Shown(returnedAt148)} (line 148)");
+            return returnedAt148;
+        }
     }
 
     /// Greyed out and not draggable while false.

@@ -11,7 +11,11 @@ internal static class KyPadMaskPatch
     [HarmonyPriority(Priority.First)]
     static bool Prefix(ZInput __instance, string name, ref bool __result)
     {
-        if (!KyPadMask.Blocks(__instance, name)) { if (CoreLog.On) ModLog.Every("KyPadMaskPatch.Prefix:free", 5d, $"KyPadMaskPatch.Prefix: {name} read by the game as usual"); return true; }
+        if (!KyPadMask.Blocks(__instance, name))
+        {
+            if (CoreLog.On) ModLog.Every("KyPadMaskPatch.Prefix:free", 5d, $"KyPadMaskPatch.Prefix: {name} read by the game as usual");
+            return true;
+        }
         __result = false;
         if (CoreLog.On) ModLog.Every("KyPadMaskPatch.Prefix:" + name, 2d, $"KyPadMaskPatch.Prefix: {name} claimed by a mod - reads as not pressed");
         return false;

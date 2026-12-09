@@ -58,8 +58,17 @@ internal static class PadRules
     /// </summary>
     internal static int Next(IReadOnlyList<PadBox> boxes, int current, PadDir dir)
     {
-        if (boxes == null || boxes.Count == 0) { if (CoreLog.On) CoreLog.Every("PadRules.Next:61", 2d, $"PadRules.Next: returns -1 (line 61) - inputs (boxes={boxes}, current={current}, dir={dir})"); return -1; }
-        if (current < 0 || current >= boxes.Count) { var returnedAt62 = First(boxes); if (CoreLog.On) CoreLog.Every("PadRules.Next:62", 2d, $"PadRules.Next: returns {returnedAt62} (line 62)"); return returnedAt62; }
+        if (boxes == null || boxes.Count == 0)
+        {
+            if (CoreLog.On) CoreLog.Every("PadRules.Next:61", 2d, $"PadRules.Next: returns -1 (line 61) - inputs (boxes={boxes}, current={current}, dir={dir})");
+            return -1;
+        }
+        if (current < 0 || current >= boxes.Count)
+        {
+            var returnedAt62 = First(boxes);
+            if (CoreLog.On) CoreLog.Every("PadRules.Next:62", 2d, $"PadRules.Next: returns {returnedAt62} (line 62)");
+            return returnedAt62;
+        }
         PadBox from = boxes[current];
         int best = current;
         float bestScore = float.MaxValue;
@@ -85,16 +94,29 @@ internal static class PadRules
             PadDir.Right => to.CenterX - from.CenterX,
             _ => from.CenterX - to.CenterX,
         };
-        if (ahead < Ahead) { var returnedAt88 = float.MaxValue; if (CoreLog.On) CoreLog.Every("PadRules.Score:88", 2d, $"PadRules.Score: returns {returnedAt88} (line 88)"); return returnedAt88; }
+        if (ahead < Ahead)
+        {
+            var returnedAt88 = float.MaxValue;
+            if (CoreLog.On) CoreLog.Every("PadRules.Score:88", 2d, $"PadRules.Score: returns {returnedAt88} (line 88)");
+            return returnedAt88;
+        }
         bool overlaps = vertical ? to.X < from.X + from.W && from.X < to.X + to.W : to.Y < from.Y + from.H && from.Y < to.Y + to.H;
         float side = overlaps ? 0f : Math.Abs(vertical ? to.CenterX - from.CenterX : to.CenterY - from.CenterY);
-        { var returnedAt91 = ahead + side * SideWeight; if (CoreLog.On) CoreLog.Every("PadRules.Score:91", 2d, $"PadRules.Score: returns {returnedAt91} (line 91)"); return returnedAt91; }
+        {
+            var returnedAt91 = ahead + side * SideWeight;
+            if (CoreLog.On) CoreLog.Every("PadRules.Score:91", 2d, $"PadRules.Score: returns {returnedAt91} (line 91)");
+            return returnedAt91;
+        }
     }
 
     /// <summary>The item <paramref name="step"/> places after <paramref name="current"/> in <paramref name="items"/>, wrapping around; the first item when current is not in the list; null for an empty list.</summary>
     internal static string Step(IReadOnlyList<string> items, string current, int step)
     {
-        if (items == null || items.Count == 0) { if (CoreLog.On) CoreLog.Every("PadRules.Step:97", 2d, $"PadRules.Step: returns null (line 97) - inputs (items={items}, current={current}, step={step})"); return null; }
+        if (items == null || items.Count == 0)
+        {
+            if (CoreLog.On) CoreLog.Every("PadRules.Step:97", 2d, $"PadRules.Step: returns null (line 97) - inputs (items={items}, current={current}, step={step})");
+            return null;
+        }
         int at = -1;
         for (int i = 0; i < items.Count; i++) if (string.Equals(items[i], current, StringComparison.Ordinal)) { at = i; break; }
         string result = at < 0 ? items[0] : items[((at + step) % items.Count + items.Count) % items.Count];
@@ -126,11 +148,30 @@ internal static class PadRules
     internal static bool RepeatFires(float heldBefore, float heldNow, float delay, float interval)
     {
         if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires", 2d, $"PadRules.RepeatFires(heldBefore={heldBefore}, heldNow={heldNow}, delay={delay}, interval={interval})");
-        if (heldNow <= 0f) { var returnedAt129 = heldNow > 0f; if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires:129", 2d, $"PadRules.RepeatFires: returns {returnedAt129} (line 129)"); return returnedAt129; }
-        if (heldBefore <= 0f) { var returnedAt130 = heldNow > 0f; if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires:130", 2d, $"PadRules.RepeatFires: returns {returnedAt130} (line 130)"); return returnedAt130; }
-        if (heldNow < delay || interval <= 0f) { var returnedAt131 = heldNow < 0f; if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires:131", 2d, $"PadRules.RepeatFires: returns {returnedAt131} (line 131)"); return returnedAt131; }
+        if (heldNow <= 0f)
+        {
+            var returnedAt129 = heldNow > 0f;
+            if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires:129", 2d, $"PadRules.RepeatFires: returns {returnedAt129} (line 129)");
+            return returnedAt129;
+        }
+        if (heldBefore <= 0f)
+        {
+            var returnedAt130 = heldNow > 0f;
+            if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires:130", 2d, $"PadRules.RepeatFires: returns {returnedAt130} (line 130)");
+            return returnedAt130;
+        }
+        if (heldNow < delay || interval <= 0f)
+        {
+            var returnedAt131 = heldNow < 0f;
+            if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires:131", 2d, $"PadRules.RepeatFires: returns {returnedAt131} (line 131)");
+            return returnedAt131;
+        }
         int before = heldBefore < delay ? -1 : (int)Math.Floor((heldBefore - delay) / interval);
         int now = (int)Math.Floor((heldNow - delay) / interval);
-        { var returnedAt134 = now > before; if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires:134", 2d, $"PadRules.RepeatFires: returns {returnedAt134} (line 134)"); return returnedAt134; }
+        {
+            var returnedAt134 = now > before;
+            if (CoreLog.On) CoreLog.Every("PadRules.RepeatFires:134", 2d, $"PadRules.RepeatFires: returns {returnedAt134} (line 134)");
+            return returnedAt134;
+        }
     }
 }

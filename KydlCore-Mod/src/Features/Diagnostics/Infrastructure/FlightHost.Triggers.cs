@@ -19,7 +19,11 @@ internal static partial class FlightHost
         if (CoreLog.On) ModLog.Verbose($"FlightHost.LabResult(test={CoreLog.Shown(test)}, failed={CoreLog.Shown(failed)}, why={CoreLog.Shown(why)})");
         lock (Gate)
         {
-            if (_book == null) { if (CoreLog.On) ModLog.Verbose("FlightHost.LabResult: returns (line 22)"); return; }
+            if (_book == null)
+            {
+                if (CoreLog.On) ModLog.Verbose("FlightHost.LabResult: returns (line 22)");
+                return;
+            }
             double now = Now;
             string took = _testStart >= 0 ? $" after {(now - _testStart).ToString("0", CultureInfo.InvariantCulture)} s" : "";
             _book.Note(new FlightNote(now, "TestLab", $"test {test}: {(failed ? $"FAILED{took} - {TriggerRules.Short(why, 400)}" : $"passed{took}")}"));
@@ -33,7 +37,11 @@ internal static partial class FlightHost
         if (CoreLog.On) ModLog.Verbose($"FlightHost.LabReset()");
         lock (Gate)
         {
-            if (_book == null) { if (CoreLog.On) ModLog.Verbose("FlightHost.LabReset: returns (line 36)"); return; }
+            if (_book == null)
+            {
+                if (CoreLog.On) ModLog.Verbose("FlightHost.LabReset: returns (line 36)");
+                return;
+            }
             _testStart = Now;
             _book.Note(new FlightNote(_testStart, "TestLab", "state reset - the next test starts"));
         }
@@ -48,7 +56,11 @@ internal static partial class FlightHost
         if (CoreLog.On) ModLog.Verbose($"FlightHost.ModError(source={CoreLog.Shown(source)}, text={CoreLog.Shown(text)})");
         lock (Gate)
         {
-            if (_book == null) { if (CoreLog.On) ModLog.Verbose("FlightHost.ModError: returns (line 51)"); return; }
+            if (_book == null)
+            {
+                if (CoreLog.On) ModLog.Verbose("FlightHost.ModError: returns (line 51)");
+                return;
+            }
             _book.Note(new FlightNote(Now, source, $"ERROR {TriggerRules.Short(text, 400)}"));
             PendingDumps.Enqueue(new KeyValuePair<string, string>($"error:{source}", $"error in {source}: {TriggerRules.Short(text, 200)}"));
         }
@@ -59,7 +71,11 @@ internal static partial class FlightHost
         if (CoreLog.On) ModLog.Verbose($"FlightHost.OnCheckOff(c={CoreLog.Shown(c)}, text={CoreLog.Shown(text)})");
         lock (Gate)
         {
-            if (_book == null) { if (CoreLog.On) ModLog.Verbose("FlightHost.OnCheckOff: returns (line 62)"); return; }
+            if (_book == null)
+            {
+                if (CoreLog.On) ModLog.Verbose("FlightHost.OnCheckOff: returns (line 62)");
+                return;
+            }
             _book.Note(new FlightNote(Now, c.Name, $"CHECK OFF: {text}"));
             PendingDumps.Enqueue(new KeyValuePair<string, string>($"check-off:{c.Name}", $"CHECK OFF in {c.Name}: {TriggerRules.Short(text, 200)}"));
         }
@@ -83,21 +99,31 @@ internal static partial class FlightHost
         if (CoreLog.On) ModLog.Verbose($"FlightHost.DumpNow(mod={CoreLog.Shown(mod)}, reason={CoreLog.Shown(reason)})");
         if (!_started)
         {
-            { if (CoreLog.On) ModLog.Verbose("FlightHost.DumpNow: returns null (line 86)"); return null; }
+            {
+                if (CoreLog.On) ModLog.Verbose("FlightHost.DumpNow: returns null (line 86)");
+                return null;
+            }
         }
 
         string full = $"{mod}: {(reason ?? "(no reason given)")}";
         if (Thread.CurrentThread.ManagedThreadId != _mainThread)
         {
             lock (Gate) PendingDumps.Enqueue(new KeyValuePair<string, string>($"manual:{mod}", full));
-            { if (CoreLog.On) ModLog.Verbose("FlightHost.DumpNow: returns null (line 93)"); return null; }
+            {
+                if (CoreLog.On) ModLog.Verbose("FlightHost.DumpNow: returns null (line 93)");
+                return null;
+            }
         }
 
         double now = Now;
         Sample(now);              // the newest moment is in the dump
         _next = now + Interval();
         Note(mod, $"dump asked: {reason}");
-        { var returnedAt100 = WriteDump($"manual:{mod}", full, now); if (CoreLog.On) ModLog.Verbose($"FlightHost.DumpNow: returns {CoreLog.Shown(returnedAt100)} (line 100)"); return returnedAt100; }
+        {
+            var returnedAt100 = WriteDump($"manual:{mod}", full, now);
+            if (CoreLog.On) ModLog.Verbose($"FlightHost.DumpNow: returns {CoreLog.Shown(returnedAt100)} (line 100)");
+            return returnedAt100;
+        }
     }
 
     static void DrainDumps(double now)
@@ -108,7 +134,11 @@ internal static partial class FlightHost
             KeyValuePair<string, string> d;
             lock (Gate)
             {
-                if (PendingDumps.Count == 0) { if (CoreLog.Due("FlightHost.DrainDumps:111", 2d)) ModLog.Every("FlightHost.DrainDumps:111", 2d, "FlightHost.DrainDumps: returns (line 111)"); return; }
+                if (PendingDumps.Count == 0)
+                {
+                    if (CoreLog.Due("FlightHost.DrainDumps:111", 2d)) ModLog.Every("FlightHost.DrainDumps:111", 2d, "FlightHost.DrainDumps: returns (line 111)");
+                    return;
+                }
                 d = PendingDumps.Dequeue();
             }
 
@@ -125,7 +155,10 @@ internal static partial class FlightHost
             {
                 ModLog.Verbose("FlightRecorder: no dump for '" + reason + "' (" + kind + " had one less than " + Gap(kind) + " s ago, or the limit of "
                                + ModSettings.FlightMaxDumps.Value + " per game start is reached; " + _gate.Refused + " refused so far)");
-                { if (CoreLog.Due("FlightHost.WriteDump:128", 2d)) ModLog.Every("FlightHost.WriteDump:128", 2d, "FlightHost.WriteDump: returns null (line 128)"); return null; }
+                {
+                    if (CoreLog.Due("FlightHost.WriteDump:128", 2d)) ModLog.Every("FlightHost.WriteDump:128", 2d, "FlightHost.WriteDump: returns null (line 128)");
+                    return null;
+                }
             }
 
             text = _book.Format(reason, now, Window(), DateTime.Now, MaxTracksInDump);
@@ -138,7 +171,11 @@ internal static partial class FlightHost
             ModLog.Info($"FlightRecorder: dump written {path} ({reason})");
         }
 
-        { var returnedAt141 = path; if (CoreLog.Due("FlightHost.WriteDump:141", 2d)) ModLog.Every("FlightHost.WriteDump:141", 2d, $"FlightHost.WriteDump: returns {CoreLog.Shown(returnedAt141)} (line 141)"); return returnedAt141; }
+        {
+            var returnedAt141 = path;
+            if (CoreLog.Due("FlightHost.WriteDump:141", 2d)) ModLog.Every("FlightHost.WriteDump:141", 2d, $"FlightHost.WriteDump: returns {CoreLog.Shown(returnedAt141)} (line 141)");
+            return returnedAt141;
+        }
     }
 
     // a failed test always gets its dump; repeated CHECK OFF / errors of one mod at most one per minute
@@ -147,7 +184,11 @@ internal static partial class FlightHost
 
     static void WarnSoon(string text)
     {
-        if (Now < _nextWarn) { if (CoreLog.Due("FlightHost.WarnSoon:150", 2d)) ModLog.Every("FlightHost.WarnSoon:150", 2d, "FlightHost.WarnSoon: returns (line 150)"); return; }
+        if (Now < _nextWarn)
+        {
+            if (CoreLog.Due("FlightHost.WarnSoon:150", 2d)) ModLog.Every("FlightHost.WarnSoon:150", 2d, "FlightHost.WarnSoon: returns (line 150)");
+            return;
+        }
         _nextWarn = Now + 10;
         ModLog.Warn(text);
     }
