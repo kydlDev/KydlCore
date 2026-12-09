@@ -5,16 +5,17 @@ using UnityEngine;
 namespace KydlCore.Features.Items.Contracts;
 
 /// <summary>
-/// The game-side part of KY-Items (MIGRATION_DECISIONS B13): the registry itself knows no game code; this capability is implemented by the
-/// Valheim adapter (src/Integrations/Valheim/ValheimItems) and could be swapped for another one later.
+///     The game-side part of KY-Items (MIGRATION_DECISIONS B13): the registry itself knows no game code; this
+///     capability is implemented by the Valheim adapter (src/Integrations/Valheim/ValheimItems) and could be swapped
+///     for another one later.
 /// </summary>
 internal interface IKyGameSide
 {
-    /// Calls `refresh` whenever the game has registered its items / pieces. Expected outcome: true when subscribed.
-    bool Hook(Action<string> refresh);
-
     /// The "KY-Items" build category (null while no mod has made it).
     Piece.PieceCategory? Category { get; }
+
+    /// Calls `refresh` whenever the game has registered its items / pieces. Expected outcome: true when subscribed.
+    bool Hook(Action<string> refresh);
 
     /// The hammer pieces in a build category.
     IEnumerable<GameObject> PiecesIn(Piece.PieceCategory category);

@@ -4,11 +4,13 @@ using KydlCore.Features.Items.Domain;
 
 namespace KydlCore.Benchmarks;
 
-/// <summary>Page rebuild decision and KY-Items id rules: no scale axis, so no [Params] (every extra case costs ~20 s).</summary>
+/// <summary>
+///     Page rebuild decision and KY-Items id rules: no scale axis, so no [Params] (every extra case costs ~20 s).
+/// </summary>
 [MemoryDiagnoser]
 public class PageAndItemRulesBenchmarks
 {
-    string _shown, _next, _guid, _id;
+    private string _shown, _next, _guid, _id;
 
     [GlobalSetup]
     public void Setup()
@@ -20,14 +22,26 @@ public class PageAndItemRulesBenchmarks
     }
 
     [Benchmark]
-    public bool PageNeedsRebuild() => PageRules.NeedsRebuild(_shown, _next);
+    public bool PageNeedsRebuild()
+    {
+        return PageRules.NeedsRebuild(_shown, _next);
+    }
 
     [Benchmark]
-    public bool IsUserGuid() => KyItemRules.IsUserGuid(_guid);
+    public bool IsUserGuid()
+    {
+        return KyItemRules.IsUserGuid(_guid);
+    }
 
     [Benchmark]
-    public string ModId() => KyItemRules.ModId(_guid);
+    public string ModId()
+    {
+        return KyItemRules.ModId(_guid);
+    }
 
     [Benchmark]
-    public bool ValidateId() => KyItemRules.ValidateId(_id, _guid).IsSuccess;
+    public bool ValidateId()
+    {
+        return KyItemRules.ValidateId(_id, _guid).IsSuccess;
+    }
 }

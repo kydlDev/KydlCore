@@ -1,127 +1,208 @@
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Reflection;
 using BepInEx;
 using HarmonyLib;
+using KydlCore.Bootstrap;
 using KydlCore.Common;
 using KydlCore.Configuration;
+using KydlCore.Core;
 using KydlCore.Features.Diagnostics.Infrastructure;
 using KydlCore.Features.Hub.Infrastructure;
+using KydlCore.Integrations.Harmony;
+using KydlCore.Integrations.Valheim;
 using KydlCore.Presentation.Hub;
+using KydlCore.ServerSync;
+using KydlCore.Ui;
 using UnityEngine;
-using KydlCore.Core;
-using System.Diagnostics.CodeAnalysis;
 
-[assembly: AssemblyVersion(KydlCore.Bootstrap.Plugin.ModVersion + ".0")] // one source: ModVersion (Sonar S3904)
+[assembly: AssemblyVersion(Plugin.ModVersion + ".0")] // one source: ModVersion (Sonar S3904)
 
 namespace KydlCore.Bootstrap;
 
 /// <summary>
-/// KydlCore: Shared runtime for all KydlDev mods: one UI root and theme, the KY hub window (F6; the one menu of every KydlDev mod) and the KY-Items category and registry.
-/// Entry point. Order in Awake matters: log first, then the config (player settings), then text, then everything that uses them.
+///     KydlCore: Shared runtime for all KydlDev mods: one UI root and theme, the KY hub window (F6; the one menu of
+///     every KydlDev mod) and the KY-Items category and registry. Entry point. Order in Awake matters: log first, then
+///     the config (player settings), then text, then everything that uses them.
 /// </summary>
 [SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
-    Justification = "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
+    Justification =
+        "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 [BepInPlugin(ModGuid, ModName, ModVersion)]
 public class Plugin : BaseUnityPlugin
 {
-    // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG heading (tests check it).
+    // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG
+    // heading (tests check it).
     /// <summary>The BepInEx GUID; a mod's [BepInDependency] names it.</summary>
     public const string ModGuid = "com.kydldev.KydlCore";
+
     /// <summary>The mod's name (log source, cache folder).</summary>
     public const string ModName = "KydlCore";
+
     /// <summary>The version; equal to manifest.json and the newest CHANGELOG heading.</summary>
     public const string ModVersion = "1.2.3";
+
     /// <summary>The name of the embedded AssetBundle.</summary>
     public const string BundleName = "kydlcore";
+
     /// UiKit.Owner: the name part of the one UI root object ("Kydl_UI_" + owner).
     internal const string UiOwner = "Root";
 
     internal static Plugin Instance;
+
     /// This mod's AssetBundle (null while the mod has none yet: Unity has not built one).
     internal static AssetBundle Bundle;
-    ConfigReloader _cfgWatcher;
-    ModInstaller _installer;
+
+    private ConfigReloader _cfgWatcher;
+    private ModInstaller _installer;
 
     [SuppressMessage("Major Code Smell", "S2696:Instance members should not write to static fields",
-        Justification = "The plugin instance is created once by BepInEx; Awake is the one place that wires the shared statics")]
-    void Awake()
+        Justification =
+            "The plugin instance is created once by BepInEx; Awake is the one place that wires the shared statics")]
+    private void Awake()
     {
         Instance = this;
         ModLog.Init(Logger, ModName, () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value);
-        KydlCore.Core.CoreLog.Sink = ModLog.Verbose;                                        // the pure code logs through ModLog (rule 8, 2026-11-20)
-        KydlCore.Core.CoreLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
-        KydlCore.Ui.UiLog.DebugOn = KydlCore.Core.CoreLog.DebugOn;          // the UI kit's own debug lines follow the same switch; the kit cannot use CoreLog (it is copied alone into Unity)
-        Features.Diagnostics.Infrastructure.ErrorWatch.Install();   // D-176: every error of a KydlDev mod is counted, also Unity-log exceptions from our code
-        ModLog.Info($"{ModName} {ModVersion} loaded (dll built {File.GetLastWriteTime(Assembly.GetExecutingAssembly().Location).ToString("yyyy-MM-dd HH:mm:ss")})");
+        CoreLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (rule 8, 2026-11-20)
+        CoreLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
+        UiLog.DebugOn =
+            // the UI kit's own debug lines follow the same switch; the kit cannot use CoreLog (it is copied alone into
+            // Unity)
+            CoreLog.DebugOn;
+        ErrorWatch.Install(); // D-176: every error of a KydlDev mod is counted, also Unity-log exceptions from our code
+        ModLog.Info(
+            $"{ModName} {ModVersion} loaded (dll " +
+            $"built" +
+            $" {File.GetLastWriteTime(Assembly.GetExecutingAssembly().Location).ToString("yyyy-MM-dd HH:mm:ss")})");
 
-        // The shared UI kit (KydlCore.Ui) lives in this DLL only (D-040): Core sets its log sinks, its panel owner and the input lock ONCE.
-        // A mod moved onto Core never sets them itself (the last writer would take over). Debug lines only with the debug switch on.
-        UiLogSinks.Install();                     // UI lines get the owning mod's name and follow its debug switch (D-071)
-        global::KydlCore.Ui.UiKit.Owner = UiOwner;               // the one UI panel object is called Kydl_UI_Root
+        // The shared UI kit (KydlCore.Ui) lives in this DLL only (D-040): Core sets its log sinks, its panel owner and
+        // the input lock ONCE. A mod moved onto Core never sets them itself (the last writer would take over). Debug
+        // lines only with the debug switch on.
+        UiLogSinks.Install(); // UI lines get the owning mod's name and follow its debug switch (D-071)
+        UiKit.Owner = UiOwner; // the one UI panel object is called Kydl_UI_Root
 
         ModSettings.Bind(Config);
-        // Network (D-104, KyNetwork): client-only level - a player with only client-only mods + KydlCore joins a server without KydlCore; when both
-        // sides have it the versions must be equal (a server running a gameplay mod always has KydlCore). Admin-only settings are decided by the server.
-        var sync = KyNetwork.Register(ModGuid, ModName, ModVersion, KyNetworkLevel.ClientOnly);
+        // Network (D-104, KyNetwork): client-only level - a player with only client-only mods + KydlCore joins a server
+        // without KydlCore; when both sides have it the versions must be equal (a server running a gameplay mod always
+        // has KydlCore). Admin-only settings are decided by the server.
+        ConfigSync sync = KyNetwork.Register(ModGuid, ModName, ModVersion, KyNetworkLevel.ClientOnly);
         int shared = KyNetwork.ShareAdminOnly(sync, Config);
-        Loc.GameSink = Integrations.Valheim.GameText.AddIfLoaded;    // mod texts go into the game's own localization
+        Loc.GameSink = GameText.AddIfLoaded; // mod texts go into the game's own localization
         _cfgWatcher = new ConfigReloader(Config);
-        Loc.Register(Ui.UiText.En);       // Ui. = KydlCore.Ui (no using: its sort position depends on the mod name, dotnet format IMPORTS)
+        Loc.Register(UiText
+            .En); // Ui. = KydlCore.Ui (no using: its sort position depends on the mod name, dotnet format IMPORTS)
 
         Bundle = LoadBundle();
-        // the features (hub, KY-Items) start through the FeatureRegistry (MIGRATION_DECISIONS A4); KydlCore's are always on (B12)
+        // the features (hub, KY-Items) start through the FeatureRegistry (MIGRATION_DECISIONS A4); KydlCore's are
+        // always on (B12)
         _installer = new ModInstaller();
         bool installed = _installer.Install();
-        ModLog.Verbose($"Plugin: UI owner '{(global::KydlCore.Ui.UiKit.Owner)}' (root object Kydl_UI_{(global::KydlCore.Ui.UiKit.Owner)}), input lock {(UiInputLock.Install(ModGuid) ? "installed" : "NOT installed")} (the character does not move while a Core window is open)");
+        ModLog.Verbose(
+            $"Plugin: UI owner '{UiKit.Owner}' (root object Kydl_UI_{UiKit.Owner}), input " +
+            $"lock {(UiInputLock.Install(ModGuid) ? "installed" : "NOT installed")} (the character does not move " +
+            $"while a Core window is open)");
         var harmony = new Harmony(ModGuid);
         harmony.PatchAll(Assembly.GetExecutingAssembly());
-        int categoryPatches = Integrations.Harmony.BuildCategoryPatchInfo.Install(harmony);     // always on, cooperating with other category mods (D-106, D-181)
-        ModLog.Verbose($"Plugin: Awake finished (architecture {Core.Architecture.Tag}, {shared} admin-only setting(s) shared, Harmony patches applied (+{categoryPatches} build-category patches), features {(installed ? "started" : "had failures")}, bundle {(Bundle != null ? "loaded" : "none")})");
+        int categoryPatches =
+            BuildCategoryPatchInfo.Install(harmony); // always on, cooperating with other category mods (D-106, D-181)
+        ModLog.Verbose(
+            $"Plugin: Awake finished (architecture {Architecture.Tag}, {shared} admin-only setting(s) shared, " +
+            $"Harmony patches applied (+{categoryPatches} build-category patches), " +
+            $"features {(installed ? "started" : "had failures")}, " +
+            $"bundle {(Bundle != null ? "loaded" : "none")})");
     }
 
-    // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory: LoadFromStream breaks once the stream
-    //    is disposed), 2) the file next to the DLL (the Gale test profile gets both). No bundle at all is normal for a new mod.
-    static AssetBundle LoadBundle()
+    private void Update()
+    {
+        if (CoreLog.Due("Plugin.Update", 2d))
+        {
+            ModLog.Every("Plugin.Update", 2d, "Plugin.Update()");
+        }
+
+        FlightHost.Tick(); // the flight recorder: one sample per interval, queued dumps written
+        if (_cfgWatcher != null)
+        {
+            _cfgWatcher.Tick();
+        }
+
+        KeyCapture.Tick(); // first: a key chosen for a setting is not also the hub key or Escape
+        HubHost.Tick();
+        KyWindows.Tick(); // Escape closes the front window: the hub or a KyUi window
+        HubPad.Tick(); // D-176: the gamepad combo opens the hub; the gamepad drives the front window
+    }
+
+    private void OnDestroy()
+    {
+        if (_cfgWatcher != null)
+        {
+            _cfgWatcher.Dispose();
+            _cfgWatcher = null;
+        }
+
+        if (_installer != null)
+        {
+            _installer.Uninstall();
+            _installer = null;
+        }
+
+        HubHost.Close("plugin destroyed");
+        KyWindows.CloseAll("plugin destroyed");
+        ErrorWatch.Uninstall();
+        ModLog.Verbose("Plugin: destroyed");
+    }
+
+    // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory: LoadFromStream breaks
+    // once the stream
+    //    is disposed), 2) the file next to the DLL (the Gale test profile gets both). No bundle at all is normal for a
+    //    new mod.
+    private static AssetBundle LoadBundle()
     {
         var asm = Assembly.GetExecutingAssembly();
-        foreach (var res in asm.GetManifestResourceNames())
+        foreach (string res in asm.GetManifestResourceNames())
         {
-            if (res != BundleName && !res.EndsWith($".{BundleName}")) continue;
-            using (var stream = asm.GetManifestResourceStream(res))
+            if (res != BundleName && !res.EndsWith($".{BundleName}"))
+            {
+                continue;
+            }
+
+            using (Stream stream = asm.GetManifestResourceStream(res))
             using (var ms = new MemoryStream())
             {
-                if (stream != null) stream.CopyTo(ms);
+                if (stream != null)
+                {
+                    stream.CopyTo(ms);
+                }
+
                 var b = AssetBundle.LoadFromMemory(ms.ToArray());
-                if (b != null) { ModLog.Verbose($"Plugin: bundle '{BundleName}' loaded from the DLL ({b.GetAllAssetNames().Length} asset(s))"); return b; }
+                if (b != null)
+                {
+                    ModLog.Verbose(
+                        $"Plugin: bundle '{BundleName}' loaded from the DLL ({b.GetAllAssetNames().Length} asset(s))");
+                    return b;
+                }
+
                 ModLog.Warn($"Plugin: the embedded bundle '{res}' could not be loaded");
             }
         }
-        var path = Path.Combine(Path.GetDirectoryName(asm.Location) ?? "", BundleName);
-        if (!File.Exists(path)) { ModLog.Verbose($"Plugin: no bundle '{BundleName}' (not embedded, not at {path}) - fine until the mod has assets"); return null; }
+
+        string path = Path.Combine(Path.GetDirectoryName(asm.Location) ?? "", BundleName);
+        if (!File.Exists(path))
+        {
+            ModLog.Verbose(
+                $"Plugin: no bundle '{BundleName}' (not embedded, not at {path}) - fine until the mod has assets");
+            return null;
+        }
+
         var fromFile = AssetBundle.LoadFromFile(path);
-        if (fromFile == null) ModLog.Warn($"Plugin: bundle file {path} could not be loaded");
-        else ModLog.Verbose($"Plugin: bundle loaded from {path}");
+        if (fromFile == null)
+        {
+            ModLog.Warn($"Plugin: bundle file {path} could not be loaded");
+        }
+        else
+        {
+            ModLog.Verbose($"Plugin: bundle loaded from {path}");
+        }
+
         return fromFile;
-    }
-
-    void Update()
-    {
-        if (CoreLog.Due("Plugin.Update", 2d)) ModLog.Every("Plugin.Update", 2d, $"Plugin.Update()");
-        FlightHost.Tick();                 // the flight recorder: one sample per interval, queued dumps written
-        if (_cfgWatcher != null) _cfgWatcher.Tick();
-        KeyCapture.Tick();                 // first: a key chosen for a setting is not also the hub key or Escape
-        HubHost.Tick();
-        KyWindows.Tick();                  // Escape closes the front window: the hub or a KyUi window
-        HubPad.Tick();                     // D-176: the gamepad combo opens the hub; the gamepad drives the front window
-    }
-
-    void OnDestroy()
-    {
-        if (_cfgWatcher != null) { _cfgWatcher.Dispose(); _cfgWatcher = null; }
-        if (_installer != null) { _installer.Uninstall(); _installer = null; }
-        HubHost.Close("plugin destroyed");
-        KyWindows.CloseAll("plugin destroyed");
-        Features.Diagnostics.Infrastructure.ErrorWatch.Uninstall();
-        ModLog.Verbose("Plugin: destroyed");
     }
 }

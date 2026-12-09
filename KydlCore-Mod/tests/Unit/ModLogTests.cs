@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using BepInEx.Logging;
 using FsCheck;
@@ -7,28 +8,13 @@ using FsCheck;
 namespace KydlCore.Tests.Unit;
 
 /// <summary>
-/// The shared ModLog (KydlCore.Common, compiled into the mod): line format, session marker, debug switch and the 2.5 s repeat filter
-/// (user standards). Reached by reflection in the built DLL; the BepInEx logger is real, only a capturing listener is added.
+///     The shared ModLog (KydlCore.Common, compiled into the mod): line format, session marker, debug switch and the
+///     2.5 s repeat filter (user standards). Reached by reflection in the built DLL; the BepInEx logger is real, only a
+///     capturing listener is added.
 /// </summary>
 [TestFixture]
 public class ModLogTests
 {
-    const string LogType = "KydlCore.Common.ModLog";
-    const string ContextsType = "KydlCore.Common.ModContexts";
-    static readonly Regex TimestampedLine = new Regex(@"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3} - (?<msg>.*)$", RegexOptions.Singleline);
-
-    sealed class CaptureListener : ILogListener
-    {
-        public readonly List<string> Lines = new List<string>();
-        public readonly List<LogLevel> Levels = new List<LogLevel>();
-        public void LogEvent(object sender, LogEventArgs eventArgs) { Lines.Add(Convert.ToString(eventArgs.Data)); Levels.Add(eventArgs.Level); }
-        public void Dispose() { }
-    }
-
-    CaptureListener _listener;
-    ManualLogSource _source;
-    bool _debug;
-
     [SetUp]
     public void SetUp()
     {
@@ -36,26 +22,58 @@ public class ModLogTests
         _debug = false;
         _listener = new CaptureListener();
         _source = new ManualLogSource("KydlCoreUnitTest");
-        BepInEx.Logging.Logger.Listeners.Add(_listener);
-        BepInEx.Logging.Logger.Sources.Add(_source);
+        Logger.Listeners.Add(_listener);
+        Logger.Sources.Add(_source);
         ModAssembly.Call(LogType, "Init", _source, "KydlCore", (Func<bool>)(() => _debug));
     }
 
     [TearDown]
     public void TearDown()
     {
-        BepInEx.Logging.Logger.Sources.Remove(_source);
-        BepInEx.Logging.Logger.Listeners.Remove(_listener);
+        Logger.Sources.Remove(_source);
+        Logger.Listeners.Remove(_listener);
         _source.Dispose();
         _listener.Dispose();
         ModAssembly.Call(ContextsType, "ResetAllForTests");
     }
 
-    static string Msg(string line) { return TimestampedLine.Match(line).Groups["msg"].Value; }
+    private const string LogType = "KydlCore.Common.ModLog";
+    private const string ContextsType = "KydlCore.Common.ModContexts";
+
+    private static readonly Regex TimestampedLine =
+        new(@"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3} - (?<msg>.*)$", RegexOptions.Singleline);
+
+    private sealed class CaptureListener : ILogListener
+    {
+        public readonly List<LogLevel> Levels = new();
+        public readonly List<string> Lines = new();
+
+        public void LogEvent(object sender, LogEventArgs eventArgs)
+        {
+            Lines.Add(Convert.ToString(eventArgs.Data));
+            Levels.Add(eventArgs.Level);
+        }
+
+        public void Dispose()
+        {
+        }
+    }
+
+    private CaptureListener _listener;
+    private ManualLogSource _source;
+    private bool _debug;
+
+    private static string Msg(string line)
+    {
+        return TimestampedLine.Match(line).Groups["msg"].Value;
+    }
 
     // ---- ExpectWarning (T-EXPECTWARN): a warning a test provokes on purpose is written as Info and counted
 
-    static int CountOf(object scope) { return (int)scope.GetType().GetProperty("Count").GetValue(scope); }
+    private static int CountOf(object scope)
+    {
+        return (int)scope.GetType().GetProperty("Count").GetValue(scope);
+    }
 
     [Test]
     public void ExpectWarning_MatchingWarning_IsWrittenAsInfoWithAPrefixAndCounted()
@@ -67,7 +85,8 @@ public class ModLogTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(_listener.Levels[1], Is.EqualTo(LogLevel.Info));
-            Assert.That(Msg(_listener.Lines[1]), Is.EqualTo("expected warning (test): a listener fails on purpose: boom"));
+            Assert.That(Msg(_listener.Lines[1]),
+                Is.EqualTo("expected warning (test): a listener fails on purpose: boom"));
             Assert.That(CountOf(scope), Is.EqualTo(1));
         }
     }
@@ -131,7 +150,7 @@ public class ModLogTests
     [Test]
     public void Line_MessageWithBraces_IsNotTreatedAsAFormatString()
     {
-        var line = (string)ModAssembly.Call(LogType, "Line", "100% {0} {broken");
+        string line = (string)ModAssembly.Call(LogType, "Line", "100% {0} {broken");
 
         Assert.That(Msg(line), Is.EqualTo("100% {0} {broken"));
     }
@@ -189,7 +208,7 @@ public class ModLogTests
     [Test]
     public void Check_ValueInsideTolerance_ReturnsInsideAndWritesNothingWithDebugOff()
     {
-        var inside = (bool)ModAssembly.Call(LogType, "Check", "bone turn", 24.0, 24.05, 2.0, "deg");
+        bool inside = (bool)ModAssembly.Call(LogType, "Check", "bone turn", 24.0, 24.05, 2.0, "deg");
 
         using (Assert.EnterMultipleScope())
         {
@@ -201,20 +220,21 @@ public class ModLogTests
     [Test]
     public void Check_ValueOutsideTolerance_WritesWarningWithExpectedValueEvenWithDebugOff()
     {
-        var inside = (bool)ModAssembly.Call(LogType, "Check", "coil mismatch", 0.5, 0.0, 0.01, "m");
+        bool inside = (bool)ModAssembly.Call(LogType, "Check", "coil mismatch", 0.5, 0.0, 0.01, "m");
 
         using (Assert.EnterMultipleScope())
         {
             Assert.That(inside, Is.False);
             Assert.That(_listener.Lines, Has.Count.EqualTo(2));
-            Assert.That(Msg(_listener.Lines[1]), Is.EqualTo("CHECK OFF: coil mismatch = 0.5 m (expected 0 +- 0.01 m), off by 0.5 m"));
+            Assert.That(Msg(_listener.Lines[1]),
+                Is.EqualTo("CHECK OFF: coil mismatch = 0.5 m (expected 0 +- 0.01 m), off by 0.5 m"));
         }
     }
 
     [Test]
     public void CheckRange_ValueAboveMax_WritesWarning()
     {
-        var inside = (bool)ModAssembly.Call(LogType, "CheckRange", "scale", 1.5, 0.9, 1.1, "");
+        bool inside = (bool)ModAssembly.Call(LogType, "CheckRange", "scale", 1.5, 0.9, 1.1, "");
 
         using (Assert.EnterMultipleScope())
         {
@@ -229,15 +249,19 @@ public class ModLogTests
         Assert.That((bool)ModAssembly.Call(LogType, "Check", "x", double.NaN, 1.0, 1.0, "m"), Is.False);
     }
 
-    // ---- added by the test-quality review (2026-10-26): each closes a gap Stryker showed (a code change no test noticed) ----------
+    // ---- added by the test-quality review (2026-10-26): each closes a gap Stryker showed (a code change no test
+    // noticed) ----------
 
     [Test]
     public void Init_ReturnsTrue_AndASecondInitDoesNotWriteASecondSessionMarker()
     {
-        ModAssembly.Call(ContextsType, "ResetRepeatsForTests");   // without this the repeat filter would hide a second marker and the test proves nothing
+        ModAssembly.Call(ContextsType,
+            // without this the repeat filter would hide a second marker and the test proves nothing
+            "ResetRepeatsForTests");
         using (Assert.EnterMultipleScope())
         {
-            Assert.That((bool)ModAssembly.Call(LogType, "Init", _source, "KydlCore", (Func<bool>)(() => _debug)), Is.True);
+            Assert.That((bool)ModAssembly.Call(LogType, "Init", _source, "KydlCore", (Func<bool>)(() => _debug)),
+                Is.True);
             Assert.That(_listener.Lines, Has.Count.EqualTo(1), "still only the first session marker");
         }
     }
@@ -258,9 +282,15 @@ public class ModLogTests
         _debug = true;
         var levels = new List<LogLevel>();
         var listener = new LevelListener(levels);
-        BepInEx.Logging.Logger.Listeners.Add(listener);
-        try { ModAssembly.Call(LogType, "VerboseWarn", "careful"); }
-        finally { BepInEx.Logging.Logger.Listeners.Remove(listener); }
+        Logger.Listeners.Add(listener);
+        try
+        {
+            ModAssembly.Call(LogType, "VerboseWarn", "careful");
+        }
+        finally
+        {
+            Logger.Listeners.Remove(listener);
+        }
 
         Assert.That(levels, Is.EqualTo(new[] { LogLevel.Warning }));
     }
@@ -268,7 +298,8 @@ public class ModLogTests
     [Test]
     public void DebugSwitchThatThrowsNullReference_CountsAsOff()
     {
-        ModAssembly.Call(LogType, "Init", _source, "KydlCore", (Func<bool>)(() => { throw new NullReferenceException("config not bound"); }));
+        ModAssembly.Call(LogType, "Init", _source, "KydlCore",
+            (Func<bool>)(() => { throw new NullReferenceException("config not bound"); }));
 
         Assert.That((bool)ModAssembly.GetStaticProperty(LogType, "DebugOn"), Is.False);
         Assert.DoesNotThrow(() => ModAssembly.Call(LogType, "Verbose", "x"));
@@ -287,19 +318,38 @@ public class ModLogTests
     [Test]
     public void Repeat_TableExactlyAtItsLimit_KeepsEveryLine()
     {
-        for (int i = 0; i < 3998; i++) ModAssembly.Call(LogType, "Info", "line " + i);   // + the session marker = 3999
-        Age(3.0);
-        ModAssembly.Call(LogType, "Info", "fresh");                                        // 4000 = the limit, not over it
+        for (int i = 0; i < 3998; i++)
+        {
+            ModAssembly.Call(LogType, "Info", "line " + i); // + the session marker = 3999
+        }
 
-        Assert.That(Remembered().Count, Is.EqualTo(4000), "old lines are only dropped once the table holds MORE than 4000");
+        Age(3.0);
+        ModAssembly.Call(LogType, "Info", "fresh"); // 4000 = the limit, not over it
+
+        Assert.That(Remembered().Count, Is.EqualTo(4000),
+            "old lines are only dropped once the table holds MORE than 4000");
     }
 
-    sealed class LevelListener : ILogListener
+    private sealed class LevelListener : ILogListener
     {
-        readonly List<LogLevel> _levels;
-        public LevelListener(List<LogLevel> levels) { _levels = levels; }
-        public void LogEvent(object sender, LogEventArgs e) { if (Convert.ToString(e.Data).EndsWith(" - careful")) _levels.Add(e.Level); }
-        public void Dispose() { }
+        private readonly List<LogLevel> _levels;
+
+        public LevelListener(List<LogLevel> levels)
+        {
+            _levels = levels;
+        }
+
+        public void LogEvent(object sender, LogEventArgs e)
+        {
+            if (Convert.ToString(e.Data).EndsWith(" - careful"))
+            {
+                _levels.Add(e.Level);
+            }
+        }
+
+        public void Dispose()
+        {
+        }
     }
 
     [Test]
@@ -312,31 +362,46 @@ public class ModLogTests
         Assert.That(_listener.Lines, Has.Some.EndsWith(" - early line"));
     }
 
-    sealed class SourceListener : ILogListener
+    private sealed class SourceListener : ILogListener
     {
-        readonly List<string> _lines;
-        public SourceListener(List<string> lines) { _lines = lines; }
-        public void LogEvent(object sender, LogEventArgs e) { _lines.Add(e.Source.SourceName + "|" + Convert.ToString(e.Data)); }
-        public void Dispose() { }
+        private readonly List<string> _lines;
+
+        public SourceListener(List<string> lines)
+        {
+            _lines = lines;
+        }
+
+        public void LogEvent(object sender, LogEventArgs e)
+        {
+            _lines.Add(e.Source.SourceName + "|" + Convert.ToString(e.Data));
+        }
+
+        public void Dispose()
+        {
+        }
     }
 
     [Test]
     public void TwoMods_EachLineCarriesTheNameOfTheModThatWroteIt()
     {
-        // KydlCore.dll holds the only ModLog: the mod name must come from the calling mod's context, never be "KydlCore" for everyone
-        var forAssembly = ModAssembly.Type(ContextsType).GetMethod("For", new[] { typeof(System.Reflection.Assembly) });
-        var modA = forAssembly.Invoke(null, new object[] { typeof(object).Assembly });
-        var modB = forAssembly.Invoke(null, new object[] { typeof(ModLogTests).Assembly });
+        // KydlCore.dll holds the only ModLog: the mod name must come from the calling mod's context, never be
+        // "KydlCore" for everyone
+        MethodInfo forAssembly = ModAssembly.Type(ContextsType).GetMethod("For", new[] { typeof(Assembly) });
+        object modA = forAssembly.Invoke(null, new object[] { typeof(object).Assembly });
+        object modB = forAssembly.Invoke(null, new object[] { typeof(ModLogTests).Assembly });
         Assert.That(modA, Is.Not.SameAs(modB));
         var lines = new List<string>();
         var listener = new SourceListener(lines);
-        BepInEx.Logging.Logger.Listeners.Add(listener);
+        Logger.Listeners.Add(listener);
         try
         {
             ModAssembly.Call(LogType, "Warn", modA, "from mod A");
             ModAssembly.Call(LogType, "Warn", modB, "from mod B");
         }
-        finally { BepInEx.Logging.Logger.Listeners.Remove(listener); }
+        finally
+        {
+            Logger.Listeners.Remove(listener);
+        }
 
         Assert.That(lines, Has.Some.StartsWith("mscorlib|").And.EndsWith(" - from mod A"));
         Assert.That(lines, Has.Some.StartsWith("KydlCoreUnitTest|").And.EndsWith(" - from mod B"));
@@ -349,7 +414,8 @@ public class ModLogTests
         ModAssembly.Call(LogType, "Info", "b");
         ModAssembly.Call(LogType, "Warn", "a");
 
-        Assert.That(_listener.Lines, Has.Count.EqualTo(4), "marker + a + b + warning a: only level AND text together make a repeat");
+        Assert.That(_listener.Lines, Has.Count.EqualTo(4),
+            "marker + a + b + warning a: only level AND text together make a repeat");
     }
 
     [Test]
@@ -361,21 +427,28 @@ public class ModLogTests
         Age(2.6);
         ModAssembly.Call(LogType, "Info", "tick");
 
-        Assert.That(_listener.Lines, Has.Count.EqualTo(3), "marker + first tick + the tick 2.6 s later (the one 2.4 s later is a repeat)");
+        Assert.That(_listener.Lines, Has.Count.EqualTo(3),
+            "marker + first tick + the tick 2.6 s later (the one 2.4 s later is a repeat)");
     }
 
     [Test]
     public void Repeat_TableOverItsLimit_ForgetsOnlyOldLines()
     {
-        for (int i = 0; i <= 4000; i++) ModAssembly.Call(LogType, "Info", "line " + i);
+        for (int i = 0; i <= 4000; i++)
+        {
+            ModAssembly.Call(LogType, "Info", "line " + i);
+        }
+
         Age(3.0);
         ModAssembly.Call(LogType, "Info", "fresh");
 
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(Remembered().Count, Is.EqualTo(1), "4002 remembered > 4000: every line older than the window is dropped, the fresh one stays");
+            Assert.That(Remembered().Count, Is.EqualTo(1),
+                "4002 remembered > 4000: every line older than the window is dropped, the fresh one stays");
             Assert.That((bool)ModAssembly.Call(ContextsType, "ResetRepeatsForTests"), Is.True);
         }
+
         Assert.That(Remembered(), Is.Empty);
     }
 
@@ -384,7 +457,7 @@ public class ModLogTests
     {
         _debug = true;
 
-        var inside = (bool)ModAssembly.Call(LogType, "Check", "angle", 1.5, 1.0, 0.5, "deg");
+        bool inside = (bool)ModAssembly.Call(LogType, "Check", "angle", 1.5, 1.0, 0.5, "deg");
 
         using (Assert.EnterMultipleScope())
         {
@@ -411,34 +484,40 @@ public class ModLogTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That((bool)ModAssembly.Call(LogType, "CheckRange", "scale", actual, 0.9, 1.1, ""), Is.EqualTo(expected));
+            Assert.That((bool)ModAssembly.Call(LogType, "CheckRange", "scale", actual, 0.9, 1.1, ""),
+                Is.EqualTo(expected));
             Assert.That(_listener.Lines, Has.Count.EqualTo(expected ? 1 : 2), "a warning only when off");
         }
     }
 
-    // ---- properties ------------------------------------------------------------------------------------------------------------
+    // ---- properties
+    // ------------------------------------------------------------------------------------------------------------
 
     [Test]
     public void Property_Check_InsideExactlyWhenWithinTolerance_AndOffIsAlwaysOneWarning()
     {
-        var num = FsCheck.Gen.OneOf(FsCheck.Gen.Choose(-100000, 100000).Select(i => i / 100.0), FsCheck.Gen.Elements(double.NaN, double.PositiveInfinity, 0.0));
-        var gen = from a in num from e in num from t in num select new[] { a, e, t };
-        Props.Check(FsCheck.Prop.ForAll(gen.ToArbitrary(), x =>
+        var num = Gen.OneOf(Gen.Choose(-100000, 100000).Select(i => i / 100.0),
+            Gen.Elements(double.NaN, double.PositiveInfinity, 0.0));
+        Gen<double[]> gen = from a in num from e in num from t in num select new[] { a, e, t };
+        Props.Check(Prop.ForAll(gen.ToArbitrary(), x =>
         {
             SetUpFresh();
-            var inside = (bool)ModAssembly.Call(LogType, "Check", "p", x[0], x[1], x[2], "");
+            bool inside = (bool)ModAssembly.Call(LogType, "Check", "p", x[0], x[1], x[2], "");
             bool spec = !double.IsNaN(x[0]) && Math.Abs(x[0] - x[1]) <= Math.Abs(x[2]);
-            bool oneWarningWhenOff = inside ? _listener.Lines.Count == 0 : _listener.Lines.Count == 1 && Msg(_listener.Lines[0]).StartsWith("CHECK OFF: p = ");
-            return inside == spec && oneWarningWhenOff && inside == (bool)ModAssembly.Call(LogType, "Check", "q", x[0], x[1], -x[2], "");
+            bool oneWarningWhenOff = inside
+                ? _listener.Lines.Count == 0
+                : _listener.Lines.Count == 1 && Msg(_listener.Lines[0]).StartsWith("CHECK OFF: p = ");
+            return inside == spec && oneWarningWhenOff &&
+                   inside == (bool)ModAssembly.Call(LogType, "Check", "q", x[0], x[1], -x[2], "");
         }));
     }
 
     [Test]
     public void Property_SameNonErrorLineTwice_IsWrittenOnce_ErrorsAlwaysTwice()
     {
-        var text = FsCheck.Arb.Generate<string>();
-        var level = FsCheck.Gen.Elements("Info", "Warn", "Error");
-        Props.Check(FsCheck.Prop.ForAll(text.ToArbitrary(), level.ToArbitrary(), (message, method) =>
+        Gen<string> text = Arb.Generate<string>();
+        var level = Gen.Elements("Info", "Warn", "Error");
+        Props.Check(Prop.ForAll(text.ToArbitrary(), level.ToArbitrary(), (message, method) =>
         {
             SetUpFresh();
             ModAssembly.Call(LogType, method, message);
@@ -448,23 +527,28 @@ public class ModLogTests
     }
 
     /// Forget the lines of the previous property run and start counting from zero (session marker already written).
-    void SetUpFresh()
+    private void SetUpFresh()
     {
         ModAssembly.Call(ContextsType, "ResetRepeatsForTests");
         _debug = false;
         _listener.Lines.Clear();
     }
 
-    static System.Collections.Generic.Dictionary<string, double> Remembered()
+    private static Dictionary<string, double> Remembered()
     {
-        var ctx = ModAssembly.Call(ContextsType, "AnyInitialisedForTests");
-        return (System.Collections.Generic.Dictionary<string, double>)ctx.GetType().GetField("LastWritten", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(ctx);
+        object ctx = ModAssembly.Call(ContextsType, "AnyInitialisedForTests");
+        return (Dictionary<string, double>)ctx.GetType()
+            .GetField("LastWritten", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(ctx);
     }
 
-    /// Pretends every remembered line was written `seconds` earlier (the repeat filter uses a Stopwatch, not the wall clock).
-    static void Age(double seconds)
+    /// Pretends every remembered line was written `seconds` earlier (the repeat filter uses a Stopwatch, not the wall
+    /// clock).
+    private static void Age(double seconds)
     {
-        var table = Remembered();
-        foreach (var key in new System.Collections.Generic.List<string>(table.Keys)) table[key] -= seconds;
+        Dictionary<string, double> table = Remembered();
+        foreach (string key in new List<string>(table.Keys))
+        {
+            table[key] -= seconds;
+        }
     }
 }

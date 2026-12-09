@@ -7,45 +7,60 @@ using UnityEngine;
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED (KydlCore 1.2.0, D-104). A mod's own skill: its SkillType number is the stable hash of the
-/// identifier (a stable number, so saved levels of players stay), the skills screen shows "$skill_&lt;number&gt;", which KydlCore
-/// registers as the display name. The game accepts the number through the Skills patches (Integrations/Harmony/SkillPatches).
-/// Not ported: the "raiseskill / resetskill &lt;name&gt;" cheat console commands for custom skills.
+///     SHARED (KydlCore 1.2.0, D-104). A mod's own skill: its SkillType number is the stable hash of the identifier (a
+///     stable number, so saved levels of players stay), the skills screen shows "$skill_&lt;number&gt;", which KydlCore
+///     registers as the display name. The game accepts the number through the Skills patches
+///     (Integrations/Harmony/SkillPatches). Not ported: the "raiseskill / resetskill &lt;name&gt;" cheat console
+///     commands for custom skills.
 /// </summary>
 public static class KySkills
 {
-    static readonly Dictionary<Skills.SkillType, Skills.SkillDef> Defs = new();
+    private static readonly Dictionary<Skills.SkillType, Skills.SkillDef> Defs = new();
 
-    /// <summary>Adds the skill once (a second call with the same identifier returns the same type). Expected outcome: the skill's SkillType.</summary>
+    /// <summary>
+    ///     Adds the skill once (a second call with the same identifier returns the same type). Expected outcome: the
+    ///     skill's SkillType.
+    /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static Skills.SkillType Add(string identifier, string name, string description, Sprite icon, float increaseStep = 1f)
+    public static Skills.SkillType Add(string identifier, string name, string description, Sprite icon,
+        float increaseStep = 1f)
     {
-        var ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
         var type = (Skills.SkillType)KySkillRules.TypeNumber(identifier);
         if (!Defs.ContainsKey(type))
         {
-            Defs[type] = new Skills.SkillDef { m_skill = type, m_icon = icon, m_description = description ?? "", m_increseStep = increaseStep };
+            Defs[type] = new Skills.SkillDef
+                { m_skill = type, m_icon = icon, m_description = description ?? "", m_increseStep = increaseStep };
             string token = KySkillRules.TokenFor((int)type);
-            var table = ModContexts.For(typeof(KySkills)).English;
+            Dictionary<string, string> table = ModContexts.For(typeof(KySkills)).English;
             table[token] = name ?? identifier;
             table[$"{token}_description"] = description ?? "";
             Loc.GameSink?.Invoke(new Dictionary<string, string> { { token, name ?? identifier } });
         }
-        ModLog.Verbose(ctx, $"KySkills: '{identifier}' = {(int)type} ('{name}', step {increaseStep}, icon={icon != null}) - skills added {Defs.Count}");
+
+        ModLog.Verbose(ctx,
+            $"KySkills: '{identifier}' = {(int)type} ('{name}', step {increaseStep}, icon={icon != null}) - skills " +
+            $"added {Defs.Count}");
         return type;
     }
 
     /// <summary>
-    /// Sets the icon of a skill added before (mods fill it in after AddSkill, e.g. RidingCrop's rendered
-    /// crop icon). The game reads the definition when it draws the skills screen. Expected outcome: true when the skill is one of the mods' skills.
+    ///     Sets the icon of a skill added before (mods fill it in after AddSkill, e.g. RidingCrop's rendered crop
+    ///     icon). The game reads the definition when it draws the skills screen. Expected outcome: true when the skill
+    ///     is one of the mods' skills.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool SetIcon(Skills.SkillType type, Sprite icon)
     {
-        var ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
         bool known = Defs.TryGetValue(type, out Skills.SkillDef def);
-        if (known) def.m_icon = icon;
-        ModLog.Verbose(ctx, $"KySkills.SetIcon: {(int)type} icon={icon != null} -> {(known ? "set" : "not a mod skill, ignored")}");
+        if (known)
+        {
+            def.m_icon = icon;
+        }
+
+        ModLog.Verbose(ctx,
+            $"KySkills.SetIcon: {(int)type} icon={icon != null} -> {(known ? "set" : "not a mod skill, ignored")}");
         return known;
     }
 
@@ -53,7 +68,11 @@ public static class KySkills
     internal static bool IsCustom(Skills.SkillType type)
     {
         bool custom = Defs.ContainsKey(type);
-        if (CoreLog.Due("KySkills.IsCustom", 5d)) ModLog.Every("KySkills.IsCustom", 5d, $"KySkills.IsCustom: {(int)type} -> {custom}");
+        if (CoreLog.Due("KySkills.IsCustom", 5d))
+        {
+            ModLog.Every("KySkills.IsCustom", 5d, $"KySkills.IsCustom: {(int)type} -> {custom}");
+        }
+
         return custom;
     }
 
@@ -61,7 +80,11 @@ public static class KySkills
     internal static Skills.SkillDef Def(Skills.SkillType type)
     {
         Defs.TryGetValue(type, out Skills.SkillDef def);
-        if (CoreLog.Due("KySkills.Def", 5d)) ModLog.Every("KySkills.Def", 5d, $"KySkills.Def: {(int)type} -> {(def == null ? "<none>" : "custom")}");
+        if (CoreLog.Due("KySkills.Def", 5d))
+        {
+            ModLog.Every("KySkills.Def", 5d, $"KySkills.Def: {(int)type} -> {(def == null ? "<none>" : "custom")}");
+        }
+
         return def;
     }
 }

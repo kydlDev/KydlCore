@@ -1,49 +1,83 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
 using KydlCore.Integrations.Valheim;
-using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Integrations.Harmony;
 
 /// <summary>
-/// The game patches behind KyBuildCategory (custom Hammer categories, D-106). Always applied (D-181): they only add what the game does not list
-/// yet, so they work next to any other mod that patches the same methods for its own categories.
-/// Written against Valheim 1.0.21; the targets are in PatchTargetsTests (run game-api-diff after every game update).
+///     The game patches behind KyBuildCategory (custom Hammer categories, D-106). Always applied (D-181): they only add
+///     what the game does not list yet, so they work next to any other mod that patches the same methods for its own
+///     categories. Written against Valheim 1.0.21; the targets are in PatchTargetsTests (run game-api-diff after every
+///     game update).
 /// </summary>
 internal static class BuildCategoryPatchInfo
 {
     /// <summary>
-    /// Applied by hand from Plugin.Awake (not [HarmonyPatch]): some targets are found at run time (HudCategoryRefresh.Targets) and the Hud refresh
-    /// runs after every other mod's patch on the same method (Priority.Last), so it only adds tabs that are still missing. Expected outcome: the
-    /// number of methods patched.
+    ///     Applied by hand from Plugin.Awake (not [HarmonyPatch]): some targets are found at run time
+    ///     (HudCategoryRefresh.Targets) and the Hud refresh runs after every other mod's patch on the same method
+    ///     (Priority.Last), so it only adds tabs that are still missing. Expected outcome: the number of methods
+    ///     patched.
     /// </summary>
     internal static int Install(HarmonyLib.Harmony harmony)
     {
         int done = 0;
-        done += Patch(harmony, AccessTools.Method(typeof(Enum), nameof(Enum.GetValues)), typeof(EnumGetValuesCategories), post: true);
-        done += Patch(harmony, AccessTools.Method(typeof(Enum), nameof(Enum.GetNames)), typeof(EnumGetNamesCategories), post: true);
-        done += Patch(harmony, AccessTools.Method(typeof(PieceTable), nameof(PieceTable.UpdateAvailable)), typeof(PieceTableUpdateAvailableCategories), pre: true, post: true, trans: true);
-        done += Patch(harmony, AccessTools.Method(typeof(ByUsagePieceList), nameof(ByUsagePieceList.UpdateAvailableTags)), typeof(ByUsageUpdateTags), post: true);
-        done += Patch(harmony, AccessTools.Method(typeof(ByUsagePieceList), nameof(ByUsagePieceList.GetTagDisplayName)), typeof(ByUsageTagName), pre: true);
-        done += Patch(harmony, AccessTools.Method(typeof(ByUsagePieceList), nameof(ByUsagePieceList.GetAvailablePiecesWithTag)), typeof(ByUsagePiecesWithTag), post: true, trans: true);
-        done += Patch(harmony, AccessTools.Method(typeof(ByUsagePieceList), "GetTagById"), typeof(ByUsageGetTagById), pre: true);
-        foreach (MethodBase m in HudCategoryRefresh.Targets()) done += Patch(harmony, m, typeof(HudCategoryRefresh), post: true);
-        ModLog.Verbose($"BuildCategoryPatches: {done} game method(s) patched by KydlCore (cooperating with any other category mod, D-181)");
+        done += Patch(harmony, AccessTools.Method(typeof(Enum), nameof(Enum.GetValues)),
+            typeof(EnumGetValuesCategories), post: true);
+        done += Patch(harmony, AccessTools.Method(typeof(Enum), nameof(Enum.GetNames)), typeof(EnumGetNamesCategories),
+            post: true);
+        done += Patch(harmony, AccessTools.Method(typeof(PieceTable), nameof(PieceTable.UpdateAvailable)),
+            typeof(PieceTableUpdateAvailableCategories), true, true, true);
+        done += Patch(harmony,
+            AccessTools.Method(typeof(ByUsagePieceList), nameof(ByUsagePieceList.UpdateAvailableTags)),
+            typeof(ByUsageUpdateTags), post: true);
+        done += Patch(harmony, AccessTools.Method(typeof(ByUsagePieceList), nameof(ByUsagePieceList.GetTagDisplayName)),
+            typeof(ByUsageTagName), true);
+        done += Patch(harmony,
+            AccessTools.Method(typeof(ByUsagePieceList), nameof(ByUsagePieceList.GetAvailablePiecesWithTag)),
+            typeof(ByUsagePiecesWithTag), post: true, trans: true);
+        done += Patch(harmony, AccessTools.Method(typeof(ByUsagePieceList), "GetTagById"), typeof(ByUsageGetTagById),
+            true);
+        foreach (MethodBase m in HudCategoryRefresh.Targets())
+        {
+            done += Patch(harmony, m, typeof(HudCategoryRefresh), post: true);
+        }
+
+        ModLog.Verbose(
+            $"BuildCategoryPatches: {done} game method(s) patched by KydlCore (cooperating with any other category " +
+            $"mod, D-181)");
         return done;
     }
 
-    static int Patch(HarmonyLib.Harmony harmony, MethodBase target, Type patches, bool pre = false, bool post = false, bool trans = false)
+    private static int Patch(HarmonyLib.Harmony harmony, MethodBase target, Type patches, bool pre = false,
+        bool post = false, bool trans = false)
     {
-        if (target == null) { ModLog.Warn($"BuildCategoryPatches: a target of {patches.Name} is missing (game update?) - the KY-Items tab may not show"); return 0; }
-        // Priority.Last (D-181): after any other mod's patch on the same method, so the list / tab code sees what the others already added
-        HarmonyMethod Hm(string name) => new HarmonyMethod(AccessTools.Method(patches, name)) { priority = Priority.Last };
+        if (target == null)
+        {
+            ModLog.Warn(
+                $"BuildCategoryPatches: a target of {patches.Name} is missing (game update?) - the KY-Items tab may " +
+                $"not show");
+            return 0;
+        }
+
+        // Priority.Last (D-181): after any other mod's patch on the same method, so the list / tab code sees what the
+        // others already added
+        HarmonyMethod Hm(string name)
+        {
+            return new HarmonyMethod(AccessTools.Method(patches, name)) { priority = Priority.Last };
+        }
+
         harmony.Patch(target, pre ? Hm("Prefix") : null, post ? Hm("Postfix") : null, trans ? Hm("Transpiler") : null);
-        if (CoreLog.On) ModLog.Verbose($"BuildCategoryPatches.Patch: {target.DeclaringType?.Name}.{target.Name} <- {patches.Name}");
+        if (CoreLog.On)
+        {
+            ModLog.Verbose($"BuildCategoryPatches.Patch: {target.DeclaringType?.Name}.{target.Name} <- {patches.Name}");
+        }
+
         return 1;
     }
 }
@@ -52,10 +86,18 @@ internal static class BuildCategoryPatchInfo
     Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class EnumGetValuesCategories
 {
-    static void Postfix(Type enumType, ref Array __result)
+    private static void Postfix(Type enumType, ref Array __result)
     {
-        if (CoreLog.Due("EnumGetValuesCategories", 5d)) ModLog.Every("EnumGetValuesCategories", 5d, $"EnumGetValuesCategories: {enumType?.Name} ({__result?.Length} values)");
-        if (enumType == typeof(Piece.PieceCategory)) __result = KyBuildCategory.WithOwnValues(__result);
+        if (CoreLog.Due("EnumGetValuesCategories", 5d))
+        {
+            ModLog.Every("EnumGetValuesCategories", 5d,
+                $"EnumGetValuesCategories: {enumType?.Name} ({__result?.Length} values)");
+        }
+
+        if (enumType == typeof(Piece.PieceCategory))
+        {
+            __result = KyBuildCategory.WithOwnValues(__result);
+        }
     }
 }
 
@@ -63,10 +105,18 @@ internal static class EnumGetValuesCategories
     Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class EnumGetNamesCategories
 {
-    static void Postfix(Type enumType, ref string[] __result)
+    private static void Postfix(Type enumType, ref string[] __result)
     {
-        if (CoreLog.Due("EnumGetNamesCategories", 5d)) ModLog.Every("EnumGetNamesCategories", 5d, $"EnumGetNamesCategories: {enumType?.Name} ({__result?.Length} names)");
-        if (enumType == typeof(Piece.PieceCategory)) __result = KyBuildCategory.WithOwnNames(__result);
+        if (CoreLog.Due("EnumGetNamesCategories", 5d))
+        {
+            ModLog.Every("EnumGetNamesCategories", 5d,
+                $"EnumGetNamesCategories: {enumType?.Name} ({__result?.Length} names)");
+        }
+
+        if (enumType == typeof(Piece.PieceCategory))
+        {
+            __result = KyBuildCategory.WithOwnNames(__result);
+        }
     }
 }
 
@@ -74,25 +124,49 @@ internal static class EnumGetNamesCategories
     Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class PieceTableUpdateAvailableCategories
 {
-    static void Prefix(PieceTable __instance) { int added = KyBuildCategory.ExpandAvailable(__instance); if (CoreLog.Due("PieceTableUpdateAvailableCategories.Prefix", 5d)) ModLog.Every("PieceTableUpdateAvailableCategories.Prefix", 5d, $"PieceTableUpdateAvailableCategories: {__instance?.name} - {added} list(s) added"); }
-    static void Postfix(PieceTable __instance) { int size = KyBuildCategory.ResizeSelection(__instance); if (CoreLog.Due("PieceTableUpdateAvailableCategories.Postfix", 5d)) ModLog.Every("PieceTableUpdateAvailableCategories.Postfix", 5d, $"PieceTableUpdateAvailableCategories: {__instance?.name} - selection size {size}"); }
+    private static void Prefix(PieceTable __instance)
+    {
+        int added = KyBuildCategory.ExpandAvailable(__instance);
+        if (CoreLog.Due("PieceTableUpdateAvailableCategories.Prefix", 5d))
+        {
+            ModLog.Every("PieceTableUpdateAvailableCategories.Prefix", 5d,
+                $"PieceTableUpdateAvailableCategories: {__instance?.name} - {added} list(s) added");
+        }
+    }
 
-    /// The game sizes its category lists with the constant PieceCategory.Max: replaced by KyBuildCategory.MaxCategory() (vanilla + custom).
-    static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+    private static void Postfix(PieceTable __instance)
+    {
+        int size = KyBuildCategory.ResizeSelection(__instance);
+        if (CoreLog.Due("PieceTableUpdateAvailableCategories.Postfix", 5d))
+        {
+            ModLog.Every("PieceTableUpdateAvailableCategories.Postfix", 5d,
+                $"PieceTableUpdateAvailableCategories: {__instance?.name} - selection size {size}");
+        }
+    }
+
+    /// The game sizes its category lists with the constant PieceCategory.Max: replaced by KyBuildCategory.MaxCategory()
+    /// (vanilla + custom).
+    private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
         int vanillaMax = Enum.TryParse("Max", out Piece.PieceCategory max) ? (int)max : 9;
         MethodInfo ours = AccessTools.Method(typeof(KyBuildCategory), nameof(KyBuildCategory.MaxCategory));
         int replaced = 0;
         foreach (CodeInstruction ci in instructions)
         {
-            if ((ci.opcode == OpCodes.Call && ci.operand is MethodInfo m && m.Name.Contains("MaxCategory")) || ci.LoadsConstant(vanillaMax))
+            if ((ci.opcode == OpCodes.Call && ci.operand is MethodInfo m && m.Name.Contains("MaxCategory")) ||
+                ci.LoadsConstant(vanillaMax))
             {
                 replaced++;
                 yield return new CodeInstruction(OpCodes.Call, ours).MoveLabelsFrom(ci);
             }
-            else yield return ci;
+            else
+            {
+                yield return ci;
+            }
         }
-        ModLog.Verbose($"PieceTableUpdateAvailableCategories: {replaced} use(s) of the category maximum {vanillaMax} replaced");
+
+        ModLog.Verbose(
+            $"PieceTableUpdateAvailableCategories: {replaced} use(s) of the category maximum {vanillaMax} replaced");
     }
 }
 
@@ -100,19 +174,35 @@ internal static class PieceTableUpdateAvailableCategories
     Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class ByUsageUpdateTags
 {
-    static void Postfix(ByUsagePieceList __instance, PieceTable pieceTable) { int added = KyBuildCategory.AddUsageTags(__instance, pieceTable); if (CoreLog.Due("ByUsageUpdateTags", 5d)) ModLog.Every("ByUsageUpdateTags", 5d, $"ByUsageUpdateTags: {added} custom tag(s) for {pieceTable?.name}"); }
+    private static void Postfix(ByUsagePieceList __instance, PieceTable pieceTable)
+    {
+        int added = KyBuildCategory.AddUsageTags(__instance, pieceTable);
+        if (CoreLog.Due("ByUsageUpdateTags", 5d))
+        {
+            ModLog.Every("ByUsageUpdateTags", 5d, $"ByUsageUpdateTags: {added} custom tag(s) for {pieceTable?.name}");
+        }
+    }
 }
 
 [SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
     Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class ByUsageTagName
 {
-    static bool Prefix(ByUsagePieceList __instance, int index, ref string __result)
+    private static bool Prefix(ByUsagePieceList __instance, int index, ref string __result)
     {
         string name = KyBuildCategory.TagName(__instance, index);
         bool runGame = name == null;
-        if (!runGame) __result = name;
-        if (CoreLog.Due("ByUsageTagName.Prefix", 5d)) ModLog.Every("ByUsageTagName.Prefix", 5d, $"ByUsageTagName: index {index} -> {name ?? "<the game's name>"}, game runs={runGame}"); 
+        if (!runGame)
+        {
+            __result = name;
+        }
+
+        if (CoreLog.Due("ByUsageTagName.Prefix", 5d))
+        {
+            ModLog.Every("ByUsageTagName.Prefix", 5d,
+                $"ByUsageTagName: index {index} -> {name ?? "<the game's name>"}, game runs={runGame}");
+        }
+
         return runGame;
     }
 }
@@ -121,19 +211,35 @@ internal static class ByUsageTagName
     Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class ByUsagePiecesWithTag
 {
-    static void Postfix(ByUsagePieceList __instance, int tagId, PieceTable pieceTable, IList<Piece> resultOut) { int added = KyBuildCategory.PiecesWithTag(__instance, tagId, pieceTable, resultOut); if (CoreLog.Due("ByUsagePiecesWithTag.Postfix", 5d)) ModLog.Every("ByUsagePiecesWithTag.Postfix", 5d, $"ByUsagePiecesWithTag: tag {tagId} - {added} custom piece(s), {resultOut?.Count} total"); }
+    private static void Postfix(ByUsagePieceList __instance, int tagId, PieceTable pieceTable, IList<Piece> resultOut)
+    {
+        int added = KyBuildCategory.PiecesWithTag(__instance, tagId, pieceTable, resultOut);
+        if (CoreLog.Due("ByUsagePiecesWithTag.Postfix", 5d))
+        {
+            ModLog.Every("ByUsagePiecesWithTag.Postfix", 5d,
+                $"ByUsagePiecesWithTag: tag {tagId} - {added} custom piece(s), {resultOut?.Count} total");
+        }
+    }
 
-    /// The game reads its usage-tag array with the tag id; a custom id is past its end: GetTagById is replaced by a bounds-checked copy.
-    static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+    /// The game reads its usage-tag array with the tag id; a custom id is past its end: GetTagById is replaced by a
+    /// bounds-checked copy.
+    private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
         MethodInfo theirs = AccessTools.Method(typeof(ByUsagePieceList), "GetTagById");
         MethodInfo ours = AccessTools.Method(typeof(KyBuildCategory), nameof(KyBuildCategory.SafeGetTagById));
         int replaced = 0;
         foreach (CodeInstruction ci in instructions)
         {
-            if (theirs != null && ci.Calls(theirs)) { ci.opcode = OpCodes.Call; ci.operand = ours; replaced++; }
+            if (theirs != null && ci.Calls(theirs))
+            {
+                ci.opcode = OpCodes.Call;
+                ci.operand = ours;
+                replaced++;
+            }
+
             yield return ci;
         }
+
         ModLog.Verbose($"ByUsagePiecesWithTag: {replaced} GetTagById call(s) made bounds-safe");
     }
 }
@@ -142,11 +248,19 @@ internal static class ByUsagePiecesWithTag
     Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class ByUsageGetTagById
 {
-    static bool Prefix(ByUsagePieceList __instance, int id, ref Piece.UsageTagFlags __result)
+    private static bool Prefix(ByUsagePieceList __instance, int id, ref Piece.UsageTagFlags __result)
     {
         bool runGame = !KyBuildCategory.IsCustomTagId(__instance, id);
-        if (!runGame) __result = (Piece.UsageTagFlags)(-1);
-        if (CoreLog.Due("ByUsageGetTagById.Prefix", 5d)) ModLog.Every("ByUsageGetTagById.Prefix", 5d, $"ByUsageGetTagById: id {id} - game runs={runGame}"); 
+        if (!runGame)
+        {
+            __result = (Piece.UsageTagFlags)(-1);
+        }
+
+        if (CoreLog.Due("ByUsageGetTagById.Prefix", 5d))
+        {
+            ModLog.Every("ByUsageGetTagById.Prefix", 5d, $"ByUsageGetTagById: id {id} - game runs={runGame}");
+        }
+
         return runGame;
     }
 }
@@ -155,19 +269,31 @@ internal static class ByUsageGetTagById
     Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class HudCategoryRefresh
 {
-
     internal static IEnumerable<MethodBase> Targets()
     {
-        ModLog.Verbose($"HudCategoryRefresh: targets Hud.Awake, Hud.UpdateBuild, Player.SetPlaceMode (custom categories={KyBuildCategory.MaxCategory()})");
+        ModLog.Verbose(
+            $"HudCategoryRefresh: targets Hud.Awake, Hud.UpdateBuild, Player.SetPlaceMode (custom " +
+            $"categories={KyBuildCategory.MaxCategory()})");
         yield return AccessTools.Method(typeof(Hud), "Awake");
         yield return AccessTools.Method(typeof(Hud), "UpdateBuild");
         yield return AccessTools.Method(typeof(Player), "SetPlaceMode");
     }
 
-    static void Postfix(MethodBase __originalMethod)
+    private static void Postfix(MethodBase __originalMethod)
     {
-        if (CoreLog.Due("HudCategoryRefresh.Postfix", 5d)) ModLog.Every("HudCategoryRefresh.Postfix", 5d, $"HudCategoryRefresh: after {__originalMethod.DeclaringType?.Name}.{__originalMethod.Name}"); 
-        if (__originalMethod.Name == "UpdateBuild") KyBuildCategory.RefreshIfNeeded();
-        else KyBuildCategory.Refresh();
+        if (CoreLog.Due("HudCategoryRefresh.Postfix", 5d))
+        {
+            ModLog.Every("HudCategoryRefresh.Postfix", 5d,
+                $"HudCategoryRefresh: after {__originalMethod.DeclaringType?.Name}.{__originalMethod.Name}");
+        }
+
+        if (__originalMethod.Name == "UpdateBuild")
+        {
+            KyBuildCategory.RefreshIfNeeded();
+        }
+        else
+        {
+            KyBuildCategory.Refresh();
+        }
     }
 }

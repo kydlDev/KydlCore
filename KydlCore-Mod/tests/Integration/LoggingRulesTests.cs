@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -6,36 +7,57 @@ using System.Text.RegularExpressions;
 namespace KydlCore.Tests.Integration;
 
 /// <summary>
-/// PROJECT_RULES 8 ("with debug on, absolutely everything is tracked", user 2026-11-20): every block-bodied method under src/ (not src/Testing) writes a
-/// debug line (ModLog in game code, CoreLog in the pure code, UiLog in the UI kit), and every `return` has a log line on it or right above it, so no method stops silently.
-/// Origin: the GunPowdered musket reload key failed in game and nothing was logged; KydlCore had 232 of 345 methods without a log line. Expression-bodied members (=>) are not
-/// checked; give them a block body when they decide something.
+///     PROJECT_RULES 8 ("with debug on, absolutely everything is tracked", user 2026-11-20): every block-bodied method
+///     under src/ (not src/Testing) writes a debug line (ModLog in game code, CoreLog in the pure code, UiLog in the UI
+///     kit), and every `return` has a log line on it or right above it, so no method stops silently. Origin: the
+///     GunPowdered musket reload key failed in game and nothing was logged; KydlCore had 232 of 345 methods without a
+///     log line. Expression-bodied members (=>) are not checked; give them a block body when they decide something.
 /// </summary>
 [TestFixture]
 public class LoggingRulesTests
 {
-    static readonly Regex Signature = new Regex(@"^\s*(?:\[[^\]]*\]\s*)*(?:(?:public|internal|private|protected|static|override|virtual|sealed|unsafe|new|extern)\s+)*([\w<>\[\],\.\?]+(?:\s*<[^>]*>)?)\s+(\w+)\s*(<[^>]*>)?\s*\(.*\)\s*(?:where\s+[^{]*)?$");
-    static readonly Regex Return = new Regex(@"(?<![\w.])return(\s+[^;]*)?;");
-    static readonly HashSet<string> NotMethods = new HashSet<string> { "if", "for", "foreach", "while", "switch", "using", "lock", "catch", "return", "nameof", "typeof", "new", "else", "get", "set" };
+    private static readonly Regex Signature =
+        new(
+            @"^\s*(?:\[[^\]]*\]\s*)*(?:(?:public|internal|private|protected|static|override|virtual|sealed|unsafe|new" +
+            @"|extern)\s+)*([\w<>\[\],\.\?]+(?:\s*<[^>]*>)?)\s+(\w+)\s*(<[^>]*>)?\s*\(.*\)\s*(?:where\s+[^{]*)?$");
 
-    sealed class Method
+    private static readonly Regex Return = new(@"(?<![\w.])return(\s+[^;]*)?;");
+
+    private static readonly HashSet<string> NotMethods = new()
     {
+        "if", "for", "foreach", "while", "switch", "using", "lock", "catch", "return", "nameof", "typeof", "new",
+        "else", "get", "set"
+    };
+
+    private sealed class Method
+    {
+        public int Close;
         public string File = "";
         public string Name = "";
         public int Open;
-        public int Close;
     }
 
-    // /Harmony/ServerSync/ is the vendored third-party ServerSync library (blaxxun/Tykea, kept identical to upstream); user decision 2026-11-25: exempt from rule 8, like Sonar
-    static IEnumerable<string> SourceFiles() => Directory.GetFiles(TestPaths.Src, "*.cs", SearchOption.AllDirectories)
-        .Where(f => !IsLogListener(f) && !f.Replace('\\', '/').Contains("/src/Testing/") && !f.Replace('\\', '/').Contains("/Harmony/ServerSync/") && !LoggerFiles.Contains(Path.GetFileName(f)));
+    // /Harmony/ServerSync/ is the vendored third-party ServerSync library (blaxxun/Tykea, kept identical to upstream);
+    // user decision 2026-11-25: exempt from rule 8, like Sonar
+    private static IEnumerable<string> SourceFiles()
+    {
+        return Directory.GetFiles(TestPaths.Src, "*.cs", SearchOption.AllDirectories)
+            .Where(f => !IsLogListener(f) && !f.Replace('\\', '/').Contains("/src/Testing/") &&
+                        !f.Replace('\\', '/').Contains("/Harmony/ServerSync/") &&
+                        !LoggerFiles.Contains(Path.GetFileName(f)));
+    }
 
     // the loggers themselves (a logger that logs through itself loops)
-    static readonly HashSet<string> LoggerFiles = new HashSet<string> { "CoreLog.cs", "ModLog.cs", "ModLog.Diagnostics.cs", "ModContext.cs", "ModContexts.cs", "UiLog.cs", "UiLogSinks.cs", "ShownText.cs" };     // ModContexts.cs: split out of ModContext.cs (2026-11-24, one public type per file)
+    private static readonly HashSet<string> LoggerFiles = new()
+    {
+        "CoreLog.cs", "ModLog.cs", "ModLog.Diagnostics.cs", "ModContext.cs", "ModContexts.cs", "UiLog.cs",
+        "UiLogSinks.cs", "ShownText.cs"
+    }; // ModContexts.cs: split out of ModContext.cs (2026-11-24, one public type per file)
 
-    // code that receives every log line (a BepInEx ILogListener, Unity's logMessageReceived) must never log: each of its own lines would come back to it
-    // and loop forever (KydlCore FlightListener, 2026-11-20: the log filled up and Valheim did not start)
-    static bool IsLogListener(string file)
+    // code that receives every log line (a BepInEx ILogListener, Unity's logMessageReceived) must never log: each of
+    // its own lines would come back to it and loop forever (KydlCore FlightListener, 2026-11-20: the log filled up and
+    // Valheim did not start)
+    private static bool IsLogListener(string file)
     {
         string text = File.ReadAllText(file);
         return text.Contains("ILogListener") || text.Contains("logMessageReceived");
@@ -46,35 +68,49 @@ public class LoggingRulesTests
     {
         var looping = Directory.GetFiles(TestPaths.Src, "*.cs", SearchOption.AllDirectories).Where(IsLogListener)
             .Where(f => File.ReadAllLines(f).Any(l => Logs(Code(l)))).Select(Path.GetFileName).ToList();
-        Assert.That(looping, Is.Empty, "a log listener that logs calls itself again for every line it writes (endless loop)");
+        Assert.That(looping, Is.Empty,
+            "a log listener that logs calls itself again for every line it writes (endless loop)");
     }
 
-    static List<Method> Methods(string file, string[] lines)
+    private static List<Method> Methods(string file, string[] lines)
     {
         var found = new List<Method>();
         for (int i = 0; i + 1 < lines.Length; i++)
         {
             Match m = Signature.Match(lines[i]);
-            if (!m.Success || lines[i + 1].Trim() != "{" || NotMethods.Contains(m.Groups[2].Value) || NotMethods.Contains(m.Groups[1].Value) || m.Groups[1].Value.Contains("=")) continue;
+            if (!m.Success || lines[i + 1].Trim() != "{" || NotMethods.Contains(m.Groups[2].Value) ||
+                NotMethods.Contains(m.Groups[1].Value) || m.Groups[1].Value.Contains("="))
+            {
+                continue;
+            }
+
             int depth = 0, j = i + 1;
             for (; j < lines.Length; j++)
             {
                 string code = Code(lines[j]);
                 depth += code.Count(c => c == '{') - code.Count(c => c == '}');
-                if (depth == 0) break;
+                if (depth == 0)
+                {
+                    break;
+                }
             }
+
             found.Add(new Method { File = file, Name = m.Groups[2].Value, Open = i + 1, Close = j });
         }
+
         return found;
     }
 
-    static string Code(string line)
+    private static string Code(string line)
     {
-        int c = line.IndexOf("//", System.StringComparison.Ordinal);
+        int c = line.IndexOf("//", StringComparison.Ordinal);
         return c >= 0 ? line.Substring(0, c) : line;
     }
 
-    static bool Logs(string text) => text.Contains("ModLog.") || text.Contains("CoreLog.") || text.Contains("UiLog.");
+    private static bool Logs(string text)
+    {
+        return text.Contains("ModLog.") || text.Contains("CoreLog.") || text.Contains("UiLog.");
+    }
 
     [Test]
     public void EveryMethod_WritesADebugLine()
@@ -84,9 +120,17 @@ public class LoggingRulesTests
         {
             string[] lines = File.ReadAllLines(f);
             foreach (Method m in Methods(f, lines))
-                if (!Logs(string.Join("\n", lines.Skip(m.Open).Take(m.Close - m.Open + 1)))) silent.Add(Path.GetFileName(f) + ": " + m.Name);
+            {
+                if (!Logs(string.Join("\n", lines.Skip(m.Open).Take(m.Close - m.Open + 1))))
+                {
+                    silent.Add(Path.GetFileName(f) + ": " + m.Name);
+                }
+            }
         }
-        Assert.That(silent, Is.Empty, "methods without any ModLog / CoreLog / UiLog line (PROJECT_RULES 8; Claude/lessons/scripts/add_method_logging.py adds them)");
+
+        Assert.That(silent, Is.Empty,
+            "methods without any ModLog / CoreLog / UiLog line (PROJECT_RULES 8; " +
+            "Claude/lessons/scripts/add_method_logging.py adds them)");
     }
 
     [Test]
@@ -97,30 +141,57 @@ public class LoggingRulesTests
         {
             string[] lines = File.ReadAllLines(f);
             foreach (Method m in Methods(f, lines))
+            {
                 for (int k = m.Open + 1; k < m.Close; k++)
                 {
                     string code = Code(lines[k]);
-                    if (!Return.IsMatch(code) || code.Contains("yield") || code.Contains("=>")) continue;
-                    if (!Logs(code) && !Logs(StatementAbove(lines, k))) silent.Add(Path.GetFileName(f) + ":" + (k + 1) + " in " + m.Name);
+                    if (!Return.IsMatch(code) || code.Contains("yield") || code.Contains("=>"))
+                    {
+                        continue;
+                    }
+
+                    if (!Logs(code) && !Logs(StatementAbove(lines, k)))
+                    {
+                        silent.Add(Path.GetFileName(f) + ":" + (k + 1) + " in " + m.Name);
+                    }
                 }
+            }
         }
-        Assert.That(silent, Is.Empty, "returns without a log line on them or right above (PROJECT_RULES 8: no method stops silently)");
+
+        Assert.That(silent, Is.Empty,
+            "returns without a log line on them or right above (PROJECT_RULES 8: no method stops silently)");
     }
 
     /// <summary>
-    /// The whole statement right above <paramref name="line"/> (GrabAndClimbIt D-022, user 2026-12-07): blank lines and the closing brace
-    /// of a guard such as `if (CoreLog.On) { ... }` are skipped, because the Rider Full Cleanup puts the guarded log in braces and a blank
-    /// line before the return; a log call wrapped over several lines counts as one statement.
+    ///     The whole statement right above <paramref name="line" /> (GrabAndClimbIt D-022, user 2026-12-07): blank
+    ///     lines and the closing brace of a guard such as `if (CoreLog.On) { ... }` are skipped, because the Rider Full
+    ///     Cleanup puts the guarded log in braces and a blank line before the return; a log call wrapped over several
+    ///     lines counts as one statement.
     /// </summary>
-    static string StatementAbove(string[] lines, int line)
+    private static string StatementAbove(string[] lines, int line)
     {
         int last = line - 1;
-        while (last >= 0 && Code(lines[last]).Trim() is "" or "}") last--;
-        if (last < 0) return "";
+        while (last >= 0 && Code(lines[last]).Trim() is "" or "}")
+        {
+            last--;
+        }
+
+        if (last < 0)
+        {
+            return "";
+        }
+
         int first = last;
-        while (first > 0 && !EndsStatement(Code(lines[first - 1]).Trim())) first--;
+        while (first > 0 && !EndsStatement(Code(lines[first - 1]).Trim()))
+        {
+            first--;
+        }
+
         return string.Join("\n", lines.Skip(first).Take(last - first + 1).Select(Code));
     }
 
-    static bool EndsStatement(string code) => code.Length == 0 || code.EndsWith(";") || code.EndsWith("{") || code.EndsWith("}");
+    private static bool EndsStatement(string code)
+    {
+        return code.Length == 0 || code.EndsWith(";") || code.EndsWith("{") || code.EndsWith("}");
+    }
 }

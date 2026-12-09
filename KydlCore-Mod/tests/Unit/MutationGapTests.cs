@@ -1,24 +1,54 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 using BepInEx.Logging;
-using KydlCore.Core;
 using KydlCore.Features.Diagnostics.Domain;
 using KydlCore.Features.Items.Domain;
 
 namespace KydlCore.Tests.Unit;
 
 /// <summary>
-/// Pins down what Stryker found open on 2026-11-16 in four files that were below 80 % (every file must reach 80 %): the exact texts of
-/// ContributionBook's refusals, the whole text of a flight recorder dump and its edges, and ModLog's check / note events and throttles.
+///     Pins down what Stryker found open on 2026-11-16 in four files that were below 80 % (every file must reach 80 %):
+///     the exact texts of ContributionBook's refusals, the whole text of a flight recorder dump and its edges, and
+///     ModLog's check / note events and throttles.
 /// </summary>
 [TestFixture]
 public class MutationGapTests
 {
-    // ---- ContributionBook ----------------------------------------------------------------------------------------------------
+    [SetUp]
+    public void SetUp()
+    {
+        ModAssembly.Call("KydlCore.Common.ModContexts", "ResetAllForTests");
+        _debug = true;
+        _listener = new CaptureListener();
+        _source = new ManualLogSource("KydlCoreGapTest");
+        Logger.Listeners.Add(_listener);
+        Logger.Sources.Add(_source);
+        ModAssembly.Call("KydlCore.Common.ModLog", "Init", _source, "KydlCore", (Func<bool>)(() => _debug));
+        _ctx = Contexts.GetMethod("AnyInitialisedForTests", Any).Invoke(null, null);
+        _notes.Clear();
+        _checkOffs.Clear();
+        _noteHandler = Listen("NoteWritten", _notes);
+        _checkHandler = Listen("CheckOffWritten", _checkOffs);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        Log.GetEvent("NoteWritten", Any).GetRemoveMethod(true).Invoke(null, new object[] { _noteHandler });
+        Log.GetEvent("CheckOffWritten", Any).GetRemoveMethod(true).Invoke(null, new object[] { _checkHandler });
+        Logger.Sources.Remove(_source);
+        Logger.Listeners.Remove(_listener);
+        _source.Dispose();
+        _listener.Dispose();
+        ModAssembly.Call("KydlCore.Common.ModContexts", "ResetAllForTests");
+    }
+
+    // ---- ContributionBook
+    // ----------------------------------------------------------------------------------------------------
     [Test]
     public void ContributionRecord_NullParts_AreEmptyTexts()
     {
@@ -48,8 +78,9 @@ public class MutationGapTests
         Assert.That(new[] { r.Id, r.ModGuid, r.Prefab }, Is.EqualTo(new[] { "nobody:nothing", "", "" }));
     }
 
-    // ---- FlightBook ----------------------------------------------------------------------------------------------------------
-    static readonly DateTime Wall = new DateTime(2026, 11, 5, 11, 32, 21, 500);
+    // ---- FlightBook
+    // ----------------------------------------------------------------------------------------------------------
+    private static readonly DateTime Wall = new(2026, 11, 5, 11, 32, 21, 500);
 
     [Test]
     public void FlightBook_Format_TheWholeDump_WithEverythingAtTheEdgeOfTheWindow()
@@ -90,7 +121,7 @@ public class MutationGapTests
             "== M / b (b)",
             "time              x         y         z     m/s  facts (\"same\" = unchanged)",
             "11:31:21.500       1.5      -2.2       3.0    0.50  f1",
-            "11:31:22.500      10.0      20.0      30.0   12.34  same",
+            "11:31:22.500      10.0      20.0      30.0   12.34  same"
         };
         Assert.That(dump, Is.EqualTo(string.Join(Environment.NewLine, lines) + Environment.NewLine));
     }
@@ -98,7 +129,8 @@ public class MutationGapTests
     [Test]
     public void FlightBook_Format_NoReason_SaysSo()
     {
-        Assert.That(new FlightBook(1, 1, 1).Format(null, 10, 60, Wall, 5), Does.StartWith("FLIGHT RECORDER DUMP - (no reason)" + Environment.NewLine));
+        Assert.That(new FlightBook(1, 1, 1).Format(null, 10, 60, Wall, 5),
+            Does.StartWith("FLIGHT RECORDER DUMP - (no reason)" + Environment.NewLine));
     }
 
     [Test]
@@ -116,79 +148,70 @@ public class MutationGapTests
         });
     }
 
-    // ---- ModLog (reached in the built DLL by reflection, like ModLogTests) ------------------------------------------------------
-    const BindingFlags Any = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-    static readonly Type Log = ModAssembly.Type("KydlCore.Common.ModLog");
-    static readonly Type Contexts = ModAssembly.Type("KydlCore.Common.ModContexts");
-    static readonly Type Context = ModAssembly.Type("KydlCore.Common.ModContext");
+    // ---- ModLog (reached in the built DLL by reflection, like ModLogTests)
+    // ------------------------------------------------------
+    private const BindingFlags Any = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public |
+                                     BindingFlags.NonPublic;
 
-    sealed class CaptureListener : ILogListener
+    private static readonly Type Log = ModAssembly.Type("KydlCore.Common.ModLog");
+    private static readonly Type Contexts = ModAssembly.Type("KydlCore.Common.ModContexts");
+    private static readonly Type Context = ModAssembly.Type("KydlCore.Common.ModContext");
+
+    private sealed class CaptureListener : ILogListener
     {
-        public readonly List<string> Lines = new List<string>();
-        public readonly List<LogLevel> Levels = new List<LogLevel>();
-        public void LogEvent(object sender, LogEventArgs e) { Lines.Add(Convert.ToString(e.Data)); Levels.Add(e.Level); }
-        public void Dispose() { }
+        public readonly List<LogLevel> Levels = new();
+        public readonly List<string> Lines = new();
+
+        public void LogEvent(object sender, LogEventArgs e)
+        {
+            Lines.Add(Convert.ToString(e.Data));
+            Levels.Add(e.Level);
+        }
+
+        public void Dispose()
+        {
+        }
     }
 
-    CaptureListener _listener;
-    ManualLogSource _source;
-    bool _debug;
-    object _ctx;
-    readonly List<string> _notes = new List<string>();
-    readonly List<string> _checkOffs = new List<string>();
-    Delegate _noteHandler, _checkHandler;
-
-    [SetUp]
-    public void SetUp()
-    {
-        ModAssembly.Call("KydlCore.Common.ModContexts", "ResetAllForTests");
-        _debug = true;
-        _listener = new CaptureListener();
-        _source = new ManualLogSource("KydlCoreGapTest");
-        BepInEx.Logging.Logger.Listeners.Add(_listener);
-        BepInEx.Logging.Logger.Sources.Add(_source);
-        ModAssembly.Call("KydlCore.Common.ModLog", "Init", _source, "KydlCore", (Func<bool>)(() => _debug));
-        _ctx = Contexts.GetMethod("AnyInitialisedForTests", Any).Invoke(null, null);
-        _notes.Clear();
-        _checkOffs.Clear();
-        _noteHandler = Listen("NoteWritten", _notes);
-        _checkHandler = Listen("CheckOffWritten", _checkOffs);
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        Log.GetEvent("NoteWritten", Any).GetRemoveMethod(true).Invoke(null, new object[] { _noteHandler });
-        Log.GetEvent("CheckOffWritten", Any).GetRemoveMethod(true).Invoke(null, new object[] { _checkHandler });
-        BepInEx.Logging.Logger.Sources.Remove(_source);
-        BepInEx.Logging.Logger.Listeners.Remove(_listener);
-        _source.Dispose();
-        _listener.Dispose();
-        ModAssembly.Call("KydlCore.Common.ModContexts", "ResetAllForTests");
-    }
+    private CaptureListener _listener;
+    private ManualLogSource _source;
+    private bool _debug;
+    private object _ctx;
+    private readonly List<string> _notes = new();
+    private readonly List<string> _checkOffs = new();
+    private Delegate _noteHandler, _checkHandler;
 
     // Subscribes to an internal event Action<ModContext, string>: the texts are collected.
-    static Delegate Listen(string eventName, List<string> into)
+    private static Delegate Listen(string eventName, List<string> into)
     {
         EventInfo ev = Log.GetEvent(eventName, Any);
         ParameterExpression c = Expression.Parameter(Context, "c"), text = Expression.Parameter(typeof(string), "text");
-        Delegate handler = Expression.Lambda(ev.EventHandlerType, Expression.Call(Expression.Constant(into), typeof(List<string>).GetMethod("Add"), text), c, text).Compile();
+        Delegate handler = Expression.Lambda(ev.EventHandlerType,
+            Expression.Call(Expression.Constant(into), typeof(List<string>).GetMethod("Add"), text), c, text).Compile();
         ev.GetAddMethod(true).Invoke(null, new object[] { handler });
         return handler;
     }
 
     // An internal ModLog method that takes the mod's context first.
-    object OnBehalf(string name, params object[] args)
+    private object OnBehalf(string name, params object[] args)
     {
         var all = new List<object> { _ctx };
         all.AddRange(args);
-        MethodInfo m = Log.GetMethods(Any).Single(x => x.Name == name && x.GetParameters().Length == all.Count && x.GetParameters()[0].ParameterType == Context);
+        MethodInfo m = Log.GetMethods(Any).Single(x =>
+            x.Name == name && x.GetParameters().Length == all.Count && x.GetParameters()[0].ParameterType == Context);
         return m.Invoke(null, all.ToArray());
     }
 
-    T Field<T>(string name) { return (T)Context.GetField(name, Any).GetValue(_ctx); }
+    private T Field<T>(string name)
+    {
+        return (T)Context.GetField(name, Any).GetValue(_ctx);
+    }
 
-    List<string> Written() { return _listener.Lines.Skip(1).Select(l => l.Substring(l.IndexOf(" - ", StringComparison.Ordinal) + 3)).ToList(); }       // after the session marker, without the time
+    private List<string> Written()
+    {
+        return _listener.Lines.Skip(1).Select(l => l.Substring(l.IndexOf(" - ", StringComparison.Ordinal) + 3))
+            .ToList();
+    } // after the session marker, without the time
 
     [Test]
     public void OnBehalfOfAMod_Error_IsWrittenAsAnError()
@@ -230,15 +253,15 @@ public class MutationGapTests
         Assert.That(_checkOffs, Is.EqualTo(new[]
         {
             "coil = 0.5 m (expected 0 +- 0.01 m), off by 0.5 m",
-            "scale = 1.5 (expected 0.9 .. 1.1)",
+            "scale = 1.5 (expected 0.9 .. 1.1)"
         }));
     }
 
     [Test]
     public void Check_Ok_ARecentOneIsCounted_NotWritten()
     {
-        var seen = Field<Dictionary<string, KeyValuePair<long, int>>>("OkSeen");
-        long aSecondAgo = System.Diagnostics.Stopwatch.GetTimestamp() - System.Diagnostics.Stopwatch.Frequency;
+        Dictionary<string, KeyValuePair<long, int>> seen = Field<Dictionary<string, KeyValuePair<long, int>>>("OkSeen");
+        long aSecondAgo = Stopwatch.GetTimestamp() - Stopwatch.Frequency;
         seen["angle"] = new KeyValuePair<long, int>(aSecondAgo, 2);
 
         ModAssembly.Call("KydlCore.Common.ModLog", "Check", "angle", 1.0, 1.0, 0.5, "deg");
@@ -246,22 +269,28 @@ public class MutationGapTests
         Assert.Multiple(() =>
         {
             Assert.That(Written(), Is.Empty, "one ok line per check name every 30 s");
-            Assert.That(seen["angle"], Is.EqualTo(new KeyValuePair<long, int>(aSecondAgo, 3)), "counted, the time of the written line is kept");
+            Assert.That(seen["angle"], Is.EqualTo(new KeyValuePair<long, int>(aSecondAgo, 3)),
+                "counted, the time of the written line is kept");
         });
     }
 
     [Test]
     public void Check_Ok_AfterThirtySeconds_IsWrittenAgain_WithHowManyWereLeftOut()
     {
-        var seen = Field<Dictionary<string, KeyValuePair<long, int>>>("OkSeen");
-        long longAgo = System.Diagnostics.Stopwatch.GetTimestamp() - (31 * System.Diagnostics.Stopwatch.Frequency);
+        Dictionary<string, KeyValuePair<long, int>> seen = Field<Dictionary<string, KeyValuePair<long, int>>>("OkSeen");
+        long longAgo = Stopwatch.GetTimestamp() - 31 * Stopwatch.Frequency;
         seen["angle"] = new KeyValuePair<long, int>(longAgo, 3);
 
         ModAssembly.Call("KydlCore.Common.ModLog", "Check", "angle", 1.0, 1.0, 0.5, "deg");
 
         Assert.Multiple(() =>
         {
-            Assert.That(Written(), Is.EqualTo(new[] { "CHECK ok: angle = 1 deg (expected 1 +- 0.5 deg) [3 more of this check ok in the last 30 s not written]" }));
+            Assert.That(Written(),
+                Is.EqualTo(new[]
+                {
+                    "CHECK ok: angle = 1 deg (expected 1 +- 0.5 deg) [3 more of this check ok in the last 30 s not " +
+                    "written]"
+                }));
             Assert.That(seen["angle"].Value, Is.EqualTo(0), "the count starts again");
             Assert.That(seen["angle"].Key, Is.GreaterThan(longAgo));
         });
@@ -278,8 +307,11 @@ public class MutationGapTests
     [TestCase(501, 1)]
     public void Check_Ok_RemembersAtMostFiveHundredCheckNames(int remembered, int afterOneMore)
     {
-        var seen = Field<Dictionary<string, KeyValuePair<long, int>>>("OkSeen");
-        for (int i = 0; i < remembered; i++) seen["old " + i] = new KeyValuePair<long, int>(0, 0);
+        Dictionary<string, KeyValuePair<long, int>> seen = Field<Dictionary<string, KeyValuePair<long, int>>>("OkSeen");
+        for (int i = 0; i < remembered; i++)
+        {
+            seen["old " + i] = new KeyValuePair<long, int>(0, 0);
+        }
 
         ModAssembly.Call("KydlCore.Common.ModLog", "Check", "one more", 1.0, 1.0, 0.5, "");
 
@@ -342,7 +374,7 @@ public class MutationGapTests
     public void Every_AndIsDue_MeasureTheTimeSinceTheLastLine()
     {
         // a last line "in the future" can never be due: only "now minus last" says so ("now plus last" would)
-        var last = Field<Dictionary<string, double>>("EveryLast");
+        Dictionary<string, double> last = Field<Dictionary<string, double>>("EveryLast");
         last["chase"] = 1e9;
 
         Assert.Multiple(() =>
@@ -357,8 +389,11 @@ public class MutationGapTests
     [TestCase(4001, 1)]
     public void Every_RemembersAtMostFourThousandKeys(int remembered, int afterOneMore)
     {
-        var last = Field<Dictionary<string, double>>("EveryLast");
-        for (int i = 0; i < remembered; i++) last["old " + i] = 0;
+        Dictionary<string, double> last = Field<Dictionary<string, double>>("EveryLast");
+        for (int i = 0; i < remembered; i++)
+        {
+            last["old " + i] = 0;
+        }
 
         ModAssembly.Call("KydlCore.Common.ModLog", "Every", "one more", 60.0, "a");
 

@@ -6,37 +6,61 @@ using KydlCore.Core;
 namespace KydlCore.Features.Diagnostics.Domain;
 
 /// <summary>
-/// D-176 (user 2026-11-28: "this looks like hiding errors"): which error log lines belong to a KydlDev mod. DrakesTestLab's noErrors only sees the
-/// lines of ONE log source, but an exception thrown by our code inside a Unity callback is logged by the source "Unity Log" with our types in its
-/// stack. A line is ours when its source is one of our mods, or when its text (message + stack) names a type of one of our mods ("GunPowdered.").
-/// Pure C#: unit tested. Called from a log listener: it never logs itself.
+///     D-176 (user 2026-11-28: "this looks like hiding errors"): which error log lines belong to a KydlDev mod.
+///     DrakesTestLab's noErrors only sees the lines of ONE log source, but an exception thrown by our code inside a
+///     Unity callback is logged by the source "Unity Log" with our types in its stack. A line is ours when its source
+///     is one of our mods, or when its text (message + stack) names a type of one of our mods ("GunPowdered."). Pure
+///     C#: unit tested. Called from a log listener: it never logs itself.
 /// </summary>
 internal static class ErrorRules
 {
-    /// <summary>Is this error line from one of <paramref name="mods"/> (their log source names / root namespaces)?</summary>
+    /// <summary>
+    ///     Is this error line from one of <paramref name="mods" /> (their log source names / root namespaces)?
+    /// </summary>
     internal static bool IsOurs(string source, string text, IEnumerable<string> mods)
     {
-        if (CoreLog.On) CoreLog.Verbose($"ErrorRules.IsOurs(source={source}, text={text}, mods={mods})");
-        bool ours = mods != null && mods.Any(m => !string.IsNullOrWhiteSpace(m)
-            && (string.Equals(source, m, StringComparison.OrdinalIgnoreCase) || NamesType(text, m)));
+        if (CoreLog.On)
         {
-            var returnedAt22 = ours;
-            if (CoreLog.On) CoreLog.Verbose($"ErrorRules.IsOurs: returns {returnedAt22} (line 22)");
+            CoreLog.Verbose($"ErrorRules.IsOurs(source={source}, text={text}, mods={mods})");
+        }
+
+        bool ours = mods != null && mods.Any(m => !string.IsNullOrWhiteSpace(m)
+                                                  && (string.Equals(source, m, StringComparison.OrdinalIgnoreCase) ||
+                                                      NamesType(text, m)));
+        {
+            bool returnedAt22 = ours;
+            if (CoreLog.On)
+            {
+                CoreLog.Verbose($"ErrorRules.IsOurs: returns {returnedAt22} (line 22)");
+            }
+
             return returnedAt22;
         }
     }
 
-    /// <summary>Does the text name a type of the namespace <paramref name="mod"/> ("GunPowdered.Features.X", not "MyGunPowdered.X" or "GunPowdered.dll")?</summary>
+    /// <summary>
+    ///     Does the text name a type of the namespace <paramref name="mod" /> ("GunPowdered.Features.X", not
+    ///     "MyGunPowdered.X" or "GunPowdered.dll")?
+    /// </summary>
     internal static bool NamesType(string text, string mod)
     {
-        if (CoreLog.On) CoreLog.Verbose($"ErrorRules.NamesType(text={text}, mod={mod})");
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"ErrorRules.NamesType(text={text}, mod={mod})");
+        }
+
         bool found = false;
         if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(mod))
         {
-            var returnedAt30 = found;
-            if (CoreLog.On) CoreLog.Verbose($"ErrorRules.NamesType: returns {returnedAt30} (line 30)");
+            bool returnedAt30 = found;
+            if (CoreLog.On)
+            {
+                CoreLog.Verbose($"ErrorRules.NamesType: returns {returnedAt30} (line 30)");
+            }
+
             return returnedAt30;
         }
+
         string token = mod + ".";
         int at = text.IndexOf(token, StringComparison.Ordinal);
         while (at >= 0 && !found)
@@ -48,19 +72,31 @@ internal static class ErrorRules
             found = start && type;
             at = text.IndexOf(token, at + 1, StringComparison.Ordinal);
         }
+
         {
-            var returnedAt42 = found;
-            if (CoreLog.On) CoreLog.Verbose($"ErrorRules.NamesType: returns {returnedAt42} (line 42)");
+            bool returnedAt42 = found;
+            if (CoreLog.On)
+            {
+                CoreLog.Verbose($"ErrorRules.NamesType: returns {returnedAt42} (line 42)");
+            }
+
             return returnedAt42;
         }
     }
 
-    /// <summary>The first line of an error text, cut to <paramref name="max"/> characters (the hook's answer stays short). Never null.</summary>
+    /// <summary>
+    ///     The first line of an error text, cut to <paramref name="max" /> characters (the hook's answer stays short).
+    ///     Never null.
+    /// </summary>
     internal static string FirstLine(string text, int max)
     {
         string first = (text ?? "").Split('\n')[0].TrimEnd('\r');
         string result = first.Length <= max ? first : first.Substring(0, Math.Max(0, max)) + "...";
-        if (CoreLog.IsOn()) CoreLog.Verbose($"ErrorRules.FirstLine: {first.Length} char(s), max {max} -> {result.Length}");
+        if (CoreLog.IsOn())
+        {
+            CoreLog.Verbose($"ErrorRules.FirstLine: {first.Length} char(s), max {max} -> {result.Length}");
+        }
+
         return result;
     }
 }

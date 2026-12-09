@@ -6,26 +6,12 @@ using BepInEx.Logging;
 namespace KydlCore.Tests.Unit;
 
 /// <summary>
-/// ModLog.State / Decision / Every / IsDue (user, 2026-11-06: diagnostics from the start): debug lines in the log, their return values, and
-/// the throttle of Every. Reached by reflection in the built DLL, like ModLogTests.
+///     ModLog.State / Decision / Every / IsDue (user, 2026-11-06: diagnostics from the start): debug lines in the log,
+///     their return values, and the throttle of Every. Reached by reflection in the built DLL, like ModLogTests.
 /// </summary>
 [TestFixture]
 public class ModLogDiagnosticsTests
 {
-    const string LogType = "KydlCore.Common.ModLog";
-    const string ContextsType = "KydlCore.Common.ModContexts";
-
-    sealed class CaptureListener : ILogListener
-    {
-        public readonly List<string> Lines = new List<string>();
-        public void LogEvent(object sender, LogEventArgs eventArgs) { Lines.Add(Convert.ToString(eventArgs.Data)); }
-        public void Dispose() { }
-    }
-
-    CaptureListener _listener;
-    ManualLogSource _source;
-    bool _debug;
-
     [SetUp]
     public void SetUp()
     {
@@ -33,28 +19,53 @@ public class ModLogDiagnosticsTests
         _debug = true;
         _listener = new CaptureListener();
         _source = new ManualLogSource("KydlCoreDiagTest");
-        BepInEx.Logging.Logger.Listeners.Add(_listener);
-        BepInEx.Logging.Logger.Sources.Add(_source);
+        Logger.Listeners.Add(_listener);
+        Logger.Sources.Add(_source);
         ModAssembly.Call(LogType, "Init", _source, "KydlCore", (Func<bool>)(() => _debug));
     }
 
     [TearDown]
     public void TearDown()
     {
-        BepInEx.Logging.Logger.Sources.Remove(_source);
-        BepInEx.Logging.Logger.Listeners.Remove(_listener);
+        Logger.Sources.Remove(_source);
+        Logger.Listeners.Remove(_listener);
         _source.Dispose();
         _listener.Dispose();
         ModAssembly.Call(ContextsType, "ResetAllForTests");
     }
 
-    List<string> Written() { return _listener.Lines.Skip(1).ToList(); }       // after the session marker
+    private const string LogType = "KydlCore.Common.ModLog";
+    private const string ContextsType = "KydlCore.Common.ModContexts";
+
+    private sealed class CaptureListener : ILogListener
+    {
+        public readonly List<string> Lines = new();
+
+        public void LogEvent(object sender, LogEventArgs eventArgs)
+        {
+            Lines.Add(Convert.ToString(eventArgs.Data));
+        }
+
+        public void Dispose()
+        {
+        }
+    }
+
+    private CaptureListener _listener;
+    private ManualLogSource _source;
+    private bool _debug;
+
+    private List<string> Written()
+    {
+        return _listener.Lines.Skip(1).ToList();
+    } // after the session marker
 
     [Test]
     public void State_WritesFromToAndReason_ReturnsWhetherItChanged()
     {
-        var changed = (bool)ModAssembly.Call(LogType, "State", "guard", "idle", "fighting", "Greyling attacks the owner");
-        var same = (bool)ModAssembly.Call(LogType, "State", "guard", "idle", "idle", null);
+        bool changed =
+            (bool)ModAssembly.Call(LogType, "State", "guard", "idle", "fighting", "Greyling attacks the owner");
+        bool same = (bool)ModAssembly.Call(LogType, "State", "guard", "idle", "idle", null);
 
         using (Assert.EnterMultipleScope())
         {
@@ -78,7 +89,7 @@ public class ModLogDiagnosticsTests
     [Test]
     public void Decision_WritesInputs_ReturnsTheOutcome()
     {
-        var outcome = (string)ModAssembly.Call(LogType, "Decision", "next target", "Beech1", "ordered source, 12 m");
+        string outcome = (string)ModAssembly.Call(LogType, "Decision", "next target", "Beech1", "ordered source, 12 m");
 
         using (Assert.EnterMultipleScope())
         {
@@ -98,8 +109,8 @@ public class ModLogDiagnosticsTests
     [Test]
     public void Every_FirstCallIsDue_SecondAtOnceIsNot()
     {
-        var first = (bool)ModAssembly.Call(LogType, "Every", "chase", 60.0, "speed 3 m/s");
-        var second = (bool)ModAssembly.Call(LogType, "Every", "chase", 60.0, "speed 4 m/s");
+        bool first = (bool)ModAssembly.Call(LogType, "Every", "chase", 60.0, "speed 3 m/s");
+        bool second = (bool)ModAssembly.Call(LogType, "Every", "chase", 60.0, "speed 4 m/s");
 
         using (Assert.EnterMultipleScope())
         {
@@ -131,7 +142,7 @@ public class ModLogDiagnosticsTests
     {
         _debug = false;
 
-        var due = (bool)ModAssembly.Call(LogType, "Every", "chase", 60.0, "a");
+        bool due = (bool)ModAssembly.Call(LogType, "Every", "chase", 60.0, "a");
 
         using (Assert.EnterMultipleScope())
         {

@@ -1,28 +1,29 @@
-
 using System.Reflection;
 
 namespace KydlCore.Tests.Unit;
 
 /// <summary>
-/// The KY hub is 15% wider than the shared 760 px window (user, 2026-10-30): 10% of the old width further right, 5% further left.
-/// Reached in the BUILT mod DLL by reflection (HubView is internal).
+///     The KY hub is 15% wider than the shared 760 px window (user, 2026-10-30): 10% of the old width further right, 5%
+///     further left. Reached in the BUILT mod DLL by reflection (HubView is internal).
 /// </summary>
 [TestFixture]
 public class HubWidthTests
 {
-    const string T = "KydlCore.Ui.HubView";
-    const float Old = 760f;
+    private const string T = "KydlCore.Ui.HubView";
+    private const float Old = 760f;
 
-    static float Const(string name)
+    private static float Const(string name)
     {
-        var f = ModAssembly.Type(T).GetField(name, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+        FieldInfo f = ModAssembly.Type(T)
+            .GetField(name, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
         Assert.That(f, Is.Not.Null, name);
         return (float)f.GetRawConstantValue();
     }
 
-    static float Right(float screen)
+    private static float Right(float screen)
     {
-        var m = ModAssembly.Type(T).GetMethod("RightOffset", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+        MethodInfo m = ModAssembly.Type(T)
+            .GetMethod("RightOffset", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
         return (float)m.Invoke(null, new object[] { screen });
     }
 

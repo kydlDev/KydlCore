@@ -1,4 +1,5 @@
 // FeatureRules (D-105): a functionality runs only when Enable Mod AND its own switch are on (rule 11).
+
 using KydlCore.Core;
 
 namespace KydlCore.Tests.Unit;

@@ -329,7 +329,9 @@ public sealed class FeatureRegistry
         }
     }
 
-    /// What <see cref="SwitchIfChanged" /> did with one feature.
+    /// <summary>
+    ///     What <see cref="SwitchIfChanged" /> did with one feature.
+    /// </summary>
     private enum Switched
     {
         None,

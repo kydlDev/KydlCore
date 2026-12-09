@@ -3,8 +3,9 @@ using System.Collections.Generic;
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED (KydlCore 1.2.0, D-104). A mod's console command: derive from it and hand an instance to
-/// <see cref="KyCommands.Add"/>. Rule 33: commands exist only in a game where KydlTools is loaded (KyCommands checks it).
+///     SHARED (KydlCore 1.2.0, D-104). A mod's console command: derive from it and hand an instance to
+///     <see cref="KyCommands.Add" />. Rule 33: commands exist only in a game where KydlTools is loaded (KyCommands
+///     checks it).
 /// </summary>
 public abstract class KyCommand
 {
@@ -21,5 +22,8 @@ public abstract class KyCommand
     public abstract void Run(string[] args);
 
     /// <summary>Tab completion for the first argument (empty = none).</summary>
-    public virtual List<string> Options() => new List<string>();
+    public virtual List<string> Options()
+    {
+        return new List<string>();
+    }
 }

@@ -1,17 +1,21 @@
+using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
+using KydlCore.Core;
 using KydlCore.Integrations.Valheim;
-using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Integrations.Harmony;
 
-/// <summary>KyKeyHints panels: the row template is taken when the game's KeyHints start, the panel replaces the game's hints while its item is held.</summary>
+/// <summary>
+///     KyKeyHints panels: the row template is taken when the game's KeyHints start, the panel replaces the game's hints
+///     while its item is held.
+/// </summary>
 [SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
     Justification = "Harmony calls the patch methods by name through reflection")]
 [HarmonyPatch(typeof(KeyHints), "Start")]
 internal static class KeyHintsStart
 {
-    static void Postfix(KeyHints __instance)
+    private static void Postfix(KeyHints __instance)
     {
         bool ready = KeyHintPanels.Start(__instance);
         ModLog.Verbose($"KeyHintsStart: KyKeyHints template ready={ready}");
@@ -23,10 +27,14 @@ internal static class KeyHintsStart
 [HarmonyPatch(typeof(KeyHints), "UpdateHints")]
 internal static class KeyHintsUpdate
 {
-    static bool Prefix(KeyHints __instance)
+    private static bool Prefix(KeyHints __instance)
     {
         bool runGame = KeyHintPanels.Update(__instance);
-        if (KydlCore.Core.CoreLog.Due("KeyHintsUpdate", 5d)) ModLog.Every("KeyHintsUpdate", 5d, $"KeyHintsUpdate: game hints run={runGame}");
+        if (CoreLog.Due("KeyHintsUpdate", 5d))
+        {
+            ModLog.Every("KeyHintsUpdate", 5d, $"KeyHintsUpdate: game hints run={runGame}");
+        }
+
         return runGame;
     }
 }
@@ -36,7 +44,7 @@ internal static class KeyHintsUpdate
 [HarmonyPatch(typeof(ZInput), nameof(ZInput.Save))]
 internal static class ZInputSaveKeyHints
 {
-    static void Postfix()
+    private static void Postfix()
     {
         int marked = KyKeyHints.MarkAllDirty();
         ModLog.Verbose($"ZInputSaveKeyHints: key bindings saved - {marked} KyKeyHints panel(s) redrawn");

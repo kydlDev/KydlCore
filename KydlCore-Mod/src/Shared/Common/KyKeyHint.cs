@@ -3,20 +3,33 @@ using UnityEngine;
 
 namespace KydlCore.Common;
 
-/// <summary>One line of a <see cref="KyKeyHints"/> panel: a key and what it does (KydlCore 1.2.0, D-104).</summary>
+/// <summary>One line of a <see cref="KyKeyHints" /> panel: a key and what it does (KydlCore 1.2.0, D-104).</summary>
 public sealed class KyKeyHint
 {
-    /// <summary>A game button ("Attack", "SecondaryAttack", "Block", "Use" ...): its bound key is shown. Ignored when <see cref="Key"/> is set.</summary>
-    public string Button = "";
-    /// <summary>A mod's own key setting: its current key is shown (follows the setting live).</summary>
-    public ConfigEntry<KeyCode> Key;
     /// <summary>
-    /// The game button whose GAMEPAD binding the gamepad side of the panel shows (same names as <see cref="Button"/>: "Use", "SecondaryAttack" ...;
-    /// D-176). Empty = the gamepad binding of <see cref="Button"/>; a row with only a <see cref="Key"/> and no gamepad button shows its keyboard key there.
+    ///     A game button ("Attack", "SecondaryAttack", "Block", "Use" ...): its bound key is shown. Ignored when
+    ///     <see cref="Key" /> is set.
+    /// </summary>
+    public string Button = "";
+
+    /// <summary>
+    ///     The game button whose GAMEPAD binding the gamepad side of the panel shows (same names as
+    ///     <see cref="Button" />:
+    ///     "Use", "SecondaryAttack" ...;
+    ///     D-176). Empty = the gamepad binding of <see cref="Button" />; a row with only a <see cref="Key" /> and no
+    ///     gamepad button shows its keyboard key there.
     /// </summary>
     public string GamepadButton = "";
-    /// <summary>D-177: a gamepad combo of the mod (hold LT + LB and press ...): its glyphs are shown on the gamepad side instead of <see cref="GamepadButton"/>.</summary>
-    public KyPadCombo PadCombo;
+
     /// <summary>What the key does, as shown next to it (English, rule 15).</summary>
     public string Hint = "";
+
+    /// <summary>A mod's own key setting: its current key is shown (follows the setting live).</summary>
+    public ConfigEntry<KeyCode> Key;
+
+    /// <summary>
+    ///     D-177: a gamepad combo of the mod (hold LT + LB and press ...): its glyphs are shown on the gamepad side
+    ///     instead of <see cref="GamepadButton" />.
+    /// </summary>
+    public KyPadCombo PadCombo;
 }

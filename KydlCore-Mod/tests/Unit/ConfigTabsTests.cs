@@ -7,22 +7,30 @@ using System.Reflection;
 namespace KydlCore.Tests.Unit;
 
 /// <summary>
-/// One row-2 tab per config category, for every mod (user, 2026-11-16): ConfigGroups names the tabs from a mod's config sections, and
-/// HubModel.SplitTab shows a mod's "Settings" tab as those tabs. Both are internal: reached in the BUILT mod DLL by reflection.
+///     One row-2 tab per config category, for every mod (user, 2026-11-16): ConfigGroups names the tabs from a mod's
+///     config sections, and HubModel.SplitTab shows a mod's "Settings" tab as those tabs. Both are internal: reached in
+///     the BUILT mod DLL by reflection.
 /// </summary>
 [TestFixture]
 public class ConfigTabsTests
 {
-    const string A = "com.kydldev.Alpha";
-    const BindingFlags Any = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-    static readonly Type Groups = ModAssembly.Type("KydlCore.Features.Hub.Contracts.ConfigGroups");
-    static readonly Type Model = ModAssembly.Type("KydlCore.Ui.HubModel");
+    private const string A = "com.kydldev.Alpha";
 
-    // ---- ConfigGroups ----------------------------------------------------------------------------------------------------
-    static string NameOf(string section) { return (string)Groups.GetMethod("NameOf", Any).Invoke(null, new object[] { section }); }
+    private const BindingFlags Any = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public |
+                                     BindingFlags.NonPublic;
+
+    private static readonly Type Groups = ModAssembly.Type("KydlCore.Features.Hub.Contracts.ConfigGroups");
+    private static readonly Type Model = ModAssembly.Type("KydlCore.Ui.HubModel");
+
+    // ---- ConfigGroups
+    // ----------------------------------------------------------------------------------------------------
+    private static string NameOf(string section)
+    {
+        return (string)Groups.GetMethod("NameOf", Any).Invoke(null, new object[] { section });
+    }
 
     /// <summary>The groups as "Name: section, section" lines.</summary>
-    static string[] Of(params string[] sections)
+    private static string[] Of(params string[] sections)
     {
         var list = (IEnumerable)Groups.GetMethod("Of", Any).Invoke(null, new object[] { sections });
         var lines = new List<string>();
@@ -32,6 +40,7 @@ public class ConfigTabsTests
             var parts = (List<string>)g.GetType().GetProperty("Sections", Any).GetValue(g);
             lines.Add(name + ": " + string.Join(", ", parts.ToArray()));
         }
+
         return lines.ToArray();
     }
 
@@ -50,22 +59,26 @@ public class ConfigTabsTests
     [Test]
     public void Of_OneTabPerGroup_GeneralFirst_DebugLogLast_TheRestInTheModsOrder()
     {
-        string[] tabs = Of("DebugLog", "Staff of Protection - Appearance", "General", "Staff of Protection - Yourself", "Auto-fade",
-            "Goblin Shaman shield - Appearance", "Staff of Protection - Player: Bjorn", "Goblin Shaman shield - Other creatures");
+        string[] tabs = Of("DebugLog", "Staff of Protection - Appearance", "General", "Staff of Protection - Yourself",
+            "Auto-fade",
+            "Goblin Shaman shield - Appearance", "Staff of Protection - Player: Bjorn",
+            "Goblin Shaman shield - Other creatures");
         Assert.That(tabs, Is.EqualTo(new[]
         {
             "General: General",
-            "Staff of Protection: Staff of Protection - Appearance, Staff of Protection - Yourself, Staff of Protection - Player: Bjorn",
+            "Staff of Protection: Staff of Protection - Appearance, Staff of Protection - Yourself, Staff of " +
+            "Protection - Player: Bjorn",
             "Auto-fade: Auto-fade",
             "Goblin Shaman shield: Goblin Shaman shield - Appearance, Goblin Shaman shield - Other creatures",
-            "DebugLog: DebugLog",
+            "DebugLog: DebugLog"
         }));
     }
 
     [Test]
     public void Of_WithoutGeneralOrDebugLog_KeepsTheModsOrder()
     {
-        Assert.That(Of("Glow", "Arrow", "Notifications"), Is.EqualTo(new[] { "Glow: Glow", "Arrow: Arrow", "Notifications: Notifications" }));
+        Assert.That(Of("Glow", "Arrow", "Notifications"),
+            Is.EqualTo(new[] { "Glow: Glow", "Arrow: Arrow", "Notifications: Notifications" }));
     }
 
     [Test]
@@ -77,7 +90,8 @@ public class ConfigTabsTests
     [Test]
     public void Of_ASectionTwice_OrBlank_IsListedOnce_OrNotAtAll()
     {
-        Assert.That(Of("General", "", null, "General", "Drain", "Drain"), Is.EqualTo(new[] { "General: General", "Drain: Drain" }));
+        Assert.That(Of("General", "", null, "General", "Drain", "Drain"),
+            Is.EqualTo(new[] { "General: General", "Drain: Drain" }));
     }
 
     [Test]
@@ -87,7 +101,7 @@ public class ConfigTabsTests
         Assert.That((ICollection)Groups.GetMethod("Of", Any).Invoke(null, new object[] { null }), Is.Empty);
     }
 
-    static string[] Shown(string[] sections, Func<string, bool> replaced)
+    private static string[] Shown(string[] sections, Func<string, bool> replaced)
     {
         var shown = (List<string>)Groups.GetMethod("Shown", Any).Invoke(null, new object[] { sections, replaced });
         return shown.ToArray();
@@ -109,27 +123,80 @@ public class ConfigTabsTests
         Assert.That(Shown(null, s => true), Is.Empty);
     }
 
-    // ---- HubModel.SplitTab -------------------------------------------------------------------------------------------------
-    sealed class Hub
+    // ---- HubModel.SplitTab
+    // -------------------------------------------------------------------------------------------------
+    private sealed class Hub
     {
-        readonly object _o = Activator.CreateInstance(Model);
+        private readonly object _o = Activator.CreateInstance(Model);
         public int Changes;
-        public Hub() { Model.GetEvent("Changed").AddEventHandler(_o, (Action)(() => Changes++)); }
-        object Call(string name, params object[] args) { return Model.GetMethod(name, Any).Invoke(_o, args); }
-        public string SelectedTab { get { return (string)Model.GetProperty("SelectedTab").GetValue(_o); } }
-        public bool AddMod(string g) { return (bool)Call("AddMod", g, g); }
-        public bool AddTab(string g, string id, string title, int order) { return (bool)Call("AddTab", g, id, title, order); }
-        public bool RemoveTab(string g, string id) { return (bool)Call("RemoveTab", g, id); }
-        public string[] TabIds(string g) { return (string[])Call("TabIds", g); }
-        public string TabTitle(string g, string id) { return (string)Call("TabTitle", g, id); }
-        public bool HasTab(string g, string id) { return (bool)Call("HasTab", g, id); }
-        public bool Split(string g, string id, params string[] parts) { return (bool)Call("SplitTab", g, id, parts); }
-        public bool SplitNull(string g, string id) { return (bool)Call("SplitTab", g, id, null); }
-        public bool Select(string g, string id) { return (bool)Call("Select", g, id); }
+
+        public Hub()
+        {
+            Model.GetEvent("Changed").AddEventHandler(_o, (Action)(() => Changes++));
+        }
+
+        public string SelectedTab => (string)Model.GetProperty("SelectedTab").GetValue(_o);
+
+        private object Call(string name, params object[] args)
+        {
+            return Model.GetMethod(name, Any).Invoke(_o, args);
+        }
+
+        public bool AddMod(string g)
+        {
+            return (bool)Call("AddMod", g, g);
+        }
+
+        public bool AddTab(string g, string id, string title, int order)
+        {
+            return (bool)Call("AddTab", g, id, title, order);
+        }
+
+        public bool RemoveTab(string g, string id)
+        {
+            return (bool)Call("RemoveTab", g, id);
+        }
+
+        public string[] TabIds(string g)
+        {
+            return (string[])Call("TabIds", g);
+        }
+
+        public string TabTitle(string g, string id)
+        {
+            return (string)Call("TabTitle", g, id);
+        }
+
+        public bool HasTab(string g, string id)
+        {
+            return (bool)Call("HasTab", g, id);
+        }
+
+        public bool Split(string g, string id, params string[] parts)
+        {
+            return (bool)Call("SplitTab", g, id, parts);
+        }
+
+        public bool SplitNull(string g, string id)
+        {
+            return (bool)Call("SplitTab", g, id, null);
+        }
+
+        public bool Select(string g, string id)
+        {
+            return (bool)Call("Select", g, id);
+        }
     }
 
-    static string Part(string tab, string part) { return (string)Model.GetMethod("PartId", Any).Invoke(null, new object[] { tab, part }); }
-    static string PartOf(string id) { return (string)Model.GetMethod("PartOf", Any).Invoke(null, new object[] { id }); }
+    private static string Part(string tab, string part)
+    {
+        return (string)Model.GetMethod("PartId", Any).Invoke(null, new object[] { tab, part });
+    }
+
+    private static string PartOf(string id)
+    {
+        return (string)Model.GetMethod("PartOf", Any).Invoke(null, new object[] { id });
+    }
 
     [Test]
     public void PartId_AndPartOf_AreEachOthersOpposite()
@@ -158,8 +225,14 @@ public class ConfigTabsTests
 
         Assert.Multiple(() =>
         {
-            // user 2026-11-17: "General" first and "DebugLog" last in row 2, whatever tabs the mod registered around the settings tab
-            Assert.That(hub.TabIds(A), Is.EqualTo(new[] { Part("settings", "General"), "bubbles", Part("settings", "Auto-fade"), "extra", Part("settings", "DebugLog") }));
+            // user 2026-11-17: "General" first and "DebugLog" last in row 2, whatever tabs the mod registered around
+            // the settings tab
+            Assert.That(hub.TabIds(A),
+                Is.EqualTo(new[]
+                {
+                    Part("settings", "General"), "bubbles", Part("settings", "Auto-fade"), "extra",
+                    Part("settings", "DebugLog")
+                }));
             Assert.That(hub.TabTitle(A, Part("settings", "Auto-fade")), Is.EqualTo("Auto-fade"));
             Assert.That(hub.TabTitle(A, Part("settings", "Nothing")), Is.Null, "a part the tab does not have");
             Assert.That(hub.TabTitle(A, "bubbles"), Is.EqualTo("Bubbles"));
@@ -172,9 +245,9 @@ public class ConfigTabsTests
     {
         var hub = new Hub();
         hub.AddMod(A);
-        hub.AddTab(A, "log", "DebugLog", 0);              // registered first, still last
+        hub.AddTab(A, "log", "DebugLog", 0); // registered first, still last
         hub.AddTab(A, "stats", "Stats", 10);
-        hub.AddTab(A, "main", "General", 20);             // registered late, still first
+        hub.AddTab(A, "main", "General", 20); // registered late, still first
         hub.AddTab(A, "more", "More", 30);
 
         Assert.That(hub.TabIds(A), Is.EqualTo(new[] { "main", "stats", "more", "log" }));
@@ -189,7 +262,7 @@ public class ConfigTabsTests
         hub.AddTab(A, "a", "Alpha", 10);
         Assert.That(hub.TabIds(A), Is.EqualTo(new[] { "a", "b" }));
 
-        hub.AddTab(A, "a", "DebugLog", 10);               // the same tab gets the title: it moves to the end
+        hub.AddTab(A, "a", "DebugLog", 10); // the same tab gets the title: it moves to the end
         Assert.That(hub.TabIds(A), Is.EqualTo(new[] { "b", "a" }));
     }
 
@@ -207,7 +280,11 @@ public class ConfigTabsTests
         {
             Assert.That(ids.First(), Is.EqualTo(Part("settings", "General")));
             Assert.That(ids.Last(), Is.EqualTo(Part("settings", "DebugLog")));
-            Assert.That(ids, Is.EqualTo(new[] { Part("settings", "General"), "bubbles", Part("settings", "Staff"), Part("settings", "DebugLog") }));
+            Assert.That(ids,
+                Is.EqualTo(new[]
+                {
+                    Part("settings", "General"), "bubbles", Part("settings", "Staff"), Part("settings", "DebugLog")
+                }));
         });
     }
 
@@ -241,13 +318,16 @@ public class ConfigTabsTests
     public void SplitTab_TheAutomaticSettingsTab_IsSplitTheSameWay()
     {
         var hub = new Hub();
-        hub.AddMod(A);                      // registered no tab: one automatic "settings" tab
+        hub.AddMod(A); // registered no tab: one automatic "settings" tab
         hub.Split(A, "settings", "General", "Drain", "DebugLog");
 
         Assert.Multiple(() =>
         {
-            Assert.That(hub.TabIds(A), Is.EqualTo(new[] { Part("settings", "General"), Part("settings", "Drain"), Part("settings", "DebugLog") }));
-            Assert.That(hub.SelectedTab, Is.EqualTo(Part("settings", "General")), "the selection moved from the whole tab to its first part");
+            Assert.That(hub.TabIds(A),
+                Is.EqualTo(new[]
+                    { Part("settings", "General"), Part("settings", "Drain"), Part("settings", "DebugLog") }));
+            Assert.That(hub.SelectedTab, Is.EqualTo(Part("settings", "General")),
+                "the selection moved from the whole tab to its first part");
             Assert.That(hub.HasTab(A, "settings"), Is.True);
         });
     }

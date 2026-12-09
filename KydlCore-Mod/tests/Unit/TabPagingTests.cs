@@ -1,31 +1,76 @@
 using System;
-using System.Linq;
-using System.Reflection;
 using FsCheck;
 
 namespace KydlCore.Tests.Unit;
 
 /// <summary>
-/// TabPaging (PLAN T-035, D-027): lines of a wrapped tab row, at most 2 shown, with arrows / scroll bar for more. The class is reached in the
-/// BUILT mod DLL by reflection (like WindowStack) so Stryker can mutate it.
+///     TabPaging (PLAN T-035, D-027): lines of a wrapped tab row, at most 2 shown, with arrows / scroll bar for more.
+///     The class is reached in the BUILT mod DLL by reflection (like WindowStack) so Stryker can mutate it.
 /// </summary>
 [TestFixture]
 public class TabPagingTests
 {
-    static readonly Type P = ModAssembly.Type("KydlCore.Ui.TabPaging");
+    private static readonly Type P = ModAssembly.Type("KydlCore.Ui.TabPaging");
 
-    static object Call(string name, params object[] args) { return P.GetMethod(name).Invoke(null, args); }
-    static float[] Tops(float[] childTops, float tol = 8f) { return (float[])Call("RowTops", childTops, tol); }
-    static int RowOf(float[] childTops, int index, float tol = 8f) { return (int)Call("RowOf", childTops, tol, index); }
-    static bool Needed(int rows) { return (bool)Call("Needed", rows); }
-    static int MaxTop(int rows) { return (int)Call("MaxTop", rows); }
-    static int Clamp(int top, int rows) { return (int)Call("Clamp", top, rows); }
-    static int Step(int top, int delta, int rows) { return (int)Call("Step", top, delta, rows); }
-    static int Reveal(int row, int top, int rows) { return (int)Call("Reveal", row, top, rows); }
-    static float Offset(float[] rowTops, int top) { return (float)Call("Offset", rowTops, top); }
-    static float ViewHeight(float[] rowTops, float content, int top) { return (float)Call("ViewHeight", rowTops, content, top); }
-    static float ThumbStart(int rows, int top) { return (float)Call("ThumbStart", rows, top); }
-    static float ThumbLength(int rows) { return (float)Call("ThumbLength", rows); }
+    private static object Call(string name, params object[] args)
+    {
+        return P.GetMethod(name).Invoke(null, args);
+    }
+
+    private static float[] Tops(float[] childTops, float tol = 8f)
+    {
+        return (float[])Call("RowTops", childTops, tol);
+    }
+
+    private static int RowOf(float[] childTops, int index, float tol = 8f)
+    {
+        return (int)Call("RowOf", childTops, tol, index);
+    }
+
+    private static bool Needed(int rows)
+    {
+        return (bool)Call("Needed", rows);
+    }
+
+    private static int MaxTop(int rows)
+    {
+        return (int)Call("MaxTop", rows);
+    }
+
+    private static int Clamp(int top, int rows)
+    {
+        return (int)Call("Clamp", top, rows);
+    }
+
+    private static int Step(int top, int delta, int rows)
+    {
+        return (int)Call("Step", top, delta, rows);
+    }
+
+    private static int Reveal(int row, int top, int rows)
+    {
+        return (int)Call("Reveal", row, top, rows);
+    }
+
+    private static float Offset(float[] rowTops, int top)
+    {
+        return (float)Call("Offset", rowTops, top);
+    }
+
+    private static float ViewHeight(float[] rowTops, float content, int top)
+    {
+        return (float)Call("ViewHeight", rowTops, content, top);
+    }
+
+    private static float ThumbStart(int rows, int top)
+    {
+        return (float)Call("ThumbStart", rows, top);
+    }
+
+    private static float ThumbLength(int rows)
+    {
+        return (float)Call("ThumbLength", rows);
+    }
 
     [Test]
     public void MaxRows_IsTwo()
@@ -33,7 +78,8 @@ public class TabPagingTests
         Assert.That(P.GetField("MaxRows").GetRawConstantValue(), Is.EqualTo(2));
     }
 
-    // --- RowTops / RowOf --------------------------------------------------------------------------------------------------
+    // --- RowTops / RowOf
+    // --------------------------------------------------------------------------------------------------
     [Test]
     public void RowTops_OneLine_OneRow()
     {
@@ -63,8 +109,8 @@ public class TabPagingTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(Tops(new[] { 10f, 18f }, 8f), Is.EqualTo(new[] { 10f }));
-            Assert.That(Tops(new[] { 10f, 18.5f }, 8f), Is.EqualTo(new[] { 10f, 18.5f }));
+            Assert.That(Tops(new[] { 10f, 18f }), Is.EqualTo(new[] { 10f }));
+            Assert.That(Tops(new[] { 10f, 18.5f }), Is.EqualTo(new[] { 10f, 18.5f }));
         }
     }
 
@@ -81,7 +127,7 @@ public class TabPagingTests
     [Test]
     public void RowOf_CountsLines()
     {
-        var tops = new[] { 10f, 13f, 50f, 53f, 90f };
+        float[] tops = new[] { 10f, 13f, 50f, 53f, 90f };
         using (Assert.EnterMultipleScope())
         {
             Assert.That(RowOf(tops, 0), Is.EqualTo(0));
@@ -95,7 +141,7 @@ public class TabPagingTests
     [Test]
     public void RowOf_BadIndex_IsMinusOne()
     {
-        var tops = new[] { 10f, 50f };
+        float[] tops = new[] { 10f, 50f };
         using (Assert.EnterMultipleScope())
         {
             Assert.That(RowOf(tops, -1), Is.EqualTo(-1));
@@ -110,7 +156,8 @@ public class TabPagingTests
         Assert.That(RowOf(new[] { 10f, 50f, 90f }, 2), Is.EqualTo(2));
     }
 
-    // --- Needed / MaxTop / Clamp / Step ------------------------------------------------------------------------------------
+    // --- Needed / MaxTop / Clamp / Step
+    // ------------------------------------------------------------------------------------
     [Test]
     public void Needed_OnlyAboveTwoRows()
     {
@@ -163,7 +210,8 @@ public class TabPagingTests
         }
     }
 
-    // --- Reveal -------------------------------------------------------------------------------------------------------------
+    // --- Reveal
+    // -------------------------------------------------------------------------------------------------------------
     [Test]
     public void Reveal_RowAlreadyShown_KeepsTop()
     {
@@ -204,7 +252,10 @@ public class TabPagingTests
     [Test]
     public void Property_Reveal_ShowsTheRow_WheneverTheRowExists()
     {
-        var g = from rows in Gen.Choose(1, 12) from row in Gen.Choose(0, rows - 1) from top in Gen.Choose(0, 12) select new[] { rows, row, top };
+        Gen<int[]> g = from rows in Gen.Choose(1, 12)
+                       from row in Gen.Choose(0, rows - 1)
+                       from top in Gen.Choose(0, 12)
+                       select new[] { rows, row, top };
         Props.Check(Prop.ForAll(g.ToArbitrary(), a =>
         {
             int t = Reveal(a[1], Clamp(a[2], a[0]), a[0]);
@@ -215,7 +266,10 @@ public class TabPagingTests
     [Test]
     public void Property_Step_AlwaysStaysInsideThePages()
     {
-        var g = from rows in Gen.Choose(0, 12) from top in Gen.Choose(-3, 15) from d in Gen.Choose(-3, 3) select new[] { rows, top, d };
+        Gen<int[]> g = from rows in Gen.Choose(0, 12)
+                       from top in Gen.Choose(-3, 15)
+                       from d in Gen.Choose(-3, 3)
+                       select new[] { rows, top, d };
         Props.Check(Prop.ForAll(g.ToArbitrary(), a =>
         {
             int t = Step(a[1], a[2], a[0]);
@@ -223,11 +277,12 @@ public class TabPagingTests
         }));
     }
 
-    // --- Offset / ViewHeight ------------------------------------------------------------------------------------------------
+    // --- Offset / ViewHeight
+    // ------------------------------------------------------------------------------------------------
     [Test]
     public void Offset_IsTheDistanceFromTheFirstLine()
     {
-        var tops = new[] { 10f, 50f, 90f, 130f };
+        float[] tops = new[] { 10f, 50f, 90f, 130f };
         using (Assert.EnterMultipleScope())
         {
             Assert.That(Offset(tops, 0), Is.EqualTo(0f));
@@ -239,7 +294,7 @@ public class TabPagingTests
     [Test]
     public void Offset_BadTopOrNoRows_IsSafe()
     {
-        var tops = new[] { 10f, 50f };
+        float[] tops = new[] { 10f, 50f };
         using (Assert.EnterMultipleScope())
         {
             Assert.That(Offset(tops, 9), Is.EqualTo(40f), "past the end: the last line");
@@ -252,7 +307,7 @@ public class TabPagingTests
     [Test]
     public void ViewHeight_TwoLinesFromTop()
     {
-        var tops = new[] { 10f, 50f, 90f, 130f };
+        float[] tops = new[] { 10f, 50f, 90f, 130f };
         using (Assert.EnterMultipleScope())
         {
             Assert.That(ViewHeight(tops, 170f, 0), Is.EqualTo(80f));
@@ -263,7 +318,7 @@ public class TabPagingTests
     [Test]
     public void ViewHeight_LastPage_EndsAtTheContentEnd()
     {
-        var tops = new[] { 10f, 50f, 90f, 130f };
+        float[] tops = new[] { 10f, 50f, 90f, 130f };
         using (Assert.EnterMultipleScope())
         {
             Assert.That(ViewHeight(tops, 170f, 2), Is.EqualTo(80f));
@@ -307,7 +362,8 @@ public class TabPagingTests
         }
     }
 
-    // --- scroll bar thumb ---------------------------------------------------------------------------------------------------
+    // --- scroll bar thumb
+    // ---------------------------------------------------------------------------------------------------
     [Test]
     public void ThumbLength_IsTheShownShare()
     {
@@ -335,7 +391,7 @@ public class TabPagingTests
     [Test]
     public void Property_Thumb_StaysInsideTheTrack()
     {
-        var g = from rows in Gen.Choose(0, 20) from top in Gen.Choose(-2, 25) select new[] { rows, top };
+        Gen<int[]> g = from rows in Gen.Choose(0, 20) from top in Gen.Choose(-2, 25) select new[] { rows, top };
         Props.Check(Prop.ForAll(g.ToArbitrary(), a =>
         {
             float s = ThumbStart(a[0], a[1]), l = ThumbLength(a[0]);

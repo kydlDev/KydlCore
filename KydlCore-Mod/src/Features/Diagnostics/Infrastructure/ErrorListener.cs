@@ -5,8 +5,9 @@ using KydlCore.Features.Diagnostics.Domain;
 namespace KydlCore.Features.Diagnostics.Infrastructure;
 
 /// <summary>
-/// D-176: hears every BepInEx log line (any thread) for <see cref="ErrorWatch"/>: the lab's "Test state reset." line marks a new test, an error /
-/// fatal line is handed on to be counted when it belongs to a KydlDev mod. It never logs itself (that would call this listener again).
+///     D-176: hears every BepInEx log line (any thread) for <see cref="ErrorWatch" />: the lab's "Test state reset."
+///     line marks a new test, an error / fatal line is handed on to be counted when it belongs to a KydlDev mod. It
+///     never logs itself (that would call this listener again).
 /// </summary>
 internal sealed class ErrorListener : ILogListener
 {

@@ -8,9 +8,10 @@ using UnityEditor;
 namespace KydlCore.Ui
 {
     /// <summary>
-    /// Unity-only preview of the mod's menu (NOT compiled into the mod: only Runtime/ is). Add this component to any GameObject of an empty
-    /// scene and press Play: the menu opens in the Game view in the same look as in game (game fonts from Assets/Kydl.Ui/Preview/GameAssets).
-    /// Set the Game view to 1920x1080 (the panel scales from that like in game).
+    /// Unity-only preview of the mod's menu (NOT compiled into the mod: only Runtime/ is). Add this component to any
+    /// GameObject of an empty scene and press Play: the menu opens in the Game view in the same look as in game (game
+    /// fonts from Assets/Kydl.Ui/Preview/GameAssets). Set the Game view to 1920x1080 (the panel scales from that like
+    /// in game).
     /// </summary>
     public sealed class MenuPreview : MonoBehaviour
     {
@@ -20,8 +21,10 @@ namespace KydlCore.Ui
         public PreviewKind kind = PreviewKind.Hub;
         HubView _hub;
 
-        const string FontFolder = "Assets/Kydl.Ui/Preview/GameAssets/";      // where KydlUiSync puts the kit (TargetRelative)
-        // NotoSansSC-Regular (8.5 MB, D-043): only KydlCore-Unity has it, OUTSIDE Assets/Kydl.Ui (KydlUiSync mirrors that folder into every Unity project).
+        // where KydlUiSync puts the kit (TargetRelative)
+        const string FontFolder = "Assets/Kydl.Ui/Preview/GameAssets/";
+        // NotoSansSC-Regular (8.5 MB, D-043): only KydlCore-Unity has it, OUTSIDE Assets/Kydl.Ui (KydlUiSync mirrors
+        // that folder into every Unity project).
         const string KydlFontFolder = "Assets/KydlCore_UI/Preview/PreviewFonts/";
 
         void OnEnable()
@@ -34,7 +37,8 @@ namespace KydlCore.Ui
             {
                 var model = kind == PreviewKind.HubManyTabs ? FakeHubMany() : FakeHub();
                 bool grid = kind == PreviewKind.ItemGrid;
-                _hub = new HubView(model, UiText.English, (mod, tab) => grid ? FakeGridPage() : FakePage(), () => Debug.Log("[MenuPreview] close pressed"));
+                _hub = new HubView(model, UiText.English, (mod, tab) => grid ? FakeGridPage() : FakePage(),
+                    () => Debug.Log("[MenuPreview] close pressed"));
                 root.Add(_hub.Root);
                 Debug.Log("[MenuPreview] KY hub shown (fake mods)");
                 return;
@@ -53,16 +57,20 @@ namespace KydlCore.Ui
         static HubModel FakeHubMany()
         {
             var m = new HubModel();
-            foreach (string n in new[] { "ChestDecor", "DrainTarPit", "KydlCore", "RearViewCamera", "SteveTheTroll", "ValheimDiscordRelay", "WhipItUp", "WaterAndTarPools", "FollowPlayer", "RidingCrop", "SpareMod", "AnotherSpareMod", "TheModWithAnExtremelyLongNameThatDoesNotFitInOneLineOfTheWindowAtAll" })
+            foreach (string n in new[] { "ChestDecor", "DrainTarPit", "KydlCore", "RearViewCamera", "SteveTheTrol" +
+                "l", "ValheimDiscordRelay", "WhipItUp", "WaterAndTarPools", "FollowPlayer", "RidingCrop", "SpareMo" +
+                    "d", "AnotherSpareMod", "TheModWithAnExtremelyLongNameThatDoesNotFitInOneLineOfTheWindowAtAll" })
                 m.AddMod("com.kydldev." + n, n);
             string g = "com.kydldev.ChestDecor";
-            string[] tabs = { "Look", "Placement", "Camera", "General", "Appearance", "Advanced", "Keys", "Colours", "Storage", "Sorting", "Sounds", "Effects", "Language", "About" };
+            string[] tabs = { "Look", "Placement", "Camera", "General", "Appearance", "Advanced", "Keys", "Colour" +
+                "s", "Storage", "Sorting", "Sounds", "Effects", "Language", "About" };
             for (int i = 0; i < tabs.Length; i++) m.AddTab(g, tabs[i].ToLowerInvariant(), tabs[i], i);
             m.Select(g, "placement");
             return m;
         }
 
-        // Fake mods for the hub: 4 tabs, 1 tab, no registered tab (= the automatic "Settings" tab), 3 tabs. Names are PascalCase, as in game.
+        // Fake mods for the hub: 4 tabs, 1 tab, no registered tab (= the automatic "Settings" tab), 3 tabs. Names are
+        // PascalCase, as in game.
         static HubModel FakeHub()
         {
             var m = new HubModel();
@@ -82,16 +90,23 @@ namespace KydlCore.Ui
             return m;
         }
 
-        // The KY-Items grid (D-096): 6 fake prefabs, two rows of the 4-per-row grid, round coloured icons on a transparent background
+        // The KY-Items grid (D-096): 6 fake prefabs, two rows of the 4-per-row grid, round coloured icons on a
+        // transparent background
         static VisualElement FakeGridPage()
         {
             var page = new VisualElement();
             page.Add(UiControls.Note("6 prefab(s) of 1 source(s). Items and pieces the KydlDev mods contribute."));
             page.Add(UiControls.Heading("com.kydldev.GunPowdered"));
             var cards = new System.Collections.Generic.List<ItemCard>();
-            string[] names = { "Bucket", "Bucket (full)", "Iron Musket", "Cartridge", "Spiked Grenade", "A name long enough to wrap onto a second line" };
-            Color[] colours = { new Color(0.6f, 0.4f, 0.2f), new Color(0.3f, 0.5f, 0.8f), new Color(0.3f, 0.3f, 0.3f), new Color(0.9f, 0.85f, 0.7f), new Color(0.35f, 0.33f, 0.3f), new Color(0.8f, 0.2f, 0.2f) };
-            for (int i = 0; i < names.Length; i++) cards.Add(new ItemCard { Title = names[i], Subtitle = "GP_Example" + i, Icon = FakeIcon(colours[i]) });
+            string[] names = { "Bucket", "Bucket (full)", "Iron Musket", "Cartridge", "Spiked Grenade", "A name long " +
+                "enough to wrap onto a second line" };
+            Color[] colours =
+            {
+                new Color(0.6f, 0.4f, 0.2f), new Color(0.3f, 0.5f, 0.8f), new Color(0.3f, 0.3f, 0.3f),
+                new Color(0.9f, 0.85f, 0.7f), new Color(0.35f, 0.33f, 0.3f), new Color(0.8f, 0.2f, 0.2f)
+            };
+            for (int i = 0; i < names.Length; i++) cards.Add(new ItemCard { Title = names[i], Subtitle = "GP_Exampl" +
+                "e" + i, Icon = FakeIcon(colours[i]) });
             page.Add(ItemGridView.Build(cards));
             return page;
         }
@@ -113,20 +128,23 @@ namespace KydlCore.Ui
         {
             var page = new VisualElement();
             page.Add(UiControls.Toggle("Example switch", true, on => Debug.Log("[MenuPreview] switch " + on)));
-            page.Add(UiControls.Row("Example value", UiControls.Slider(0f, 10f, 5f, "0.0", v => Debug.Log("[MenuPreview] slider " + v))));
+            page.Add(UiControls.Row("Example value", UiControls.Slider(0f, 10f, 5f, "0.0", v => Debug.Log("[MenuPrevi" +
+                "ew] slider " + v))));
             return page;
         }
 
-        // UiKit finds the game fonts by name among the loaded fonts (NotoSansSC-Regular, NotoEmoji-Regular; the old Norse / Norsebold for the
-        // build without KYDL_CORE_PUBLIC): load them first, like the game has them loaded.
+        // UiKit finds the game fonts by name among the loaded fonts (NotoSansSC-Regular, NotoEmoji-Regular; the old
+        // Norse / Norsebold for the build without KYDL_CORE_PUBLIC): load them first, like the game has them loaded.
         static void LoadGameFonts()
         {
 #if UNITY_EDITOR
             foreach (var f in new[] { "Norse.otf", "Norsebold.otf", "NotoEmoji-Regular.ttf" })
-                if (AssetDatabase.LoadAssetAtPath<Font>(FontFolder + f) == null) Debug.LogWarning("[MenuPreview] font missing: " + FontFolder + f + " (Kydl > Sync shared UI kit)");
+                if (AssetDatabase.LoadAssetAtPath<Font>(FontFolder + f) == null) Debug.LogWarning("[MenuPreview] " +
+                    "font missing: " + FontFolder + f + " (Kydl > Sync shared UI kit)");
             const string noto = "NotoSansSC-Regular.otf";
             var font = AssetDatabase.LoadAssetAtPath<Font>(KydlFontFolder + noto);
-            if (font == null) Debug.LogWarning("[MenuPreview] font missing: " + KydlFontFolder + noto + " (copy it from the ripped game, Assets/Font)");
+            if (font == null) Debug.LogWarning("[MenuPreview] font missing: " + KydlFontFolder + noto + " (copy it " +
+                "from the ripped game, Assets/Font)");
             else Debug.Log("[MenuPreview] font loaded: '" + font.name + "' from " + KydlFontFolder + noto);
 #endif
         }

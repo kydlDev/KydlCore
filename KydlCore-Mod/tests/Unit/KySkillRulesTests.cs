@@ -1,11 +1,14 @@
-// KySkillRules (D-104): a mod skill's number is Valheim's GetStableHashCode of its identifier, so saved skill levels keep their skill.
+// KySkillRules (D-104): a mod skill's number is Valheim's GetStableHashCode of its identifier, so saved skill levels
+// keep their skill.
+
 using KydlCore.Core;
 
 namespace KydlCore.Tests.Unit;
 
 public class KySkillRulesTests
 {
-    [Test] public void TypeNumber_IsTheGamesStableHash()
+    [Test]
+    public void TypeNumber_IsTheGamesStableHash()
     {
         using (Assert.EnterMultipleScope())
         {
@@ -18,11 +21,13 @@ public class KySkillRulesTests
         }
     }
 
-    [Test] public void SafeSkillText_RespellsANegativeNumber()
+    [Test]
+    public void SafeSkillText_RespellsANegativeNumber()
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(KySkillRules.SafeSkillText("$msg_skillup $skill_-1977943704: 1"), Is.EqualTo("$msg_skillup $skill_n1977943704: 1"));
+            Assert.That(KySkillRules.SafeSkillText("$msg_skillup $skill_-1977943704: 1"),
+                Is.EqualTo("$msg_skillup $skill_n1977943704: 1"));
             Assert.That(KySkillRules.SafeSkillText("$skill_200814284"), Is.EqualTo("$skill_200814284"));
             Assert.That(KySkillRules.SafeSkillText("$skill_-5 and $skill_-6"), Is.EqualTo("$skill_n5 and $skill_n6"));
             Assert.That(KySkillRules.SafeSkillText(null), Is.Null);
@@ -30,7 +35,8 @@ public class KySkillRulesTests
         }
     }
 
-    [Test] public void TokenFor_MatchesTheRespelledText()
+    [Test]
+    public void TokenFor_MatchesTheRespelledText()
     {
         using (Assert.EnterMultipleScope())
         {
