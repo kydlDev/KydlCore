@@ -11,7 +11,7 @@ namespace KydlCore.Ui;
 /// pill switches, thin sliders with a round handle and a typed number box, drop-downs, text fields, a colour editor. Plain VisualElements
 /// with inline styles (no theme needed). Nothing shrinks (flexShrink 0): the window scrolls instead.
 /// </summary>
-public static class UiControls
+public static partial class UiControls
 {
     // --- button ---------------------------------------------------------------------------------------------------------
     const float PressDim = 0.35f;          // share of black mixed in while the button is pressed (D-048)
@@ -317,99 +317,6 @@ public static class UiControls
 
     // --- drop-down --------------------------------------------------------------------------------------------------------
     const float ItemHeight = 40f, ListMax = 400f;
-
-    /// A field that opens a scrolling list of `options` under it. `label` turns an option into its shown text.
-    public static Button Dropdown(IList<string> options, string current, Func<string, string> label, Action<string> chosen)
-    {
-        chosen = UiLog.Wrap(chosen);
-        Button b = null;
-        string cur = current;
-        VisualElement openList = null;   // the list of this field while it is open
-        b = Field($"{label(current)}  ▾", () =>
-        {
-            // the list goes into UiKit.Root (it carries the font); the panel's own visualTree has none (T-56R: empty lines in game)
-            var root = UiKit.Root;
-            if (root != null)
-            {
-                openList = OpenDrop(root, b, options, cur, label, opt =>
-                {
-                    cur = opt; b.text = $"{label(opt)}  ▾";
-                    UiLog.Verbose($"Ui: drop-down chose '{opt}'");
-                    chosen?.Invoke(opt);
-                });
-            }
-        });
-        // A list is a sibling of the window in UiKit.Root, not a child of it: when the window that owns this field is removed (Escape, X, a game menu
-        // took over) the list must go with it, or it stays on screen over the world (user test 2026-10-24, WhipItUp D-077 F-4). Fixed here, for every mod.
-        b.RegisterCallback(Owned<DetachFromPanelEvent>(e =>
-        {
-            var left = openList;
-            openList = null;
-            CloseDrop(left);
-        }));
-        {
-            var returnedAt305 = b;
-            if (UiLog.On) UiLog.Verbose($"UiControls.Dropdown: returns {UiLog.Shown(returnedAt305)} (line 305)");
-            return returnedAt305;
-        }
-    }
-
-    static void CloseDrop(VisualElement left)
-    {
-        if (UiLog.On) UiLog.Verbose($"UiControls.CloseDrop(open={left != null})");
-        if (left != null && left.parent != null)
-        {
-            left.RemoveFromHierarchy();
-            UiLog.Verbose("Ui: drop-down closed because its field left the panel");
-        }
-    }
-
-    // the list of options under (or above) the field; pick gets the chosen option after the list is gone
-    static VisualElement OpenDrop(VisualElement root, Button b, IList<string> options, string cur, Func<string, string> label, Action<string> pick)
-    {
-        var shade = new VisualElement { name = "kydl-dropdown" };
-        shade.style.position = Position.Absolute; shade.style.left = 0; shade.style.top = 0; shade.style.right = 0; shade.style.bottom = 0;
-        shade.style.backgroundColor = new Color(0, 0, 0, 0.35f);
-        var box = DropBox(root, b.worldBound, options.Count);
-        var scroll = new UiScroll("drop-down");
-        box.Add(scroll.Root);
-        foreach (var o in options) scroll.Content.Add(DropItem(o, cur, label, opt => { shade.RemoveFromHierarchy(); pick(opt); }));
-        shade.RegisterCallback(Owned<PointerDownEvent>(e => { if (e.target == shade) { shade.RemoveFromHierarchy(); UiLog.Verbose("Ui: drop-down closed without a choice"); } }));
-        shade.Add(box);
-        root.Add(shade);
-        int at = options.IndexOf(cur);
-        if (at > 3) scroll.ScrollTo((at - 3) * ItemHeight);
-        UiLog.Verbose($"Ui: drop-down opened with {options.Count} option(s), current '{cur}'");
-        return shade;
-    }
-
-    static VisualElement DropBox(VisualElement root, Rect wb, int count)
-    {
-        var box = new VisualElement();
-        float h = Mathf.Min(ListMax, count * ItemHeight + 12f);
-        float top = wb.yMax + h > root.layout.height ? Mathf.Max(0f, wb.yMin - h) : wb.yMax + 2f;     // opens upwards near the bottom of the screen
-        box.style.position = Position.Absolute; box.style.left = wb.xMin; box.style.top = top;
-        box.style.width = Mathf.Max(wb.width, 260f); box.style.height = h;
-        box.style.backgroundColor = new Color(UiKit.Panel.r, UiKit.Panel.g, UiKit.Panel.b, 1f);   // solid: the menu showed through
-        UiKit.Borders(box, 1, UiKit.Gold); UiKit.Radius(box, 6); UiKit.Pad(box, 4, 4);
-        UiLog.Verbose($"UiControls.DropBox: height {h.ToString("0")}, top {top.ToString("0")}");
-        return box;
-    }
-
-    static VisualElement DropItem(string opt, string cur, Func<string, string> label, Action<string> choose)
-    {
-        var item = UiKit.Label(label(opt), UiKit.FontSize, opt == cur ? UiKit.ValueColor : UiKit.Text);
-        item.pickingMode = PickingMode.Position;
-        item.style.height = ItemHeight - 4f; item.style.unityTextAlign = TextAnchor.MiddleLeft; item.style.flexShrink = 0;
-        UiKit.Pad(item, 0, 10); UiKit.Radius(item, 4); UiKit.Fade(item, "background-color");
-        item.RegisterCallback<PointerEnterEvent>(e => item.style.backgroundColor = UiKit.PanelHover);
-        item.RegisterCallback<PointerLeaveEvent>(e => item.style.backgroundColor = Color.clear);
-        item.RegisterCallback(Owned<PointerDownEvent>(e => { if (e.button == 0) choose(opt); }));
-        string itemOwner = UiLog.Owner;
-        UiPad.Mark(item, () => UiLog.Within(itemOwner, () => { choose(opt); return opt; }), null, () => $"Option '{label(opt)}'{(opt == cur ? " (current)" : "")}");   // D-176
-        if (UiLog.On) UiLog.Verbose($"UiControls.DropItem({opt})");
-        return item;
-    }
 
     // --- colour -----------------------------------------------------------------------------------------------------------
     static readonly string[] Palette = { "#FFFFFF", "#000000", "#E8D5A9", "#FFB85C", "#C0392B", "#E67E22", "#F1C40F", "#2ECC71", "#1ABC9C", "#00FFFF", "#3498DB", "#9B59B6", "#FF33FF", "#7F8C8D" };
