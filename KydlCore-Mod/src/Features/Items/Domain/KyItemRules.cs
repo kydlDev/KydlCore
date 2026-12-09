@@ -33,51 +33,38 @@ internal static class KyItemRules
     internal static OperationResponse<string> ValidateId(string id, string modGuid)
     {
         if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.ValidateId(id={CoreLog.Shown(id)}, modGuid={CoreLog.Shown(modGuid)})");
-        if (string.IsNullOrEmpty(id))
-        {
-            var returnedAt31 = OperationResponse<string>.Rejected(NoId);
-            if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.ValidateId: returns {CoreLog.Shown(returnedAt31)} (line 31)");
-            return returnedAt31;
-        }
-        if (string.IsNullOrEmpty(modGuid))
-        {
-            var returnedAt32 = OperationResponse<string>.Rejected(NoMod);
-            if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.ValidateId: returns {CoreLog.Shown(returnedAt32)} (line 32)");
-            return returnedAt32;
-        }
-        if (!IsUserGuid(modGuid))
-        {
-            var returnedAt33 = OperationResponse<string>.Rejected(NotUserMod);
-            if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.ValidateId: returns {CoreLog.Shown(returnedAt33)} (line 33)");
-            return returnedAt33;
-        }
-        string lower = id.Trim().ToLowerInvariant();
+        string why = Why(id, modGuid);
+        var result = why == null ? OperationResponse<string>.Success(id.Trim().ToLowerInvariant()) : OperationResponse<string>.Rejected(why);
+        if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.ValidateId: returns {CoreLog.Shown(result)}");
+        return result;
+    }
+
+    // the first thing wrong with the id or the owning mod; null when both are fine
+    static string Why(string id, string modGuid)
+    {
+        string why;
+        if (string.IsNullOrEmpty(id)) why = NoId;
+        else if (string.IsNullOrEmpty(modGuid)) why = NoMod;
+        else if (!IsUserGuid(modGuid)) why = NotUserMod;
+        else why = WhyIdIsBad(id.Trim().ToLowerInvariant(), modGuid);
+        if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.Why: {CoreLog.Shown(why)}");
+        return why;
+    }
+
+    // the id in lower case: its shape, its namespace (the owning mod) and its characters
+    static string WhyIdIsBad(string lower, string modGuid)
+    {
         int colon = lower.IndexOf(':');
-        if (ShapeIsBad(lower, colon))
+        string why = null;
+        if (ShapeIsBad(lower, colon)) why = BadShape;
+        else
         {
-            var returnedAt36 = OperationResponse<string>.Rejected(BadShape);
-            if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.ValidateId: returns {CoreLog.Shown(returnedAt36)} (line 36)");
-            return returnedAt36;
+            string ns = lower.Substring(0, colon), item = lower.Substring(colon + 1), expected = ModId(modGuid);
+            if (ns != expected) why = $"the id namespace '{ns}' is not the owning mod '{expected}'";
+            else if (item.Any(ch => !GoodChar(ch))) why = BadChars;
         }
-        string ns = lower.Substring(0, colon), item = lower.Substring(colon + 1);
-        string expected = ModId(modGuid);
-        if (ns != expected)
-        {
-            var returnedAt39 = OperationResponse<string>.Rejected($"the id namespace '{ns}' is not the owning mod '{expected}'");
-            if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.ValidateId: returns {CoreLog.Shown(returnedAt39)} (line 39)");
-            return returnedAt39;
-        }
-        if (item.Any(ch => !GoodChar(ch)))
-            {
-                var returnedAt41 = OperationResponse<string>.Rejected(BadChars);
-                if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.ValidateId: returns {CoreLog.Shown(returnedAt41)} (line 41)");
-                return returnedAt41;
-            }
-        {
-            var returnedAt42 = OperationResponse<string>.Success(lower);
-            if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.ValidateId: returns {CoreLog.Shown(returnedAt42)} (line 42)");
-            return returnedAt42;
-        }
+        if (CoreLog.IsOn()) CoreLog.Verbose($"KyItemRules.WhyIdIsBad: {CoreLog.Shown(why)}");
+        return why;
     }
 
     static bool ShapeIsBad(string lower, int colon) => colon <= 0 || colon == lower.Length - 1 || lower.IndexOf(':', colon + 1) >= 0;
