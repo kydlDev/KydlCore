@@ -32,6 +32,7 @@ public sealed class UiSlider
     /// <summary>A slider from `min` to `max` at `value`; `format` is the number format of the typed box; `changed` gets every change made by the user; `marks` = dots under the track at fractions 0..1.</summary>
     public UiSlider(float min, float max, float value, string format, Action<float> changed, IList<float> marks = null)
     {
+        if (UiLog.On) UiLog.Verbose($"UiSlider({min}..{max}, {format})");
         _format = format; _changed = changed;
         _min = Mathf.Min(min, max); _max = Mathf.Max(min, max);
         Root = new VisualElement();
@@ -66,43 +67,47 @@ public sealed class UiSlider
         _input.RegisterCallback<FocusOutEvent>(e => { _editing = false; UiKit.Borders(inner, 1, UiKit.Border); Commit(); });
         _input.RegisterCallback<KeyDownEvent>(e =>
         {
-            if (e.keyCode != KeyCode.Return && e.keyCode != KeyCode.KeypadEnter)
-            {
-                if (UiLog.On) UiLog.Verbose("UiSlider.UiSlider: returns (line 70)");
-                return;
-            }
-            e.StopPropagation(); _editing = false; Commit(); _input.Blur();
+            if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) { e.StopPropagation(); _editing = false; Commit(); _input.Blur(); }
         });
         Root.Add(_input);
 
-        _hit.RegisterCallback<PointerDownEvent>(e =>
-        {
-            if (!_enabled)
-            {
-                UiLog.Verbose("UiSlider: press ignored (disabled)");
-                return;
-            }
-            _hit.CapturePointer(e.pointerId);
-            FromX(e.localPosition.x);
-            e.StopPropagation();
-        });
+        _hit.RegisterCallback<PointerDownEvent>(Press);
         _hit.RegisterCallback<PointerMoveEvent>(e => { if (_hit.HasPointerCapture(e.pointerId)) FromX(e.localPosition.x); });
-        _hit.RegisterCallback<PointerUpEvent>(e =>
-        {
-            if (!_hit.HasPointerCapture(e.pointerId))
-            {
-                UiLog.Verbose("UiSlider: release without capture ignored");
-                return;
-            }
-            _hit.ReleasePointer(e.pointerId);
-            UiLog.Verbose($"UiSlider: set to {Text(_value)}");
-        });
+        _hit.RegisterCallback<PointerUpEvent>(Release);
         _value = Mathf.Clamp(value, _min, _max);
         // KydlCore D-176: on a gamepad A types a value, left / right step it (a 20th of the range, the range may change later)
-        UiPad.Mark(Root, () => { if (_enabled) _input.Focus(); },
-            d => { if (_enabled) { Set(_value + d * UiControls.PadStep(_min, _max, _format)); UiLog.Verbose($"UiSlider: set to {Text(_value)} (gamepad)"); } },
+        UiPad.Mark(Root, () => FocusInput(), d => PadBy(d),
             () => $"Slider {Text(_value)}{(_enabled ? "" : " (disabled)")}");
         Show();
+    }
+
+    void Press(PointerDownEvent e)
+    {
+        if (!_enabled) UiLog.Verbose("UiSlider: press ignored (disabled)");
+        else { _hit.CapturePointer(e.pointerId); FromX(e.localPosition.x); e.StopPropagation(); }
+    }
+
+    void Release(PointerUpEvent e)
+    {
+        if (_hit.HasPointerCapture(e.pointerId))
+        {
+            _hit.ReleasePointer(e.pointerId);
+            UiLog.Verbose($"UiSlider: set to {Text(_value)}");
+        }
+        else UiLog.Verbose("UiSlider: release without capture ignored");
+    }
+
+    void FocusInput()
+    {
+        if (UiLog.On) UiLog.Verbose($"UiSlider.FocusInput(enabled={_enabled})");
+        if (_enabled) _input.Focus();
+    }
+
+    // gamepad left / right: a 20th of the range per step
+    void PadBy(float d)
+    {
+        if (UiLog.On) UiLog.Verbose($"UiSlider.PadBy({d})");
+        if (_enabled) { Set(_value + d * UiControls.PadStep(_min, _max, _format)); UiLog.Verbose($"UiSlider: set to {Text(_value)} (gamepad)"); }
     }
 
     void AddMark(float fraction)
