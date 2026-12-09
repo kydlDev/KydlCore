@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Ui;
 
@@ -16,6 +17,8 @@ namespace KydlCore.Ui;
 /// thin sliders with a typed number box, a slim gold scrollbar. Every font falls back to the game's NotoEmoji font (emoji in any font).
 /// All looks are inline styles: a game build has no USS importer / default theme. The panel scales with the screen height (1080p ref).
 /// </summary>
+[SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
+    Justification = "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 public static class UiKit
 {
     // palette (from FollowPlayer's Theme; dim text a little brighter: the user found grey notes hard to read)

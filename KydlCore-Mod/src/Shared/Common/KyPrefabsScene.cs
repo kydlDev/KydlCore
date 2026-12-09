@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using System.Reflection;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Common;
 
 /// <summary>ZNetScene.m_namedPrefabs is private (assembly_valheim, decompiled 2026-11-26): read once by reflection for KyPrefabs.</summary>
+[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
+    Justification = "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is null-checked and logged")]
 internal static class KyPrefabsScene
 {
     static readonly FieldInfo NamedField = typeof(ZNetScene).GetField("m_namedPrefabs", BindingFlags.Instance | BindingFlags.NonPublic);

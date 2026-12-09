@@ -9,6 +9,7 @@ using KydlCore.Presentation.Hub.Pages;
 using KydlCore.Ui;
 using UnityEngine.UIElements;
 using KydlCore.Core;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Presentation.Hub.Registration;
 
@@ -17,6 +18,8 @@ namespace KydlCore.Presentation.Hub.Registration;
 /// mod loses as soon as it registers any tab) and "KY-Items" (the list of the user's items / pieces found by <see cref="KyItems"/>). The KY-Items tab
 /// exists only while the registry has entries (user: shown only when one of his mods with items is installed). Game / UI code: tested in game.
 /// </summary>
+[SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
+    Justification = "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 internal static class KyItemsTab
 {
     internal const string SettingsId = "settings", ItemsId = "ky-items", MaterialsId = "ky-materials";

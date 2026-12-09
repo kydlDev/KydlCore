@@ -51,7 +51,11 @@ public sealed class UiColorPicker
             sw.RegisterCallback<PointerLeaveEvent>(e => UiKit.Borders(sw, 1, UiKit.Border));
             sw.RegisterCallback<PointerDownEvent>(e =>
             {
-                if (e.button != 0) return;
+                if (e.button != 0)
+                {
+                    UiLog.Verbose($"UiColorPicker: swatch {p} ignored, button {e.button}");
+                    return;
+                }
                 UiLog.Verbose($"UiColorPicker: swatch {p}");
                 SetColor(pc, true, true);
             });

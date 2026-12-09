@@ -103,8 +103,8 @@ public static partial class ModLog
         var handler = NoteWritten;
         if (handler == null) return;
         try { handler(c, text); }
-        catch (InvalidOperationException) { }      // the recorder is stopping (plugin unload)
-        catch (Exception) { }                      // last resort
+        catch (InvalidOperationException) { /* the recorder is stopping (plugin unload) */ }
+        catch (Exception) { /* last resort */ }
     }
 
     static void RaiseCheckOff(ModContext c, string text)
@@ -112,7 +112,7 @@ public static partial class ModLog
         var handler = CheckOffWritten;
         if (handler == null) return;
         try { handler(c, text); }
-        catch (InvalidOperationException) { }      // the recorder is stopping (plugin unload)
-        catch (Exception) { }                      // last resort
+        catch (InvalidOperationException) { /* the recorder is stopping (plugin unload) */ }
+        catch (Exception) { /* last resort */ }
     }
 }

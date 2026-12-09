@@ -2,10 +2,13 @@ using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
 using KydlCore.Integrations.Valheim;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Integrations.Harmony;
 
 /// <summary>The game loads its language files in Localization.SetupLanguage (and clears its table on a language change): every mod's English texts are added right after (GameText, D-104).</summary>
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 [HarmonyPatch(typeof(Localization), nameof(Localization.SetupLanguage))]
 internal static class LocalizationPatch
 {
@@ -17,6 +20,8 @@ internal static class LocalizationPatch
 }
 
 /// <summary>A word of a mod's registered English table that the game's table lacks at display time (another mod replaced or cleared the table, a language change, a cached "[key]") shows as "[key]". The text is taken from the mod's own table instead, so an item never shows its bare key.</summary>
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 [HarmonyPatch(typeof(Localization), nameof(Localization.Localize), new[] { typeof(string) })]
 internal static class LocalizeMissingWord
 {

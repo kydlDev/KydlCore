@@ -274,7 +274,11 @@ public static class UiControls
         hit.RegisterCallback<PointerMoveEvent>(e => { if (hit.HasPointerCapture(e.pointerId)) FromX(e.localPosition.x); });
         hit.RegisterCallback(Owned<PointerUpEvent>(e =>
         {
-            if (!hit.HasPointerCapture(e.pointerId)) return;
+            if (!hit.HasPointerCapture(e.pointerId))
+            {
+                UiLog.Verbose("Ui: slider release without capture ignored");
+                return;
+            }
             hit.ReleasePointer(e.pointerId);
             UiLog.Verbose($"Ui: slider set to {v.ToString(format)}");
         }));

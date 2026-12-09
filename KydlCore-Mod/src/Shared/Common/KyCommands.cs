@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx.Bootstrap;
 using KydlCore.Core;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Common;
 
@@ -13,6 +14,8 @@ namespace KydlCore.Common;
 /// (Terminal.ConsoleCommand registers itself in the game's command list). Rule 33: refused when KydlTools is not loaded, so no player gets a mod
 /// command. The game builds its own list in Terminal.InitTerminal: KydlCore registers every command again after it (Integrations/Harmony/CommandPatches).
 /// </summary>
+[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
+    Justification = "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is null-checked and logged")]
 public static class KyCommands
 {
     /// <summary>KydlTools' BepInEx GUID: commands exist only when it is loaded (rule 33).</summary>

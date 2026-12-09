@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Text;
 using KydlCore.Core;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Common;
 
 /// <summary>Helpers the per-mod Testing/TestHooks.cs files share (KydlCore D-084).</summary>
+[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
+    Justification = "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is null-checked and logged")]
 public static class TestLabSupport
 {
     /// <summary>

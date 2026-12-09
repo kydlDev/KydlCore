@@ -1,10 +1,13 @@
 using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Integrations.Harmony;
 
 /// <summary>The game checks a skill number with Enum.IsDefined: a mod skill (KySkills) is valid too, so saved levels load and Raise works.</summary>
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 [HarmonyPatch(typeof(Skills), "IsSkillValid")]
 internal static class SkillsIsValid
 {
@@ -16,6 +19,8 @@ internal static class SkillsIsValid
 }
 
 /// <summary>The game finds a skill's definition in its own list: a mod skill's definition comes from KySkills.</summary>
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 [HarmonyPatch(typeof(Skills), "GetSkillDef")]
 internal static class SkillsGetDef
 {
@@ -27,6 +32,8 @@ internal static class SkillsGetDef
 }
 
 /// <summary>The game looks a skill's name up as "$skill_" + number; a negative number breaks the lookup (see KySkillRules.SafeSkillText), so the level-up message and the skills screen showed "[skill_]-123". The text is respelled before the lookup.</summary>
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the patch methods by name through reflection")]
 [HarmonyPatch(typeof(Localization), nameof(Localization.Localize), new[] { typeof(string) })]
 internal static class LocalizeSkillNumbers
 {

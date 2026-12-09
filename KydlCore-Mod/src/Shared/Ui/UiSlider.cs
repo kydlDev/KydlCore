@@ -77,7 +77,11 @@ public sealed class UiSlider
 
         _hit.RegisterCallback<PointerDownEvent>(e =>
         {
-            if (!_enabled) return;
+            if (!_enabled)
+            {
+                UiLog.Verbose("UiSlider: press ignored (disabled)");
+                return;
+            }
             _hit.CapturePointer(e.pointerId);
             FromX(e.localPosition.x);
             e.StopPropagation();
@@ -85,7 +89,11 @@ public sealed class UiSlider
         _hit.RegisterCallback<PointerMoveEvent>(e => { if (_hit.HasPointerCapture(e.pointerId)) FromX(e.localPosition.x); });
         _hit.RegisterCallback<PointerUpEvent>(e =>
         {
-            if (!_hit.HasPointerCapture(e.pointerId)) return;
+            if (!_hit.HasPointerCapture(e.pointerId))
+            {
+                UiLog.Verbose("UiSlider: release without capture ignored");
+                return;
+            }
             _hit.ReleasePointer(e.pointerId);
             UiLog.Verbose($"UiSlider: set to {Text(_value)}");
         });
