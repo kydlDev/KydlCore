@@ -34,7 +34,11 @@ internal static class FlightSampler
         Player p = Player.m_localPlayer;
         sb.Append(" | player ").Append(p != null ? Pos(p.transform.position) : "none");
         sb.Append(" | tracked ").Append(tracked);
-        { var returnedAt37 = sb.ToString(); if (CoreLog.Due("FlightSampler.Environment:37", 2d)) ModLog.Every("FlightSampler.Environment:37", 2d, $"FlightSampler.Environment: returns {CoreLog.Shown(returnedAt37)} (line 37)"); return returnedAt37; }
+        {
+            var returnedAt37 = sb.ToString();
+            if (CoreLog.Due("FlightSampler.Environment:37", 2d)) ModLog.Every("FlightSampler.Environment:37", 2d, $"FlightSampler.Environment: returns {CoreLog.Shown(returnedAt37)} (line 37)");
+            return returnedAt37;
+        }
     }
 
     /// <summary>The game's simulation area in zones ("near 2 total 4"), or "-" before the network is up.</summary>
@@ -43,11 +47,18 @@ internal static class FlightSampler
         if (CoreLog.Due("FlightSampler.Simulation", 2d)) ModLog.Every("FlightSampler.Simulation", 2d, $"FlightSampler.Simulation()");
         if (ZNet.instance == null)
         {
-            { if (CoreLog.Due("FlightSampler.Simulation:46", 2d)) ModLog.Every("FlightSampler.Simulation:46", 2d, "FlightSampler.Simulation: returns \"-\" (line 46)"); return "-"; }
+            {
+                if (CoreLog.Due("FlightSampler.Simulation:46", 2d)) ModLog.Every("FlightSampler.Simulation:46", 2d, "FlightSampler.Simulation: returns \"-\" (line 46)");
+                return "-";
+            }
         }
 
         SimulationDistance sim = ZNet.instance.GetSyncedSimulationDistance();
-        { var returnedAt50 = $"near {sim.NearSimulationDistance} total {sim.TotalSimulationDistance}{(sim.IsClassic ? " classic" : "")}"; if (CoreLog.Due("FlightSampler.Simulation:50", 2d)) ModLog.Every("FlightSampler.Simulation:50", 2d, $"FlightSampler.Simulation: returns {CoreLog.Shown(returnedAt50)} (line 50)"); return returnedAt50; }
+        {
+            var returnedAt50 = $"near {sim.NearSimulationDistance} total {sim.TotalSimulationDistance}{(sim.IsClassic ? " classic" : "")}";
+            if (CoreLog.Due("FlightSampler.Simulation:50", 2d)) ModLog.Every("FlightSampler.Simulation:50", 2d, $"FlightSampler.Simulation: returns {CoreLog.Shown(returnedAt50)} (line 50)");
+            return returnedAt50;
+        }
     }
 
     /// <summary>The generic facts of a loaded object: health, AI target, alerted, network owner, zone loaded, distance to the player.</summary>
@@ -80,7 +91,11 @@ internal static class FlightSampler
             Sep(sb).Append("owner ").Append(view.IsOwner() ? "me" : view.GetZDO().GetOwner().ToString(CultureInfo.InvariantCulture));
         }
 
-        { var returnedAt83 = AppendWhere(sb, position).ToString(); if (CoreLog.Due("FlightSampler.Facts:83", 2d)) ModLog.Every("FlightSampler.Facts:83", 2d, $"FlightSampler.Facts: returns {CoreLog.Shown(returnedAt83)} (line 83)"); return returnedAt83; }
+        {
+            var returnedAt83 = AppendWhere(sb, position).ToString();
+            if (CoreLog.Due("FlightSampler.Facts:83", 2d)) ModLog.Every("FlightSampler.Facts:83", 2d, $"FlightSampler.Facts: returns {CoreLog.Shown(returnedAt83)} (line 83)");
+            return returnedAt83;
+        }
     }
 
     /// <summary>The facts of an object that is not loaded: only its saved data (ZDO) is left.</summary>
@@ -89,7 +104,11 @@ internal static class FlightSampler
         if (CoreLog.Due("FlightSampler.UnloadedFacts", 2d)) ModLog.Every("FlightSampler.UnloadedFacts", 2d, $"FlightSampler.UnloadedFacts(zdo={CoreLog.Shown(zdo)}, position={CoreLog.Shown(position)})");
         var sb = new StringBuilder("NOT LOADED (saved data only)");
         sb.Append(", owner ").Append(zdo.GetOwner() == 0L ? "nobody" : zdo.GetOwner().ToString(CultureInfo.InvariantCulture));
-        { var returnedAt92 = AppendWhere(sb, position).ToString(); if (CoreLog.Due("FlightSampler.UnloadedFacts:92", 2d)) ModLog.Every("FlightSampler.UnloadedFacts:92", 2d, $"FlightSampler.UnloadedFacts: returns {CoreLog.Shown(returnedAt92)} (line 92)"); return returnedAt92; }
+        {
+            var returnedAt92 = AppendWhere(sb, position).ToString();
+            if (CoreLog.Due("FlightSampler.UnloadedFacts:92", 2d)) ModLog.Every("FlightSampler.UnloadedFacts:92", 2d, $"FlightSampler.UnloadedFacts: returns {CoreLog.Shown(returnedAt92)} (line 92)");
+            return returnedAt92;
+        }
     }
 
     static StringBuilder AppendWhere(StringBuilder sb, Vector3 position)
@@ -106,7 +125,11 @@ internal static class FlightSampler
             Sep(sb).Append(Vector3.Distance(p.transform.position, position).ToString("0", CultureInfo.InvariantCulture)).Append(" m from the player");
         }
 
-        { var returnedAt109 = sb; if (CoreLog.Due("FlightSampler.AppendWhere:109", 2d)) ModLog.Every("FlightSampler.AppendWhere:109", 2d, $"FlightSampler.AppendWhere: returns {CoreLog.Shown(returnedAt109)} (line 109)"); return returnedAt109; }
+        {
+            var returnedAt109 = sb;
+            if (CoreLog.Due("FlightSampler.AppendWhere:109", 2d)) ModLog.Every("FlightSampler.AppendWhere:109", 2d, $"FlightSampler.AppendWhere: returns {CoreLog.Shown(returnedAt109)} (line 109)");
+            return returnedAt109;
+        }
     }
 
     static StringBuilder Sep(StringBuilder sb) => sb.Length > 0 ? sb.Append(", ") : sb;
@@ -120,21 +143,36 @@ internal static class FlightSampler
         if (CoreLog.Due("FlightSampler.ModFacts", 2d)) ModLog.Every("FlightSampler.ModFacts", 2d, $"FlightSampler.ModFacts(facts={CoreLog.Shown(facts)})");
         if (facts == null)
         {
-            { if (CoreLog.Due("FlightSampler.ModFacts:123", 2d)) ModLog.Every("FlightSampler.ModFacts:123", 2d, "FlightSampler.ModFacts: returns \"\" (line 123)"); return ""; }
+            {
+                if (CoreLog.Due("FlightSampler.ModFacts:123", 2d)) ModLog.Every("FlightSampler.ModFacts:123", 2d, "FlightSampler.ModFacts: returns \"\" (line 123)");
+                return "";
+            }
         }
 
         try
         {
             string s = facts();
-            { var returnedAt129 = string.IsNullOrEmpty(s) ? "" : $" | {s}"; if (CoreLog.Due("FlightSampler.ModFacts:129", 2d)) ModLog.Every("FlightSampler.ModFacts:129", 2d, $"FlightSampler.ModFacts: returns {CoreLog.Shown(returnedAt129)} (line 129)"); return returnedAt129; }
+            {
+                var returnedAt129 = string.IsNullOrEmpty(s) ? "" : $" | {s}";
+                if (CoreLog.Due("FlightSampler.ModFacts:129", 2d)) ModLog.Every("FlightSampler.ModFacts:129", 2d, $"FlightSampler.ModFacts: returns {CoreLog.Shown(returnedAt129)} (line 129)");
+                return returnedAt129;
+            }
         }
         catch (NullReferenceException e)
         {
-            { var returnedAt133 = $" | (the mod's facts failed: {e.Message})"; if (CoreLog.Due("FlightSampler.ModFacts:133", 2d)) ModLog.Every("FlightSampler.ModFacts:133", 2d, $"FlightSampler.ModFacts: returns {CoreLog.Shown(returnedAt133)} (line 133)"); return returnedAt133; }
+            {
+                var returnedAt133 = $" | (the mod's facts failed: {e.Message})";
+                if (CoreLog.Due("FlightSampler.ModFacts:133", 2d)) ModLog.Every("FlightSampler.ModFacts:133", 2d, $"FlightSampler.ModFacts: returns {CoreLog.Shown(returnedAt133)} (line 133)");
+                return returnedAt133;
+            }
         }
         catch (Exception e)          // last resort: foreign code
         {
-            { var returnedAt137 = $" | (the mod's facts failed: {e.GetType().Name}: {e.Message})"; if (CoreLog.Due("FlightSampler.ModFacts:137", 2d)) ModLog.Every("FlightSampler.ModFacts:137", 2d, $"FlightSampler.ModFacts: returns {CoreLog.Shown(returnedAt137)} (line 137)"); return returnedAt137; }
+            {
+                var returnedAt137 = $" | (the mod's facts failed: {e.GetType().Name}: {e.Message})";
+                if (CoreLog.Due("FlightSampler.ModFacts:137", 2d)) ModLog.Every("FlightSampler.ModFacts:137", 2d, $"FlightSampler.ModFacts: returns {CoreLog.Shown(returnedAt137)} (line 137)");
+                return returnedAt137;
+            }
         }
     }
 }

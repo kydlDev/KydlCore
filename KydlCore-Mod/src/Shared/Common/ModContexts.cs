@@ -46,11 +46,17 @@ public static class ModContexts
     /// Test support: forget the repeat filter of every context (a fresh game launch) but keep their log sources and sessions. Expected outcome: true.
     internal static bool ResetRepeatsForTests()
     {
-        lock (Gate) { foreach (var c in ByAssembly.Values) lock (c.RepeatLock) { c.LastWritten.Clear(); c.OkSeen.Clear(); c.EveryLast.Clear(); } return true; }
+        lock (Gate)
+        {
+            foreach (var c in ByAssembly.Values) lock (c.RepeatLock) { c.LastWritten.Clear(); c.OkSeen.Clear(); c.EveryLast.Clear(); } return true;
+        }
     }
 
     /// Test support: the context that has been initialised (its session line was written); null when none.
-    internal static ModContext AnyInitialisedForTests() { lock (Gate) { foreach (var c in ByAssembly.Values) if (c.SessionStarted) return c; return null; } }
+    internal static ModContext AnyInitialisedForTests()
+    {
+        lock (Gate) { foreach (var c in ByAssembly.Values) if (c.SessionStarted) return c; return null; }
+    }
 
     /// Every mod's registered English text table (Loc.Register), for the game's localization (Integrations/Valheim/GameText). Expected outcome: one list entry per mod that registered texts.
     internal static List<KeyValuePair<string, Dictionary<string, string>>> EnglishTables()
@@ -70,10 +76,16 @@ public static class ModContexts
     }
 
     /// Test support: the names of all contexts created so far.
-    internal static string[] Names() { lock (Gate) { var n = new List<string>(); foreach (var c in ByAssembly.Values) n.Add(c.Name); return n.ToArray(); } }
+    internal static string[] Names()
+    {
+        lock (Gate) { var n = new List<string>(); foreach (var c in ByAssembly.Values) n.Add(c.Name); return n.ToArray(); }
+    }
 
     /// D-176: the assembly names of all contexts (a mod's root namespace, which its stack frames name). Expected outcome: one name per context.
-    internal static string[] AssemblyNames() { lock (Gate) { var n = new List<string>(); foreach (var c in ByAssembly.Values) n.Add(c.DefaultName); return n.ToArray(); } }
+    internal static string[] AssemblyNames()
+    {
+        lock (Gate) { var n = new List<string>(); foreach (var c in ByAssembly.Values) n.Add(c.DefaultName); return n.ToArray(); }
+    }
 
     /// Expected outcome: the context of the assembly that declares <paramref name="type"/> (for helpers that are handed a mod type, e.g. its InGameTests class).
     public static ModContext For(Type type) { return For(type?.Assembly); }

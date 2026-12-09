@@ -95,8 +95,16 @@ public sealed class UiColorPicker
     void OnHexTyped(string text)
     {
         Color p;
-        if (text == null || text.TrimStart('#').Length != 6 || !ColorUtility.TryParseHtmlString(text.StartsWith("#") ? text : $"#{text}", out p)) { if (UiLog.On) UiLog.Verbose("UiColorPicker.OnHexTyped: returns (line 99)"); return; }
-        if (ColorUtility.ToHtmlStringRGB(p) == ColorUtility.ToHtmlStringRGB(_c)) { if (UiLog.On) UiLog.Verbose("UiColorPicker.OnHexTyped: returns (line 100)"); return; }
+        if (text == null || text.TrimStart('#').Length != 6 || !ColorUtility.TryParseHtmlString(text.StartsWith("#") ? text : $"#{text}", out p))
+        {
+            if (UiLog.On) UiLog.Verbose("UiColorPicker.OnHexTyped: returns (line 99)");
+            return;
+        }
+        if (ColorUtility.ToHtmlStringRGB(p) == ColorUtility.ToHtmlStringRGB(_c))
+        {
+            if (UiLog.On) UiLog.Verbose("UiColorPicker.OnHexTyped: returns (line 100)");
+            return;
+        }
         UiLog.Verbose($"UiColorPicker: hex typed {text}");
         SetColor(p, false, true);
     }
@@ -127,6 +135,10 @@ public sealed class UiColorPicker
     {
         if (UiLog.On) UiLog.Verbose($"UiColorPicker.Set(c={UiLog.Shown(c)})");
         SetColor(c, true, false);
-        { var returnedAt131 = ColorUtility.ToHtmlStringRGB(_c) == ColorUtility.ToHtmlStringRGB(new Color(c.r, c.g, c.b, 1f)); if (UiLog.On) UiLog.Verbose($"UiColorPicker.Set: returns {UiLog.Shown(returnedAt131)} (line 131)"); return returnedAt131; }
+        {
+            var returnedAt131 = ColorUtility.ToHtmlStringRGB(_c) == ColorUtility.ToHtmlStringRGB(new Color(c.r, c.g, c.b, 1f));
+            if (UiLog.On) UiLog.Verbose($"UiColorPicker.Set: returns {UiLog.Shown(returnedAt131)} (line 131)");
+            return returnedAt131;
+        }
     }
 }

@@ -19,7 +19,11 @@ internal static class ErrorRules
         if (CoreLog.On) CoreLog.Verbose($"ErrorRules.IsOurs(source={source}, text={text}, mods={mods})");
         bool ours = mods != null && mods.Any(m => !string.IsNullOrWhiteSpace(m)
             && (string.Equals(source, m, StringComparison.OrdinalIgnoreCase) || NamesType(text, m)));
-        { var returnedAt22 = ours; if (CoreLog.On) CoreLog.Verbose($"ErrorRules.IsOurs: returns {returnedAt22} (line 22)"); return returnedAt22; }
+        {
+            var returnedAt22 = ours;
+            if (CoreLog.On) CoreLog.Verbose($"ErrorRules.IsOurs: returns {returnedAt22} (line 22)");
+            return returnedAt22;
+        }
     }
 
     /// <summary>Does the text name a type of the namespace <paramref name="mod"/> ("GunPowdered.Features.X", not "MyGunPowdered.X" or "GunPowdered.dll")?</summary>
@@ -27,7 +31,12 @@ internal static class ErrorRules
     {
         if (CoreLog.On) CoreLog.Verbose($"ErrorRules.NamesType(text={text}, mod={mod})");
         bool found = false;
-        if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(mod)) { var returnedAt30 = found; if (CoreLog.On) CoreLog.Verbose($"ErrorRules.NamesType: returns {returnedAt30} (line 30)"); return returnedAt30; }
+        if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(mod))
+        {
+            var returnedAt30 = found;
+            if (CoreLog.On) CoreLog.Verbose($"ErrorRules.NamesType: returns {returnedAt30} (line 30)");
+            return returnedAt30;
+        }
         string token = mod + ".";
         int at = text.IndexOf(token, StringComparison.Ordinal);
         while (at >= 0 && !found)
@@ -39,7 +48,11 @@ internal static class ErrorRules
             found = start && type;
             at = text.IndexOf(token, at + 1, StringComparison.Ordinal);
         }
-        { var returnedAt42 = found; if (CoreLog.On) CoreLog.Verbose($"ErrorRules.NamesType: returns {returnedAt42} (line 42)"); return returnedAt42; }
+        {
+            var returnedAt42 = found;
+            if (CoreLog.On) CoreLog.Verbose($"ErrorRules.NamesType: returns {returnedAt42} (line 42)");
+            return returnedAt42;
+        }
     }
 
     /// <summary>The first line of an error text, cut to <paramref name="max"/> characters (the hook's answer stays short). Never null.</summary>

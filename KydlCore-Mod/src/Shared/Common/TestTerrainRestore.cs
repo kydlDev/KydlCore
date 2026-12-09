@@ -59,6 +59,10 @@ public static class TestTerrainRestore
             Physics.SyncTransforms();
             ModLog.Info(ctx, $"TestTerrainRestore: {restored} terrain area(s) put back to the template - heightmaps rebuilt, colliders synced");
         }
-        { var returnedAt62 = restored; if (CoreLog.On) ModLog.Verbose(ctx, $"TestTerrainRestore.Run: returns {CoreLog.Shown(returnedAt62)} (line 62)"); return returnedAt62; }
+        {
+            var returnedAt62 = restored;
+            if (CoreLog.On) ModLog.Verbose(ctx, $"TestTerrainRestore.Run: returns {CoreLog.Shown(returnedAt62)} (line 62)");
+            return returnedAt62;
+        }
     }
 }

@@ -44,7 +44,11 @@ public sealed class KyCell
     public static KyCell Drop(IList<KyChoice> choices, string selected, Action<string> chosen)
     {
         if (CoreLog.On) ModLog.Verbose($"KyCell.Drop(choices={CoreLog.Shown(choices)}, selected={CoreLog.Shown(selected)}, chosen={CoreLog.Shown(chosen)})");
-        { var returnedAt237 = new KyCell { Kind = Kinds.Drop, Choices = choices ?? new List<KyChoice>(), Selected = selected ?? "", Chosen = chosen }; if (CoreLog.On) ModLog.Verbose($"KyCell.Drop: returns {CoreLog.Shown(returnedAt237)} (line 237)"); return returnedAt237; }
+        {
+            var returnedAt237 = new KyCell { Kind = Kinds.Drop, Choices = choices ?? new List<KyChoice>(), Selected = selected ?? "", Chosen = chosen };
+            if (CoreLog.On) ModLog.Verbose($"KyCell.Drop: returns {CoreLog.Shown(returnedAt237)} (line 237)");
+            return returnedAt237;
+        }
     }
 
     /// <summary>Makes this button ask `question` with Yes / No buttons in its place before it acts. Returns the cell.</summary>
@@ -52,6 +56,10 @@ public sealed class KyCell
     {
         if (CoreLog.On) ModLog.Verbose($"KyCell.Confirm(question={CoreLog.Shown(question)}, yes={CoreLog.Shown(yes)}, no={CoreLog.Shown(no)})");
         ConfirmText = question ?? ""; YesText = yes ?? ""; NoText = no ?? "";
-        { var returnedAt245 = this; if (CoreLog.On) ModLog.Verbose($"KyCell.Confirm: returns {CoreLog.Shown(returnedAt245)} (line 245)"); return returnedAt245; }
+        {
+            var returnedAt245 = this;
+            if (CoreLog.On) ModLog.Verbose($"KyCell.Confirm: returns {CoreLog.Shown(returnedAt245)} (line 245)");
+            return returnedAt245;
+        }
     }
 }

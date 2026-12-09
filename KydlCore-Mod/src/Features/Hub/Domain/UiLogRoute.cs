@@ -12,13 +12,21 @@ internal static class UiLogRoute
     internal static bool ShowVerbose(string owner, bool ownerDebugOn, bool coreDebugOn)
     {
         if (CoreLog.IsOn()) CoreLog.Verbose($"UiLogRoute.ShowVerbose(owner={CoreLog.Shown(owner)}, ownerDebugOn={CoreLog.Shown(ownerDebugOn)}, coreDebugOn={CoreLog.Shown(coreDebugOn)})");
-        { var returnedAt15 = owner == null ? coreDebugOn : ownerDebugOn; if (CoreLog.IsOn()) CoreLog.Verbose($"UiLogRoute.ShowVerbose: returns {CoreLog.Shown(returnedAt15)} (line 15)"); return returnedAt15; }
+        {
+            var returnedAt15 = owner == null ? coreDebugOn : ownerDebugOn;
+            if (CoreLog.IsOn()) CoreLog.Verbose($"UiLogRoute.ShowVerbose: returns {CoreLog.Shown(returnedAt15)} (line 15)");
+            return returnedAt15;
+        }
     }
 
     /// "[ModName] message" so a text filter on the mod name finds it; no name = the message as it is.
     internal static string Tag(string ownerName, string message)
     {
         if (CoreLog.IsOn()) CoreLog.Verbose($"UiLogRoute.Tag(ownerName={CoreLog.Shown(ownerName)}, message={CoreLog.Shown(message)})");
-        { var returnedAt22 = string.IsNullOrEmpty(ownerName) ? message : $"[{ownerName}] {message}"; if (CoreLog.IsOn()) CoreLog.Verbose($"UiLogRoute.Tag: returns {CoreLog.Shown(returnedAt22)} (line 22)"); return returnedAt22; }
+        {
+            var returnedAt22 = string.IsNullOrEmpty(ownerName) ? message : $"[{ownerName}] {message}";
+            if (CoreLog.IsOn()) CoreLog.Verbose($"UiLogRoute.Tag: returns {CoreLog.Shown(returnedAt22)} (line 22)");
+            return returnedAt22;
+        }
     }
 }

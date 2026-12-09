@@ -31,7 +31,11 @@ internal static class TriggerRules
         why = null;
         if (source != LabSource || string.IsNullOrEmpty(text))
         {
-            { var returnedAt34 = test != null; if (CoreLog.IsOn()) CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(returnedAt34)} (line 34)"); return returnedAt34; }
+            {
+                var returnedAt34 = test != null;
+                if (CoreLog.IsOn()) CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(returnedAt34)} (line 34)");
+                return returnedAt34;
+            }
         }
 
         Match m;
@@ -41,18 +45,30 @@ internal static class TriggerRules
         }
         catch (RegexMatchTimeoutException)
         {
-            { var returnedAt44 = test != null; if (CoreLog.IsOn()) CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(returnedAt44)} (line 44)"); return returnedAt44; }
+            {
+                var returnedAt44 = test != null;
+                if (CoreLog.IsOn()) CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(returnedAt44)} (line 44)");
+                return returnedAt44;
+            }
         }
 
         if (!m.Success)
         {
-            { var returnedAt49 = test != null; if (CoreLog.IsOn()) CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(returnedAt49)} (line 49)"); return returnedAt49; }
+            {
+                var returnedAt49 = test != null;
+                if (CoreLog.IsOn()) CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(returnedAt49)} (line 49)");
+                return returnedAt49;
+            }
         }
 
         test = m.Groups["test"].Value;
         failed = m.Groups["result"].Value == "Failed";
         why = m.Groups["why"].Success ? m.Groups["why"].Value : "";
-        { var returnedAt55 = test != null; if (CoreLog.IsOn()) CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(returnedAt55)} (line 55)"); return returnedAt55; }
+        {
+            var returnedAt55 = test != null;
+            if (CoreLog.IsOn()) CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(returnedAt55)} (line 55)");
+            return returnedAt55;
+        }
     }
 
     /// <summary>Is this the lab's line after every test ("Test state reset.")?</summary>
@@ -85,7 +101,11 @@ internal static class TriggerRules
         }
 
         string slug = sb.ToString().Trim('-');
-        { var returnedAt88 = slug.Length == 0 ? "dump" : slug; if (CoreLog.Due("TriggerRules.Slug:88", 2d)) CoreLog.Every("TriggerRules.Slug:88", 2d, $"TriggerRules.Slug: returns {CoreLog.Shown(returnedAt88)} (line 88)"); return returnedAt88; }
+        {
+            var returnedAt88 = slug.Length == 0 ? "dump" : slug;
+            if (CoreLog.Due("TriggerRules.Slug:88", 2d)) CoreLog.Every("TriggerRules.Slug:88", 2d, $"TriggerRules.Slug: returns {CoreLog.Shown(returnedAt88)} (line 88)");
+            return returnedAt88;
+        }
     }
 
     /// <summary>The text cut to <paramref name="max"/> characters (with "..." when cut), first line only; never null.</summary>
@@ -93,6 +113,10 @@ internal static class TriggerRules
     {
         if (CoreLog.IsOn()) CoreLog.Verbose($"TriggerRules.Short(text={CoreLog.Shown(text)}, max={CoreLog.Shown(max)})");
         string first = (text ?? "").Split('\n')[0].TrimEnd('\r');
-        { var returnedAt96 = first.Length <= max ? first : $"{first.Substring(0, Math.Max(0, max))}..."; if (CoreLog.IsOn()) CoreLog.Verbose($"TriggerRules.Short: returns {CoreLog.Shown(returnedAt96)} (line 96)"); return returnedAt96; }
+        {
+            var returnedAt96 = first.Length <= max ? first : $"{first.Substring(0, Math.Max(0, max))}...";
+            if (CoreLog.IsOn()) CoreLog.Verbose($"TriggerRules.Short: returns {CoreLog.Shown(returnedAt96)} (line 96)");
+            return returnedAt96;
+        }
     }
 }

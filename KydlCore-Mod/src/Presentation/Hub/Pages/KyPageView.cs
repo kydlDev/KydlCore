@@ -32,7 +32,14 @@ internal static class KyPageView
             try { page = build(); }
             catch (Exception e) { ModLog.Warn($"KyPageView: the page builder threw {e.GetType().Name}: {e.Message}"); return; }
             if (page == null) return;
-            if (!PageRules.NeedsRebuild(shown, page.State)) { UpdateTexts(live, page); { if (CoreLog.On) ModLog.Verbose("KyPageView.Host: returns (line 35)"); return; } }
+            if (!PageRules.NeedsRebuild(shown, page.State))
+            {
+                UpdateTexts(live, page);
+                {
+                    if (CoreLog.On) ModLog.Verbose("KyPageView.Host: returns (line 35)");
+                    return;
+                }
+            }
             shown = page.State ?? "";
             host.Clear();
             live = new List<Label>();
@@ -43,7 +50,11 @@ internal static class KyPageView
         var tick = host.schedule.Execute(render).Every(Math.Max(250, refreshMs));
         host.RegisterCallback<DetachFromPanelEvent>(e => tick.Pause());
         host.RegisterCallback<AttachToPanelEvent>(e => tick.Resume());
-        { var returnedAt46 = host; if (CoreLog.On) ModLog.Verbose($"KyPageView.Host: returns {CoreLog.Shown(returnedAt46)} (line 46)"); return returnedAt46; }
+        {
+            var returnedAt46 = host;
+            if (CoreLog.On) ModLog.Verbose($"KyPageView.Host: returns {CoreLog.Shown(returnedAt46)} (line 46)");
+            return returnedAt46;
+        }
     }
 
     static void Fill(VisualElement host, KyPage page, Action rebuild, List<Label> live)
@@ -88,11 +99,19 @@ internal static class KyPageView
     static void UpdateTexts(List<Label> live, KyPage page)
     {
         if (CoreLog.On) ModLog.Verbose($"KyPageView.UpdateTexts(live={CoreLog.Shown(live)}, page={CoreLog.Shown(page)})");
-        if (live == null) { if (CoreLog.On) ModLog.Verbose("KyPageView.UpdateTexts: returns (line 91)"); return; }
+        if (live == null)
+        {
+            if (CoreLog.On) ModLog.Verbose("KyPageView.UpdateTexts: returns (line 91)");
+            return;
+        }
         int i = 0;
         foreach (var text in TextsOf(page))
         {
-            if (i >= live.Count) { if (CoreLog.On) ModLog.Verbose("KyPageView.UpdateTexts: returns (line 95)"); return; }
+            if (i >= live.Count)
+            {
+                if (CoreLog.On) ModLog.Verbose("KyPageView.UpdateTexts: returns (line 95)");
+                return;
+            }
             if (live[i].text != text) live[i].text = text;
             i++;
         }
@@ -121,7 +140,11 @@ internal static class KyPageView
         var r = new VisualElement();
         r.style.flexDirection = FlexDirection.Row; r.style.alignItems = Align.Center; r.style.flexShrink = 0;
         r.style.marginTop = 3; r.style.marginBottom = 3;
-        { var returnedAt124 = r; if (CoreLog.Due("KyPageView.Line:124", 2d)) ModLog.Every("KyPageView.Line:124", 2d, $"KyPageView.Line: returns {CoreLog.Shown(returnedAt124)} (line 124)"); return returnedAt124; }
+        {
+            var returnedAt124 = r;
+            if (CoreLog.Due("KyPageView.Line:124", 2d)) ModLog.Every("KyPageView.Line:124", 2d, $"KyPageView.Line: returns {CoreLog.Shown(returnedAt124)} (line 124)");
+            return returnedAt124;
+        }
     }
 
     static float ColWidth(int column) { return column == 0 ? 170f : 100f; }
@@ -135,7 +158,11 @@ internal static class KyPageView
         {
             var label = Cell(c.Text, ColWidth(column), UiKit.Text);
             if (c.IsRich) label.enableRichText = true;
-            { var returnedAt138 = Track(label, live); if (CoreLog.Due("KyPageView.CellElement:138", 2d)) ModLog.Every("KyPageView.CellElement:138", 2d, $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt138)} (line 138)"); return returnedAt138; }
+            {
+                var returnedAt138 = Track(label, live);
+                if (CoreLog.Due("KyPageView.CellElement:138", 2d)) ModLog.Every("KyPageView.CellElement:138", 2d, $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt138)} (line 138)");
+                return returnedAt138;
+            }
         }
         if (c.Kind == KyCell.Kinds.Drop)
         {
@@ -144,7 +171,11 @@ internal static class KyPageView
             string selected = ids.Contains(c.Selected) ? c.Selected : (ids.Count > 0 ? ids[0] : "");
             var drop = UiControls.Dropdown(ids, selected, id => { string t; return text.TryGetValue(id, out t) ? t : id; }, id => { if (c.Chosen != null) c.Chosen(id); rebuild(); });
             drop.style.width = 180f; drop.style.flexShrink = 0; drop.style.marginRight = 4;
-            { var returnedAt147 = drop; if (CoreLog.Due("KyPageView.CellElement:147", 2d)) ModLog.Every("KyPageView.CellElement:147", 2d, $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt147)} (line 147)"); return returnedAt147; }
+            {
+                var returnedAt147 = drop;
+                if (CoreLog.Due("KyPageView.CellElement:147", 2d)) ModLog.Every("KyPageView.CellElement:147", 2d, $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt147)} (line 147)");
+                return returnedAt147;
+            }
         }
         var box = new VisualElement();
         box.style.flexDirection = FlexDirection.Row; box.style.alignItems = Align.Center; box.style.flexShrink = 0;
@@ -164,7 +195,11 @@ internal static class KyPageView
             ConfigPage.ScaleFonts(box);
         };
         normal();
-        { var returnedAt167 = box; if (CoreLog.Due("KyPageView.CellElement:167", 2d)) ModLog.Every("KyPageView.CellElement:167", 2d, $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt167)} (line 167)"); return returnedAt167; }
+        {
+            var returnedAt167 = box;
+            if (CoreLog.Due("KyPageView.CellElement:167", 2d)) ModLog.Every("KyPageView.CellElement:167", 2d, $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt167)} (line 167)");
+            return returnedAt167;
+        }
     }
 
     static Button Sized(Button b) { b.style.width = 90f; b.style.flexShrink = 0; b.style.marginRight = 4; return b; }
@@ -185,7 +220,11 @@ internal static class KyPageView
         r.Add(Cell("", LabelWidth, UiKit.TextDim));
         r.Add(Cell(row.Value, ValueWidth, UiKit.TextDim));
         r.Add(Cell(row.MaxValue, ValueWidth, UiKit.TextDim));
-        { var returnedAt188 = r; if (CoreLog.Due("KyPageView.ColumnsLine:188", 2d)) ModLog.Every("KyPageView.ColumnsLine:188", 2d, $"KyPageView.ColumnsLine: returns {CoreLog.Shown(returnedAt188)} (line 188)"); return returnedAt188; }
+        {
+            var returnedAt188 = r;
+            if (CoreLog.Due("KyPageView.ColumnsLine:188", 2d)) ModLog.Every("KyPageView.ColumnsLine:188", 2d, $"KyPageView.ColumnsLine: returns {CoreLog.Shown(returnedAt188)} (line 188)");
+            return returnedAt188;
+        }
     }
 
     static VisualElement ValueLine(KyValueRow row)
@@ -198,7 +237,11 @@ internal static class KyPageView
         r.Add(Cell(row.Label, LabelWidth, UiKit.TextDim));
         r.Add(Cell(row.Value, max ? ValueWidth : -1f, UiKit.Text));
         if (max) r.Add(Cell(row.MaxValue, ValueWidth, UiKit.Gold));
-        { var returnedAt201 = r; if (CoreLog.Due("KyPageView.ValueLine:201", 2d)) ModLog.Every("KyPageView.ValueLine:201", 2d, $"KyPageView.ValueLine: returns {CoreLog.Shown(returnedAt201)} (line 201)"); return returnedAt201; }
+        {
+            var returnedAt201 = r;
+            if (CoreLog.Due("KyPageView.ValueLine:201", 2d)) ModLog.Every("KyPageView.ValueLine:201", 2d, $"KyPageView.ValueLine: returns {CoreLog.Shown(returnedAt201)} (line 201)");
+            return returnedAt201;
+        }
     }
 
     static Label Cell(string text, float width, Color color)
@@ -208,7 +251,11 @@ internal static class KyPageView
         l.style.whiteSpace = WhiteSpace.Normal;
         if (width >= 0f) { l.style.width = width; l.style.flexShrink = 0; }
         else { l.style.flexGrow = 1; l.style.flexShrink = 1; }
-        { var returnedAt211 = l; if (CoreLog.Due("KyPageView.Cell:211", 2d)) ModLog.Every("KyPageView.Cell:211", 2d, $"KyPageView.Cell: returns {CoreLog.Shown(returnedAt211)} (line 211)"); return returnedAt211; }
+        {
+            var returnedAt211 = l;
+            if (CoreLog.Due("KyPageView.Cell:211", 2d)) ModLog.Every("KyPageView.Cell:211", 2d, $"KyPageView.Cell: returns {CoreLog.Shown(returnedAt211)} (line 211)");
+            return returnedAt211;
+        }
     }
 
     static VisualElement ChoiceLine(KyChoiceRow row, Action rebuild)
@@ -219,6 +266,10 @@ internal static class KyPageView
         foreach (var ch in row.Choices) { ids.Add(ch.Id); text[ch.Id] = ch.Text; }
         string selected = ids.Contains(row.Selected) ? row.Selected : (ids.Count > 0 ? ids[0] : "");
         var drop = UiControls.Dropdown(ids, selected, id => { string t; return text.TryGetValue(id, out t) ? t : id; }, id => { if (row.Chosen != null) row.Chosen(id); rebuild(); });
-        { var returnedAt222 = UiControls.Row(row.Label, drop); if (CoreLog.Due("KyPageView.ChoiceLine:222", 2d)) ModLog.Every("KyPageView.ChoiceLine:222", 2d, $"KyPageView.ChoiceLine: returns {CoreLog.Shown(returnedAt222)} (line 222)"); return returnedAt222; }
+        {
+            var returnedAt222 = UiControls.Row(row.Label, drop);
+            if (CoreLog.Due("KyPageView.ChoiceLine:222", 2d)) ModLog.Every("KyPageView.ChoiceLine:222", 2d, $"KyPageView.ChoiceLine: returns {CoreLog.Shown(returnedAt222)} (line 222)");
+            return returnedAt222;
+        }
     }
 }

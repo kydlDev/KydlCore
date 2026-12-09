@@ -103,7 +103,11 @@ internal static partial class FlightHost
         ModLog.Verbose("FlightRecorder: started - sample every " + Interval().ToString("0.##", CultureInfo.InvariantCulture) + " s, window " + Window() + " s ("
                        + _capacity + " samples per object), at most " + ModSettings.FlightMaxDumps.Value + " dump(s) per game start, " + pruned
                        + " old dump(s) removed, folder " + FlightFiles.Dir());
-        { var returnedAt106 = _started; if (CoreLog.Due("Entry.Start:106", 2d)) ModLog.Every("Entry.Start:106", 2d, $"Entry.Start: returns {CoreLog.Shown(returnedAt106)} (line 106)"); return returnedAt106; }
+        {
+            var returnedAt106 = _started;
+            if (CoreLog.Due("Entry.Start:106", 2d)) ModLog.Every("Entry.Start:106", 2d, $"Entry.Start: returns {CoreLog.Shown(returnedAt106)} (line 106)");
+            return returnedAt106;
+        }
     }
 
     /// <summary>Stops recording (plugin unload). Expected outcome: true when it is stopped afterwards.</summary>
@@ -131,7 +135,11 @@ internal static partial class FlightHost
         if (CoreLog.Due("Entry.Track", 2d)) ModLog.Every("Entry.Track", 2d, $"Entry.Track(mod={CoreLog.Shown(mod)}, target={CoreLog.Shown(target)}, label={CoreLog.Shown(label)}, facts={CoreLog.Shown(facts)})");
         if (!_started || target == null)
         {
-            { var returnedAt134 = _started && target != null; if (CoreLog.Due("Entry.Track:134", 2d)) ModLog.Every("Entry.Track:134", 2d, $"Entry.Track: returns {CoreLog.Shown(returnedAt134)} (line 134)"); return returnedAt134; }
+            {
+                var returnedAt134 = _started && target != null;
+                if (CoreLog.Due("Entry.Track:134", 2d)) ModLog.Every("Entry.Track:134", 2d, $"Entry.Track: returns {CoreLog.Shown(returnedAt134)} (line 134)");
+                return returnedAt134;
+            }
         }
 
         ZNetView view = target.GetComponentInParent<ZNetView>();
@@ -145,7 +153,11 @@ internal static partial class FlightHost
                 if (Entries.Count >= MaxTracked)
                 {
                     WarnFullOnce(mod.Name, label);
-                    { var returnedAt148 = Entries.ContainsKey(key); if (CoreLog.Due("Entry.Track:148", 2d)) ModLog.Every("Entry.Track:148", 2d, $"Entry.Track: returns {CoreLog.Shown(returnedAt148)} (line 148)"); return returnedAt148; }
+                    {
+                        var returnedAt148 = Entries.ContainsKey(key);
+                        if (CoreLog.Due("Entry.Track:148", 2d)) ModLog.Every("Entry.Track:148", 2d, $"Entry.Track: returns {CoreLog.Shown(returnedAt148)} (line 148)");
+                        return returnedAt148;
+                    }
                 }
 
                 e = new Entry();
@@ -165,7 +177,11 @@ internal static partial class FlightHost
             e.LastTime = -1;
             _book.Start(key, e.Mod, e.Label, Now);
             _book.Note(new FlightNote(Now, e.Mod, $"tracking {e.Label} ({key})"));
-            { var returnedAt168 = _book.IsTracked(key); if (CoreLog.Due("Entry.Track:168", 2d)) ModLog.Every("Entry.Track:168", 2d, $"Entry.Track: returns {CoreLog.Shown(returnedAt168)} (line 168)"); return returnedAt168; }
+            {
+                var returnedAt168 = _book.IsTracked(key);
+                if (CoreLog.Due("Entry.Track:168", 2d)) ModLog.Every("Entry.Track:168", 2d, $"Entry.Track: returns {CoreLog.Shown(returnedAt168)} (line 168)");
+                return returnedAt168;
+            }
         }
     }
 
@@ -175,7 +191,11 @@ internal static partial class FlightHost
         if (CoreLog.On) ModLog.Verbose($"Entry.Untrack(target={CoreLog.Shown(target)})");
         if (target == null)
         {
-            { var returnedAt178 = target != null; if (CoreLog.On) ModLog.Verbose($"Entry.Untrack: returns {CoreLog.Shown(returnedAt178)} (line 178)"); return returnedAt178; }
+            {
+                var returnedAt178 = target != null;
+                if (CoreLog.On) ModLog.Verbose($"Entry.Untrack: returns {CoreLog.Shown(returnedAt178)} (line 178)");
+                return returnedAt178;
+            }
         }
 
         lock (Gate)
@@ -196,7 +216,11 @@ internal static partial class FlightHost
                 _book.Stop(key);
             }
 
-            { var returnedAt199 = removed; if (CoreLog.On) ModLog.Verbose($"Entry.Untrack: returns {CoreLog.Shown(returnedAt199)} (line 199)"); return returnedAt199; }
+            {
+                var returnedAt199 = removed;
+                if (CoreLog.On) ModLog.Verbose($"Entry.Untrack: returns {CoreLog.Shown(returnedAt199)} (line 199)");
+                return returnedAt199;
+            }
         }
     }
 
@@ -206,7 +230,11 @@ internal static partial class FlightHost
         if (CoreLog.Due("Entry.Note", 2d)) ModLog.Every("Entry.Note", 2d, $"Entry.Note(source={CoreLog.Shown(source)}, text={CoreLog.Shown(text)})");
         lock (Gate)
         {
-            { var returnedAt209 = _book != null && _book.Note(new FlightNote(Now, source, text)) > 0; if (CoreLog.Due("Entry.Note:209", 2d)) ModLog.Every("Entry.Note:209", 2d, $"Entry.Note: returns {CoreLog.Shown(returnedAt209)} (line 209)"); return returnedAt209; }
+            {
+                var returnedAt209 = _book != null && _book.Note(new FlightNote(Now, source, text)) > 0;
+                if (CoreLog.Due("Entry.Note:209", 2d)) ModLog.Every("Entry.Note:209", 2d, $"Entry.Note: returns {CoreLog.Shown(returnedAt209)} (line 209)");
+                return returnedAt209;
+            }
         }
     }
 
@@ -217,7 +245,10 @@ internal static partial class FlightHost
     {
         if (_fullWarned)
         {
-            { if (CoreLog.Due("Entry.WarnFullOnce:220", 2d)) ModLog.Every("Entry.WarnFullOnce:220", 2d, "Entry.WarnFullOnce: returns (line 220)"); return; }
+            {
+                if (CoreLog.Due("Entry.WarnFullOnce:220", 2d)) ModLog.Every("Entry.WarnFullOnce:220", 2d, "Entry.WarnFullOnce: returns (line 220)");
+                return;
+            }
         }
 
         _fullWarned = true;
@@ -232,7 +263,10 @@ internal static partial class FlightHost
         if (CoreLog.Due("Entry.Tick", 2d)) ModLog.Every("Entry.Tick", 2d, $"Entry.Tick()");
         if (!_started)
         {
-            { if (CoreLog.Due("Entry.Tick:235", 2d)) ModLog.Every("Entry.Tick:235", 2d, "Entry.Tick: returns (line 235)"); return; }
+            {
+                if (CoreLog.Due("Entry.Tick:235", 2d)) ModLog.Every("Entry.Tick:235", 2d, "Entry.Tick: returns (line 235)");
+                return;
+            }
         }
 
         _frames++;
@@ -339,7 +373,11 @@ internal static partial class FlightHost
         {
             Vector3 p = e.Target.transform.position;
             sample = new FlightSample(now, p.x, p.y, p.z, Speed(e, p, now), FlightSampler.Facts(e.Character, e.Ai, e.View, p) + FlightSampler.ModFacts(e.Facts));
-            { var returnedAt342 = sample.Time >= 0; if (CoreLog.Due("Entry.TrySample:342", 2d)) ModLog.Every("Entry.TrySample:342", 2d, $"Entry.TrySample: returns {CoreLog.Shown(returnedAt342)} (line 342)"); return returnedAt342; }
+            {
+                var returnedAt342 = sample.Time >= 0;
+                if (CoreLog.Due("Entry.TrySample:342", 2d)) ModLog.Every("Entry.TrySample:342", 2d, $"Entry.TrySample: returns {CoreLog.Shown(returnedAt342)} (line 342)");
+                return returnedAt342;
+            }
         }
 
         // not loaded any more: its saved data still says where it is (a far troll that froze in an unloaded zone, 2026-11-05)
@@ -348,11 +386,19 @@ internal static partial class FlightHost
         {
             Vector3 p = zdo.GetPosition();
             sample = new FlightSample(now, p.x, p.y, p.z, Speed(e, p, now), FlightSampler.UnloadedFacts(zdo, p));
-            { var returnedAt351 = sample.Time >= 0; if (CoreLog.Due("Entry.TrySample:351", 2d)) ModLog.Every("Entry.TrySample:351", 2d, $"Entry.TrySample: returns {CoreLog.Shown(returnedAt351)} (line 351)"); return returnedAt351; }
+            {
+                var returnedAt351 = sample.Time >= 0;
+                if (CoreLog.Due("Entry.TrySample:351", 2d)) ModLog.Every("Entry.TrySample:351", 2d, $"Entry.TrySample: returns {CoreLog.Shown(returnedAt351)} (line 351)");
+                return returnedAt351;
+            }
         }
 
         sample = default;
-        { var returnedAt355 = zdo != null; if (CoreLog.Due("Entry.TrySample:355", 2d)) ModLog.Every("Entry.TrySample:355", 2d, $"Entry.TrySample: returns {CoreLog.Shown(returnedAt355)} (line 355)"); return returnedAt355; }
+        {
+            var returnedAt355 = zdo != null;
+            if (CoreLog.Due("Entry.TrySample:355", 2d)) ModLog.Every("Entry.TrySample:355", 2d, $"Entry.TrySample: returns {CoreLog.Shown(returnedAt355)} (line 355)");
+            return returnedAt355;
+        }
     }
 
     static double Speed(Entry e, Vector3 p, double now)
@@ -361,6 +407,10 @@ internal static partial class FlightHost
         double speed = e.LastTime >= 0 && now > e.LastTime ? Vector3.Distance(p, e.LastPos) / (now - e.LastTime) : 0;
         e.LastPos = p;
         e.LastTime = now;
-        { var returnedAt364 = speed; if (CoreLog.Due("Entry.Speed:364", 2d)) ModLog.Every("Entry.Speed:364", 2d, $"Entry.Speed: returns {CoreLog.Shown(returnedAt364)} (line 364)"); return returnedAt364; }
+        {
+            var returnedAt364 = speed;
+            if (CoreLog.Due("Entry.Speed:364", 2d)) ModLog.Every("Entry.Speed:364", 2d, $"Entry.Speed: returns {CoreLog.Shown(returnedAt364)} (line 364)");
+            return returnedAt364;
+        }
     }
 }

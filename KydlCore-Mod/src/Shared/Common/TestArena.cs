@@ -37,7 +37,11 @@ public static class TestArena
     {
         var ctx = ModContexts.For(Assembly.GetCallingAssembly());
         var p = Player.m_localPlayer;
-        if (p == null) { if (CoreLog.On) ModLog.Verbose("TestArena.MovePlayer: returns \"no player\" (line 40)"); return "no player"; }
+        if (p == null)
+        {
+            if (CoreLog.On) ModLog.Verbose("TestArena.MovePlayer: returns \"no player\" (line 40)");
+            return "no player";
+        }
         if (!_known)
         {
             _known = true;
@@ -115,7 +119,11 @@ public static class TestArena
             rank = mod == RankZeroOwner ? 0 : 1 + lanes.Count(kv => kv.Key != RankZeroOwner);
             lanes[mod] = rank;
         }
-        { var returnedAt117 = _ranked[rank % _ranked.Length]; if (CoreLog.On) ModLog.Verbose($"TestArena.LaneOf: returns {CoreLog.Shown(returnedAt117)} (line 117)"); return returnedAt117; }
+        {
+            var returnedAt117 = _ranked[rank % _ranked.Length];
+            if (CoreLog.On) ModLog.Verbose($"TestArena.LaneOf: returns {CoreLog.Shown(returnedAt117)} (line 117)");
+            return returnedAt117;
+        }
     }
 
     /// The 16 directions at ArenaMetres from the start, flattest dry 40 x 40 m area first.

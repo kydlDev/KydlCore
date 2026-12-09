@@ -83,7 +83,11 @@ public static class KyHub
     public static bool SetGroupPanel(string modGuid, string group, Func<VisualElement> build, Func<string, bool> replaces = null)
     {
         if (CoreLog.On) ModLog.Verbose($"GroupPanel.SetGroupPanel(modGuid={CoreLog.Shown(modGuid)}, group={CoreLog.Shown(group)}, build={CoreLog.Shown(build)}, replaces={CoreLog.Shown(replaces)})");
-        { var returnedAt108 = SetGroupPanel(modGuid, group, build, replaces, false); if (CoreLog.On) ModLog.Verbose($"GroupPanel.SetGroupPanel: returns {CoreLog.Shown(returnedAt108)} (line 108)"); return returnedAt108; }
+        {
+            var returnedAt108 = SetGroupPanel(modGuid, group, build, replaces, false);
+            if (CoreLog.On) ModLog.Verbose($"GroupPanel.SetGroupPanel: returns {CoreLog.Shown(returnedAt108)} (line 108)");
+            return returnedAt108;
+        }
     }
 
     /// <summary>
@@ -128,7 +132,11 @@ public static class KyHub
     {
         if (CoreLog.On) ModLog.Verbose($"GroupPanel.PanelOf(modGuid={CoreLog.Shown(modGuid)}, group={CoreLog.Shown(group)})");
         GroupPanel panel;
-        { var returnedAt153 = GroupPanels.TryGetValue(Key(modGuid, group), out panel) ? panel : null; if (CoreLog.On) ModLog.Verbose($"GroupPanel.PanelOf: returns {CoreLog.Shown(returnedAt153)} (line 153)"); return returnedAt153; }
+        {
+            var returnedAt153 = GroupPanels.TryGetValue(Key(modGuid, group), out panel) ? panel : null;
+            if (CoreLog.On) ModLog.Verbose($"GroupPanel.PanelOf: returns {CoreLog.Shown(returnedAt153)} (line 153)");
+            return returnedAt153;
+        }
     }
 
     /// <summary>Removes a tab of a mod. False when it was not there. A mod left with no tab shows the automatic "Settings" tab again.</summary>
@@ -147,7 +155,11 @@ public static class KyHub
     {
         if (CoreLog.On) ModLog.Verbose($"GroupPanel.HasTab(modGuid={CoreLog.Shown(modGuid)}, id={CoreLog.Shown(id)})");
         bool valid = !string.IsNullOrEmpty(modGuid) && !string.IsNullOrEmpty(id);
-        { var returnedAt172 = valid && Model.HasTab(modGuid, id); if (CoreLog.On) ModLog.Verbose($"GroupPanel.HasTab: returns {CoreLog.Shown(returnedAt172)} (line 172)"); return returnedAt172; }
+        {
+            var returnedAt172 = valid && Model.HasTab(modGuid, id);
+            if (CoreLog.On) ModLog.Verbose($"GroupPanel.HasTab: returns {CoreLog.Shown(returnedAt172)} (line 172)");
+            return returnedAt172;
+        }
     }
 
     /// <summary>Sets the row-1 name of a mod (the default is the plugin's name). `icon` is reserved for later and not shown yet.</summary>
@@ -188,7 +200,11 @@ public static class KyHub
         // Stryker disable all : needs a real ConfigFile and the UI; tested in game
         var page = new ConfigPage(file, sections);
         page.Root.RegisterCallback<DetachFromPanelEvent>(e => page.Dispose());          // the page stops listening when it leaves the screen
-        { var returnedAt213 = page.Root; if (CoreLog.Due("GroupPanel.ConfigEntries:213", 2d)) ModLog.Every("GroupPanel.ConfigEntries:213", 2d, $"GroupPanel.ConfigEntries: returns {CoreLog.Shown(returnedAt213)} (line 213)"); return returnedAt213; }
+        {
+            var returnedAt213 = page.Root;
+            if (CoreLog.Due("GroupPanel.ConfigEntries:213", 2d)) ModLog.Every("GroupPanel.ConfigEntries:213", 2d, $"GroupPanel.ConfigEntries: returns {CoreLog.Shown(returnedAt213)} (line 213)");
+            return returnedAt213;
+        }
         // Stryker restore all
     }
 
@@ -196,14 +212,22 @@ public static class KyHub
     {
         if (CoreLog.Due("GroupPanel.TitleOf", 2d)) ModLog.Every("GroupPanel.TitleOf", 2d, $"GroupPanel.TitleOf(modGuid={CoreLog.Shown(modGuid)})");
         string t;
-        { var returnedAt221 = Titles.TryGetValue(modGuid, out t) ? t : null; if (CoreLog.Due("GroupPanel.TitleOf:221", 2d)) ModLog.Every("GroupPanel.TitleOf:221", 2d, $"GroupPanel.TitleOf: returns {CoreLog.Shown(returnedAt221)} (line 221)"); return returnedAt221; }
+        {
+            var returnedAt221 = Titles.TryGetValue(modGuid, out t) ? t : null;
+            if (CoreLog.Due("GroupPanel.TitleOf:221", 2d)) ModLog.Every("GroupPanel.TitleOf:221", 2d, $"GroupPanel.TitleOf: returns {CoreLog.Shown(returnedAt221)} (line 221)");
+            return returnedAt221;
+        }
     }
 
     /// <summary>The page of a registered tab, or null when the mod registered no builder for it. A throwing builder is logged and gives null.</summary>
     internal static VisualElement BuildPage(string modGuid, string id)
     {
         Func<VisualElement> build;
-        if (!Builders.TryGetValue(Key(modGuid, id), out build)) { if (CoreLog.On) ModLog.Verbose("GroupPanel.BuildPage: returns null (line 228)"); return null; }
+        if (!Builders.TryGetValue(Key(modGuid, id), out build))
+        {
+            if (CoreLog.On) ModLog.Verbose("GroupPanel.BuildPage: returns null (line 228)");
+            return null;
+        }
         try { return global::KydlCore.Ui.UiLog.Within(modGuid, build); }     // the kit's log lines of this page belong to the mod (UiLog.Owner, D-071)
         // Stryker disable once all : the only effect of the handler is the error line (the null result is tested)
         catch (Exception e) { ModLog.Error($"KyHub: the page of {modGuid} / {id} failed: {e}"); return null; }
@@ -212,7 +236,11 @@ public static class KyHub
     internal static void RaiseTabShown(string modGuid, string id)
     {
         var handler = TabShown;
-        if (handler == null) { if (CoreLog.On) ModLog.Verbose("GroupPanel.RaiseTabShown: returns (line 237)"); return; }
+        if (handler == null)
+        {
+            if (CoreLog.On) ModLog.Verbose("GroupPanel.RaiseTabShown: returns (line 237)");
+            return;
+        }
         foreach (Action<string, string> h in handler.GetInvocationList())
         {
             try { h(modGuid, id); }

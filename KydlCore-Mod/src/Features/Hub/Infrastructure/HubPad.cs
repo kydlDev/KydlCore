@@ -38,7 +38,15 @@ internal static class HubPad
     internal static bool Tick()
     {
         bool combo = CheckCombo();
-        if (!KyWindows.Stack.AnyOpen || KeyCapture.Blocks) { Forget(); { var returnedAt41 = combo; if (CoreLog.On) ModLog.Every("HubPad.Tick:41", 2d, $"HubPad.Tick: returns {returnedAt41} (line 41)"); return returnedAt41; } }
+        if (!KyWindows.Stack.AnyOpen || KeyCapture.Blocks)
+        {
+            Forget();
+            {
+                var returnedAt41 = combo;
+                if (CoreLog.On) ModLog.Every("HubPad.Tick:41", 2d, $"HubPad.Tick: returns {returnedAt41} (line 41)");
+                return returnedAt41;
+            }
+        }
         bool used = false;
         float dt = Time.unscaledDeltaTime;
         for (int i = 0; i < 4; i++)
@@ -64,7 +72,11 @@ internal static class HubPad
         if (CoreLog.On) ModLog.Every("HubPad.Pressed", 2d, $"HubPad.Pressed(buttons={buttons})");
         bool any = false;
         foreach (string b in buttons) any |= ZInput.GetButton(b);
-        { var returnedAt67 = any; if (CoreLog.On) ModLog.Every("HubPad.Pressed:67", 2d, $"HubPad.Pressed: returns {returnedAt67} (line 67)"); return returnedAt67; }
+        {
+            var returnedAt67 = any;
+            if (CoreLog.On) ModLog.Every("HubPad.Pressed:67", 2d, $"HubPad.Pressed: returns {returnedAt67} (line 67)");
+            return returnedAt67;
+        }
     }
 
     // LB / RB = tabs, LT / RT = mods, on RELEASE and only when LT + LB were not held together (that is the open combo)
@@ -82,7 +94,11 @@ internal static class HubPad
             if (ZInput.GetButtonUp("JoyRTrigger")) { Command("rt"); used = true; }
         }
         if (!lt && !lb) _comboTouched = false;
-        { var returnedAt85 = used; if (CoreLog.On) ModLog.Every("HubPad.Shoulders:85", 2d, $"HubPad.Shoulders: returns {returnedAt85} (line 85)"); return returnedAt85; }
+        {
+            var returnedAt85 = used;
+            if (CoreLog.On) ModLog.Every("HubPad.Shoulders:85", 2d, $"HubPad.Shoulders: returns {returnedAt85} (line 85)");
+            return returnedAt85;
+        }
     }
 
     /// <summary>The open / close combo of [General] Hub Gamepad Combo. Returns whether it fired this frame.</summary>
@@ -90,7 +106,12 @@ internal static class HubPad
     {
         string text = ModSettings.HubPadCombo != null ? ModSettings.HubPadCombo.Value : PadRules.DefaultCombo;
         bool fired = !string.Equals(text, "None", StringComparison.OrdinalIgnoreCase) && !KeyCapture.Blocks && ComboPressed(text);
-        if (!fired) { var returnedAt93 = fired; if (CoreLog.On) ModLog.Every("HubPad.CheckCombo:93", 2d, $"HubPad.CheckCombo: returns {returnedAt93} (line 93)"); return returnedAt93; }
+        if (!fired)
+        {
+            var returnedAt93 = fired;
+            if (CoreLog.On) ModLog.Every("HubPad.CheckCombo:93", 2d, $"HubPad.CheckCombo: returns {returnedAt93} (line 93)");
+            return returnedAt93;
+        }
         _comboTouched = true;
         bool open = HubHost.Toggle("gamepad combo");
         ModLog.Info($"HubPad: gamepad combo {text} - hub {(open ? "opened" : "closed")}");
@@ -112,7 +133,11 @@ internal static class HubPad
         }
         bool all = ZInput.GetButtonDown(_comboPress);
         foreach (string h in _comboHeld) all &= ZInput.GetButton(h);
-        { var returnedAt115 = all; if (CoreLog.On) ModLog.Every("HubPad.ComboPressed:115", 2d, $"HubPad.ComboPressed: returns {returnedAt115} (line 115)"); return returnedAt115; }
+        {
+            var returnedAt115 = all;
+            if (CoreLog.On) ModLog.Every("HubPad.ComboPressed:115", 2d, $"HubPad.ComboPressed: returns {returnedAt115} (line 115)");
+            return returnedAt115;
+        }
     }
 
     /// <summary>Test hook kc.padCombo: the combo's action without the buttons. Returns whether the hub is open afterwards.</summary>
@@ -130,7 +155,11 @@ internal static class HubPad
         if (CoreLog.On) ModLog.Every("HubPad.Scope", 2d, $"HubPad.Scope()");
         VisualElement root = UiKit.Root;
         VisualElement list = root?.Q(name: DropdownName);
-        { var returnedAt133 = list ?? KyWindows.FrontElement(); if (CoreLog.On) ModLog.Every("HubPad.Scope:133", 2d, $"HubPad.Scope: returns {returnedAt133} (line 133)"); return returnedAt133; }
+        {
+            var returnedAt133 = list ?? KyWindows.FrontElement();
+            if (CoreLog.On) ModLog.Every("HubPad.Scope:133", 2d, $"HubPad.Scope: returns {returnedAt133} (line 133)");
+            return returnedAt133;
+        }
     }
 
     /// <summary>
@@ -210,10 +239,31 @@ internal static class HubPad
     {
         if (CoreLog.On) ModLog.Every("HubPad.Revalidate", 2d, $"HubPad.Revalidate()");
         VisualElement scope = Scope();
-        if (scope == null) { Forget(); { if (CoreLog.On) ModLog.Every("HubPad.Revalidate:213", 2d, "HubPad.Revalidate: returns (line 213)"); return; } }
+        if (scope == null)
+        {
+            Forget();
+            {
+                if (CoreLog.On) ModLog.Every("HubPad.Revalidate:213", 2d, "HubPad.Revalidate: returns (line 213)");
+                return;
+            }
+        }
         List<VisualElement> targets = UiPad.Targets(scope);
-        if (_focus != null && targets.Contains(_focus)) { _lastBox = _focus.worldBound; { if (CoreLog.On) ModLog.Every("HubPad.Revalidate:215", 2d, "HubPad.Revalidate: returns (line 215)"); return; } }
-        if (targets.Count == 0) { _focus = null; { if (CoreLog.On) ModLog.Every("HubPad.Revalidate:216", 2d, "HubPad.Revalidate: returns (line 216)"); return; } }
+        if (_focus != null && targets.Contains(_focus))
+        {
+            _lastBox = _focus.worldBound;
+            {
+                if (CoreLog.On) ModLog.Every("HubPad.Revalidate:215", 2d, "HubPad.Revalidate: returns (line 215)");
+                return;
+            }
+        }
+        if (targets.Count == 0)
+        {
+            _focus = null;
+            {
+                if (CoreLog.On) ModLog.Every("HubPad.Revalidate:216", 2d, "HubPad.Revalidate: returns (line 216)");
+                return;
+            }
+        }
         var boxes = new List<PadBox>(targets.Count);
         foreach (VisualElement t in targets) { Rect r = t.worldBound; boxes.Add(new PadBox(r.x, r.y, r.width, r.height)); }
         int pick = _lastBox.width > 0f ? Nearest(boxes, _lastBox) : PadRules.First(boxes);
@@ -230,12 +280,20 @@ internal static class HubPad
             float dx = boxes[i].CenterX - at.center.x, dy = boxes[i].CenterY - at.center.y, d = dx * dx + dy * dy;
             if (d < bestD) { bestD = d; best = i; }
         }
-        { var returnedAt233 = best; if (CoreLog.On) ModLog.Every("HubPad.Nearest:233", 2d, $"HubPad.Nearest: returns {returnedAt233} (line 233)"); return returnedAt233; }
+        {
+            var returnedAt233 = best;
+            if (CoreLog.On) ModLog.Every("HubPad.Nearest:233", 2d, $"HubPad.Nearest: returns {returnedAt233} (line 233)");
+            return returnedAt233;
+        }
     }
 
     static void SetFocus(VisualElement target, string why)
     {
-        if (target == _focus) { if (CoreLog.On) ModLog.Every("HubPad.SetFocus:238", 2d, $"HubPad.SetFocus: returns (line 238) - inputs (target={target}, why={why})"); return; }
+        if (target == _focus)
+        {
+            if (CoreLog.On) ModLog.Every("HubPad.SetFocus:238", 2d, $"HubPad.SetFocus: returns (line 238) - inputs (target={target}, why={why})");
+            return;
+        }
         _focus = target;
         if (target != null) { UiPad.Reveal(target); _lastBox = target.worldBound; }
         ModLog.Verbose($"HubPad: focus -> {UiPad.Describe(target)} ({why})");
@@ -243,7 +301,11 @@ internal static class HubPad
 
     static void Forget()
     {
-        if (_focus == null && _lastBox.width <= 0f) { if (CoreLog.On) ModLog.Every("HubPad.Forget:246", 2d, "HubPad.Forget: returns (line 246)"); return; }
+        if (_focus == null && _lastBox.width <= 0f)
+        {
+            if (CoreLog.On) ModLog.Every("HubPad.Forget:246", 2d, "HubPad.Forget: returns (line 246)");
+            return;
+        }
         _focus = null;
         _lastBox = default;
         for (int i = 0; i < 4; i++) Held[i] = 0f;

@@ -98,9 +98,17 @@ public static class KyPadMask
     /// <summary>ZInput.TryGetButtonState prefix: is this game button's control claimed this frame? Expected outcome: true = the game reads "not pressed".</summary>
     internal static bool Blocks(ZInput input, string name)
     {
-        if (_bypass || _evaluating || Claims.Count == 0 || input == null || name == null) { if (CoreLog.On) ModLog.Every("KyPadMask.Blocks:none", 5d, $"KyPadMask.Blocks: {name} returns false (bypass {_bypass}, no claims {Claims.Count == 0})"); return false; }
+        if (_bypass || _evaluating || Claims.Count == 0 || input == null || name == null)
+        {
+            if (CoreLog.On) ModLog.Every("KyPadMask.Blocks:none", 5d, $"KyPadMask.Blocks: {name} returns false (bypass {_bypass}, no claims {Claims.Count == 0})");
+            return false;
+        }
         Refresh(input);
-        if (ActivePaths.Count == 0) { if (CoreLog.On) ModLog.Every("KyPadMask.Blocks:off", 5d, $"KyPadMask.Blocks: {name} returns false (no claim is on)"); return false; }
+        if (ActivePaths.Count == 0)
+        {
+            if (CoreLog.On) ModLog.Every("KyPadMask.Blocks:off", 5d, $"KyPadMask.Blocks: {name} returns false (no claim is on)");
+            return false;
+        }
         foreach (string p in PathsOf(input, name))
             if (ActivePaths.Contains(p))
             {
@@ -113,7 +121,11 @@ public static class KyPadMask
 
     static void Refresh(ZInput input)
     {
-        if (_frame == Time.frameCount) { if (CoreLog.On) ModLog.Every("KyPadMask.Refresh:same", 5d, "KyPadMask.Refresh: this frame's claims are known"); return; }
+        if (_frame == Time.frameCount)
+        {
+            if (CoreLog.On) ModLog.Every("KyPadMask.Refresh:same", 5d, "KyPadMask.Refresh: this frame's claims are known");
+            return;
+        }
         _frame = Time.frameCount;
         ActivePaths.Clear();
         if (!_layoutHooked) { ZInput.OnInputLayoutChanged += () => { PathsByName.Clear(); ModLog.Verbose("KyPadMask: controller layout changed - bindings read again"); }; _layoutHooked = true; }
@@ -134,7 +146,12 @@ public static class KyPadMask
 
     static bool SafeWhen(Claim c)
     {
-        try { bool on = c.When(); if (CoreLog.On) ModLog.Every("KyPadMask.SafeWhen:" + c.Button, 2d, $"KyPadMask.SafeWhen: {c.Button} ({c.Why}) returns {on}"); return on; }
+        try
+        {
+            bool on = c.When();
+            if (CoreLog.On) ModLog.Every("KyPadMask.SafeWhen:" + c.Button, 2d, $"KyPadMask.SafeWhen: {c.Button} ({c.Why}) returns {on}");
+            return on;
+        }
         catch (Exception e)
         {
             ModLog.Warn(c.Ctx, $"KyPadMask: the condition of {c.Button} ({c.Why}) threw {e.GetType().Name}: {e.Message} - not claimed");
@@ -145,7 +162,11 @@ public static class KyPadMask
     /// <summary>The gamepad control paths ("&lt;Gamepad&gt;/dpad/up") a game button is bound to, from ZInput's button definition (read once per layout).</summary>
     static string[] PathsOf(ZInput input, string name)
     {
-        if (PathsByName.TryGetValue(name, out string[] cached)) { if (CoreLog.On) ModLog.Every("KyPadMask.PathsOf:cached", 5d, $"KyPadMask.PathsOf: {name} -> {cached.Length} path(s) (cached)"); return cached; }
+        if (PathsByName.TryGetValue(name, out string[] cached))
+        {
+            if (CoreLog.On) ModLog.Every("KyPadMask.PathsOf:cached", 5d, $"KyPadMask.PathsOf: {name} -> {cached.Length} path(s) (cached)");
+            return cached;
+        }
         var paths = new List<string>();
         try
         {

@@ -49,12 +49,20 @@ internal static class BuildCategoryPatchInfo
 
 internal static class EnumGetValuesCategories
 {
-    static void Postfix(Type enumType, ref Array __result) { if (CoreLog.Due("EnumGetValuesCategories", 5d)) ModLog.Every("EnumGetValuesCategories", 5d, $"EnumGetValuesCategories: {enumType?.Name} ({__result?.Length} values)"); if (enumType == typeof(Piece.PieceCategory)) __result = KyBuildCategory.WithOwnValues(__result); }
+    static void Postfix(Type enumType, ref Array __result)
+    {
+        if (CoreLog.Due("EnumGetValuesCategories", 5d)) ModLog.Every("EnumGetValuesCategories", 5d, $"EnumGetValuesCategories: {enumType?.Name} ({__result?.Length} values)");
+        if (enumType == typeof(Piece.PieceCategory)) __result = KyBuildCategory.WithOwnValues(__result);
+    }
 }
 
 internal static class EnumGetNamesCategories
 {
-    static void Postfix(Type enumType, ref string[] __result) { if (CoreLog.Due("EnumGetNamesCategories", 5d)) ModLog.Every("EnumGetNamesCategories", 5d, $"EnumGetNamesCategories: {enumType?.Name} ({__result?.Length} names)"); if (enumType == typeof(Piece.PieceCategory)) __result = KyBuildCategory.WithOwnNames(__result); }
+    static void Postfix(Type enumType, ref string[] __result)
+    {
+        if (CoreLog.Due("EnumGetNamesCategories", 5d)) ModLog.Every("EnumGetNamesCategories", 5d, $"EnumGetNamesCategories: {enumType?.Name} ({__result?.Length} names)");
+        if (enumType == typeof(Piece.PieceCategory)) __result = KyBuildCategory.WithOwnNames(__result);
+    }
 }
 
 internal static class PieceTableUpdateAvailableCategories

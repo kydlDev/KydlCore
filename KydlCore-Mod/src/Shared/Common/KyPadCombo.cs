@@ -73,7 +73,11 @@ public sealed class KyPadCombo
     /// </summary>
     public bool Down()
     {
-        if (_frame == Time.frameCount) { if (CoreLog.On) ModLog.Every("KyPadCombo.Down:cached", 2d, $"KyPadCombo.Down: {Id} returns {_down} (same frame)"); return _down; }
+        if (_frame == Time.frameCount)
+        {
+            if (CoreLog.On) ModLog.Every("KyPadCombo.Down:cached", 2d, $"KyPadCombo.Down: {Id} returns {_down} (same frame)");
+            return _down;
+        }
         _frame = Time.frameCount;
         _down = false;
         if (_testPresses > 0)
@@ -83,7 +87,11 @@ public sealed class KyPadCombo
             ModLog.Info(_ctx, $"KyPadCombo: {Id} pressed (test press, {_testPresses} left)");
             return _down;
         }
-        if (!Parse()) { if (CoreLog.On) ModLog.Every("KyPadCombo.Down:off", 2d, $"KyPadCombo.Down: {Id} returns false (no combo: {Shown})"); return _down; }
+        if (!Parse())
+        {
+            if (CoreLog.On) ModLog.Every("KyPadCombo.Down:off", 2d, $"KyPadCombo.Down: {Id} returns false (no combo: {Shown})");
+            return _down;
+        }
         bool all = KyPadMask.RealDown(_press) && HeldNow();
         _down = all;
         if (_down) ModLog.Info(_ctx, $"KyPadCombo: {Id} pressed ({Shown})");
@@ -102,7 +110,12 @@ public sealed class KyPadCombo
     /// <summary>The key-hint glyphs of the combo (the game's sprite text of each bound gamepad button, joined with " + "); the readable text without a game.</summary>
     public string Glyphs()
     {
-        if (!Parse() || Localization.instance == null) { var shown = Shown; if (CoreLog.On) ModLog.Every("KyPadCombo.Glyphs:text", 2d, $"KyPadCombo.Glyphs: {Id} returns '{shown}' (no combo or no localization)"); return shown; }
+        if (!Parse() || Localization.instance == null)
+        {
+            var shown = Shown;
+            if (CoreLog.On) ModLog.Every("KyPadCombo.Glyphs:text", 2d, $"KyPadCombo.Glyphs: {Id} returns '{shown}' (no combo or no localization)");
+            return shown;
+        }
         var glyphs = _held.Concat(new[] { _press }).Select(b => Localization.instance.GetBoundKeyString(b, true)).ToList();
         string text = PadComboRules.JoinGlyphs(glyphs);
         if (text.Length == 0) text = Shown;
