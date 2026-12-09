@@ -103,7 +103,8 @@ public static class UiPad
             if (UiLog.On) UiLog.Verbose($"Actions.Describe: returns {returnedAt82} (line 82)");
             return returnedAt82;
         }
-        string text = element is TextElement t ? t.text : element is TextField f ? f.value : element.name;
+        string fieldText = element is TextField f ? f.value : element.name;
+        string text = element is TextElement t ? t.text : fieldText;
         {
             var returnedAt84 = $"{element.GetType().Name} '{text}'";
             if (UiLog.On) UiLog.Verbose($"Actions.Describe: returns {returnedAt84} (line 84)");

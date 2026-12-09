@@ -70,6 +70,13 @@ internal static class PadRules
             return returnedAt62;
         }
         PadBox from = boxes[current];
+        int best = Best(boxes, current, dir, from);
+        if (CoreLog.IsOn()) CoreLog.Verbose($"PadRules.Next: from {current} {from} {dir} -> {best}{(best == current ? " (nothing that way)" : $" {boxes[best]}")}");
+        return best;
+    }
+
+    static int Best(IReadOnlyList<PadBox> boxes, int current, PadDir dir, PadBox from)
+    {
         int best = current;
         float bestScore = float.MaxValue;
         for (int i = 0; i < boxes.Count; i++)
@@ -78,7 +85,7 @@ internal static class PadRules
             float score = Score(from, boxes[i], dir);
             if (score < bestScore) { bestScore = score; best = i; }
         }
-        if (CoreLog.IsOn()) CoreLog.Verbose($"PadRules.Next: from {current} {from} {dir} -> {best}{(best == current ? " (nothing that way)" : $" {boxes[best]}")}");
+        if (CoreLog.On) CoreLog.Verbose($"PadRules.Best: returns {best} (current {current}, {dir})");
         return best;
     }
 

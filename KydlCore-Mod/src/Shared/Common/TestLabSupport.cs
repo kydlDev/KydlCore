@@ -10,6 +10,8 @@ namespace KydlCore.Common;
 /// <summary>Helpers the per-mod Testing/TestHooks.cs files share (KydlCore D-084).</summary>
 [SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
     Justification = "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is null-checked and logged")]
+[SuppressMessage("Major Code Smell", "S3776:Cognitive Complexity of methods should not be too high",
+    Justification = "Test-only hook: one lab scenario read top to bottom, called only by the TestLab; splitting it would scatter the scenario")]
 public static class TestLabSupport
 {
     /// <summary>

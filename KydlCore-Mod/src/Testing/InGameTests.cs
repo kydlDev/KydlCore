@@ -93,8 +93,10 @@ internal static class InGameTests
         bool hasItems = model.HasTab(Plugin.ModGuid, KyItemsTab.ItemsId), wantItems = KyItems.All.Count > 0;
         ModLog.Verbose($"InGameTests: KC-03 KydlCore tabs {string.Join(", ", core.ToArray())}, registry {KyItems.All.Count}");
         if (!model.HasTab(Plugin.ModGuid, KyItemsTab.SettingsId)) return $"FAIL: KydlCore has no 'settings' tab ({string.Join(", ", core.ToArray())})";
+        string tabState = hasItems ? "shown" : "missing";
+        string entries = KyItems.All.Count == 1 ? "y" : "ies";
         return hasItems == wantItems ? $"PASS: all {model.ModCount} mod(s) have a tab; KydlCore tabs {string.Join(", ", core.ToArray())}"
-                                     : $"FAIL: ky-items tab {(hasItems ? "shown" : "missing")} but the registry has {KyItems.All.Count} entr{(KyItems.All.Count == 1 ? "y" : "ies")}";
+                                     : $"FAIL: ky-items tab {tabState} but the registry has {KyItems.All.Count} entr{entries}";
     }
 
     /// KC-04: the KY-Items registry has read the game and holds every Hammer piece of the KY-Items build category (one per prefab name; D-104, D-181).

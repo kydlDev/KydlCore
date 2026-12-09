@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using KydlCore.Core;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Common;
 
@@ -11,6 +12,8 @@ namespace KydlCore.Common;
 /// world when the FIRST test of the session started (that snapshot is the template; it is shared by all mods through the AppDomain). The decision is TestCleanupRules
 /// (unit-tested); this class only reads the game and removes. Game code (compiled into every mod; only test hooks call it).
 /// </summary>
+[SuppressMessage("Major Code Smell", "S3776:Cognitive Complexity of methods should not be too high",
+    Justification = "Test-only hook: one lab scenario read top to bottom, called only by the TestLab; splitting it would scatter the scenario")]
 public static class TestWorldCleanup
 {
     /// AppDomain key of the template snapshot (the ZDOIDs of every object that existed when the first test started).
