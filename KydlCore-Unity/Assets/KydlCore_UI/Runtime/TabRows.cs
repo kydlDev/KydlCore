@@ -40,10 +40,9 @@ internal sealed class TabRows
         _content.style.flexDirection = FlexDirection.Row;
         _content.style.flexWrap = Wrap.Wrap;
         _content.style.alignItems = Align.FlexStart;
-        _content.style.flexShrink =
-            // else the content shrinks to the (smaller) view on the last page, its height is wrong and the page is
-            // blank (D-062)
-            0;
+        // else the content shrinks to the (smaller) view on the last page, its height is wrong and the page is blank
+        // (D-062)
+        _content.style.flexShrink = 0;
         _view.Add(_content);
 
         _bar.style.width = BarW;
@@ -225,8 +224,9 @@ internal sealed class TabRows
         b.style.height = Square; // a square, the glyph exactly in its middle
         b.style.justifyContent = Justify.Center;
         b.style.alignItems = Align.Center;
-        var tri = new VisualElement
-            { pickingMode = PickingMode.Ignore }; // a drawn triangle: exactly in the middle, whatever the font does
+        // a drawn triangle: exactly in the middle, whatever the font does
+        var tri = new VisualElement();
+        tri.pickingMode = PickingMode.Ignore;
         tri.style.position = Position.Absolute;
         tri.style.left = 0;
         tri.style.right = 0;

@@ -189,11 +189,13 @@ public class PublicApiTests
 
                 foreach (IMemberDefinition m in t.Methods.Where(x => x.IsPublic).Cast<IMemberDefinition>()
                              .Concat(t.Properties).Concat(t.Fields.Where(f => f.IsPublic)))
-                foreach (string word in new[] { "Font", "Size", "Color", "Colour", "Style", "Width", "Height" })
                 {
-                    if (m.Name.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0)
+                    foreach (string word in new[] { "Font", "Size", "Color", "Colour", "Style", "Width", "Height" })
                     {
-                        bad.Add(t.Name + "." + m.Name);
+                        if (m.Name.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            bad.Add(t.Name + "." + m.Name);
+                        }
                     }
                 }
             }

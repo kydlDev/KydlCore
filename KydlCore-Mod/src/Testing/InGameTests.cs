@@ -238,10 +238,8 @@ internal static class InGameTests
         KyWindow second = KyUi.Open(guid, id, new VisualElement(), () => closed++);
         bool replaced = closed == 1 && KyUi.IsOpen(guid, id);
         bool refused;
-        using (ExpectedWarning
-               expected = ModLog.ExpectWarning(
-                   // the blank id is refused with a warning ON PURPOSE: written as Info, counted here
-                   "KyUi.Open: refused"))
+        // the blank id is refused with a warning ON PURPOSE: written as Info, counted here
+        using (ExpectedWarning expected = ModLog.ExpectWarning("KyUi.Open: refused"))
         {
             refused = KyUi.Open(guid, " ", new VisualElement()) == null && expected.Count == 1;
         }

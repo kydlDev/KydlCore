@@ -92,11 +92,8 @@ internal static class ItemLookTestHooks
                 badIcon++;
             }
 
-            bool iconShared =
-                icon != null &&
-                !seenIcons.Add(icon
-                    // two items of one mod drawn with the same picture (user, 2026-11-30: whips and crops all alike)
-                    .name);
+            // two items of one mod drawn with the same picture (user, 2026-11-30: whips and crops all alike)
+            bool iconShared = icon != null && !seenIcons.Add(icon.name);
             if (iconShared)
             {
                 sharedIcon++;

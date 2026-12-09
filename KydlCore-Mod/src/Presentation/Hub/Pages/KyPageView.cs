@@ -207,17 +207,19 @@ internal static class KyPageView
         }
 
         foreach (KySection s in page.Sections)
-        foreach (KyRow row in s.Rows)
         {
-            var t = row as KyTableRow;
-            if (t == null)
+            foreach (KyRow row in s.Rows)
             {
-                continue;
-            }
+                var t = row as KyTableRow;
+                if (t == null)
+                {
+                    continue;
+                }
 
-            foreach (string text in TableTexts(t))
-            {
-                yield return text;
+                foreach (string text in TableTexts(t))
+                {
+                    yield return text;
+                }
             }
         }
     }
@@ -235,11 +237,13 @@ internal static class KyPageView
         }
 
         foreach (IList<KyCell> r in t.Cells)
-        foreach (KyCell c in r)
         {
-            if (c.Kind == KyCell.Kinds.Text)
+            foreach (KyCell c in r)
             {
-                yield return c.Text;
+                if (c.Kind == KyCell.Kinds.Text)
+                {
+                    yield return c.Text;
+                }
             }
         }
     }

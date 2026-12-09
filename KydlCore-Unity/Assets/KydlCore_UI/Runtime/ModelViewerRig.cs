@@ -195,8 +195,9 @@ internal sealed class ModelViewerRig : IModelScene
             Object.Destroy(_texture);
         }
 
-        _texture = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32)
-            { name = _rigName + "_Texture", antiAliasing = 4 };
+        _texture = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32);
+        _texture.name = _rigName + "_Texture";
+        _texture.antiAliasing = 4;
         _texture.Create();
         _camera.targetTexture = _texture;
         Log("ModelViewerRig: texture " + w + "x" + h + " px (asked " + widthPx + "x" + heightPx + ")");
@@ -282,10 +283,9 @@ internal sealed class ModelViewerRig : IModelScene
         light.shadows = LightShadows.None;
         light.cullingMask = 1 << _layer; // lights the model only, never the world
         light.renderMode = LightRenderMode.ForcePixel;
-        light.enabled =
-            // D-077 F-1 / F-2: a light that stays on can light the WORLD (the game's main camera does not honour the
-            // mask); RenderLit switches it on for one render only
-            false;
+        // D-077 F-1 / F-2: a light that stays on can light the WORLD (the game's main camera does not honour the mask);
+        // RenderLit switches it on for one render only
+        light.enabled = false;
         _lights.Add(light);
     }
 

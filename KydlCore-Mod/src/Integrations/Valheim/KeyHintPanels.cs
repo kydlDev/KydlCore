@@ -255,9 +255,11 @@ internal static class KeyHintPanels
         Transform[] sides = new[] { keys, pad, padMouse }.Where(x => x != null).ToArray();
         int dropped = DropDeadLayouts(input, sides);
         foreach (Transform t in sides)
-        foreach (Transform child in t)
         {
-            Object.Destroy(child.gameObject);
+            foreach (Transform child in t)
+            {
+                Object.Destroy(child.gameObject);
+            }
         }
 
         int padRows = 0;
