@@ -2,16 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
-using UnityEngine;
 using KydlCore.Core;
+using UnityEngine;
 
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED. Learning a build piece the way the game does it (user, 2026-11-04: "every new item the player learns the recipe of is
-/// displayed in the normal way of learning something"): the piece goes into the character's known recipes and the game shows its
-/// "new piece" unlock popup. A mod decides WHEN (e.g. HaveRequirements postfix for the build menu + a periodic check that calls
-/// <see cref="Learn" />); this class only knows the game side.
+///     SHARED. Learning a build piece the way the game does it (user, 2026-11-04: "every new item the player learns the
+///     recipe of is displayed in the normal way of learning something"): the piece goes into the character's known
+///     recipes and the game shows its "new piece" unlock popup. A mod decides WHEN (e.g. HaveRequirements postfix for
+///     the build menu + a periodic check that calls <see cref="Learn" />); this class only knows the game side.
 /// </summary>
 public static class PieceLearning
 {
@@ -26,22 +26,40 @@ public static class PieceLearning
     /// Is this piece in the character's known recipes? Expected outcome: true once learned.
     public static bool KnowsPiece(Player p, Piece piece)
     {
-        if (CoreLog.On) ModLog.Verbose($"PieceLearning.KnowsPiece(p={CoreLog.Shown(p)}, piece={CoreLog.Shown(piece)})");
+        if (CoreLog.On)
         {
-            var returnedAt30 = p != null && piece != null && Recipes(p).Contains(piece.m_name);
-            if (CoreLog.On) ModLog.Verbose($"PieceLearning.KnowsPiece: returns {CoreLog.Shown(returnedAt30)} (line 30)");
+            ModLog.Verbose($"PieceLearning.KnowsPiece(p={CoreLog.Shown(p)}, piece={CoreLog.Shown(piece)})");
+        }
+
+        {
+            bool returnedAt30 = p != null && piece != null && Recipes(p).Contains(piece.m_name);
+            if (CoreLog.On)
+            {
+                ModLog.Verbose($"PieceLearning.KnowsPiece: returns {CoreLog.Shown(returnedAt30)} (line 30)");
+            }
+
             return returnedAt30;
         }
     }
 
-    /// Has the character discovered this item (prefab name, e.g. "Tar", "Iron")? Expected outcome: true after the first pick-up.
+    /// Has the character discovered this item (prefab name, e.g. "Tar", "Iron")? Expected outcome: true after the first
+    /// pick-up.
     public static bool KnowsMaterial(Player p, string itemPrefab)
     {
-        if (CoreLog.On) ModLog.Verbose($"PieceLearning.KnowsMaterial(p={CoreLog.Shown(p)}, itemPrefab={CoreLog.Shown(itemPrefab)})");
+        if (CoreLog.On)
+        {
+            ModLog.Verbose(
+                $"PieceLearning.KnowsMaterial(p={CoreLog.Shown(p)}, itemPrefab={CoreLog.Shown(itemPrefab)})");
+        }
+
         if (p == null || ObjectDB.instance == null)
         {
             {
-                if (CoreLog.On) ModLog.Verbose("PieceLearning.KnowsMaterial: returns false (line 39)");
+                if (CoreLog.On)
+                {
+                    ModLog.Verbose("PieceLearning.KnowsMaterial: returns false (line 39)");
+                }
+
                 return false;
             }
         }
@@ -49,19 +67,28 @@ public static class PieceLearning
         GameObject go = ObjectDB.instance.GetItemPrefab(itemPrefab);
         ItemDrop drop = go != null ? go.GetComponent<ItemDrop>() : null;
         {
-            var returnedAt44 = drop != null && Materials(p).Contains(drop.m_itemData.m_shared.m_name);
-            if (CoreLog.On) ModLog.Verbose($"PieceLearning.KnowsMaterial: returns {CoreLog.Shown(returnedAt44)} (line 44)");
+            bool returnedAt44 = drop != null && Materials(p).Contains(drop.m_itemData.m_shared.m_name);
+            if (CoreLog.On)
+            {
+                ModLog.Verbose($"PieceLearning.KnowsMaterial: returns {CoreLog.Shown(returnedAt44)} (line 44)");
+            }
+
             return returnedAt44;
         }
     }
 
-    /// Learns the piece with the game's own popup. Expected outcome: true when it was learned NOW (false: unknown prefab, already known, or the game call failed).
+    /// Learns the piece with the game's own popup. Expected outcome: true when it was learned NOW (false: unknown
+    /// prefab, already known, or the game call failed).
     public static bool Learn(Player p, string piecePrefab)
     {
         if (p == null || ZNetScene.instance == null)
         {
             {
-                if (CoreLog.On) ModLog.Verbose("PieceLearning.Learn: returns false (line 52)");
+                if (CoreLog.On)
+                {
+                    ModLog.Verbose("PieceLearning.Learn: returns false (line 52)");
+                }
+
                 return false;
             }
         }
@@ -71,43 +98,64 @@ public static class PieceLearning
         if (piece == null || KnowsPiece(p, piece))
         {
             {
-                if (CoreLog.On) ModLog.Verbose("PieceLearning.Learn: returns false (line 59)");
+                if (CoreLog.On)
+                {
+                    ModLog.Verbose("PieceLearning.Learn: returns false (line 59)");
+                }
+
                 return false;
             }
         }
 
         try
         {
-            var add = AddKnown();
+            MethodInfo add = AddKnown();
             if (add != null)
             {
                 add.Invoke(p, new object[] { piece });
                 {
-                    var returnedAt72 = KnowsPiece(p, piece);
-                    if (CoreLog.On) ModLog.Verbose($"PieceLearning.Learn: returns {CoreLog.Shown(returnedAt72)} (line 72)");
+                    bool returnedAt72 = KnowsPiece(p, piece);
+                    if (CoreLog.On)
+                    {
+                        ModLog.Verbose($"PieceLearning.Learn: returns {CoreLog.Shown(returnedAt72)} (line 72)");
+                    }
+
                     return returnedAt72;
                 }
             }
         }
         catch (Exception e)
         {
-            ModLog.Warn($"PieceLearning: Player.AddKnownPiece failed ({e.GetType().Name}: {e.Message}), using the popup directly");
+            ModLog.Warn(
+                $"PieceLearning: Player.AddKnownPiece failed ({e.GetType().Name}: {e.Message}), using the popup " +
+                $"directly");
         }
 
         ShowPopup(p, piece);
 
         {
-            if (CoreLog.On) ModLog.Verbose("PieceLearning.Learn: returns true (line 86)");
+            if (CoreLog.On)
+            {
+                ModLog.Verbose("PieceLearning.Learn: returns true (line 86)");
+            }
+
             return true;
         }
     }
 
-    static MethodInfo AddKnown() => _addKnownPiece ??= AccessTools.Method(typeof(Player), "AddKnownPiece", new[] { typeof(Piece) });
+    private static MethodInfo AddKnown()
+    {
+        return _addKnownPiece ??= AccessTools.Method(typeof(Player), "AddKnownPiece", new[] { typeof(Piece) });
+    }
 
     // the game method is gone: remember the piece ourselves and show the unlock popup
-    static void ShowPopup(Player p, Piece piece)
+    private static void ShowPopup(Player p, Piece piece)
     {
-        if (CoreLog.On) ModLog.Verbose($"PieceLearning.ShowPopup({piece.m_name})");
+        if (CoreLog.On)
+        {
+            ModLog.Verbose($"PieceLearning.ShowPopup({piece.m_name})");
+        }
+
         Recipes(p).Add(piece.m_name);
         if (MessageHud.instance != null)
         {

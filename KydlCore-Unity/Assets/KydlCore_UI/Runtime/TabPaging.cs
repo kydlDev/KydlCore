@@ -4,10 +4,11 @@ using System.Collections.Generic;
 namespace KydlCore.Ui;
 
 /// <summary>
-/// The pure rules of the hub's tab rows (PLAN T-035, D-027): a row of tabs wraps onto several lines; up to <see cref="MaxRows"/> lines are shown,
-/// with more a scroll bar and two small arrows (the number of the top line between them) let the player move one line at a time. No Unity types
-/// and no logging (like WindowStack / HubModel): <see cref="TabRows"/> measures the tabs and does the drawing, this class decides lines and
-/// positions. A "line" is counted from 0; `top` is the first shown line.
+///     The pure rules of the hub's tab rows (PLAN T-035, D-027): a row of tabs wraps onto several lines; up to
+///     <see cref="MaxRows" /> lines are shown, with more a scroll bar and two small arrows (the number of the top line
+///     between them) let the player move one line at a time. No Unity types and no logging (like WindowStack /
+///     HubModel): <see cref="TabRows" /> measures the tabs and does the drawing, this class decides lines and
+///     positions. A "line" is counted from 0; `top` is the first shown line.
 /// </summary>
 internal static class TabPaging
 {
@@ -15,27 +16,47 @@ internal static class TabPaging
     public const int MaxRows = 2;
 
     /// <summary>
-    /// The top of every line of a wrapped row, from the tops of the tabs in tab order. A tab whose top is more than `tolerance` below the line's
-    /// top starts the next line (tabs on one line differ by the lift of the selected one); the line's top is its highest tab.
+    ///     The top of every line of a wrapped row, from the tops of the tabs in tab order. A tab whose top is more than
+    ///     `tolerance` below the line's top starts the next line (tabs on one line differ by the lift of the selected
+    ///     one); the line's top is its highest tab.
     /// </summary>
     public static float[] RowTops(IList<float> childTops, float tolerance)
     {
         var rows = new List<float>();
-        if (childTops == null) return rows.ToArray();
+        if (childTops == null)
+        {
+            return rows.ToArray();
+        }
+
         foreach (float y in childTops)
         {
-            if (rows.Count == 0 || y - rows[rows.Count - 1] > tolerance) rows.Add(y);
-            else rows[rows.Count - 1] = Math.Min(rows[rows.Count - 1], y);
+            if (rows.Count == 0 || y - rows[rows.Count - 1] > tolerance)
+            {
+                rows.Add(y);
+            }
+            else
+            {
+                rows[rows.Count - 1] = Math.Min(rows[rows.Count - 1], y);
+            }
         }
+
         return rows.ToArray();
     }
 
-    /// <summary>The line a tab is on (same rule as <see cref="RowTops"/>); -1 for an index outside the list.</summary>
+    /// <summary>The line a tab is on (same rule as <see cref="RowTops" />); -1 for an index outside the list.</summary>
     public static int RowOf(IList<float> childTops, float tolerance, int index)
     {
-        if (childTops == null || index < 0 || index >= childTops.Count) return -1;
+        if (childTops == null || index < 0 || index >= childTops.Count)
+        {
+            return -1;
+        }
+
         var first = new List<float>();
-        for (int i = 0; i <= index; i++) first.Add(childTops[i]);
+        for (int i = 0; i <= index; i++)
+        {
+            first.Add(childTops[i]);
+        }
+
         return RowTops(first, tolerance).Length - 1;
     }
 
@@ -63,26 +84,42 @@ internal static class TabPaging
         return Clamp(top + delta, rowCount);
     }
 
-    /// <summary>The `top` that shows line `row` while changing the shown lines as little as possible (a selected tab on a hidden line).</summary>
+    /// <summary>
+    ///     The `top` that shows line `row` while changing the shown lines as little as possible (a selected tab on a
+    ///     hidden line).
+    /// </summary>
     public static int Reveal(int row, int top, int rowCount)
     {
-        int t = Math.Min(top, row);                      // a line above the shown ones: it becomes the first line
-        t = Math.Max(t, row - MaxRows + 1);              // a line below: it becomes the last shown line
+        int t = Math.Min(top, row); // a line above the shown ones: it becomes the first line
+        t = Math.Max(t, row - MaxRows + 1); // a line below: it becomes the last shown line
         return Clamp(t, rowCount);
     }
 
-    /// <summary>How far the lines move up so that line `top` is at the start of the view (0 for line 0 or no lines).</summary>
+    /// <summary>
+    ///     How far the lines move up so that line `top` is at the start of the view (0 for line 0 or no lines).
+    /// </summary>
     public static float Offset(float[] rowTops, int top)
     {
-        if (rowTops == null || rowTops.Length == 0) return 0f;
+        if (rowTops == null || rowTops.Length == 0)
+        {
+            return 0f;
+        }
+
         int t = Math.Max(0, Math.Min(top, rowTops.Length - 1));
         return rowTops[t] - rowTops[0];
     }
 
-    /// <summary>The height of the view: the shown lines from line `top` to the end of line top+1 (`contentHeight` is the end of the last line).</summary>
+    /// <summary>
+    ///     The height of the view: the shown lines from line `top` to the end of line top+1 (`contentHeight` is the end
+    ///     of the last line).
+    /// </summary>
     public static float ViewHeight(float[] rowTops, float contentHeight, int top)
     {
-        if (rowTops == null || rowTops.Length == 0) return contentHeight;
+        if (rowTops == null || rowTops.Length == 0)
+        {
+            return contentHeight;
+        }
+
         int first = Math.Max(0, Math.Min(top, rowTops.Length - 1));
         int after = first + MaxRows;
         float end = after < rowTops.Length ? rowTops[after] : contentHeight;

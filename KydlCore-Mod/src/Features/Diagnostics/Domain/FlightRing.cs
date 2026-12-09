@@ -5,21 +5,25 @@ using KydlCore.Core;
 namespace KydlCore.Features.Diagnostics.Domain;
 
 /// <summary>
-/// A fixed-size ring that keeps only the newest items (the flight recorder keeps the last N samples of every tracked object and nothing older).
-/// Pure C#: no Unity, no game types, no logging, so it is unit tested. Not thread-safe: the owner locks.
+///     A fixed-size ring that keeps only the newest items (the flight recorder keeps the last N samples of every
+///     tracked object and nothing older). Pure C#: no Unity, no game types, no logging, so it is unit tested. Not
+///     thread-safe: the owner locks.
 /// </summary>
 /// <typeparam name="T">The item type (a sample or a note).</typeparam>
 internal sealed class FlightRing<T>
 {
-    readonly T[] _items;
-    int _next;
-    int _count;
+    private readonly T[] _items;
+    private int _next;
 
     /// <summary>Creates an empty ring.</summary>
     /// <param name="capacity">How many items it keeps (at least 1).</param>
     internal FlightRing(int capacity)
     {
-        if (CoreLog.IsOn()) CoreLog.Verbose($"FlightRing.FlightRing(capacity={CoreLog.Shown(capacity)})");
+        if (CoreLog.IsOn())
+        {
+            CoreLog.Verbose($"FlightRing.FlightRing(capacity={CoreLog.Shown(capacity)})");
+        }
+
         if (capacity < 1)
         {
             throw new ArgumentOutOfRangeException(nameof(capacity), capacity, "a ring keeps at least one item");
@@ -32,38 +36,54 @@ internal sealed class FlightRing<T>
     internal int Capacity => _items.Length;
 
     /// <summary>How many items it holds now.</summary>
-    internal int Count => _count;
+    internal int Count { get; private set; }
 
     /// <summary>The newest item, or the default value while the ring is empty.</summary>
-    internal T Newest => _count == 0 ? default : _items[(_next - 1 + _items.Length) % _items.Length];
+    internal T Newest => Count == 0 ? default : _items[(_next - 1 + _items.Length) % _items.Length];
 
     /// <summary>Adds an item; the oldest one is dropped when the ring is full.</summary>
-    /// <returns>The count afterwards (never more than <see cref="Capacity"/>).</returns>
+    /// <returns>The count afterwards (never more than <see cref="Capacity" />).</returns>
     internal int Add(T item)
     {
-        if (CoreLog.Due("FlightRing.Add", 2d)) CoreLog.Every("FlightRing.Add", 2d, $"FlightRing.Add(item={CoreLog.Shown(item)})");
+        if (CoreLog.Due("FlightRing.Add", 2d))
+        {
+            CoreLog.Every("FlightRing.Add", 2d, $"FlightRing.Add(item={CoreLog.Shown(item)})");
+        }
+
         _items[_next] = item;
         _next = (_next + 1) % _items.Length;
-        if (_count < _items.Length)
+        if (Count < _items.Length)
         {
-            _count++;
+            Count++;
         }
 
         {
-            var returnedAt52 = _count;
-            if (CoreLog.Due("FlightRing.Add:52", 2d)) CoreLog.Every("FlightRing.Add:52", 2d, $"FlightRing.Add: returns {CoreLog.Shown(returnedAt52)} (line 52)");
+            int returnedAt52 = Count;
+            if (CoreLog.Due("FlightRing.Add:52", 2d))
+            {
+                CoreLog.Every("FlightRing.Add:52", 2d,
+                    $"FlightRing.Add: returns {CoreLog.Shown(returnedAt52)} (line 52)");
+            }
+
             return returnedAt52;
         }
     }
 
-    /// <summary>The items, oldest first, that pass <paramref name="keep"/> (null = all). A copy: changing it changes nothing.</summary>
+    /// <summary>
+    ///     The items, oldest first, that pass <paramref name="keep" /> (null = all). A copy: changing it changes
+    ///     nothing.
+    /// </summary>
     internal List<T> Items(Func<T, bool> keep = null)
     {
-        if (CoreLog.Due("FlightRing.Items", 2d)) CoreLog.Every("FlightRing.Items", 2d, $"FlightRing.Items(keep={CoreLog.Shown(keep)})");
-        var list = new List<T>(_count);
-        for (int i = 0; i < _count; i++)
+        if (CoreLog.Due("FlightRing.Items", 2d))
         {
-            T item = _items[(_next - _count + i + _items.Length) % _items.Length];
+            CoreLog.Every("FlightRing.Items", 2d, $"FlightRing.Items(keep={CoreLog.Shown(keep)})");
+        }
+
+        var list = new List<T>(Count);
+        for (int i = 0; i < Count; i++)
+        {
+            T item = _items[(_next - Count + i + _items.Length) % _items.Length];
             if (keep == null || keep(item))
             {
                 list.Add(item);
@@ -71,8 +91,13 @@ internal sealed class FlightRing<T>
         }
 
         {
-            var returnedAt69 = list;
-            if (CoreLog.Due("FlightRing.Items:69", 2d)) CoreLog.Every("FlightRing.Items:69", 2d, $"FlightRing.Items: returns {CoreLog.Shown(returnedAt69)} (line 69)");
+            List<T> returnedAt69 = list;
+            if (CoreLog.Due("FlightRing.Items:69", 2d))
+            {
+                CoreLog.Every("FlightRing.Items:69", 2d,
+                    $"FlightRing.Items: returns {CoreLog.Shown(returnedAt69)} (line 69)");
+            }
+
             return returnedAt69;
         }
     }

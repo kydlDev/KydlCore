@@ -3,7 +3,8 @@ using KydlCore.Features.Diagnostics.Domain;
 namespace KydlCore.Tests.Unit;
 
 /// <summary>
-/// The log lines that start a flight recorder dump. The lab's lines are copied from a real session (SteveTheTroll 20261105-111953).
+///     The log lines that start a flight recorder dump. The lab's lines are copied from a real session (SteveTheTroll
+///     20261105-111953).
 /// </summary>
 [TestFixture]
 public class TriggerRulesTests
@@ -12,7 +13,8 @@ public class TriggerRulesTests
     public void LabFailedLine_GivesTestAndReason()
     {
         bool ok = TriggerRules.TryLabResult("DrakesTestLab",
-            "Test SteveTheTroll/unarmed-farm: Failed - step 16/16: do=wait, until={check=hook, name=stt.plantedUntouched, expect=0}, timeout=45 failed: waited",
+            "Test SteveTheTroll/unarmed-farm: Failed - step 16/16: do=wait, until={check=hook, " +
+            "name=stt.plantedUntouched, expect=0}, timeout=45 failed: waited",
             out string test, out bool failed, out string why);
 
         using (Assert.EnterMultipleScope())
@@ -27,7 +29,8 @@ public class TriggerRulesTests
     [Test]
     public void LabPassedLine_IsAResultThatDidNotFail()
     {
-        bool ok = TriggerRules.TryLabResult("DrakesTestLab", "Test SteveTheTroll/farm-chops-tree: Passed", out string test, out bool failed, out string why);
+        bool ok = TriggerRules.TryLabResult("DrakesTestLab", "Test SteveTheTroll/farm-chops-tree: Passed",
+            out string test, out bool failed, out string why);
 
         using (Assert.EnterMultipleScope())
         {
@@ -38,7 +41,8 @@ public class TriggerRulesTests
         }
     }
 
-    [TestCase("SteveTheTroll", "Test SteveTheTroll/x: Failed - why", Description = "another source writing the same words")]
+    [TestCase("SteveTheTroll", "Test SteveTheTroll/x: Failed - why",
+        Description = "another source writing the same words")]
     [TestCase("DrakesTestLab", "Test state reset.")]
     [TestCase("DrakesTestLab", "Test hooks found: testlab.echo, testlab.keyHeld")]
     [TestCase("DrakesTestLab", "Test arena ready at (5.63, 53.02, 4.24) (radius 40).")]
@@ -73,7 +77,7 @@ public class TriggerRulesTests
     [Test]
     public void Slug_IsCutToTheLimit()
     {
-        Assert.That(TriggerRules.Slug(new string('a', 100), 40), Has.Length.EqualTo(40));
+        Assert.That(TriggerRules.Slug(new string('a', 100)), Has.Length.EqualTo(40));
     }
 
     [Test]

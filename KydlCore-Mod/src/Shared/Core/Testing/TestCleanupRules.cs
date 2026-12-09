@@ -15,7 +15,9 @@ public static class TestCleanupRules
     /// the arena's business).
     public static float RangeMetres { get; } = 90f;
 
-    /// Margin added to <see cref="RangeMetres" /> for terrain compilers, which sit at their zone's centre.
+    /// <summary>
+    ///     Margin added to <see cref="RangeMetres" /> for terrain compilers, which sit at their zone's centre.
+    /// </summary>
     public static float ZoneMetres { get; } = 32f;
 
     /// Side of one Valheim zone in metres (ZoneSystem.c_ZoneSize); a terrain compiler sits at its zone's centre.

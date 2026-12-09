@@ -1,63 +1,107 @@
+using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Text;
 using KydlCore.Core;
-using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Common;
 
 /// <summary>
-/// SHARED (KydlCore.dll). Player-facing text of a mod, English only (user, 2026-10-22: no German / other languages), put into the game's own localization (KydlCore 1.2.0, D-104). Every key starts with the mod's own prefix
-/// (e.g. "epl_"), so two mods never fight over a key. The table is kept per CALLING mod (<see cref="ModContext"/>). Keep the tables in the mod's Unity UI folder (UiText.cs) when the Unity preview
-/// shows them too.
+///     SHARED (KydlCore.dll). Player-facing text of a mod, English only (user, 2026-10-22: no German / other
+///     languages), put into the game's own localization (KydlCore 1.2.0, D-104). Every key starts with the mod's own
+///     prefix (e.g. "epl_"), so two mods never fight over a key. The table is kept per CALLING mod
+///     (<see cref="ModContext" />). Keep the tables in the mod's Unity UI folder (UiText.cs) when the Unity preview
+///     shows them too.
 /// </summary>
 [SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
-    Justification = "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
+    Justification =
+        "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 public static class Loc
 {
-    /// <summary>Hands a table to the game when its Localization already exists (set by Plugin.Awake to Integrations/Valheim/GameText; null in the unit tests).</summary>
-    internal static System.Func<Dictionary<string, string>, int> GameSink;
+    /// <summary>
+    ///     Hands a table to the game when its Localization already exists (set by Plugin.Awake to
+    ///     Integrations/Valheim/GameText; null in the unit tests).
+    /// </summary>
+    internal static Func<Dictionary<string, string>, int> GameSink;
 
-    /// Once, from Plugin.Awake, before any piece / item is added. Expected outcome: the English table is in use for T() before the game runs.
+    /// Once, from Plugin.Awake, before any piece / item is added. Expected outcome: the English table is in use for T()
+    /// before the game runs.
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static bool Register(Dictionary<string, string> en) { return Register(ModContexts.For(Assembly.GetCallingAssembly()), en); }
+    public static bool Register(Dictionary<string, string> en)
+    {
+        return Register(ModContexts.For(Assembly.GetCallingAssembly()), en);
+    }
 
     internal static bool Register(ModContext ctx, Dictionary<string, string> en)
     {
         ctx.English = en ?? new Dictionary<string, string>();
         int now = GameSink != null ? GameSink(ctx.English) : 0;
-        ModLog.Verbose(ctx, $"Loc: {ctx.English.Count} English text(s) registered, {now} put into the game now (the rest when the game loads its language)");
+        ModLog.Verbose(ctx,
+            $"Loc: {ctx.English.Count} English text(s) registered, {now} put into the game now (the rest when the " +
+            $"game loads its language)");
         return ctx.English.Count == (en != null ? en.Count : 0);
     }
 
-    /// Older mods still pass a German table: it is ignored (English only, user 2026-10-22). Kept only so those mods still build;
+    /// Older mods still pass a German table: it is ignored (English only, user 2026-10-22). Kept only so those mods
+    /// still
+    /// build;
     /// drop their German table and call Register(en) when they are next changed.
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool Register(Dictionary<string, string> en, Dictionary<string, string> de)
     {
-        var ctx = ModContexts.For(Assembly.GetCallingAssembly());
-        if (de != null) ModLog.Verbose(ctx, $"Loc: a German table ({de.Count} text(s)) was passed and is ignored - English only");
+        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        if (de != null)
+        {
+            ModLog.Verbose(ctx, $"Loc: a German table ({de.Count} text(s)) was passed and is ignored - English only");
+        }
+
         return Register(ctx, en);
     }
 
     /// "$key" for names / descriptions that Valheim localizes itself.
-    public static string Token(string key) { return $"${key}"; }
+    public static string Token(string key)
+    {
+        return $"${key}";
+    }
 
-    /// Localized text for a key, {0} {1} ... replaced by args (filled in here: Localize(text, words) left the {0} in hover texts).
+    /// Localized text for a key, {0} {1} ... replaced by args (filled in here: Localize(text, words) left the {0} in
+    /// hover texts).
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static string T(string key, params string[] args)
     {
-        if (CoreLog.Due("Loc.T", 2d)) ModLog.Every("Loc.T", 2d, $"Loc.T(key={CoreLog.Shown(key)})");
-        var ctx = ModContexts.For(Assembly.GetCallingAssembly());
-        var l = Localization.instance;
-        string s;
-        if (l != null) s = l.Localize($"${key}");
-        else if (!ctx.English.TryGetValue(key, out s)) s = key;
-        if (args != null) for (int i = 0; i < args.Length; i++) s = s.Replace($"{{{i}}}", args[i]);
+        if (CoreLog.Due("Loc.T", 2d))
         {
-            var returnedAt70 = s;
-            if (CoreLog.Due("Loc.T:70", 2d)) ModLog.Every("Loc.T:70", 2d, $"Loc.T: returns {CoreLog.Shown(returnedAt70)} (line 70)");
+            ModLog.Every("Loc.T", 2d, $"Loc.T(key={CoreLog.Shown(key)})");
+        }
+
+        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        Localization l = Localization.instance;
+        string s;
+        if (l != null)
+        {
+            s = l.Localize($"${key}");
+        }
+        else if (!ctx.English.TryGetValue(key, out s))
+        {
+            s = key;
+        }
+
+        if (args != null)
+        {
+            for (int i = 0; i < args.Length; i++)
+            {
+                s = s.Replace($"{{{i}}}", args[i]);
+            }
+        }
+
+        {
+            string returnedAt70 = s;
+            if (CoreLog.Due("Loc.T:70", 2d))
+            {
+                ModLog.Every("Loc.T:70", 2d, $"Loc.T: returns {CoreLog.Shown(returnedAt70)} (line 70)");
+            }
+
             return returnedAt70;
         }
     }

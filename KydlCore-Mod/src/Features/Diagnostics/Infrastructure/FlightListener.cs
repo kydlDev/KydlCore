@@ -5,9 +5,10 @@ using KydlCore.Features.Diagnostics.Domain;
 namespace KydlCore.Features.Diagnostics.Infrastructure;
 
 /// <summary>
-/// Listens to every BepInEx log line (any thread) for the flight recorder's triggers: DrakesTestLab's test results (a failed test = a dump,
-/// a passed one = a timeline note) and the end of each test, and errors written by a KydlDev mod. It only hands the line on
-/// (<see cref="FlightHost"/> queues it); it never logs itself (that would call this listener again).
+///     Listens to every BepInEx log line (any thread) for the flight recorder's triggers: DrakesTestLab's test results
+///     (a failed test = a dump, a passed one = a timeline note) and the end of each test, and errors written by a
+///     KydlDev mod. It only hands the line on (<see cref="FlightHost" /> queues it); it never logs itself (that would
+///     call this listener again).
 /// </summary>
 internal sealed class FlightListener : ILogListener
 {
@@ -33,7 +34,13 @@ internal sealed class FlightListener : ILogListener
         }
     }
 
-    static void Handle(string source, LogLevel level, string text)
+    /// <summary>Nothing to release.</summary>
+    public void Dispose()
+    {
+        // the listener holds no resources
+    }
+
+    private static void Handle(string source, LogLevel level, string text)
     {
         if (source == TriggerRules.LabSource)
         {
@@ -53,11 +60,5 @@ internal sealed class FlightListener : ILogListener
         {
             FlightHost.ModError(source, text);
         }
-    }
-
-    /// <summary>Nothing to release.</summary>
-    public void Dispose()
-    {
-        // the listener holds no resources
     }
 }

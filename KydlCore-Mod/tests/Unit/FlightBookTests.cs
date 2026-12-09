@@ -5,19 +5,23 @@ using KydlCore.Features.Diagnostics.Domain;
 namespace KydlCore.Tests.Unit;
 
 /// <summary>
-/// The flight recorder's memory and the text of a dump: tracked keys, samples per key, gone keys, the window, the timeline, wall-clock times.
+///     The flight recorder's memory and the text of a dump: tracked keys, samples per key, gone keys, the window, the
+///     timeline, wall-clock times.
 /// </summary>
 [TestFixture]
 public class FlightBookTests
 {
-    static readonly DateTime Wall = new DateTime(2026, 11, 5, 11, 32, 21, 500);
+    private static readonly DateTime Wall = new(2026, 11, 5, 11, 32, 21, 500);
 
-    static FlightBook Book(int samples = 10) => new FlightBook(samples, 50, samples);
+    private static FlightBook Book(int samples = 10)
+    {
+        return new FlightBook(samples, 50, samples);
+    }
 
     [Test]
     public void Start_NewKey_IsTracked_EmptyKeyIsNot()
     {
-        var book = Book();
+        FlightBook book = Book();
 
         using (Assert.EnterMultipleScope())
         {
@@ -36,7 +40,7 @@ public class FlightBookTests
     [Test]
     public void Start_SameKeyAgain_KeepsHistoryAndRenames()
     {
-        var book = Book();
+        FlightBook book = Book();
         book.Start("k", "M", "old name", 0);
         book.Add("k", new FlightSample(1, 1, 2, 3, 0, "a"));
         book.Start("k", "M", "new name", 2);
@@ -54,7 +58,7 @@ public class FlightBookTests
     [Test]
     public void Stop_RemovesTheKey()
     {
-        var book = Book();
+        FlightBook book = Book();
         book.Start("k", "M", "x", 0);
 
         using (Assert.EnterMultipleScope())
@@ -68,7 +72,7 @@ public class FlightBookTests
     [Test]
     public void Prune_DropsOnlyKeysGoneLongerThanTheLimit()
     {
-        var book = Book();
+        FlightBook book = Book();
         book.Start("old", "M", "a", 0);
         book.Start("new", "M", "b", 0);
         book.Start("alive", "M", "c", 0);
@@ -89,7 +93,7 @@ public class FlightBookTests
     [Test]
     public void Add_AfterGone_ClearsTheGoneMark()
     {
-        var book = Book();
+        FlightBook book = Book();
         book.Start("k", "M", "x", 0);
         book.MarkGone("k", 5);
         book.Add("k", new FlightSample(6, 0, 0, 0, 0, "back"));
@@ -100,7 +104,7 @@ public class FlightBookTests
     [Test]
     public void Format_HoldsReasonEnvironmentTimelineAndSamples()
     {
-        var book = Book();
+        FlightBook book = Book();
         book.Start("zdo 1:2", "SteveTheTroll", "Spencer 1", 0);
         book.Env(new FlightNote(9, "env", "fps 78 | sim near 2 total 4"));
         book.Note(new FlightNote(9.5, "TestLab", "test SteveTheTroll/unarmed-farm: FAILED"));
@@ -121,7 +125,7 @@ public class FlightBookTests
     [Test]
     public void Format_TimesAreWallClockRelativeToNow()
     {
-        var book = Book();
+        FlightBook book = Book();
         book.Env(new FlightNote(7.5, "env", "e"));
 
         string dump = book.Format("r", 10, 120, Wall, 10);
@@ -132,7 +136,7 @@ public class FlightBookTests
     [Test]
     public void Format_LeavesOutWhatIsOlderThanTheWindow()
     {
-        var book = Book();
+        FlightBook book = Book();
         book.Start("k", "M", "x", 0);
         book.Add("k", new FlightSample(1, 0, 0, 0, 0, "ancient"));
         book.Add("k", new FlightSample(95, 0, 0, 0, 0, "recent"));
@@ -151,7 +155,7 @@ public class FlightBookTests
     [Test]
     public void Format_UnchangedFactsAreWrittenAsSame()
     {
-        var book = Book();
+        FlightBook book = Book();
         book.Start("k", "M", "x", 0);
         book.Add("k", new FlightSample(1, 0, 0, 0, 0, "idle"));
         book.Add("k", new FlightSample(2, 0, 0, 0, 0, "idle"));
@@ -165,7 +169,7 @@ public class FlightBookTests
     [Test]
     public void Format_GoneKey_IsMarked()
     {
-        var book = Book();
+        FlightBook book = Book();
         book.Start("k", "M", "x", 0);
         book.MarkGone("k", 4);
 
@@ -175,7 +179,7 @@ public class FlightBookTests
     [Test]
     public void Format_MoreKeysThanTheLimit_WritesTheNewestAndCountsTheRest()
     {
-        var book = Book();
+        FlightBook book = Book();
         for (int i = 0; i < 5; i++)
         {
             book.Start("k" + i, "M", "obj" + i, 0);
@@ -196,7 +200,7 @@ public class FlightBookTests
     [Test]
     public void SamplesPerTrack_KeepsOnlyTheNewest()
     {
-        var book = Book(2);
+        FlightBook book = Book(2);
         book.Start("k", "M", "x", 0);
         book.Add("k", new FlightSample(1, 0, 0, 0, 0, "first"));
         book.Add("k", new FlightSample(2, 0, 0, 0, 0, "second"));

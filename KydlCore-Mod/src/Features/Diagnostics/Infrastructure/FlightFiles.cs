@@ -3,30 +3,40 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using KydlCore.Common;
-using KydlCore.Features.Diagnostics.Domain;
 using KydlCore.Core;
+using KydlCore.Features.Diagnostics.Domain;
 
 namespace KydlCore.Features.Diagnostics.Infrastructure;
 
 /// <summary>
-/// Where the flight recorder's dumps go: BepInEx\cache\KydlCore\flight\&lt;yyyyMMdd-HHmmss-fff&gt;_&lt;reason&gt;.txt (PROJECT_RULES 18: files a
-/// mod writes for itself go to its cache folder). Kydl.GameProbe copies the dumps of a session into its session folder. Old dumps are
-/// removed at game start (older than the kept days, or more than the kept count).
+///     Where the flight recorder's dumps go:
+///     BepInEx\cache\KydlCore\flight\&lt;yyyyMMdd-HHmmss-fff&gt;_&lt;reason&gt;.txt (PROJECT_RULES 18: files a mod
+///     writes for itself go to its cache folder). Kydl.GameProbe copies the dumps of a session into its session folder.
+///     Old dumps are removed at game start (older than the kept days, or more than the kept count).
 /// </summary>
 internal static class FlightFiles
 {
-    const string CacheOwner = "KydlCore";
-    const string Folder = "flight";
+    private const string CacheOwner = "KydlCore";
+    private const string Folder = "flight";
 
     /// <summary>The dump folder (created when missing).</summary>
     internal static string Dir()
     {
-        if (CoreLog.Due("FlightFiles.Dir", 2d)) ModLog.Every("FlightFiles.Dir", 2d, $"FlightFiles.Dir()");
+        if (CoreLog.Due("FlightFiles.Dir", 2d))
+        {
+            ModLog.Every("FlightFiles.Dir", 2d, "FlightFiles.Dir()");
+        }
+
         string dir = Path.Combine(ModCache.Dir(CacheOwner), Folder);
         Directory.CreateDirectory(dir);
         {
-            var returnedAt27 = dir;
-            if (CoreLog.Due("FlightFiles.Dir:27", 2d)) ModLog.Every("FlightFiles.Dir:27", 2d, $"FlightFiles.Dir: returns {CoreLog.Shown(returnedAt27)} (line 27)");
+            string returnedAt27 = dir;
+            if (CoreLog.Due("FlightFiles.Dir:27", 2d))
+            {
+                ModLog.Every("FlightFiles.Dir:27", 2d,
+                    $"FlightFiles.Dir: returns {CoreLog.Shown(returnedAt27)} (line 27)");
+            }
+
             return returnedAt27;
         }
     }
@@ -35,7 +45,8 @@ internal static class FlightFiles
     /// <returns>The file's path, or null when it could not be written (the reason is logged).</returns>
     internal static string Write(string reason, string text)
     {
-        string path = Path.Combine(Dir(), $"{DateTime.Now.ToString("yyyyMMdd-HHmmss-fff")}_{TriggerRules.Slug(reason)}.txt");
+        string path = Path.Combine(Dir(),
+            $"{DateTime.Now.ToString("yyyyMMdd-HHmmss-fff")}_{TriggerRules.Slug(reason)}.txt");
         try
         {
             File.WriteAllText(path, text, new UTF8Encoding(false));
@@ -52,13 +63,21 @@ internal static class FlightFiles
         }
 
         {
-            var returnedAt50 = File.Exists(path) ? path : null;
-            if (CoreLog.Due("FlightFiles.Write:50", 2d)) ModLog.Every("FlightFiles.Write:50", 2d, $"FlightFiles.Write: returns {CoreLog.Shown(returnedAt50)} (line 50)");
+            string returnedAt50 = File.Exists(path) ? path : null;
+            if (CoreLog.Due("FlightFiles.Write:50", 2d))
+            {
+                ModLog.Every("FlightFiles.Write:50", 2d,
+                    $"FlightFiles.Write: returns {CoreLog.Shown(returnedAt50)} (line 50)");
+            }
+
             return returnedAt50;
         }
     }
 
-    /// <summary>Removes dumps older than <paramref name="keepDays"/> days and the oldest beyond <paramref name="keepMax"/> files.</summary>
+    /// <summary>
+    ///     Removes dumps older than <paramref name="keepDays" /> days and the oldest beyond <paramref name="keepMax" />
+    ///     files.
+    /// </summary>
     /// <returns>How many files were removed.</returns>
     internal static int Prune(int keepDays, int keepMax)
     {
@@ -88,8 +107,13 @@ internal static class FlightFiles
         }
 
         {
-            var returnedAt82 = removed;
-            if (CoreLog.Due("FlightFiles.Prune:82", 2d)) ModLog.Every("FlightFiles.Prune:82", 2d, $"FlightFiles.Prune: returns {CoreLog.Shown(returnedAt82)} (line 82)");
+            int returnedAt82 = removed;
+            if (CoreLog.Due("FlightFiles.Prune:82", 2d))
+            {
+                ModLog.Every("FlightFiles.Prune:82", 2d,
+                    $"FlightFiles.Prune: returns {CoreLog.Shown(returnedAt82)} (line 82)");
+            }
+
             return returnedAt82;
         }
     }

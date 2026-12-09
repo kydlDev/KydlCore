@@ -39,6 +39,8 @@ resharper_object_creation_when_type_not_evident = explicitly_typed
 # keep the final "else { // why nothing happens }" of an if / else-if chain that Sonar S126 asks for (D-031): the Full
 # Cleanup would otherwise remove it as a redundant 'else' block
 resharper_redundant_if_else_block_highlighting = none
+# Rider fills a wrapped object initializer line by line; dotnet format must not demand one member per line (KydlCore KyCell, PadComboRules)
+resharper_wrap_object_and_collection_initializer_style = chop_always
 
 # --- naming ---
 dotnet_naming_rule.interfaces_start_with_i.symbols = interfaces

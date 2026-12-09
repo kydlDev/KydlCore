@@ -12,6 +12,8 @@
     <!-- the mod's pure layers: everything linked compiles without Unity -->
     <Compile Include="..\..\src\Shared\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="..\..\src\Features\*\Domain\**\*.cs" Link="Mod\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- CoreLog.cs (in Core above) names ShownText: link it like the unit-test project does -->
+    <Compile Include="..\..\src\Shared\Ui\ShownText.cs" Link="Mod\ShownText.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />

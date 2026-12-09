@@ -1,20 +1,11 @@
 #nullable enable
 
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Runtime.Serialization;
-using BepInEx;
-using BepInEx.Configuration;
 using HarmonyLib;
-using JetBrains.Annotations;
 using UnityEngine;
 using CompressionLevel = System.IO.Compression.CompressionLevel;
 
@@ -22,7 +13,7 @@ namespace KydlCore.ServerSync;
 
 public partial class ConfigSync
 {
-    private static long packageCounter = 0;
+    private static long packageCounter;
 
     private IEnumerator<bool> distributeConfigToPeers(ZNetPeer peer, ZPackage package)
     {
@@ -112,7 +103,8 @@ public partial class ConfigSync
             return Enumerable.Empty<object>().GetEnumerator();
         }
 
-        List<ZNetPeer> peers = (List<ZNetPeer>)AccessTools.DeclaredField(typeof(ZRoutedRpc), "m_peers").GetValue(ZRoutedRpc.instance);
+        var peers = (List<ZNetPeer>)AccessTools.DeclaredField(typeof(ZRoutedRpc), "m_peers")
+            .GetValue(ZRoutedRpc.instance);
         if (target != ZRoutedRpc.Everybody)
         {
             peers = peers.Where(p => p.m_uid == target).ToList();
@@ -139,11 +131,12 @@ public partial class ConfigSync
             {
                 deflateStream.Write(rawData, 0, rawData.Length);
             }
+
             compressedPackage.Write(output.ToArray());
             package = compressedPackage;
         }
 
-        List<IEnumerator<bool>> writers = peers.Where(peer => peer.IsReady()).Select(p => distributeConfigToPeers(p, package)).ToList();
+        var writers = peers.Where(peer => peer.IsReady()).Select(p => distributeConfigToPeers(p, package)).ToList();
         writers.RemoveAll(writer => !writer.MoveNext());
         while (writers.Count > 0)
         {

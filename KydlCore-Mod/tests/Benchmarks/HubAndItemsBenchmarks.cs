@@ -3,15 +3,17 @@ using KydlCore.Features.Hub.Domain;
 
 namespace KydlCore.Benchmarks;
 
-/// <summary>Hub window stack, page rebuild decision and KY-Items id rules: run on every click / every 200 ms hub tick / every contribution.</summary>
+/// <summary>
+///     Hub window stack, page rebuild decision and KY-Items id rules: run on every click / every 200 ms hub tick /
+///     every contribution.
+/// </summary>
 [MemoryDiagnoser]
 public class HubAndItemsBenchmarks
 {
-    WindowStack _stack;
-    string _front, _back;
+    private string _front, _back;
+    private WindowStack _stack;
 
-    [Params(1, 5, 20)]
-    public int OpenWindows { get; set; }
+    [Params(1, 5, 20)] public int OpenWindows { get; set; }
 
     [GlobalSetup]
     public void Setup()
@@ -27,7 +29,10 @@ public class HubAndItemsBenchmarks
     }
 
     [Benchmark]
-    public bool IsOpenFront() => _stack.IsOpen(_front);
+    public bool IsOpenFront()
+    {
+        return _stack.IsOpen(_front);
+    }
 
     [Benchmark]
     public bool BringBackToFront()
@@ -36,5 +41,4 @@ public class HubAndItemsBenchmarks
         _stack.BringToFront(_back);
         return _stack.BringToFront(_front);
     }
-
 }

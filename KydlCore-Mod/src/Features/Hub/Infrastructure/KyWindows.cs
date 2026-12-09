@@ -1,41 +1,57 @@
 using System;
 using System.Collections.Generic;
 using KydlCore.Common;
+using KydlCore.Core;
 using KydlCore.Features.Hub.Contracts;
 using KydlCore.Features.Hub.Domain;
 using KydlCore.Ui;
 using UnityEngine;
 using UnityEngine.UIElements;
-using KydlCore.Core;
 
 namespace KydlCore.Features.Hub.Infrastructure;
 
 /// <summary>
-/// The GAME side of the window order (PLAN T-038): the ONE <see cref="WindowStack"/> of the hub and every <see cref="KyUi"/> window, the input lock
-/// that goes with it (first window opens = lock held, last one closes = released), a click that brings a window to the front, and Escape that closes
-/// only the front one. The order logic itself is the pure, tested WindowStack; the ids are built by KyWindowId.
+///     The GAME side of the window order (PLAN T-038): the ONE <see cref="WindowStack" /> of the hub and every
+///     <see cref="KyUi" /> window, the input lock that goes with it (first window opens = lock held, last one closes =
+///     released), a click that brings a window to the front, and Escape that closes only the front one. The order logic
+///     itself is the pure, tested WindowStack; the ids are built by KyWindowId.
 /// </summary>
 internal static class KyWindows
 {
-    const string LockName = "KydlCore.Windows";
+    private const string LockName = "KydlCore.Windows";
 
-    internal static readonly WindowStack Stack = new WindowStack();
-    static readonly Dictionary<string, KyWindow> Windows = new Dictionary<string, KyWindow>();
-    static bool _wired;
+    internal static readonly WindowStack Stack = new();
+    private static readonly Dictionary<string, KyWindow> Windows = new();
+    private static bool _wired;
 
-    /// <summary>The first window opening takes the one input lock, the last one closing gives it back. Called before any window opens.</summary>
+    /// <summary>
+    ///     The first window opening takes the one input lock, the last one closing gives it back. Called before any
+    ///     window opens.
+    /// </summary>
     internal static void EnsureWired()
     {
         if (_wired)
         {
-            if (CoreLog.Due("KyWindows.EnsureWired:29", 2d)) ModLog.Every("KyWindows.EnsureWired:29", 2d, "KyWindows.EnsureWired: returns (line 29)");
+            if (CoreLog.Due("KyWindows.EnsureWired:29", 2d))
+            {
+                ModLog.Every("KyWindows.EnsureWired:29", 2d, "KyWindows.EnsureWired: returns (line 29)");
+            }
+
             return;
         }
+
         _wired = true;
         Stack.AnyOpenChanged += open =>
         {
-            if (open) UiInputLock.Hold(LockName);
-            else UiInputLock.Release(LockName);
+            if (open)
+            {
+                UiInputLock.Hold(LockName);
+            }
+            else
+            {
+                UiInputLock.Release(LockName);
+            }
+
             ModLog.Verbose($"KyWindows: any window open {open}, input lock {(open ? "held" : "released")}");
         };
     }
@@ -45,13 +61,23 @@ internal static class KyWindows
         string full = KyWindowId.Make(modGuid, id);
         if (full == null || window == null)
         {
-            ModLog.Warn($"KyUi.Open: refused (guid '{modGuid}', id '{id}', window {(window == null ? "null" : "given")})");
+            ModLog.Warn(
+                $"KyUi.Open: refused (guid '{modGuid}', id '{id}', window {(window == null ? "null" : "given")})");
             return null;
         }
-        var root = UiKit.Root;
-        if (root == null) { ModLog.Warn($"KyUi.Open: the UI is not available yet, '{full}' not opened"); return null; }
+
+        VisualElement root = UiKit.Root;
+        if (root == null)
+        {
+            ModLog.Warn($"KyUi.Open: the UI is not available yet, '{full}' not opened");
+            return null;
+        }
+
         EnsureWired();
-        if (Windows.ContainsKey(full)) Remove(full, "replaced by a new window with the same id");
+        if (Windows.ContainsKey(full))
+        {
+            Remove(full, "replaced by a new window with the same id");
+        }
 
         var w = new KyWindow(modGuid.Trim(), id.Trim(), full, window, onClosed);
         window.RegisterCallback<PointerDownEvent>(e => Front(full), TrickleDown.TrickleDown);
@@ -62,70 +88,147 @@ internal static class KyWindows
         return w;
     }
 
-    /// <summary>Closes a mod window: element off the root, out of the stack (the lock goes with the last one), then the mod's `onClosed`.</summary>
+    /// <summary>
+    ///     Closes a mod window: element off the root, out of the stack (the lock goes with the last one), then the
+    ///     mod's `onClosed`.
+    /// </summary>
     internal static bool Remove(string full, string why)
     {
         KyWindow w;
         if (full == null || !Windows.TryGetValue(full, out w))
         {
-            if (CoreLog.Due("KyWindows.Remove:65", 2d)) ModLog.Every("KyWindows.Remove:65", 2d, "KyWindows.Remove: returns false (line 65)");
+            if (CoreLog.Due("KyWindows.Remove:65", 2d))
+            {
+                ModLog.Every("KyWindows.Remove:65", 2d, "KyWindows.Remove: returns false (line 65)");
+            }
+
             return false;
         }
+
         Windows.Remove(full);
-        try { w.Element.RemoveFromHierarchy(); }
-        catch (Exception e) { ModLog.Warn($"KyWindows: removing '{full}' from the UI failed ({e.GetType().FullName}): {e.Message} - the window is dropped from the stack anyway"); }
+        try
+        {
+            w.Element.RemoveFromHierarchy();
+        }
+        catch (Exception e)
+        {
+            ModLog.Warn(
+                $"KyWindows: removing '{full}' from the UI failed ({e.GetType().FullName}): {e.Message} - the window " +
+                $"is dropped from the stack anyway");
+        }
+
         Stack.Close(full);
         ModLog.Verbose($"KyWindows: closed '{full}' ({why}), {Stack.Count} window(s) left");
-        try { if (w.OnClosed != null) w.OnClosed(); }
-        catch (Exception e) { ModLog.Error($"KyWindows: onClosed of '{full}' failed: {e}"); }
+        try
+        {
+            if (w.OnClosed != null)
+            {
+                w.OnClosed();
+            }
+        }
+        catch (Exception e)
+        {
+            ModLog.Error($"KyWindows: onClosed of '{full}' failed: {e}");
+        }
+
         return !Windows.ContainsKey(full);
     }
 
-    /// <summary>A click on a window (or KyWindow.BringToFront): in front of the others, in the stack and on screen.</summary>
+    /// <summary>
+    ///     A click on a window (or KyWindow.BringToFront): in front of the others, in the stack and on screen.
+    /// </summary>
     internal static bool Front(string full)
     {
         KyWindow w;
         if (full == null || !Windows.TryGetValue(full, out w))
         {
-            if (CoreLog.Due("KyWindows.Front:80", 2d)) ModLog.Every("KyWindows.Front:80", 2d, "KyWindows.Front: returns false (line 80)");
+            if (CoreLog.Due("KyWindows.Front:80", 2d))
+            {
+                ModLog.Every("KyWindows.Front:80", 2d, "KyWindows.Front: returns false (line 80)");
+            }
+
             return false;
         }
-        if (Stack.Top != full) { Stack.BringToFront(full); w.Element.BringToFront(); ModLog.Verbose($"KyWindows: '{full}' brought to the front"); }
+
+        if (Stack.Top != full)
+        {
+            Stack.BringToFront(full);
+            w.Element.BringToFront();
+            ModLog.Verbose($"KyWindows: '{full}' brought to the front");
+        }
+
         return Stack.Top == full;
     }
 
-    /// <summary>Every frame (Plugin.Update): Escape closes ONLY the front window (the hub or a mod's). Returns whether a window was closed.</summary>
+    /// <summary>
+    ///     Every frame (Plugin.Update): Escape closes ONLY the front window (the hub or a mod's). Returns whether a
+    ///     window was closed.
+    /// </summary>
     internal static bool Tick()
     {
-        if (CoreLog.Due("KyWindows.Tick", 2d)) ModLog.Every("KyWindows.Tick", 2d, $"KyWindows.Tick()");
+        if (CoreLog.Due("KyWindows.Tick", 2d))
+        {
+            ModLog.Every("KyWindows.Tick", 2d, "KyWindows.Tick()");
+        }
+
         if (KeyCapture.Blocks)
         {
-            if (CoreLog.Due("KyWindows.Tick:89", 2d)) ModLog.Every("KyWindows.Tick:89", 2d, "KyWindows.Tick: returns false (line 89)");
+            if (CoreLog.Due("KyWindows.Tick:89", 2d))
+            {
+                ModLog.Every("KyWindows.Tick:89", 2d, "KyWindows.Tick: returns false (line 89)");
+            }
+
             return false;
-        }  // Escape that cancels a key capture does not also close the window
-        if (!Stack.AnyOpen || !ZInput.GetKeyDown(KeyCode.Escape, true))
+        } // Escape that cancels a key capture does not also close the window
+
+        if (!Stack.AnyOpen || !ZInput.GetKeyDown(KeyCode.Escape))
         {
-            if (CoreLog.Due("KyWindows.Tick:90", 2d)) ModLog.Every("KyWindows.Tick:90", 2d, "KyWindows.Tick: returns false (line 90)");
+            if (CoreLog.Due("KyWindows.Tick:90", 2d))
+            {
+                ModLog.Every("KyWindows.Tick:90", 2d, "KyWindows.Tick: returns false (line 90)");
+            }
+
             return false;
         }
+
         bool closed = CloseTop("Escape");
-        if (CoreLog.Due("KyWindows.Tick:91", 2d)) ModLog.Every("KyWindows.Tick:91", 2d, $"KyWindows.Tick: returns {closed} (line 91)");
+        if (CoreLog.Due("KyWindows.Tick:91", 2d))
+        {
+            ModLog.Every("KyWindows.Tick:91", 2d, $"KyWindows.Tick: returns {closed} (line 91)");
+        }
+
         return closed;
     }
 
-    /// <summary>Closes ONLY the front window (Escape, or B on a gamepad, D-176). Returns whether one was closed.</summary>
+    /// <summary>
+    ///     Closes ONLY the front window (Escape, or B on a gamepad, D-176). Returns whether one was closed.
+    /// </summary>
     internal static bool CloseTop(string why)
     {
         string top = Stack.Top;
-        if (top == null) { ModLog.Verbose($"KyWindows.CloseTop({why}): no window open"); return top != null; }
-        if (top == KyWindowId.Hub) HubHost.Close(why);
-        else Remove(top, why);
+        if (top == null)
+        {
+            ModLog.Verbose($"KyWindows.CloseTop({why}): no window open");
+            return top != null;
+        }
+
+        if (top == KyWindowId.Hub)
+        {
+            HubHost.Close(why);
+        }
+        else
+        {
+            Remove(top, why);
+        }
+
         bool closed = Stack.Top != top;
         ModLog.Verbose($"KyWindows.CloseTop({why}): '{top}' closed {closed}, {Stack.Count} window(s) left");
         return closed;
     }
 
-    /// <summary>D-176: the element of the front window (the hub or a mod's KyUi window); null when none is open.</summary>
+    /// <summary>
+    ///     D-176: the element of the front window (the hub or a mod's KyUi window); null when none is open.
+    /// </summary>
     internal static VisualElement FrontElement()
     {
         string top = Stack.Top;
@@ -133,19 +236,40 @@ internal static class KyWindows
         bool known = top != null && top != KyWindowId.Hub && Windows.TryGetValue(top, out w);
         VisualElement own = known ? w.Element : null;
         VisualElement front = top == KyWindowId.Hub ? HubHost.ViewRoot : own;
-        if (CoreLog.Due("KyWindows.FrontElement", 5d)) ModLog.Every("KyWindows.FrontElement", 5d, $"KyWindows.FrontElement: top '{top ?? "<none>"}' -> {(front != null ? front.name : "<none>")}");
+        if (CoreLog.Due("KyWindows.FrontElement", 5d))
+        {
+            ModLog.Every("KyWindows.FrontElement", 5d,
+                $"KyWindows.FrontElement: top '{top ?? "<none>"}' -> {(front != null ? front.name : "<none>")}");
+        }
+
         return front;
     }
 
-    /// <summary>Plugin shutdown: close every mod window (their `onClosed` run) so no chest stays locked and no input stays blocked.</summary>
+    /// <summary>
+    ///     Plugin shutdown: close every mod window (their `onClosed` run) so no chest stays locked and no input stays
+    ///     blocked.
+    /// </summary>
     internal static int CloseAll(string why)
     {
-        if (CoreLog.Due("KyWindows.CloseAll", 2d)) ModLog.Every("KyWindows.CloseAll", 2d, $"KyWindows.CloseAll(why={CoreLog.Shown(why)})");
-        var ids = new List<string>(Windows.Keys);
-        foreach (string id in ids) Remove(id, why);
+        if (CoreLog.Due("KyWindows.CloseAll", 2d))
         {
-            var returnedAt103 = ids.Count;
-            if (CoreLog.Due("KyWindows.CloseAll:103", 2d)) ModLog.Every("KyWindows.CloseAll:103", 2d, $"KyWindows.CloseAll: returns {CoreLog.Shown(returnedAt103)} (line 103)");
+            ModLog.Every("KyWindows.CloseAll", 2d, $"KyWindows.CloseAll(why={CoreLog.Shown(why)})");
+        }
+
+        var ids = new List<string>(Windows.Keys);
+        foreach (string id in ids)
+        {
+            Remove(id, why);
+        }
+
+        {
+            int returnedAt103 = ids.Count;
+            if (CoreLog.Due("KyWindows.CloseAll:103", 2d))
+            {
+                ModLog.Every("KyWindows.CloseAll:103", 2d,
+                    $"KyWindows.CloseAll: returns {CoreLog.Shown(returnedAt103)} (line 103)");
+            }
+
             return returnedAt103;
         }
     }

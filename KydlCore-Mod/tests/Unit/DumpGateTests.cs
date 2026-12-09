@@ -2,7 +2,9 @@ using KydlCore.Features.Diagnostics.Domain;
 
 namespace KydlCore.Tests.Unit;
 
-/// <summary>When a flight recorder dump may be written: one per kind within its gap, a fixed number per game start.</summary>
+/// <summary>
+///     When a flight recorder dump may be written: one per kind within its gap, a fixed number per game start.
+/// </summary>
 [TestFixture]
 public class DumpGateTests
 {
@@ -42,7 +44,10 @@ public class DumpGateTests
     public void TheLimitPerGameStart_IsKept()
     {
         var gate = new DumpGate();
-        for (int i = 0; i < 3; i++) gate.Allow("testlab", i, 0, 3);
+        for (int i = 0; i < 3; i++)
+        {
+            gate.Allow("testlab", i, 0, 3);
+        }
 
         using (Assert.EnterMultipleScope())
         {

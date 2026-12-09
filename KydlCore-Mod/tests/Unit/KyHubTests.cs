@@ -7,51 +7,78 @@ using System.Runtime.ExceptionServices;
 namespace KydlCore.Tests.Unit;
 
 /// <summary>
-/// KyHub / KyTab (PLAN T-034, DESIGN 3): what a mod can do with the public hub API without the game: add, update and remove tabs, name itself,
-/// get the TabShown event, and have wrong input refused. The page builders are plain delegates (a UI page is built in game). The hub window
-/// itself (Open / key / lock) is game code and is not tested here. Reached in the BUILT mod DLL by reflection (like WindowStack).
-/// Every test uses its own mod GUID: KyHub is static state.
+///     KyHub / KyTab (PLAN T-034, DESIGN 3): what a mod can do with the public hub API without the game: add, update
+///     and remove tabs, name itself, get the TabShown event, and have wrong input refused. The page builders are plain
+///     delegates (a UI page is built in game). The hub window itself (Open / key / lock) is game code and is not tested
+///     here. Reached in the BUILT mod DLL by reflection (like WindowStack). Every test uses its own mod GUID: KyHub is
+///     static state.
 /// </summary>
 [TestFixture]
 public class KyHubTests
 {
-    static readonly Type Hub = ModAssembly.Type("KydlCore.Features.Hub.Contracts.KyHub");
-    static readonly Type TabType = ModAssembly.Type("KydlCore.Features.Hub.Contracts.KyTab");
-    static readonly Type ModelType = ModAssembly.Type("KydlCore.Ui.HubModel");
-    static readonly MethodInfo AddTabM = Hub.GetMethod("AddTab");
-    static readonly Type BuildType = AddTabM.GetParameters()[3].ParameterType;      // Func<VisualElement>
+    private static readonly Type Hub = ModAssembly.Type("KydlCore.Features.Hub.Contracts.KyHub");
+    private static readonly Type TabType = ModAssembly.Type("KydlCore.Features.Hub.Contracts.KyTab");
+    private static readonly Type ModelType = ModAssembly.Type("KydlCore.Ui.HubModel");
+    private static readonly MethodInfo AddTabM = Hub.GetMethod("AddTab");
+    private static readonly Type BuildType = AddTabM.GetParameters()[3].ParameterType; // Func<VisualElement>
 
-    static string Guid(string name) { return "com.kydldev.KyHubTest" + name; }
+    private static string Guid(string name)
+    {
+        return "com.kydldev.KyHubTest" + name;
+    }
 
     // a page builder that returns null (no page): the unit host has no UI; a counter tells how often it was called
-    static Delegate Builder(int[] calls)
+    private static Delegate Builder(int[] calls)
     {
-        Expression count = Expression.PostIncrementAssign(Expression.ArrayAccess(Expression.Constant(calls), Expression.Constant(0)));
-        var body = Expression.Block(count, Expression.Constant(null, BuildType.GetGenericArguments()[0]));
+        Expression count =
+            Expression.PostIncrementAssign(Expression.ArrayAccess(Expression.Constant(calls), Expression.Constant(0)));
+        BlockExpression body = Expression.Block(count, Expression.Constant(null, BuildType.GetGenericArguments()[0]));
         return Expression.Lambda(BuildType, body).Compile();
     }
 
-    static object AddTab(string mod, string id, string title, Delegate build, int order = 0)
+    private static object AddTab(string mod, string id, string title, Delegate build, int order = 0)
     {
         return Call("AddTab", mod, id, title, build, order);
     }
 
-    static object Call(string name, params object[] args)
+    private static object Call(string name, params object[] args)
     {
-        try { return Hub.GetMethod(name).Invoke(null, args); }
-        catch (TargetInvocationException e) { ExceptionDispatchInfo.Capture(e.InnerException).Throw(); throw; }
+        try
+        {
+            return Hub.GetMethod(name).Invoke(null, args);
+        }
+        catch (TargetInvocationException e)
+        {
+            ExceptionDispatchInfo.Capture(e.InnerException).Throw();
+            throw;
+        }
     }
 
-    static object Model() { return Hub.GetField("Model", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null); }
-    static object ModelCall(string name, params object[] args) { return ModelType.GetMethod(name).Invoke(Model(), args); }
-    static string[] TabIds(string mod) { return (string[])ModelCall("TabIds", mod); }
-    static string Prop(object o, string name) { return Convert.ToString(o.GetType().GetProperty(name).GetValue(o, null)); }
+    private static object Model()
+    {
+        return Hub.GetField("Model", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+    }
+
+    private static object ModelCall(string name, params object[] args)
+    {
+        return ModelType.GetMethod(name).Invoke(Model(), args);
+    }
+
+    private static string[] TabIds(string mod)
+    {
+        return (string[])ModelCall("TabIds", mod);
+    }
+
+    private static string Prop(object o, string name)
+    {
+        return Convert.ToString(o.GetType().GetProperty(name).GetValue(o, null));
+    }
 
     [Test]
     public void AddTab_ReturnsTheTab_WithItsData()
     {
         string g = Guid("A");
-        var tab = AddTab(g, "look", "Look", Builder(new int[1]), 3);
+        object tab = AddTab(g, "look", "Look", Builder(new int[1]), 3);
         using (Assert.EnterMultipleScope())
         {
             Assert.That(tab, Is.Not.Null);
@@ -87,8 +114,8 @@ public class KyHubTests
     public void AddTab_SameId_UpdatesTheTitleAndKeepsOneTab_AndReturnsTheSameObject()
     {
         string g = Guid("D");
-        var first = AddTab(g, "t", "Old", Builder(new int[1]));
-        var second = AddTab(g, "t", "New", Builder(new int[1]), 2);
+        object first = AddTab(g, "t", "Old", Builder(new int[1]));
+        object second = AddTab(g, "t", "New", Builder(new int[1]), 2);
         using (Assert.EnterMultipleScope())
         {
             Assert.That(second, Is.SameAs(first));
@@ -102,7 +129,7 @@ public class KyHubTests
     public void AddTab_BlankTitle_ShowsTheId()
     {
         string g = Guid("E");
-        var tab = AddTab(g, "general", "  ", Builder(new int[1]));
+        object tab = AddTab(g, "general", "  ", Builder(new int[1]));
         Assert.That(Prop(tab, "Title"), Is.EqualTo("general"));
     }
 
@@ -117,7 +144,8 @@ public class KyHubTests
             Assert.That(AddTab(g, null, "T", Builder(new int[1])), Is.Null);
             Assert.That(AddTab(g, "", "T", Builder(new int[1])), Is.Null);
             Assert.That(AddTab(g, "id", "T", null), Is.Null);
-            Assert.That(TabIds(g), Is.EqualTo(new[] { "settings" }), "no tab registered: the hub shows its one automatic Settings tab");
+            Assert.That(TabIds(g), Is.EqualTo(new[] { "settings" }),
+                "no tab registered: the hub shows its one automatic Settings tab");
         }
     }
 
@@ -148,9 +176,9 @@ public class KyHubTests
     public void RemoveTab_ThenAddAgain_GivesANewTab()
     {
         string g = Guid("I");
-        var first = AddTab(g, "t", "T", Builder(new int[1]));
+        object first = AddTab(g, "t", "T", Builder(new int[1]));
         Call("RemoveTab", g, "t");
-        var again = AddTab(g, "t", "T", Builder(new int[1]));
+        object again = AddTab(g, "t", "T", Builder(new int[1]));
         using (Assert.EnterMultipleScope())
         {
             Assert.That(again, Is.Not.SameAs(first));
@@ -159,11 +187,11 @@ public class KyHubTests
     }
 
     // a page builder that records which mod the shared UI log says is drawing (KydlCore.Ui.UiLog.Owner, D-071)
-    static Delegate OwnerRecorder(string[] seen)
+    private static Delegate OwnerRecorder(string[] seen)
     {
         Expression read = Expression.Assign(Expression.ArrayAccess(Expression.Constant(seen), Expression.Constant(0)),
             Expression.Field(null, ModAssembly.Type("KydlCore.Ui.UiLog").GetField("Owner")));
-        var body = Expression.Block(read, Expression.Constant(null, BuildType.GetGenericArguments()[0]));
+        BlockExpression body = Expression.Block(read, Expression.Constant(null, BuildType.GetGenericArguments()[0]));
         return Expression.Lambda(BuildType, body).Compile();
     }
 
@@ -171,14 +199,15 @@ public class KyHubTests
     public void BuildPage_RunsTheBuilder_WithTheModAsLogOwner_AndRestoresIt()
     {
         string g = Guid("Owner");
-        var seen = new string[1];
+        string[] seen = new string[1];
         AddTab(g, "p", "P", OwnerRecorder(seen));
-        var build = Hub.GetMethod("BuildPage", BindingFlags.Static | BindingFlags.NonPublic);
+        MethodInfo build = Hub.GetMethod("BuildPage", BindingFlags.Static | BindingFlags.NonPublic);
         build.Invoke(null, new object[] { g, "p" });
         using (Assert.EnterMultipleScope())
         {
             Assert.That(seen[0], Is.EqualTo(g));
-            Assert.That(ModAssembly.GetStatic("KydlCore.Ui.UiLog", "Owner"), Is.Null, "the owner is back to none after the page is built");
+            Assert.That(ModAssembly.GetStatic("KydlCore.Ui.UiLog", "Owner"), Is.Null,
+                "the owner is back to none after the page is built");
         }
     }
 
@@ -186,9 +215,9 @@ public class KyHubTests
     public void BuildPage_CallsTheBuilderEveryTime()
     {
         string g = Guid("J");
-        var calls = new int[1];
+        int[] calls = new int[1];
         AddTab(g, "p", "P", Builder(calls));
-        var build = Hub.GetMethod("BuildPage", BindingFlags.Static | BindingFlags.NonPublic);
+        MethodInfo build = Hub.GetMethod("BuildPage", BindingFlags.Static | BindingFlags.NonPublic);
         build.Invoke(null, new object[] { g, "p" });
         build.Invoke(null, new object[] { g, "p" });
         Assert.That(calls[0], Is.EqualTo(2));
@@ -198,9 +227,11 @@ public class KyHubTests
     public void BuildPage_UnknownTab_IsNull_AndABuilderThatThrowsIsNull()
     {
         string g = Guid("K");
-        var build = Hub.GetMethod("BuildPage", BindingFlags.Static | BindingFlags.NonPublic);
+        MethodInfo build = Hub.GetMethod("BuildPage", BindingFlags.Static | BindingFlags.NonPublic);
         Assert.That(build.Invoke(null, new object[] { g, "none" }), Is.Null);
-        var boom = Expression.Lambda(BuildType, Expression.Throw(Expression.New(typeof(InvalidOperationException)), BuildType.GetGenericArguments()[0])).Compile();
+        Delegate boom = Expression.Lambda(BuildType,
+                Expression.Throw(Expression.New(typeof(InvalidOperationException)), BuildType.GetGenericArguments()[0]))
+            .Compile();
         AddTab(g, "boom", "Boom", boom);
         Assert.That(build.Invoke(null, new object[] { g, "boom" }), Is.Null);
     }
@@ -209,7 +240,7 @@ public class KyHubTests
     public void BuildPage_AfterRemove_IsNull()
     {
         string g = Guid("L");
-        var calls = new int[1];
+        int[] calls = new int[1];
         AddTab(g, "p", "P", Builder(calls));
         Call("RemoveTab", g, "p");
         Hub.GetMethod("BuildPage", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { g, "p" });
@@ -220,8 +251,8 @@ public class KyHubTests
     public void SameTabId_InTwoMods_StaysApart()
     {
         string a = Guid("M1"), b = Guid("M2");
-        var ca = new int[1];
-        var cb = new int[1];
+        int[] ca = new int[1];
+        int[] cb = new int[1];
         AddTab(a, "t", "T", Builder(ca));
         AddTab(b, "t", "T", Builder(cb));
         Hub.GetMethod("BuildPage", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { a, "t" });
@@ -235,9 +266,9 @@ public class KyHubTests
     [Test]
     public void BuildPage_GuidAndIdAreNotJustGluedTogether()
     {
-        string a = Guid("R"), b = Guid("R") + "y";          // (a, "yz") and (b, "z") are the same text when glued
-        var ca = new int[1];
-        var cb = new int[1];
+        string a = Guid("R"), b = Guid("R") + "y"; // (a, "yz") and (b, "z") are the same text when glued
+        int[] ca = new int[1];
+        int[] cb = new int[1];
         AddTab(a, "yz", "A", Builder(ca));
         AddTab(b, "z", "B", Builder(cb));
         Hub.GetMethod("BuildPage", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { a, "yz" });
@@ -257,7 +288,9 @@ public class KyHubTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That((string)ModelCall("ModTitle", g), Is.EqualTo("My Title"));
-            Assert.That((string)Hub.GetMethod("TitleOf", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { g }), Is.EqualTo("My Title"));
+            Assert.That(
+                (string)Hub.GetMethod("TitleOf", BindingFlags.Static | BindingFlags.NonPublic)
+                    .Invoke(null, new object[] { g }), Is.EqualTo("My Title"));
         }
     }
 
@@ -269,7 +302,9 @@ public class KyHubTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That((string)ModelCall("ModTitle", g), Is.Null);
-            Assert.That((string)Hub.GetMethod("TitleOf", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { g }), Is.EqualTo("Early Title"));
+            Assert.That(
+                (string)Hub.GetMethod("TitleOf", BindingFlags.Static | BindingFlags.NonPublic)
+                    .Invoke(null, new object[] { g }), Is.EqualTo("Early Title"));
         }
     }
 
@@ -278,13 +313,17 @@ public class KyHubTests
     {
         Call("SetModTitle", "com.other.Mod", "Nope", null);
         Call("SetModTitle", null, "Nope", null);
-        Assert.That((string)Hub.GetMethod("TitleOf", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { "com.other.Mod" }), Is.Null);
+        Assert.That(
+            (string)Hub.GetMethod("TitleOf", BindingFlags.Static | BindingFlags.NonPublic)
+                .Invoke(null, new object[] { "com.other.Mod" }), Is.Null);
     }
 
     [Test]
     public void TitleOf_UnknownMod_IsNull()
     {
-        Assert.That(Hub.GetMethod("TitleOf", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { Guid("P") }), Is.Null);
+        Assert.That(
+            Hub.GetMethod("TitleOf", BindingFlags.Static | BindingFlags.NonPublic)
+                .Invoke(null, new object[] { Guid("P") }), Is.Null);
     }
 
     [Test]
@@ -293,18 +332,29 @@ public class KyHubTests
         var seen = new List<string>();
         Action<string, string> bad = (m, t) => { throw new InvalidOperationException("handler bug"); };
         Action<string, string> good = (m, t) => seen.Add(m + "|" + t);
-        var ev = Hub.GetEvent("TabShown");
+        EventInfo ev = Hub.GetEvent("TabShown");
         ev.AddEventHandler(null, bad);
         ev.AddEventHandler(null, good);
-        try { Hub.GetMethod("RaiseTabShown", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { "g", "t" }); }
-        finally { ev.RemoveEventHandler(null, bad); ev.RemoveEventHandler(null, good); }
+        try
+        {
+            Hub.GetMethod("RaiseTabShown", BindingFlags.Static | BindingFlags.NonPublic)
+                .Invoke(null, new object[] { "g", "t" });
+        }
+        finally
+        {
+            ev.RemoveEventHandler(null, bad);
+            ev.RemoveEventHandler(null, good);
+        }
+
         Assert.That(seen, Is.EqualTo(new[] { "g|t" }));
     }
 
     [Test]
     public void RaiseTabShown_WithNoHandler_DoesNothing()
     {
-        Assert.DoesNotThrow(() => Hub.GetMethod("RaiseTabShown", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { "g", "t" }));
+        Assert.DoesNotThrow(() =>
+            Hub.GetMethod("RaiseTabShown", BindingFlags.Static | BindingFlags.NonPublic)
+                .Invoke(null, new object[] { "g", "t" }));
     }
 
     [Test]
@@ -323,7 +373,7 @@ public class KyHubTests
     [Test]
     public void TabRefresh_WithNoHubOpen_IsHarmless()
     {
-        var tab = AddTab(Guid("Q"), "t", "T", Builder(new int[1]));
+        object tab = AddTab(Guid("Q"), "t", "T", Builder(new int[1]));
         Assert.DoesNotThrow(() => TabType.GetMethod("Refresh").Invoke(tab, null));
     }
 }

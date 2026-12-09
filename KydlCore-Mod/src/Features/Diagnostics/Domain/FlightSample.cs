@@ -1,16 +1,24 @@
 using KydlCore.Core;
+
 namespace KydlCore.Features.Diagnostics.Domain;
 
 /// <summary>
-/// One sample of one tracked object: when (seconds on the recorder's clock), where (metres), how fast it moved since the sample before
-/// (metres per second) and the facts read at that moment (for example "hp 900/900, target Greyling, owner me"). Pure data.
+///     One sample of one tracked object: when (seconds on the recorder's clock), where (metres), how fast it moved
+///     since the sample before (metres per second) and the facts read at that moment (for example "hp 900/900, target
+///     Greyling, owner me"). Pure data.
 /// </summary>
 internal readonly struct FlightSample
 {
     /// <summary>Creates a sample.</summary>
     internal FlightSample(double time, double x, double y, double z, double speed, string facts)
     {
-        if (CoreLog.Due("FlightSample.FlightSample", 2d)) CoreLog.Every("FlightSample.FlightSample", 2d, $"FlightSample.FlightSample(time={CoreLog.Shown(time)}, x={CoreLog.Shown(x)}, y={CoreLog.Shown(y)}, z={CoreLog.Shown(z)}, speed={CoreLog.Shown(speed)}, facts={CoreLog.Shown(facts)})");
+        if (CoreLog.Due("FlightSample.FlightSample", 2d))
+        {
+            CoreLog.Every("FlightSample.FlightSample", 2d,
+                $"FlightSample.FlightSample(time={CoreLog.Shown(time)}, x={CoreLog.Shown(x)}, y={CoreLog.Shown(y)}, " +
+                $"z={CoreLog.Shown(z)}, speed={CoreLog.Shown(speed)}, facts={CoreLog.Shown(facts)})");
+        }
+
         Time = time;
         X = x;
         Y = y;

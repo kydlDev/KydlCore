@@ -2,7 +2,10 @@ using KydlCore.Core;
 
 namespace KydlCore.Tests.Unit;
 
-/// <summary>The decision of the TestLab start-of-test cleanup (D-142): what a test leaves behind is removed, the template's own objects stay.</summary>
+/// <summary>
+///     The decision of the TestLab start-of-test cleanup (D-142): what a test leaves behind is removed, the template's
+///     own objects stay.
+/// </summary>
 [TestFixture]
 public class TestCleanupRulesTests
 {
@@ -42,13 +45,16 @@ public class TestCleanupRulesTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(TestCleanupRules.ShouldRemove(kind, false, TestCleanupRules.RangeMetres), Is.True, "exactly at the range");
-            Assert.That(TestCleanupRules.ShouldRemove(kind, false, TestCleanupRules.RangeMetres + 0.1f), Is.False, "beyond it");
+            Assert.That(TestCleanupRules.ShouldRemove(kind, false, TestCleanupRules.RangeMetres), Is.True,
+                "exactly at the range");
+            Assert.That(TestCleanupRules.ShouldRemove(kind, false, TestCleanupRules.RangeMetres + 0.1f), Is.False,
+                "beyond it");
         }
     }
 
-    // GunPowdered 20261124-001640: the copy was keyed by ZDOID, a relog gave new ids and another zone's levelling went into the arena (torn terrain).
-    // The key is the zone (ZoneSystem.GetZone maths: 64 m zones centred on multiples of 64), which a relog cannot change.
+    // GunPowdered 20261124-001640: the copy was keyed by ZDOID, a relog gave new ids and another zone's levelling went
+    // into the arena (torn terrain). The key is the zone (ZoneSystem.GetZone maths: 64 m zones centred on multiples of
+    // 64), which a relog cannot change.
     [TestCase(0f, 0f, 0, 0)]
     [TestCase(31.9f, -31.9f, 0, 0)]
     [TestCase(32f, 32f, 1, 1)]
@@ -64,14 +70,16 @@ public class TestCleanupRulesTests
     [Test]
     public void TerrainKey_NeighbourZonesDiffer_SameZoneMatches()
     {
-        Assert.That(TestCleanupRules.TerrainKey(128f, 0f), Is.Not.EqualTo(TestCleanupRules.TerrainKey(192f, 0f)), "the two zones of the a18kneel3 mix-up");
-        Assert.That(TestCleanupRules.TerrainKey(100f, 10f), Is.EqualTo(TestCleanupRules.TerrainKey(150f, -20f)), "two points of one zone");
+        Assert.That(TestCleanupRules.TerrainKey(128f, 0f), Is.Not.EqualTo(TestCleanupRules.TerrainKey(192f, 0f)),
+            "the two zones of the a18kneel3 mix-up");
+        Assert.That(TestCleanupRules.TerrainKey(100f, 10f), Is.EqualTo(TestCleanupRules.TerrainKey(150f, -20f)),
+            "two points of one zone");
     }
 
     [Test]
     public void TerrainChanged_SameBytes_IsFalse_AnyDifferenceIsTrue()
     {
-        var copy = new byte[] { 1, 2, 3 };
+        byte[] copy = new byte[] { 1, 2, 3 };
         using (Assert.EnterMultipleScope())
         {
             Assert.That(TestCleanupRules.TerrainChanged(copy, new byte[] { 1, 2, 3 }), Is.False, "same");

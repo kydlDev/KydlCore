@@ -3,12 +3,13 @@ using System.Collections.Generic;
 namespace KydlCore.Ui;
 
 /// <summary>
-/// Player-facing text of the mod, English only (user rule: no other languages). Shared by the game (registered in Plugin.Awake through KydlCore.Common.Loc)
-/// and the Unity preview (English). Every key starts with "kydlcore_" so it never clashes with another mod.
+///     Player-facing text of the mod, English only (user rule: no other languages). Shared by the game (registered in
+///     Plugin.Awake through KydlCore.Common.Loc) and the Unity preview (English). Every key starts with "kydlcore_" so
+///     it never clashes with another mod.
 /// </summary>
 internal static class UiText
 {
-    internal static readonly Dictionary<string, string> En = new Dictionary<string, string>
+    internal static readonly Dictionary<string, string> En = new()
     {
         { "kydlcore_menu_title", "KydlCore" },
         { "kydlcore_menu_footer", "Esc to close" },
@@ -20,7 +21,7 @@ internal static class UiText
         { "kydlcore_hub_title", "KydlCore Control Panel" },
         { "kydlcore_hub_page_of", "Page: {0} / {1}" },
         { "kydlcore_hub_empty", "No KydlDev mod is loaded." },
-        { "kydlcore_hub_page_empty", "This tab has nothing to show yet." },
+        { "kydlcore_hub_page_empty", "This tab has nothing to show yet." }
     };
 
 

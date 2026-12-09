@@ -1,36 +1,53 @@
+using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
 using KydlCore.Integrations.Valheim;
-using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Integrations.Harmony;
 
-/// <summary>The game loads its language files in Localization.SetupLanguage (and clears its table on a language change): every mod's English texts are added right after (GameText, D-104).</summary>
+/// <summary>
+///     The game loads its language files in Localization.SetupLanguage (and clears its table on a language change):
+///     every mod's English texts are added right after (GameText, D-104).
+/// </summary>
 [SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
     Justification = "Harmony calls the patch methods by name through reflection")]
 [HarmonyPatch(typeof(Localization), nameof(Localization.SetupLanguage))]
 internal static class LocalizationPatch
 {
-    static void Postfix(Localization __instance, string language, bool __result)
+    private static void Postfix(Localization __instance, string language, bool __result)
     {
         int added = GameText.AddAll(__instance);
-        ModLog.Verbose($"LocalizationPatch: SetupLanguage('{language}') loaded={__result} - {added} mod word(s) added after it");
+        ModLog.Verbose(
+            $"LocalizationPatch: SetupLanguage('{language}') loaded={__result} - {added} mod word(s) added after it");
     }
 }
 
-/// <summary>A word of a mod's registered English table that the game's table lacks at display time (another mod replaced or cleared the table, a language change, a cached "[key]") shows as "[key]". The text is taken from the mod's own table instead, so an item never shows its bare key.</summary>
+/// <summary>
+///     A word of a mod's registered English table that the game's table lacks at display time (another mod replaced or
+///     cleared the table, a language change, a cached "[key]") shows as "[key]". The text is taken from the mod's own
+///     table instead, so an item never shows its bare key.
+/// </summary>
 [SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
     Justification = "Harmony calls the patch methods by name through reflection")]
-[HarmonyPatch(typeof(Localization), nameof(Localization.Localize), new[] { typeof(string) })]
+[HarmonyPatch(typeof(Localization), nameof(Localization.Localize), typeof(string))]
 internal static class LocalizeMissingWord
 {
-    static void Postfix(string text, ref string __result)
+    private static void Postfix(string text, ref string __result)
     {
-        bool missing = __result != null && __result.Length >= 3 && __result[0] == '[' && __result[__result.Length - 1] == ']';
+        bool missing = __result != null && __result.Length >= 3 && __result[0] == '[' &&
+                       __result[__result.Length - 1] == ']';
         string english = null;
         bool known = missing && ModContexts.TryEnglish(__result.Substring(1, __result.Length - 2), out english);
-        if (known) __result = english;
-        if (known || CoreLog.Due("LocalizeMissingWord", 10d)) ModLog.Every("LocalizeMissingWord", 10d, $"LocalizeMissingWord: '{text}' missing={missing}, from the mod's own table={known}");
+        if (known)
+        {
+            __result = english;
+        }
+
+        if (known || CoreLog.Due("LocalizeMissingWord", 10d))
+        {
+            ModLog.Every("LocalizeMissingWord", 10d,
+                $"LocalizeMissingWord: '{text}' missing={missing}, from the mod's own table={known}");
+        }
     }
 }

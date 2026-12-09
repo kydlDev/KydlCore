@@ -1,49 +1,79 @@
+using System;
+using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
-using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Integrations.Harmony;
 
-/// <summary>The game checks a skill number with Enum.IsDefined: a mod skill (KySkills) is valid too, so saved levels load and Raise works.</summary>
+/// <summary>
+///     The game checks a skill number with Enum.IsDefined: a mod skill (KySkills) is valid too, so saved levels load
+///     and Raise works.
+/// </summary>
 [SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
     Justification = "Harmony calls the patch methods by name through reflection")]
 [HarmonyPatch(typeof(Skills), "IsSkillValid")]
 internal static class SkillsIsValid
 {
-    static void Postfix(Skills.SkillType type, ref bool __result)
+    private static void Postfix(Skills.SkillType type, ref bool __result)
     {
-        if (!__result && KySkills.IsCustom(type)) __result = true;
-        if (CoreLog.Due("SkillsIsValid", 5d)) ModLog.Every("SkillsIsValid", 5d, $"SkillsIsValid: {(int)type} -> {__result}");
+        if (!__result && KySkills.IsCustom(type))
+        {
+            __result = true;
+        }
+
+        if (CoreLog.Due("SkillsIsValid", 5d))
+        {
+            ModLog.Every("SkillsIsValid", 5d, $"SkillsIsValid: {(int)type} -> {__result}");
+        }
     }
 }
 
-/// <summary>The game finds a skill's definition in its own list: a mod skill's definition comes from KySkills.</summary>
+/// <summary>
+///     The game finds a skill's definition in its own list: a mod skill's definition comes from KySkills.
+/// </summary>
 [SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
     Justification = "Harmony calls the patch methods by name through reflection")]
 [HarmonyPatch(typeof(Skills), "GetSkillDef")]
 internal static class SkillsGetDef
 {
-    static void Postfix(Skills.SkillType type, ref Skills.SkillDef __result)
+    private static void Postfix(Skills.SkillType type, ref Skills.SkillDef __result)
     {
-        if (__result == null) __result = KySkills.Def(type);
-        if (CoreLog.Due("SkillsGetDef", 5d)) ModLog.Every("SkillsGetDef", 5d, $"SkillsGetDef: {(int)type} -> {(__result == null ? "<none>" : "found")}");
+        if (__result == null)
+        {
+            __result = KySkills.Def(type);
+        }
+
+        if (CoreLog.Due("SkillsGetDef", 5d))
+        {
+            ModLog.Every("SkillsGetDef", 5d, $"SkillsGetDef: {(int)type} -> {(__result == null ? "<none>" : "found")}");
+        }
     }
 }
 
-/// <summary>The game looks a skill's name up as "$skill_" + number; a negative number breaks the lookup (see KySkillRules.SafeSkillText), so the level-up message and the skills screen showed "[skill_]-123". The text is respelled before the lookup.</summary>
+/// <summary>
+///     The game looks a skill's name up as "$skill_" + number; a negative number breaks the lookup (see
+///     KySkillRules.SafeSkillText), so the level-up message and the skills screen showed "[skill_]-123". The text is
+///     respelled before the lookup.
+/// </summary>
 [SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
     Justification = "Harmony calls the patch methods by name through reflection")]
-[HarmonyPatch(typeof(Localization), nameof(Localization.Localize), new[] { typeof(string) })]
+[HarmonyPatch(typeof(Localization), nameof(Localization.Localize), typeof(string))]
 internal static class LocalizeSkillNumbers
 {
-    static void Prefix(ref string text)
+    private static void Prefix(ref string text)
     {
-        if (text == null || text.IndexOf("$skill_-", System.StringComparison.Ordinal) < 0)
+        if (text == null || text.IndexOf("$skill_-", StringComparison.Ordinal) < 0)
         {
-            if (CoreLog.Due("LocalizeSkillNumbers", 10d)) ModLog.Every("LocalizeSkillNumbers", 10d, $"LocalizeSkillNumbers: unchanged (text null: {text == null})");
+            if (CoreLog.Due("LocalizeSkillNumbers", 10d))
+            {
+                ModLog.Every("LocalizeSkillNumbers", 10d,
+                    $"LocalizeSkillNumbers: unchanged (text null: {text == null})");
+            }
+
             return;
         }
+
         string before = text;
         text = KySkillRules.SafeSkillText(text);
         ModLog.Verbose($"LocalizeSkillNumbers: '{before}' -> '{text}'");

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -7,19 +8,22 @@ using FsCheck;
 namespace KydlCore.Tests.Unit;
 
 /// <summary>
-/// KY-Items registry (PLAN T-040, DESIGN 6): the pure rules in <c>KyItemsModel</c> (one entry per prefab name, lookups, replace + changed flag,
-/// which GUID is the user's). Finding the prefabs in the game (hammer, Register) is game code, tested in game. Reached in the BUILT mod DLL
-/// by reflection (like WindowStack).
+///     KY-Items registry (PLAN T-040, DESIGN 6): the pure rules in <c>KyItemsModel</c> (one entry per prefab name,
+///     lookups, replace + changed flag, which GUID is the user's). Finding the prefabs in the game (hammer, Register)
+///     is game code, tested in game. Reached in the BUILT mod DLL by reflection (like WindowStack).
 /// </summary>
 [TestFixture]
 public class KyItemsTests
 {
-    static readonly Type ModelType = ModAssembly.Type("KydlCore.Features.Items.Infrastructure.KyItemsModel");
-    static readonly Type EntryType = ModAssembly.Type("KydlCore.Features.Items.Contracts.KyEntry");
+    private static readonly Type ModelType = ModAssembly.Type("KydlCore.Features.Items.Infrastructure.KyItemsModel");
+    private static readonly Type EntryType = ModAssembly.Type("KydlCore.Features.Items.Contracts.KyEntry");
 
-    static object NewModel() { return Activator.CreateInstance(ModelType, true); }
+    private static object NewModel()
+    {
+        return Activator.CreateInstance(ModelType, true);
+    }
 
-    static object Entry(string prefab, string guid = "com.kydldev.A")
+    private static object Entry(string prefab, string guid = "com.kydldev.A")
     {
         object e = Activator.CreateInstance(EntryType);
         EntryType.GetField("Prefab").SetValue(e, prefab);
@@ -27,38 +31,66 @@ public class KyItemsTests
         return e;
     }
 
-    static object Call(object model, string name, params object[] args)
+    private static object Call(object model, string name, params object[] args)
     {
-        try { return ModelType.GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(model, args); }
-        catch (TargetInvocationException e) { throw e.InnerException; }
+        try
+        {
+            return ModelType.GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(model, args);
+        }
+        catch (TargetInvocationException e)
+        {
+            throw e.InnerException;
+        }
     }
 
-    static bool Add(object model, object entry) { return (bool)Call(model, "Add", entry); }
-    static int Count(object model) { return ((System.Collections.ICollection)ModelType.GetProperty("All", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(model, null)).Count; }
-    static string[] Names(object model)
+    private static bool Add(object model, object entry)
     {
-        return ((System.Collections.IEnumerable)ModelType.GetProperty("All", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(model, null))
+        return (bool)Call(model, "Add", entry);
+    }
+
+    private static int Count(object model)
+    {
+        return ((ICollection)ModelType.GetProperty("All", BindingFlags.Instance | BindingFlags.NonPublic)
+            .GetValue(model, null)).Count;
+    }
+
+    private static string[] Names(object model)
+    {
+        return ((IEnumerable)ModelType.GetProperty("All", BindingFlags.Instance | BindingFlags.NonPublic)
+                .GetValue(model, null))
             .Cast<object>().Select(e => (string)EntryType.GetField("Prefab").GetValue(e)).ToArray();
     }
-    static bool IsUser(string guid) { return (bool)ModAssembly.Call("KydlCore.Features.Items.Infrastructure.KyItemsModel", "IsUserGuid", guid); }
 
-    // ---- IsUserGuid ----------------------------------------------------------------------------------------------------------
+    private static bool IsUser(string guid)
+    {
+        return (bool)ModAssembly.Call("KydlCore.Features.Items.Infrastructure.KyItemsModel", "IsUserGuid", guid);
+    }
+
+    // ---- IsUserGuid
+    // ----------------------------------------------------------------------------------------------------------
 
     [TestCase("com.kydldev.DrainTarPit")]
     [TestCase("com.kydldev.KydlCore")]
     [TestCase("COM.KYDLDEV.WhipItUp")]
     [TestCase("com.kydldev.x")]
-    public void UserGuids_Count(string guid) { Assert.That(IsUser(guid), Is.True); }
+    public void UserGuids_Count(string guid)
+    {
+        Assert.That(IsUser(guid), Is.True);
+    }
 
-    [TestCase("com.kydldev.")]                // the prefix only
+    [TestCase("com.kydldev.")] // the prefix only
     [TestCase("com.kydldev")]
     [TestCase("com.someoneelse.Mod")]
     [TestCase("kydldev.Mod")]
     [TestCase("")]
     [TestCase(null)]
-    public void OtherGuids_DoNotCount(string guid) { Assert.That(IsUser(guid), Is.False); }
+    public void OtherGuids_DoNotCount(string guid)
+    {
+        Assert.That(IsUser(guid), Is.False);
+    }
 
-    // ---- Add / Find ----------------------------------------------------------------------------------------------------------
+    // ---- Add / Find
+    // ----------------------------------------------------------------------------------------------------------
 
     [Test]
     public void Add_NewPrefab_IsListed()
@@ -75,7 +107,7 @@ public class KyItemsTests
     public void Add_SamePrefabAgain_IsRefused_AnyCase_FirstWins()
     {
         object m = NewModel();
-        object first = Entry("Cart", "com.kydldev.A");
+        object first = Entry("Cart");
         Add(m, first);
         using (Assert.EnterMultipleScope())
         {
@@ -114,18 +146,26 @@ public class KyItemsTests
     public void All_KeepsTheOrderTheyWereAdded()
     {
         object m = NewModel();
-        foreach (string n in new[] { "Zeta", "Alpha", "Mid" }) Add(m, Entry(n));
+        foreach (string n in new[] { "Zeta", "Alpha", "Mid" })
+        {
+            Add(m, Entry(n));
+        }
+
         Assert.That(Names(m), Is.EqualTo(new[] { "Zeta", "Alpha", "Mid" }));
     }
 
-    // ---- ByMod ---------------------------------------------------------------------------------------------------------------
+    // ---- ByMod
+    // ---------------------------------------------------------------------------------------------------------------
 
     [Test]
     public void ByMod_GivesOnlyThatModsEntries_AnyCase()
     {
         object m = NewModel();
-        Add(m, Entry("A1", "com.kydldev.A")); Add(m, Entry("B1", "com.kydldev.B")); Add(m, Entry("A2", "com.kydldev.A"));
-        var got = ((IEnumerable<object>)Call(m, "ByMod", "COM.kydldev.a")).Select(e => (string)EntryType.GetField("Prefab").GetValue(e)).ToArray();
+        Add(m, Entry("A1"));
+        Add(m, Entry("B1", "com.kydldev.B"));
+        Add(m, Entry("A2"));
+        string[] got = ((IEnumerable<object>)Call(m, "ByMod", "COM.kydldev.a"))
+            .Select(e => (string)EntryType.GetField("Prefab").GetValue(e)).ToArray();
         Assert.That(got, Is.EqualTo(new[] { "A1", "A2" }));
     }
 
@@ -135,16 +175,21 @@ public class KyItemsTests
     public void ByMod_UnknownOrEmpty_IsEmpty(string guid)
     {
         object m = NewModel();
-        Add(m, Entry("A1", ""));                  // an entry without a GUID is not found by an empty GUID
+        Add(m, Entry("A1", "")); // an entry without a GUID is not found by an empty GUID
         Assert.That(((IEnumerable<object>)Call(m, "ByMod", guid)).Any(), Is.False);
     }
 
-    // ---- ReplaceWith ---------------------------------------------------------------------------------------------------------
+    // ---- ReplaceWith
+    // ---------------------------------------------------------------------------------------------------------
 
-    static object ModelOf(params string[] names)
+    private static object ModelOf(params string[] names)
     {
         object m = NewModel();
-        foreach (string n in names) Add(m, Entry(n));
+        foreach (string n in names)
+        {
+            Add(m, Entry(n));
+        }
+
         return m;
     }
 
@@ -153,8 +198,10 @@ public class KyItemsTests
     {
         object m = ModelOf("A", "B");
         object next = NewModel();
-        object freshA = Entry("a"); object freshB = Entry("b");        // same names, other case and other objects
-        Add(next, freshB); Add(next, freshA);
+        object freshA = Entry("a");
+        object freshB = Entry("b"); // same names, other case and other objects
+        Add(next, freshB);
+        Add(next, freshA);
         using (Assert.EnterMultipleScope())
         {
             Assert.That((bool)Call(m, "ReplaceWith", next), Is.False);
@@ -192,13 +239,15 @@ public class KyItemsTests
         Assert.That((bool)Call(m, "ReplaceWith", NewModel()), Is.False);
     }
 
-    // ---- properties ----------------------------------------------------------------------------------------------------------
+    // ---- properties
+    // ----------------------------------------------------------------------------------------------------------
 
-    /// Whatever names are added, in any order and with repeats (any case): each name is listed once, the first one wins.
+    /// Whatever names are added, in any order and with repeats (any case): each name is listed once, the first one
+    /// wins.
     [Test]
     public void Property_EachNameOnce_FirstWins()
     {
-        var names = Gen.ListOf(Props.TextFrom("abcABC", 3)).Select(l => l.ToArray());
+        Gen<string[]> names = Gen.ListOf(Props.TextFrom("abcABC", 3)).Select(l => l.ToArray());
         Props.Check(Prop.ForAll(names.ToArbitrary(), list =>
         {
             object m = NewModel();
@@ -206,9 +255,17 @@ public class KyItemsTests
             foreach (string n in list)
             {
                 bool expected = n.Length > 0 && !seen.Any(s => string.Equals(s, n, StringComparison.OrdinalIgnoreCase));
-                if (Add(m, Entry(n)) != expected) return false;
-                if (expected) seen.Add(n);
+                if (Add(m, Entry(n)) != expected)
+                {
+                    return false;
+                }
+
+                if (expected)
+                {
+                    seen.Add(n);
+                }
             }
+
             return Names(m).SequenceEqual(seen);
         }));
     }
