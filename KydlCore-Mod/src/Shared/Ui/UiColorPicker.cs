@@ -49,7 +49,12 @@ public sealed class UiColorPicker
             sw.style.backgroundColor = pc; UiKit.Radius(sw, 4); UiKit.Borders(sw, 1, UiKit.Border);
             sw.RegisterCallback<PointerEnterEvent>(e => UiKit.Borders(sw, 2, UiKit.Gold));
             sw.RegisterCallback<PointerLeaveEvent>(e => UiKit.Borders(sw, 1, UiKit.Border));
-            sw.RegisterCallback<PointerDownEvent>(e => { if (e.button != 0) return; UiLog.Verbose($"UiColorPicker: swatch {p}"); SetColor(pc, true, true); });
+            sw.RegisterCallback<PointerDownEvent>(e =>
+            {
+                if (e.button != 0) return;
+                UiLog.Verbose($"UiColorPicker: swatch {p}");
+                SetColor(pc, true, true);
+            });
             pal.Add(sw);
         }
         Root.Add(pal);

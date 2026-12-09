@@ -76,7 +76,11 @@ internal static class KyPageView
                 else if (v != null) host.Add(ValueLine(v));
                 else if (n != null) host.Add(UiControls.Note(n.Label));
                 else if (c != null) host.Add(ChoiceLine(c, rebuild));
-                else if (b != null) host.Add(UiControls.Button(b.Label, () => { if (b.Clicked != null) b.Clicked(); rebuild(); }));
+                else if (b != null) host.Add(UiControls.Button(b.Label, () =>
+            {
+                if (b.Clicked != null) b.Clicked();
+                rebuild();
+            }));
             }
         }
     }
@@ -169,7 +173,11 @@ internal static class KyPageView
             var ids = new List<string>(); var text = new Dictionary<string, string>();
             foreach (var ch in c.Choices) { ids.Add(ch.Id); text[ch.Id] = ch.Text; }
             string selected = ids.Contains(c.Selected) ? c.Selected : (ids.Count > 0 ? ids[0] : "");
-            var drop = UiControls.Dropdown(ids, selected, id => { string t; return text.TryGetValue(id, out t) ? t : id; }, id => { if (c.Chosen != null) c.Chosen(id); rebuild(); });
+            var drop = UiControls.Dropdown(ids, selected, id => { string t; return text.TryGetValue(id, out t) ? t : id; }, id =>
+            {
+                if (c.Chosen != null) c.Chosen(id);
+                rebuild();
+            });
             drop.style.width = 180f; drop.style.flexShrink = 0; drop.style.marginRight = 4;
             {
                 var returnedAt147 = drop;
@@ -180,7 +188,11 @@ internal static class KyPageView
         var box = new VisualElement();
         box.style.flexDirection = FlexDirection.Row; box.style.alignItems = Align.Center; box.style.flexShrink = 0;
         Action normal = null;
-        Action act = () => { if (c.Clicked != null) c.Clicked(); rebuild(); };
+        Action act = () =>
+        {
+            if (c.Clicked != null) c.Clicked();
+            rebuild();
+        };
         normal = () =>
         {
             box.Clear();
@@ -265,7 +277,11 @@ internal static class KyPageView
         var text = new System.Collections.Generic.Dictionary<string, string>();
         foreach (var ch in row.Choices) { ids.Add(ch.Id); text[ch.Id] = ch.Text; }
         string selected = ids.Contains(row.Selected) ? row.Selected : (ids.Count > 0 ? ids[0] : "");
-        var drop = UiControls.Dropdown(ids, selected, id => { string t; return text.TryGetValue(id, out t) ? t : id; }, id => { if (row.Chosen != null) row.Chosen(id); rebuild(); });
+        var drop = UiControls.Dropdown(ids, selected, id => { string t; return text.TryGetValue(id, out t) ? t : id; }, id =>
+            {
+                if (row.Chosen != null) row.Chosen(id);
+                rebuild();
+            });
         {
             var returnedAt222 = UiControls.Row(row.Label, drop);
             if (CoreLog.Due("KyPageView.ChoiceLine:222", 2d)) ModLog.Every("KyPageView.ChoiceLine:222", 2d, $"KyPageView.ChoiceLine: returns {CoreLog.Shown(returnedAt222)} (line 222)");
