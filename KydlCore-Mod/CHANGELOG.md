@@ -10,7 +10,7 @@
 ### Testing
 - Unit tests: 655 passed.
 - Integration tests: 39 passed.
-- TestLab tests: not run on this version yet.
+- TestLab tests (in game with DrakesTestLab): the full suite of 11 tests per run, run 3 times in a row on the release build with the other KydlDev mods switched on, all green (the release requirement).
 - Visual tests: 0 (no icon or view changed).
 
 ## 1.2.2
