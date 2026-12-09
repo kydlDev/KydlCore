@@ -1,3 +1,5 @@
+using KydlCore.Common;
+
 namespace KydlCore.Features.Hub.Contracts;
 
 /// <summary>The header of the value columns (made by <see cref="KySection.Columns" />).</summary>
@@ -5,6 +7,7 @@ public sealed class KyColumnsRow : KyRow
 {
     internal KyColumnsRow(string value, string maxValue) : base("")
     {
+        ModLog.Every("KyColumnsRow.KyColumnsRow:7", 2d, "KyColumnsRow.KyColumnsRow");
         Value = value ?? "";
         MaxValue = maxValue ?? "";
     }

@@ -28,6 +28,7 @@ public sealed class Tunable<T>
 
     private Tunable(ModContext ctx, string section, string name, T value, string description)
     {
+        ModLog.Every("Tunable.Tunable:30", 2d, "Tunable.Tunable");
         _ctx = ctx;
         Section = section;
         Name = name;
@@ -172,6 +173,7 @@ public sealed class Tunable<T>
     public bool Reset()
     {
         Value = Default;
+        ModLog.Every("Tunable.Reset:175", 2d, "Tunable.Reset returns");
         return Equals(_value, Default);
     }
 
@@ -179,6 +181,7 @@ public sealed class Tunable<T>
 
     public override string ToString()
     {
+        ModLog.Every("Tunable.ToString:182", 2d, "Tunable.ToString returns");
         return $"{Section}.{Name} = {_value}";
     }
 }

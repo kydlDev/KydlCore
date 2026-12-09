@@ -26,6 +26,7 @@ public sealed class KyPage
     /// <summary>A new, empty page.</summary>
     public KyPage()
     {
+        ModLog.Every("KyPage.KyPage:28", 2d, "KyPage.KyPage");
     }
 
     /// <summary>The sections, top to bottom.</summary>

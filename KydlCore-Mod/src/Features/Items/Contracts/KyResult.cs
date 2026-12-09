@@ -1,3 +1,5 @@
+using KydlCore.Common;
+
 namespace KydlCore.Features.Items.Contracts;
 
 /// <summary>
@@ -7,6 +9,7 @@ public sealed class KyResult
 {
     private KyResult()
     {
+        ModLog.Every("KyResult.KyResult:11", 2d, "KyResult.KyResult");
     }
 
     /// <summary>True when the contribution was taken into the registry.</summary>
@@ -20,17 +23,20 @@ public sealed class KyResult
 
     internal static KyResult Ok(string id, string reason = "")
     {
+        ModLog.Every("KyResult.Ok:23", 2d, "KyResult.Ok returns");
         return new KyResult { Accepted = true, Id = id ?? "", Reason = reason ?? "" };
     }
 
     internal static KyResult Rejected(string id, string reason)
     {
+        ModLog.Every("KyResult.Rejected:28", 2d, "KyResult.Rejected returns");
         return new KyResult { Accepted = false, Id = id ?? "", Reason = reason ?? "" };
     }
 
     /// <summary>"accepted &lt;id&gt;" / "rejected &lt;id&gt;: &lt;reason&gt;".</summary>
     public override string ToString()
     {
+        ModLog.Every("KyResult.ToString:34", 2d, "KyResult.ToString returns");
         return (Accepted ? "accepted " : "rejected ") + Id + (string.IsNullOrEmpty(Reason) ? "" : $": {Reason}");
     }
 }

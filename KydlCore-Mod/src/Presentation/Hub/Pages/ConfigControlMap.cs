@@ -88,6 +88,7 @@ internal static class ConfigControlMap
     // before the enums a key is pressed, not picked from ~300 names
     private static ControlKind KindOf(Type t, bool hasRange, bool hasList)
     {
+        ModLog.Every("ConfigControlMap.KindOf:90", 2d, "ConfigControlMap.KindOf");
         return t switch
         {
             null => ControlKind.Unsupported,

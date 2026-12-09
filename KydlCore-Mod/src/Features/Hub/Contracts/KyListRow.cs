@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using KydlCore.Common;
 
 namespace KydlCore.Features.Hub.Contracts;
 
@@ -7,6 +8,7 @@ public sealed class KyListRow : KyRow
 {
     internal KyListRow(string title, IList<string> items) : base(title)
     {
+        ModLog.Every("KyListRow.KyListRow:9", 2d, "KyListRow.KyListRow");
         Items = items ?? new List<string>();
     }
 

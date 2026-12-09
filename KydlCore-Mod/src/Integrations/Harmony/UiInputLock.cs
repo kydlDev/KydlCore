@@ -114,6 +114,7 @@ public static class UiInputLock
 
     private static void VisiblePostfix(ref bool __result)
     {
+        ModLog.Every("UiInputLock.VisiblePostfix:116", 2d, "UiInputLock.VisiblePostfix");
         if (Holders.Count > 0)
         {
             __result = true;
@@ -122,6 +123,7 @@ public static class UiInputLock
 
     private static void ScrollPostfix(ref float __result)
     {
+        ModLog.Every("UiInputLock.ScrollPostfix:124", 2d, "UiInputLock.ScrollPostfix");
         if (Holders.Count > 0)
         {
             __result = 0f;

@@ -34,6 +34,7 @@ public sealed class KyPadCombo
 
     private KyPadCombo(ModContext ctx, ConfigEntry<string> setting, string id)
     {
+        ModLog.Every("KyPadCombo.KyPadCombo:36", 2d, "KyPadCombo.KyPadCombo");
         _ctx = ctx;
         Setting = setting;
         Id = id;

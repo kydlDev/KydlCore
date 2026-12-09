@@ -279,6 +279,7 @@ public static class KyHub
             $" {(sections == null || sections.Length == 0 ? "all sections" : string.Join(", ", sections))}");
         if (file == null)
         {
+            ModLog.Every("KyHub.ConfigEntries:282", 2d, "KyHub.ConfigEntries returns");
             return null;
         }
 
@@ -377,6 +378,7 @@ public static class KyHub
 
     private static string Key(string modGuid, string id)
     {
+        ModLog.Every("KyHub.Key:380", 2d, "KyHub.Key returns");
         return $"{modGuid}\n{id}";
     }
 

@@ -143,6 +143,7 @@ internal static class KeyCaptureRules
 
         if (!withModifiers || held == null)
         {
+            ModLog.Every("KeyCaptureRules.AddHeldModifiers:146", 2d, "KeyCaptureRules.AddHeldModifiers returns");
             return;
         }
 

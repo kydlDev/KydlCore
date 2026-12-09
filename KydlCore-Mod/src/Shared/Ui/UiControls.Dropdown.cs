@@ -155,6 +155,7 @@ public static partial class UiControls
         UiPad.Mark(item, () => UiLog.Within(itemOwner, () =>
         {
             choose(opt);
+            UiLog.Verbose("UiControls.Dropdown.DropItem returns");
             return opt;
         }), null, () => $"Option '{label(opt)}'{(opt == cur ? " (current)" : "")}"); // D-176
         if (UiLog.On)

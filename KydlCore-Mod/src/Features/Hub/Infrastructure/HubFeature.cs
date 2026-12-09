@@ -19,6 +19,7 @@ internal sealed class HubFeature : IFeature
 
     public bool IsEnabled()
     {
+        ModLog.Every("HubFeature.IsEnabled:22", 2d, "HubFeature.IsEnabled returns");
         return AlwaysOn;
     }
 

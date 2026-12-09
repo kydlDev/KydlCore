@@ -28,6 +28,7 @@ public sealed class KyIconRequest
     /// <summary>A request for <paramref name="target" /> with the defaults.</summary>
     public KyIconRequest(GameObject target)
     {
+        ModLog.Every("KyIconRequest.KyIconRequest:30", 2d, "KyIconRequest.KyIconRequest");
         Target = target;
     }
 }

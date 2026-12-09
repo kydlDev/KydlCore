@@ -308,6 +308,7 @@ public static partial class UiControls
         return e => UiLog.Within(owner, () =>
         {
             handler(e);
+            UiLog.Verbose("UiControls.Owned returns");
             return true;
         });
     }
@@ -351,6 +352,7 @@ public static partial class UiControls
 
         void Show()
         {
+            UiLog.Verbose("UiControls.Show");
             ToggleLook(sw, knob, state);
         }
 
@@ -376,6 +378,7 @@ public static partial class UiControls
         UiPad.Mark(row, () => UiLog.Within(owner, () =>
         {
             Flip();
+            UiLog.Verbose("UiControls.Toggle returns");
             return state;
         }), null, () => $"Toggle '{text}' {(state ? "on" : "off")}"); // D-176
         Show();
@@ -464,11 +467,13 @@ public static partial class UiControls
 
         void Show()
         {
+            UiLog.Verbose("UiControls.Show");
             SliderLook(fill, handle, input, min, max, v, editing ? null : v.ToString(format));
         }
 
         void Set(float nv)
         {
+            UiLog.Verbose("UiControls.Set");
             v = Mathf.Clamp(nv, min, max);
             Show();
             changed?.Invoke(v);
@@ -476,6 +481,7 @@ public static partial class UiControls
 
         void FromX(float x)
         {
+            UiLog.Verbose("UiControls.FromX");
             float w = hit.resolvedStyle.width;
             if (w > 1f)
             {
@@ -485,6 +491,7 @@ public static partial class UiControls
 
         void Commit()
         {
+            UiLog.Verbose("UiControls.Commit");
             CommitTyped(input, () => v, format, Set, Show);
         }
 
@@ -542,6 +549,7 @@ public static partial class UiControls
 
     private static bool IsEnter(KeyCode k)
     {
+        UiLog.Verbose("UiControls.IsEnter returns");
         return k == KeyCode.Return || k == KeyCode.KeypadEnter;
     }
 
@@ -794,6 +802,7 @@ public static partial class UiControls
         UiPad.Mark(s, () => UiLog.Within(swatchOwner, () =>
         {
             pick(pc);
+            UiLog.Verbose("UiControls.Swatch returns");
             return p;
         }), null, () => $"Colour {p}"); // D-176
         if (UiLog.On)

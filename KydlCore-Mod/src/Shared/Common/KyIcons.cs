@@ -24,6 +24,7 @@ public static class KyIcons
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Sprite Render(GameObject target)
     {
+        ModLog.Every("KyIcons.Render:27", 2d, "KyIcons.Render returns");
         return Draw(ModContexts.For(Assembly.GetCallingAssembly()), new KyIconRequest(target));
     }
 
@@ -33,6 +34,7 @@ public static class KyIcons
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Sprite Render(KyIconRequest request)
     {
+        ModLog.Every("KyIcons.Render:36", 2d, "KyIcons.Render returns");
         return Draw(ModContexts.For(Assembly.GetCallingAssembly()), request);
     }
 

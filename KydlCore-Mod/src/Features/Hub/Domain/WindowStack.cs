@@ -38,12 +38,14 @@ internal sealed class WindowStack
     /// <summary>Is a window with this id open? (null / "" are never open.)</summary>
     public bool IsOpen(string id)
     {
+        CoreLog.Every("WindowStack.IsOpen:41", 2d, "WindowStack.IsOpen returns");
         return Valid(id) && _ids.Contains(id);
     }
 
     /// <summary>The open ids from the back to the front (a copy: changing it changes nothing).</summary>
     public string[] Ids()
     {
+        CoreLog.Every("WindowStack.Ids:47", 2d, "WindowStack.Ids returns");
         return _ids.ToArray();
     }
 
@@ -184,6 +186,7 @@ internal sealed class WindowStack
 
     private static bool Valid(string id)
     {
+        CoreLog.Every("WindowStack.Valid:187", 2d, "WindowStack.Valid returns");
         return !string.IsNullOrEmpty(id);
     }
 

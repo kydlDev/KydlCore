@@ -174,6 +174,7 @@ public static class TestArena
     private static float Flat(Vector3 v)
     {
         v.y = 0f;
+        ModLog.Every("TestArena.Flat:177", 2d, "TestArena.Flat returns");
         return v.magnitude;
     }
 

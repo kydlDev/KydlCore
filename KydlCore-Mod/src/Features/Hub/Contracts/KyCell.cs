@@ -14,6 +14,7 @@ public sealed class KyCell
 
     private KyCell()
     {
+        ModLog.Every("KyCell.KyCell:16", 2d, "KyCell.KyCell");
         Text = "";
         ConfirmText = "";
         YesText = "";
@@ -51,18 +52,21 @@ public sealed class KyCell
     /// <summary>A text cell.</summary>
     public static KyCell Label(string text)
     {
+        ModLog.Every("KyCell.Label:54", 2d, "KyCell.Label returns");
         return new KyCell { Kind = Kinds.Text, Text = text ?? "" };
     }
 
     /// <summary>A text cell that shows rich-text tags (a player-styled name).</summary>
     public static KyCell Rich(string text)
     {
+        ModLog.Every("KyCell.Rich:60", 2d, "KyCell.Rich returns");
         return new KyCell { Kind = Kinds.Text, Text = text ?? "", IsRich = true };
     }
 
     /// <summary>A button cell.</summary>
     public static KyCell Button(string label, Action clicked)
     {
+        ModLog.Every("KyCell.Button:66", 2d, "KyCell.Button returns");
         return new KyCell { Kind = Kinds.Button, Text = label ?? "", Clicked = clicked };
     }
 

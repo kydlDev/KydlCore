@@ -13,6 +13,7 @@ internal readonly struct ContributionRecord
 
     internal ContributionRecord(string id, string modGuid, string prefab)
     {
+        CoreLog.Every("ContributionBook.ContributionRecord:15", 2d, "ContributionBook.ContributionRecord");
         Id = id ?? "";
         ModGuid = modGuid ?? "";
         Prefab = prefab ?? "";
@@ -33,6 +34,7 @@ internal sealed class ContributionBook
 
     internal bool Contains(string id)
     {
+        CoreLog.Every("ContributionBook.Contains:36", 2d, "ContributionBook.Contains returns");
         return id != null && _byId.ContainsKey(id);
     }
 

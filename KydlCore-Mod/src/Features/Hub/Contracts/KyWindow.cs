@@ -39,12 +39,14 @@ public sealed class KyWindow
     /// <summary>Closes the window (its `onClosed` runs). Safe to call twice.</summary>
     public void Close()
     {
+        ModLog.Every("KyWindow.Close:41", 2d, "KyWindow.Close");
         KyWindows.Remove(FullId, "KyWindow.Close");
     }
 
     /// <summary>Brings the window in front of the others.</summary>
     public void BringToFront()
     {
+        ModLog.Every("KyWindow.BringToFront:47", 2d, "KyWindow.BringToFront");
         KyWindows.Front(FullId);
     }
 }

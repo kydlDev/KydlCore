@@ -1,4 +1,5 @@
 using System;
+using KydlCore.Common;
 
 namespace KydlCore.Features.Hub.Contracts;
 
@@ -7,6 +8,7 @@ public sealed class KyTextRow : KyRow
 {
     internal KyTextRow(string label, string value, int maxLength, Action<string> changed) : base(label)
     {
+        ModLog.Every("KyTextRow.KyTextRow:9", 2d, "KyTextRow.KyTextRow");
         Value = value ?? "";
         MaxLength = maxLength < 1 ? 64 : maxLength;
         Changed = changed;

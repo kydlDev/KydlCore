@@ -1,3 +1,5 @@
+using KydlCore.Common;
+
 namespace KydlCore.Features.Hub.Contracts;
 
 /// <summary>One row of a <see cref="KySection" />.</summary>
@@ -5,6 +7,7 @@ public abstract class KyRow
 {
     private protected KyRow(string label)
     {
+        ModLog.Every("KyRow.KyRow:7", 2d, "KyRow.KyRow");
         Label = label ?? "";
     }
 
