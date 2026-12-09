@@ -272,7 +272,12 @@ public static class UiControls
         }
         hit.RegisterCallback<PointerDownEvent>(e => { hit.CapturePointer(e.pointerId); FromX(e.localPosition.x); e.StopPropagation(); });
         hit.RegisterCallback<PointerMoveEvent>(e => { if (hit.HasPointerCapture(e.pointerId)) FromX(e.localPosition.x); });
-        hit.RegisterCallback(Owned<PointerUpEvent>(e => { if (!hit.HasPointerCapture(e.pointerId)) return; hit.ReleasePointer(e.pointerId); UiLog.Verbose($"Ui: slider set to {v.ToString(format)}"); }));
+        hit.RegisterCallback(Owned<PointerUpEvent>(e =>
+        {
+            if (!hit.HasPointerCapture(e.pointerId)) return;
+            hit.ReleasePointer(e.pointerId);
+            UiLog.Verbose($"Ui: slider set to {v.ToString(format)}");
+        }));
         input.RegisterCallback<FocusInEvent>(e => editing = true);
         input.RegisterCallback(Owned<FocusOutEvent>(e => { editing = false; Commit(); }));
         input.RegisterCallback(Owned<KeyDownEvent>(e =>

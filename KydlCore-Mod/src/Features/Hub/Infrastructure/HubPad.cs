@@ -176,8 +176,12 @@ internal static class HubPad
         {
             case "up": Move(PadDir.Up); break;
             case "down": Move(PadDir.Down); break;
-            case "left": if (!UiPad.CanAdjust(_focus) || !UiPad.Adjust(_focus, -1)) Move(PadDir.Left); break;
-            case "right": if (!UiPad.CanAdjust(_focus) || !UiPad.Adjust(_focus, 1)) Move(PadDir.Right); break;
+            case "left":
+                if (!UiPad.CanAdjust(_focus) || !UiPad.Adjust(_focus, -1)) Move(PadDir.Left);
+                break;
+            case "right":
+                if (!UiPad.CanAdjust(_focus) || !UiPad.Adjust(_focus, 1)) Move(PadDir.Right);
+                break;
             case "a": UiPad.Submit(_focus); break;
             case "b": Back(scope); break;
             case "lb": StepTab(-1); break;
