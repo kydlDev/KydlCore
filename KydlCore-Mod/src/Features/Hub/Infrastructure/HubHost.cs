@@ -45,28 +45,34 @@ internal static class HubHost
         KeyCode key = ModSettings.HubKey != null ? ModSettings.HubKey.Value : KeyCode.None;
         if (!IsOpen)
         {
-            if (key == KeyCode.None || !ZInput.GetKeyDown(key, true))
-            {
-                if (CoreLog.Due("HubHost.Tick:40", 2d)) ModLog.Every("HubHost.Tick:43", 2d, "HubHost.Tick: returns false (line 43)");
-                return false;
-            }
-            if (Chat.instance != null && Chat.instance.HasFocus() || global::Console.IsVisible() || Menu.IsVisible())
-            {
-                ModLog.Verbose("HubHost: key pressed while chat / console / game menu is open - not opened");
-                return false;
-            }
-            Open(null, null);
-            {
-                var returnedAt50 = IsOpen;
-                if (CoreLog.Due("HubHost.Tick:47", 2d)) ModLog.Every("HubHost.Tick:50", 2d, $"HubHost.Tick: returns {CoreLog.Shown(returnedAt50)} (line 50)");
-                return returnedAt50;
-            }
+            if (CoreLog.On) ModLog.Verbose("HubHost.Tick: the hub is closed, the key decides");
+            return OpenOnKey(key);
         }
         if (key != KeyCode.None && ZInput.GetKeyDown(key, true)) Close("key");      // Escape: KyWindows.Tick closes the front window
         {
             var returnedAt53 = IsOpen;
             if (CoreLog.Due("HubHost.Tick:50", 2d)) ModLog.Every("HubHost.Tick:53", 2d, $"HubHost.Tick: returns {CoreLog.Shown(returnedAt53)} (line 53)");
             return returnedAt53;
+        }
+    }
+
+    static bool OpenOnKey(KeyCode key)
+    {
+        if (key == KeyCode.None || !ZInput.GetKeyDown(key, true))
+        {
+            if (CoreLog.Due("HubHost.Tick:40", 2d)) ModLog.Every("HubHost.Tick:43", 2d, "HubHost.Tick: returns false (line 43)");
+            return false;
+        }
+        if (Chat.instance != null && Chat.instance.HasFocus() || global::Console.IsVisible() || Menu.IsVisible())
+        {
+            ModLog.Verbose("HubHost: key pressed while chat / console / game menu is open - not opened");
+            return false;
+        }
+        Open(null, null);
+        {
+            var returnedAt50 = IsOpen;
+            if (CoreLog.Due("HubHost.Tick:47", 2d)) ModLog.Every("HubHost.Tick:50", 2d, $"HubHost.Tick: returns {CoreLog.Shown(returnedAt50)} (line 50)");
+            return returnedAt50;
         }
     }
 
@@ -186,9 +192,7 @@ internal static class HubHost
             if (CoreLog.On) ModLog.Verbose("HubHost.GroupPage: returns null (line 151)");
             return null;
         }
-        // sections made since the hub was opened (a new player's colour row) still belong to their tab
-        foreach (BepInEx.Configuration.ConfigDefinition def in info.Instance.Config.Keys)
-            if (ConfigGroups.NameOf(def.Section) == part && !group.Sections.Contains(def.Section)) group.Sections.Add(def.Section);
+        AddNewSections(info, group, part);
         try
         {
             // a mod's own panel at the end of the tab (KyHub.SetGroupPanel) draws some sections itself: they are not drawn as plain entries
@@ -202,13 +206,7 @@ internal static class HubHost
                 if (CoreLog.On) ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(returnedAt162)} (line 162)");
                 return returnedAt162;
             }
-            var page = new VisualElement { name = "kydl-group-page" };
-            page.style.flexShrink = 0;
-            // the panel goes above the entries (KyHub.SetGroupPanel atTop / SetGroupPage) or after them
-            VisualElement extra = panel.Build();
-            if (panel.AtTop && extra != null) page.Add(extra);
-            if (_config != null) page.Add(_config.Root);
-            if (!panel.AtTop && extra != null) page.Add(extra);
+            var page = PanelPage(panel);
             {
                 var returnedAt170 = page;
                 if (CoreLog.On) ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(returnedAt170)} (line 170)");
@@ -220,6 +218,27 @@ internal static class HubHost
             ModLog.Error($"HubHost: the '{part}' settings page of {mod} failed: {e}");
             return null;
         }
+    }
+
+    // sections made since the hub was opened (a new player's colour row) still belong to their tab
+    static void AddNewSections(PluginInfo info, ConfigGroups.Group group, string part)
+    {
+        if (CoreLog.On) ModLog.Verbose($"HubHost.AddNewSections(part={part})");
+        foreach (BepInEx.Configuration.ConfigDefinition def in info.Instance.Config.Keys)
+            if (ConfigGroups.NameOf(def.Section) == part && !group.Sections.Contains(def.Section)) group.Sections.Add(def.Section);
+    }
+
+    static VisualElement PanelPage(KyHub.GroupPanel panel)
+    {
+        var page = new VisualElement { name = "kydl-group-page" };
+        page.style.flexShrink = 0;
+        // the panel goes above the entries (KyHub.SetGroupPanel atTop / SetGroupPage) or after them
+        VisualElement extra = panel.Build();
+        if (panel.AtTop && extra != null) page.Add(extra);
+        if (_config != null) page.Add(_config.Root);
+        if (!panel.AtTop && extra != null) page.Add(extra);
+        if (CoreLog.On) ModLog.Verbose($"HubHost.PanelPage: returns {CoreLog.Shown(page)}");
+        return page;
     }
 
     // The page factory of HubView: the mod's own page, or the auto Settings page (all config entries) of a mod without tabs.

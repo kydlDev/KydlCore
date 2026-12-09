@@ -17,6 +17,8 @@ namespace KydlCore.Testing.TestHooks;
 /// </summary>
 [SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
     Justification = "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is null-checked and logged")]
+[SuppressMessage("Major Code Smell", "S3776:Cognitive Complexity of methods should not be too high",
+    Justification = "Test-only hook: one lab scenario read top to bottom, called only by the TestLab; splitting it would scatter the scenario")]
 internal static class ItemLookTestHooks
 {
     const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
@@ -145,7 +147,8 @@ internal static class ItemLookTestHooks
             var go = e.PrefabObject;
             var drop = go != null ? go.GetComponent<ItemDrop>() : null;
             var piece = go != null ? go.GetComponent<Piece>() : null;
-            string key = drop != null ? drop.m_itemData.m_shared.m_name : piece != null ? piece.m_name : null;
+            string pieceKey = piece != null ? piece.m_name : null;
+            string key = drop != null ? drop.m_itemData.m_shared.m_name : pieceKey;
             if (key == null || !Learnable(e)) continue;   // nothing to learn: an item without an enabled recipe, a piece in no build tool's table
             total++;
             if (known.Contains(key)) got++; else missing.Append(missing.Length > 0 ? ", " : "").Append(e.Prefab).Append(Why(p, go, drop));
@@ -191,7 +194,8 @@ internal static class ItemLookTestHooks
             var piece = e.PrefabObject != null ? e.PrefabObject.GetComponent<Piece>() : null;
             if (piece != null) Need(piece.m_resources, piece.m_craftingStation);
             var drop = e.PrefabObject != null ? e.PrefabObject.GetComponent<ItemDrop>() : null;
-            string key = drop != null ? drop.m_itemData.m_shared.m_name : piece != null ? piece.m_name : null;
+            string pieceKey = piece != null ? piece.m_name : null;
+            string key = drop != null ? drop.m_itemData.m_shared.m_name : pieceKey;
             if (key != null) ours.Add(key);
         }
         // a player who owns the stations has built them (and their extensions) before: the game's known stations carry the levels the recipes need
@@ -250,7 +254,7 @@ internal static class ItemLookTestHooks
         {
             if (f.Name.IndexOf("nlock", StringComparison.OrdinalIgnoreCase) < 0) continue;
             object v = f.GetValue(hud);
-            string shown = v == null ? "null" : v is GameObject go ? (go.activeInHierarchy ? "active" : "inactive") : v is System.Collections.ICollection c ? "count " + c.Count + Active(c) : v.ToString();
+            string shown = ShownValue(v);
             sb.Append(sb.Length > 0 ? "; " : "").Append(f.Name).Append('=').Append(shown);
         }
         sb.Append(sb.Length > 0 ? "; " : "").Append("queued by the game since start=").Append(UnlockQueueRecorder.Count);
@@ -329,6 +333,14 @@ internal static class ItemLookTestHooks
             return ObjectDB.instance.m_items.Any(i => i != null && i.GetComponent<ItemDrop>()?.m_itemData.m_shared.m_buildPieces != null && i.GetComponent<ItemDrop>().m_itemData.m_shared.m_buildPieces.m_pieces.Contains(go));
         return ObjectDB.instance.m_recipes.Any(r => r != null && r.m_enabled && r.m_item != null && r.m_item.gameObject == go);
     }
+
+    static string ShownValue(object v) => v switch
+    {
+        null => "null",
+        GameObject go => go.activeInHierarchy ? "active" : "inactive",
+        System.Collections.ICollection c => "count " + c.Count + Active(c),
+        _ => v.ToString()
+    };
 
     static string Active(System.Collections.ICollection c)
     {

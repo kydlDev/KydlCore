@@ -145,7 +145,7 @@ internal static partial class FlightHost
 
         ZNetView view = target.GetComponentInParent<ZNetView>();
         bool hasId = view != null && view.IsValid();
-        ZDOID id = hasId ? view.GetZDO().m_uid : default;
+        ZDOID id = IdOf(view, hasId);
         string key = Key(target, hasId, id);
         lock (Gate)
         {
@@ -173,7 +173,7 @@ internal static partial class FlightHost
             e.HasId = hasId;
             e.Facts = facts;
             e.Mod = mod.Name;
-            e.Label = string.IsNullOrEmpty(label) ? target.name : label;
+            e.Label = LabelOf(label, target);
             e.Gone = false;
             e.LastTime = -1;
             _book.Start(key, e.Mod, e.Label, Now);
@@ -185,6 +185,10 @@ internal static partial class FlightHost
             }
         }
     }
+
+    static ZDOID IdOf(ZNetView view, bool hasId) => hasId ? view.GetZDO().m_uid : default;
+
+    static string LabelOf(string label, Component target) => string.IsNullOrEmpty(label) ? target.name : label;
 
     /// <summary>Stops tracking an object. Returns whether it was tracked.</summary>
     internal static bool Untrack(Component target)
@@ -328,6 +332,12 @@ internal static partial class FlightHost
             }
         }
 
+        Store(now, env, samples, gone);
+    }
+
+    static void Store(double now, string env, List<KeyValuePair<string, FlightSample>> samples, List<KeyValuePair<string, string>> gone)
+    {
+        if (CoreLog.Due("Entry.Store", 2d)) ModLog.Every("Entry.Store", 2d, $"Entry.Store(now={CoreLog.Shown(now)}, samples={samples.Count}, gone={gone.Count})");
         lock (Gate)
         {
             _book.Env(new FlightNote(now, "env", env));

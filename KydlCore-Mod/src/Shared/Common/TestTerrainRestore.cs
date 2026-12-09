@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
 using KydlCore.Core;
+using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Common;
 
@@ -10,6 +11,8 @@ namespace KydlCore.Common;
 /// data (ZDO TCData: every raise / lower / level / paint operation so far) is copied; each later test start writes that copy back, so craters and levelling of earlier
 /// tests are gone and the template's own levelling stays. Called by <see cref="TestWorldCleanup.Run"/>. Game code (compiled into every mod; only test hooks call it).
 /// </summary>
+[SuppressMessage("Major Code Smell", "S3776:Cognitive Complexity of methods should not be too high",
+    Justification = "Test-only hook: one lab scenario read top to bottom, called only by the TestLab; splitting it would scatter the scenario")]
 public static class TestTerrainRestore
 {
     /// AppDomain key of the copy (zone of the terrain compiler, <see cref="TestCleanupRules.TerrainKey"/> -> its TCData bytes), shared by all mods of the session.

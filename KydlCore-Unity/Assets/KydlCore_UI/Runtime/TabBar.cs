@@ -73,8 +73,10 @@ internal sealed class TabBar
     {
         var b = _buttons[index];
         bool active = index == _selected;
-        b.style.backgroundColor = active ? UiKit.PanelLight : hover ? UiKit.PanelHover : Color.clear;
-        b.style.color = active ? UiKit.Gold : hover ? UiKit.Text : UiKit.TextDim;
+        var restFill = hover ? UiKit.PanelHover : Color.clear;
+        b.style.backgroundColor = active ? UiKit.PanelLight : restFill;
+        var restText = hover ? UiKit.Text : UiKit.TextDim;
+        b.style.color = active ? UiKit.Gold : restText;
         b.style.borderBottomColor = active ? UiKit.Gold : Color.clear;
     }
 }

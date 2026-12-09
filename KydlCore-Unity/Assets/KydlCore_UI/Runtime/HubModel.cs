@@ -287,7 +287,8 @@ internal sealed class HubModel
     void Settle()
     {
         string[] mods = ModGuids();
-        string mod = SelectedMod != null && _mods.ContainsKey(SelectedMod) ? SelectedMod : (mods.Length == 0 ? null : mods[0]);
+        string firstMod = mods.Length == 0 ? null : mods[0];
+        string mod = SelectedMod != null && _mods.ContainsKey(SelectedMod) ? SelectedMod : firstMod;
         string tab = null;
         if (mod != null)
         {
