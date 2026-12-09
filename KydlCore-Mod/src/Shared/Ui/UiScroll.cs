@@ -119,43 +119,36 @@ public sealed class UiScroll
         bool dragging = false; float startY = 0f, startOffset = 0f;
         _thumb.RegisterCallback<PointerDownEvent>(e =>
         {
-            if (e.button != 0)
+            if (e.button == 0)
             {
-                if (UiLog.On) UiLog.Verbose("UiScroll.Drag: returns (line 106)");
-                return;
+                dragging = true; startY = e.position.y; startOffset = _offset;
+                _thumb.CapturePointer(e.pointerId); e.StopPropagation();
             }
-            dragging = true; startY = e.position.y; startOffset = _offset;
-            _thumb.CapturePointer(e.pointerId); e.StopPropagation();
         });
         _thumb.RegisterCallback<PointerMoveEvent>(e =>
         {
-            if (!dragging)
-            {
-                if (UiLog.On) UiLog.Verbose("UiScroll.Drag: returns (line 112)");
-                return;
-            }
-            float track = _bar.layout.height - _thumb.layout.height;
-            if (track > 1f) ScrollTo(startOffset + (e.position.y - startY) / track * Max);
+            if (dragging) DragTo(startOffset, startY, e.position.y);
         });
         _thumb.RegisterCallback<PointerUpEvent>(e =>
         {
-            if (!dragging)
+            if (dragging)
             {
-                if (UiLog.On) UiLog.Verbose("UiScroll.Drag: returns (line 118)");
-                return;
+                dragging = false; _thumb.ReleasePointer(e.pointerId);
+                UiLog.Verbose($"UiScroll '{_name}': dragged to {_offset.ToString("0")} of {Max.ToString("0")}");
             }
-            dragging = false; _thumb.ReleasePointer(e.pointerId);
-            UiLog.Verbose($"UiScroll '{_name}': dragged to {_offset.ToString("0")} of {Max.ToString("0")}");
         });
         // a click on the track pages up / down
         _bar.RegisterCallback<PointerDownEvent>(e =>
         {
-            if (e.target != _bar)
-            {
-                if (UiLog.On) UiLog.Verbose("UiScroll.Drag: returns (line 125)");
-                return;
-            }
-            ScrollBy(e.localPosition.y < _thumb.layout.y ? -ViewH * 0.9f : ViewH * 0.9f);
+            if (e.target == _bar) ScrollBy(e.localPosition.y < _thumb.layout.y ? -ViewH * 0.9f : ViewH * 0.9f);
         });
+    }
+
+    // the thumb follows the pointer: its way on the track is the way through the content
+    void DragTo(float startOffset, float startY, float y)
+    {
+        if (UiLog.On) UiLog.Verbose($"UiScroll.DragTo(y={y})");
+        float track = _bar.layout.height - _thumb.layout.height;
+        if (track > 1f) ScrollTo(startOffset + (y - startY) / track * Max);
     }
 }

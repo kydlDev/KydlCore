@@ -78,14 +78,10 @@ public static class PieceLearning
 
         try
         {
-            if (_addKnownPiece == null)
+            var add = AddKnown();
+            if (add != null)
             {
-                _addKnownPiece = AccessTools.Method(typeof(Player), "AddKnownPiece", new[] { typeof(Piece) });
-            }
-
-            if (_addKnownPiece != null)
-            {
-                _addKnownPiece.Invoke(p, new object[] { piece });
+                add.Invoke(p, new object[] { piece });
                 {
                     var returnedAt72 = KnowsPiece(p, piece);
                     if (CoreLog.On) ModLog.Verbose($"PieceLearning.Learn: returns {CoreLog.Shown(returnedAt72)} (line 72)");
@@ -98,15 +94,24 @@ public static class PieceLearning
             ModLog.Warn($"PieceLearning: Player.AddKnownPiece failed ({e.GetType().Name}: {e.Message}), using the popup directly");
         }
 
-        Recipes(p).Add(piece.m_name);
-        if (MessageHud.instance != null)
-        {
-            MessageHud.instance.QueueUnlockMsg(piece.m_icon, "$msg_newpiece", piece.m_name);
-        }
+        ShowPopup(p, piece);
 
         {
             if (CoreLog.On) ModLog.Verbose("PieceLearning.Learn: returns true (line 86)");
             return true;
+        }
+    }
+
+    static MethodInfo AddKnown() => _addKnownPiece ??= AccessTools.Method(typeof(Player), "AddKnownPiece", new[] { typeof(Piece) });
+
+    // the game method is gone: remember the piece ourselves and show the unlock popup
+    static void ShowPopup(Player p, Piece piece)
+    {
+        if (CoreLog.On) ModLog.Verbose($"PieceLearning.ShowPopup({piece.m_name})");
+        Recipes(p).Add(piece.m_name);
+        if (MessageHud.instance != null)
+        {
+            MessageHud.instance.QueueUnlockMsg(piece.m_icon, "$msg_newpiece", piece.m_name);
         }
     }
 }

@@ -463,38 +463,35 @@ public static class UiKit
         Vector2 start = Vector2.zero, origin = Vector2.zero;
         handle.RegisterCallback<PointerDownEvent>(e =>
         {
-            if (e.button != 0 || e.target is Button)
+            if (e.button == 0 && !(e.target is Button))
             {
-                if (UiLog.On) UiLog.Verbose("UiKit.Drag: returns (line 360)");
-                return;
+                dragging = true; start = e.position; origin = new Vector2(target.layout.x, target.layout.y);   // placed by right %: take the laid-out position
+                target.style.right = StyleKeyword.Auto;                                                        // from now on placed by left / top
+                handle.CapturePointer(e.pointerId);
             }
-            dragging = true; start = e.position; origin = new Vector2(target.layout.x, target.layout.y);   // placed by right %: take the laid-out position
-            target.style.right = StyleKeyword.Auto;                                                        // from now on placed by left / top
-            handle.CapturePointer(e.pointerId);
         });
         handle.RegisterCallback<PointerMoveEvent>(e =>
         {
-            if (!dragging)
-            {
-                if (UiLog.On) UiLog.Verbose("UiKit.Drag: returns (line 367)");
-                return;
-            }
-            var p = origin + (Vector2)e.position - start;
-            var parent = target.parent;
-            float maxX = parent != null ? parent.resolvedStyle.width - 80f : 2000f, maxY = parent != null ? parent.resolvedStyle.height - 40f : 2000f;
-            target.style.left = Mathf.Clamp(p.x, -target.resolvedStyle.width + 80f, maxX);
-            target.style.top = Mathf.Clamp(p.y, 0f, maxY);
+            if (dragging) PlaceWindow(target, origin + (Vector2)e.position - start);
         });
         handle.RegisterCallback<PointerUpEvent>(e =>
         {
-            if (!dragging)
+            if (dragging)
             {
-                if (UiLog.On) UiLog.Verbose("UiKit.Drag: returns (line 376)");
-                return;
+                dragging = false;
+                handle.ReleasePointer(e.pointerId);
+                UiLog.Verbose($"UiKit: window moved to {target.resolvedStyle.left.ToString("0")}, {target.resolvedStyle.top.ToString("0")}");
             }
-            dragging = false;
-            handle.ReleasePointer(e.pointerId);
-            UiLog.Verbose($"UiKit: window moved to {target.resolvedStyle.left.ToString("0")}, {target.resolvedStyle.top.ToString("0")}");
         });
+    }
+
+    // the window follows the pointer but keeps a strip of itself on screen
+    static void PlaceWindow(VisualElement target, Vector2 p)
+    {
+        if (UiLog.On) UiLog.Verbose($"UiKit.PlaceWindow({p})");
+        var parent = target.parent;
+        float maxX = parent != null ? parent.resolvedStyle.width - 80f : 2000f, maxY = parent != null ? parent.resolvedStyle.height - 40f : 2000f;
+        target.style.left = Mathf.Clamp(p.x, -target.resolvedStyle.width + 80f, maxX);
+        target.style.top = Mathf.Clamp(p.y, 0f, maxY);
     }
 }

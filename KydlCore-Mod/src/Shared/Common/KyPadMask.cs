@@ -132,16 +132,22 @@ public static class KyPadMask
         _evaluating = true;
         try
         {
-            lock (Claims)
-                foreach (Claim c in Claims)
-                {
-                    bool on = SafeWhen(c);
-                    if (on != c.WasOn) { c.WasOn = on; ModLog.Info(c.Ctx, $"KyPadMask: {c.Button} {(on ? "claimed" : "given back to the game")} ({c.Why})"); }
-                    string button = c.Button;
-                    if (on && button.Length > 0) foreach (string p in PathsOf(input, button)) ActivePaths.Add(p);
-                }
+            EvaluateClaims(input);
         }
         finally { _evaluating = false; }
+    }
+
+    static void EvaluateClaims(ZInput input)
+    {
+        if (CoreLog.On) ModLog.Every("KyPadMask.EvaluateClaims", 5d, "KyPadMask.EvaluateClaims");
+        lock (Claims)
+            foreach (Claim c in Claims)
+            {
+                bool on = SafeWhen(c);
+                if (on != c.WasOn) { c.WasOn = on; ModLog.Info(c.Ctx, $"KyPadMask: {c.Button} {(on ? "claimed" : "given back to the game")} ({c.Why})"); }
+                string button = c.Button;
+                if (on && button.Length > 0) foreach (string p in PathsOf(input, button)) ActivePaths.Add(p);
+            }
     }
 
     static bool SafeWhen(Claim c)
@@ -170,23 +176,30 @@ public static class KyPadMask
         var paths = new List<string>();
         try
         {
-            _buttonsField ??= AccessTools.Field(typeof(ZInput), "m_buttons");
-            if (_buttonsField?.GetValue(input) is IDictionary buttons && buttons.Contains(name))
-            {
-                object def = buttons[name];
-                object action = def?.GetType().GetProperty("ButtonAction")?.GetValue(def, null);
-                if (action?.GetType().GetProperty("bindings")?.GetValue(action, null) is IEnumerable bindings)
-                    foreach (object b in bindings)
-                    {
-                        string path = b.GetType().GetProperty("effectivePath")?.GetValue(b, null) as string;
-                        if (!string.IsNullOrEmpty(path) && path.StartsWith("<Gamepad>", StringComparison.OrdinalIgnoreCase)) paths.Add(path);
-                    }
-            }
+            ReadBindings(input, name, paths);
         }
         catch (Exception e) { ModLog.Warn($"KyPadMask: reading the binding of '{name}' threw {e.GetType().Name}: {e.Message} - it is never claimed"); }
         string[] result = paths.ToArray();
         PathsByName[name] = result;
         ModLog.Verbose($"KyPadMask: '{name}' is bound to {(result.Length == 0 ? "no gamepad control" : string.Join(", ", result))}");
         return result;
+    }
+
+    // what the game binds to the button, read from its input system by reflection (null-safe at every step)
+    static void ReadBindings(ZInput input, string name, List<string> paths)
+    {
+        if (CoreLog.On) ModLog.Every("KyPadMask.ReadBindings", 5d, $"KyPadMask.ReadBindings(name={name})");
+        _buttonsField ??= AccessTools.Field(typeof(ZInput), "m_buttons");
+        if (_buttonsField?.GetValue(input) is IDictionary buttons && buttons.Contains(name))
+        {
+            object def = buttons[name];
+            object action = def?.GetType().GetProperty("ButtonAction")?.GetValue(def, null);
+            if (action?.GetType().GetProperty("bindings")?.GetValue(action, null) is IEnumerable bindings)
+                foreach (object b in bindings)
+                {
+                    string path = b.GetType().GetProperty("effectivePath")?.GetValue(b, null) as string;
+                    if (!string.IsNullOrEmpty(path) && path.StartsWith("<Gamepad>", StringComparison.OrdinalIgnoreCase)) paths.Add(path);
+                }
+        }
     }
 }
