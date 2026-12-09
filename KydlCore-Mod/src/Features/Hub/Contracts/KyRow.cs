@@ -11,5 +11,5 @@ public abstract class KyRow
     /// <summary>The label (the text for a note).</summary>
     public string Label { get; private set; }
 
-    internal KyRow(string label) { Label = label ?? ""; }
+    private protected KyRow(string label) { Label = label ?? ""; }
 }

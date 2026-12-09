@@ -342,6 +342,8 @@ internal static class ItemLookTestHooks
         return " (" + shown + " of " + slots + " slots show a popup)";
     }
 
+    [SuppressMessage("Major Code Smell", "S1168:Empty arrays and collections should be returned instead of null",
+        Justification = "null means no such list or the file could not be read; callers tell that apart from an empty list")]
     static IList Recipes(InventoryGui gui)
     {
         var field = typeof(InventoryGui).GetField("m_availableRecipes", Any);
@@ -379,7 +381,7 @@ internal static class UnlockQueueRecorder
         ModLog.Info("UnlockQueueRecorder.OnlyShow: " + names.Count + " name(s)");
     }
 
-    static bool Prefix(string topic, string description)
+    static bool Prefix(string description)
     {
         bool pass;
         lock (Seen) pass = only == null || only.Contains(description);
@@ -408,7 +410,7 @@ internal static class UnlockQueueRecorder
             if (prop != null) sd = prop.GetValue(null, null).ToString();
         }
         catch (Exception) { sd = "error"; }
-        string lab = "n/a";
+        string lab;
         try
         {
             var tr = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("DrakesTestLab.Bootstrap.TestRules", false)).FirstOrDefault(x => x != null);

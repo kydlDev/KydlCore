@@ -215,6 +215,8 @@ public static class KyItems
         return KyResult.Rejected(id, reason);
     }
 
+    [SuppressMessage("Major Code Smell", "S1696:NullReferenceException should not be caught",
+        Justification = "The value comes from a game or config object that can go away while it is read; one null check cannot cover the whole chain, and the failure is logged")]
     static KyEntry Make(GameObject go, string guid, string modName, KyKind kind, string[] tags, string source)
     {
         string token = go.name;

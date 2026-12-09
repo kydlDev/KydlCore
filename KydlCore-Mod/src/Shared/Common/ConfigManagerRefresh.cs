@@ -21,6 +21,8 @@ public static class ConfigManagerRefresh
     static readonly string[] Guids = { "com.bepis.bepinex.configurationmanager", "_shudnal.ConfigurationManager" };
 
     /// <summary>The plugin GUIDs of the managers this helper knows.</summary>
+    [SuppressMessage("Major Code Smell", "S2365:Properties should not make collection or array copies",
+        Justification = "Public API since 1.2.0 (approved in PublicApi.approved.txt); the copy keeps the private list safe from callers")]
     public static string[] KnownGuids => (string[])Guids.Clone();
 
     /// <summary>Asks the installed configuration manager to rebuild its list. Expected outcome: true when a manager was found and rebuilt; false when none is installed or it failed (a warning names the reason).</summary>

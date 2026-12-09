@@ -116,14 +116,14 @@ internal sealed class HubView : IDisposable
         foreach (string guid in _model.ModGuids())
         {
             string g = guid;
-            _row1.Add(Tab(_model.ModTitle(g), g == mod, UiKit.SectionSize, false, () => _model.SelectMod(g)), g == mod);
+            _row1.Add(Tab(_model.ModTitle(g), g == mod, UiKit.SectionSize, () => _model.SelectMod(g)), g == mod);
         }
         _row2.Clear();
         if (mod != null)
             foreach (string id in _model.TabIds(mod))
             {
                 string t = id;
-                _row2.Add(Tab(_model.TabTitle(mod, t), t == tab, UiKit.ButtonSize, true, () => _model.SelectTab(t)), t == tab);
+                _row2.Add(Tab(_model.TabTitle(mod, t), t == tab, UiKit.ButtonSize, () => _model.SelectTab(t)), t == tab);
             }
         if (_built && mod == _shownMod && tab == _shownTab) { UiLog.Verbose("HubView: rows redrawn, page stays " + mod + " / " + tab); return; }
         _built = true; _shownMod = mod; _shownTab = tab;
@@ -156,7 +156,7 @@ internal sealed class HubView : IDisposable
 
     // One tab (user 2026-10-30, D-059): no border at rest, names in NameGold; the selected tab has a red bottom border and the blue fill; a hovered
     // tab shows only the red bottom border. Row 1 and row 2 look alike, only the size differs.
-    static VisualElement Tab(string title, bool selected, int size, bool boxed, Action pick)
+    static VisualElement Tab(string title, bool selected, int size, Action pick)
     {
         var b = new Button(pick) { text = title };
         UiPad.Mark(b, pick, null, () => $"Tab '{title}'{(selected ? " (selected)" : "")}");    // KydlCore D-176: A on a gamepad picks the tab

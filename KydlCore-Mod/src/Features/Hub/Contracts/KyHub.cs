@@ -241,8 +241,9 @@ public static class KyHub
             if (CoreLog.On) ModLog.Verbose("GroupPanel.RaiseTabShown: returns (line 237)");
             return;
         }
-        foreach (Action<string, string> h in handler.GetInvocationList())
+        foreach (Delegate d in handler.GetInvocationList())
         {
+            var h = (Action<string, string>)d;
             try { h(modGuid, id); }
             catch (Exception e) { ModLog.Error($"KyHub: a TabShown handler failed: {e}"); }
         }

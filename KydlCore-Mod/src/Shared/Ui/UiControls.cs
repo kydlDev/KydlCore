@@ -261,13 +261,13 @@ public static class UiControls
             handle.style.left = Length.Percent(t * 100f);
             if (!editing) input.SetValueWithoutNotify(v.ToString(format));
         }
-        void Set(float nv, string how) { v = Mathf.Clamp(nv, min, max); Show(); changed?.Invoke(v); }
-        void FromX(float x) { float w = hit.resolvedStyle.width; if (w > 1f) Set(Mathf.Lerp(min, max, Mathf.Clamp01(x / w)), "drag"); }
+        void Set(float nv) { v = Mathf.Clamp(nv, min, max); Show(); changed?.Invoke(v); }
+        void FromX(float x) { float w = hit.resolvedStyle.width; if (w > 1f) Set(Mathf.Lerp(min, max, Mathf.Clamp01(x / w))); }
         void Commit()
         {
             float typed;
             string t = (input.value ?? "").Trim().Replace(',', '.');
-            if (float.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out typed)) { Set(typed, "typed"); UiLog.Verbose($"Ui: slider typed {v.ToString(format)}"); }
+            if (float.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out typed)) { Set(typed); UiLog.Verbose($"Ui: slider typed {v.ToString(format)}"); }
             else { UiLog.Verbose($"Ui: slider input '{input.value}' is not a number, kept {v.ToString(format)}"); Show(); }
         }
         hit.RegisterCallback<PointerDownEvent>(e => { hit.CapturePointer(e.pointerId); FromX(e.localPosition.x); e.StopPropagation(); });
@@ -296,7 +296,7 @@ public static class UiControls
         float step = PadStep(min, max, format);
         var padOwner = UiLog.Owner;
         UiPad.Mark(box, () => input.Focus(),                                                           // D-176: A types a value, left / right step it
-            d => UiLog.Within(padOwner, () => { Set(v + d * step, "pad"); UiLog.Verbose($"Ui: slider set to {v.ToString(format)} (gamepad)"); return v; }),
+            d => UiLog.Within(padOwner, () => { Set(v + d * step); UiLog.Verbose($"Ui: slider set to {v.ToString(format)} (gamepad)"); return v; }),
             () => $"Slider {v.ToString(format)}");
         Show();
         {

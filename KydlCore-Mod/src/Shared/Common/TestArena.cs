@@ -139,12 +139,14 @@ public static class TestArena
             float lo = float.MaxValue, hi = float.MinValue;
             bool wet = false;
             for (float x = -AreaHalf; x <= AreaHalf; x += 5f)
-            for (float z = -AreaHalf; z <= AreaHalf; z += 5f)
             {
-                var q = c + new Vector3(x, 0f, z);
-                float h = zs.GetGroundHeight(q);
-                lo = Mathf.Min(lo, h); hi = Mathf.Max(hi, h);
-                if (Floating.GetLiquidLevel(new Vector3(q.x, h, q.z)) - h > MaxWater) wet = true;
+                for (float z = -AreaHalf; z <= AreaHalf; z += 5f)
+                {
+                    var q = c + new Vector3(x, 0f, z);
+                    float h = zs.GetGroundHeight(q);
+                    lo = Mathf.Min(lo, h); hi = Mathf.Max(hi, h);
+                    if (Floating.GetLiquidLevel(new Vector3(q.x, h, q.z)) - h > MaxWater) wet = true;
+                }
             }
             float score = (hi - lo) + (wet ? 1000f : 0f);
             ModLog.Verbose(ctx, $"TestArena: direction {k} uneven {(hi - lo).ToString("F1")} m, water {wet}");

@@ -50,16 +50,21 @@ public class ResultsTests
             Assert.That(OperationResponse<int>.Success(3, "a") != OperationResponse<int>.Success(4, "a"), Is.True);
             Assert.That(OperationResponse<int>.Rejected("x").Equals(OperationResponse<int>.Ignored("x")), Is.False);
             Assert.That(OperationResponse<int>.Failed("x").Equals((object)OperationResponse<int>.Failed("x")), Is.True);
-            Assert.That(OperationResponse<int>.Failed("x").GetHashCode(),
-                Is.EqualTo(OperationResponse<int>.Failed("x").GetHashCode()));
+            var failedA = OperationResponse<int>.Failed("x");
+            var failedB = OperationResponse<int>.Failed("x");
+            Assert.That(failedA.GetHashCode(), Is.EqualTo(failedB.GetHashCode()));
             Assert.That(new PlayerId(7, "A") == new PlayerId(7, "A"), Is.True);
             Assert.That(new PlayerId(7, "A") != new PlayerId(7, "B"), Is.True);
             Assert.That(new PlayerId(7, "A").Equals((object)"A"), Is.False);
-            Assert.That(new PlayerId(7, "A").GetHashCode(), Is.EqualTo(new PlayerId(7, "A").GetHashCode()));
+            var playerA = new PlayerId(7, "A");
+            var playerB = new PlayerId(7, "A");
+            Assert.That(playerA.GetHashCode(), Is.EqualTo(playerB.GetHashCode()));
             Assert.That(ValidationResult.Reject("r") == ValidationResult.Reject("r"), Is.True);
             Assert.That(ValidationResult.Reject("r") != ValidationResult.Ignore("r"), Is.True);
             Assert.That(ValidationResult.Valid.Equals((object)ValidationResult.Valid), Is.True);
-            Assert.That(ValidationResult.Valid.GetHashCode(), Is.EqualTo(ValidationResult.Valid.GetHashCode()));
+            var validA = ValidationResult.Valid;
+            var validB = ValidationResult.Valid;
+            Assert.That(validA.GetHashCode(), Is.EqualTo(validB.GetHashCode()));
         }
     }}
 

@@ -11,6 +11,8 @@ using UnityEngine;
 using KydlCore.Core;
 using System.Diagnostics.CodeAnalysis;
 
+[assembly: AssemblyVersion(KydlCore.Bootstrap.Plugin.ModVersion + ".0")] // one source: ModVersion (Sonar S3904)
+
 namespace KydlCore.Bootstrap;
 
 /// <summary>
