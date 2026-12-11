@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -7,7 +7,7 @@ using KydlCore.Core;
 namespace KydlCore.Common;
 
 /// <summary>
-///     Translation files of a mod (KydlCore 1.2.4, user 2026-12-11, the way Balrond Furniture Reborn does it): the mod's English texts are
+///     Translation files of a mod (KydlCore 1.2.4): the mod's English texts are
 ///     written to <c>BepInEx/config/&lt;Mod&gt;/translation/English.json</c> (flat JSON, key -> text) at every start; a player adds
 ///     <c>German.json</c>, <c>French.json</c> ... next to it (the file name is the game's language name), and its texts are put into the game
 ///     when that language is selected. A key a language file lacks stays English. Only English ships with the mod; the files are local.
