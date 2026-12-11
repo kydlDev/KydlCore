@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 
@@ -150,7 +150,7 @@ public static class ModContexts
     }
 
     /// <summary>
-    ///     The players' translation files of every mod for one game language (TranslationFile: BepInEx/config/&lt;Mod&gt;-translation/&lt;Language&gt;.json).
+    ///     The players' translation files of every mod for one game language (TranslationFile: BepInEx/config/&lt;Mod&gt;/translation/&lt;Language&gt;.json).
     ///     Expected outcome: one table per mod that has a valid file for the language (none for English).
     /// </summary>
     internal static List<Dictionary<string, string>> Overlays(string language)

@@ -1,6 +1,9 @@
-﻿# Changelog
+# Changelog
 
 ## 1.2.4
+
+### Changed
+- The translation files of a mod are in `config/<Mod>/translation/` (was `config/<Mod>-translation/`), so everything of a mod stays in its own config folder. An existing `<Mod>-translation` folder is moved there once at the first start, with the language files inside.
 
 ### Fixed
 - A mod that calls `Loc.Register` more than once (SteveTheTroll registers its UI texts and its hub texts separately) lost every table but the last: the second call replaced the first. English worked because the words were handed to the game at once, but after a language change (or with the game in another language) only the last table was put back, so most texts showed as `[key]`. The tables of one mod are now merged. Found with a game running in French.

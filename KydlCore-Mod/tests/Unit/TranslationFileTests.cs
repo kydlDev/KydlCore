@@ -69,4 +69,24 @@ public class TranslationFileTests
         Assert.That(Parse(json, out string problem), Is.Null);
         Assert.That(problem, Is.Not.Empty);
     }
+
+    [Test]
+    public void MoveOld_PutsTheOldTranslationFolderInsideTheModFolder_AndKeepsTheFiles()
+    {
+        string config = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "kydl-tr-" + System.Guid.NewGuid().ToString("N"));
+        string old = System.IO.Path.Combine(config, "MyMod-translation");
+        System.IO.Directory.CreateDirectory(old);
+        System.IO.File.WriteAllText(System.IO.Path.Combine(old, "German.json"), "{\"a\": \"x\"}");
+        try
+        {
+            string folder = (string)ModAssembly.Call(FileType, "MoveOld", config, "MyMod");
+            Assert.That(folder, Is.EqualTo(System.IO.Path.Combine(System.IO.Path.Combine(config, "MyMod"), "translation")));
+            Assert.That(System.IO.File.Exists(System.IO.Path.Combine(folder, "German.json")), Is.True, "the players file moved with the folder");
+            Assert.That(System.IO.Directory.Exists(old), Is.False, "the old folder is gone");
+        }
+        finally
+        {
+            System.IO.Directory.Delete(config, true);
+        }
+    }
 }
