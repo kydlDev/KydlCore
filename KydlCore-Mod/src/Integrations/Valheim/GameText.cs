@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
@@ -36,6 +36,7 @@ internal static class GameText
             added += Add(localization, t.Value);
         }
 
+        added += AddOverlays(localization);
         ModLog.Verbose(
             $"GameText: {added} word(s) of {tables.Count} mod(s) added to the game's localization " +
             $"({(localization == null ? "<none>" : localization.GetSelectedLanguage())})");
@@ -50,12 +51,32 @@ internal static class GameText
     {
         FieldInfo inst = typeof(Localization).GetField("m_instance", BindingFlags.Static | BindingFlags.NonPublic);
         Localization loc = inst == null ? null : inst.GetValue(null) as Localization;
-        int added = loc == null ? 0 : Add(loc, table);
+        int added = loc == null ? 0 : Add(loc, table) + AddOverlays(loc);
         ModLog.Verbose(
             $"GameText.AddIfLoaded: " +
             $"localization" +
             $" {(loc == null ? "not made yet (the SetupLanguage patch adds the table later)" : "exists")} - " +
             $"added={added}, table={(table == null ? 0 : table.Count)}");
+        return added;
+    }
+
+    /// <summary>
+    ///     The players' translation files for the selected language go in after the English texts (a key the file lacks stays English).
+    ///     Expected outcome: the number of words added (0 for English or when no mod has a file).
+    /// </summary>
+    private static int AddOverlays(Localization localization)
+    {
+        string language = localization == null ? null : localization.GetSelectedLanguage();
+        int added = 0;
+        if (!string.IsNullOrEmpty(language) && language != "English")
+        {
+            foreach (Dictionary<string, string> t in ModContexts.Overlays(language))
+            {
+                added += Add(localization, t);
+            }
+        }
+
+        ModLog.Verbose($"GameText.AddOverlays: language '{language}' - {added} translated word(s) added");
         return added;
     }
 

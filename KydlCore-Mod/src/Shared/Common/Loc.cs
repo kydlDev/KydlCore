@@ -37,6 +37,7 @@ public static class Loc
     internal static bool Register(ModContext ctx, Dictionary<string, string> en)
     {
         ctx.English = en ?? new Dictionary<string, string>();
+        TranslationFile.WriteEnglish(ctx); // the reference file a player copies to translate (1.2.4)
         int now = GameSink != null ? GameSink(ctx.English) : 0;
         ModLog.Verbose(ctx,
             $"Loc: {ctx.English.Count} English text(s) registered, {now} put into the game now (the rest when the " +
