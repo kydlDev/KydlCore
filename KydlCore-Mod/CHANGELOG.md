@@ -1,8 +1,9 @@
-# Changelog
+﻿# Changelog
 
 ## 1.2.4
 
 ### Fixed
+- A mod that calls `Loc.Register` more than once (SteveTheTroll registers its UI texts and its hub texts separately) lost every table but the last: the second call replaced the first. English worked because the words were handed to the game at once, but after a language change (or with the game in another language) only the last table was put back, so most texts showed as `[key]`. The tables of one mod are now merged. Found with a game running in French.
 - Mod texts could show their bare key in brackets (for example `[mymod_tab_name]`) instead of the English text for some players. The game's own [key] replacement now also works inside longer texts (`[a]: [b]`), and `Loc.T` repairs its own result, so it no longer depends on the order of patches or on another mod that clears the game's text table.
 
 ### Testing
