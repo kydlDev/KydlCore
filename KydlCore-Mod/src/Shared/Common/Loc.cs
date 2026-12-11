@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
@@ -88,6 +88,10 @@ public static class Loc
         {
             s = key;
         }
+
+        s ??= key;
+
+        s = ModContexts.ReplaceMissing(s); // 1.2.4: a "[key]" the game printed for a word of this mod never reaches the player, whatever patch order or mod clears the table
 
         if (args != null)
         {

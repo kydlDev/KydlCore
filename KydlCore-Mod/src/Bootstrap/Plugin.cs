@@ -40,7 +40,7 @@ public class Plugin : BaseUnityPlugin
     public const string ModName = "KydlCore";
 
     /// <summary>The version; equal to manifest.json and the newest CHANGELOG heading.</summary>
-    public const string ModVersion = "1.2.3";
+    public const string ModVersion = "1.2.4";
 
     /// <summary>The name of the embedded AssetBundle.</summary>
     public const string BundleName = "kydlcore";

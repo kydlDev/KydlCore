@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
@@ -35,13 +35,12 @@ internal static class LocalizeMissingWord
 {
     private static void Postfix(string text, ref string __result)
     {
-        bool missing = __result != null && __result.Length >= 3 && __result[0] == '[' &&
-                       __result[__result.Length - 1] == ']';
-        string english = null;
-        bool known = missing && ModContexts.TryEnglish(__result.Substring(1, __result.Length - 2), out english);
+        bool missing = __result != null && __result.IndexOf('[') >= 0 && __result.IndexOf(']') > 0;
+        string replaced = missing ? ModContexts.ReplaceMissing(__result) : __result;
+        bool known = missing && !ReferenceEquals(replaced, __result); // also "[a]: [b]" inside a longer text (KydlCore 1.2.4)
         if (known)
         {
-            __result = english;
+            __result = replaced;
         }
 
         if (known || CoreLog.Due("LocalizeMissingWord", 10d))
