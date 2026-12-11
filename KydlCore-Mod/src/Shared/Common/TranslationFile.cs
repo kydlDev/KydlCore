@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -8,7 +8,7 @@ namespace KydlCore.Common;
 
 /// <summary>
 ///     Translation files of a mod (KydlCore 1.2.4, user 2026-12-11, the way Balrond Furniture Reborn does it): the mod's English texts are
-///     written to <c>BepInEx/config/&lt;Mod&gt;-translation/English.json</c> (flat JSON, key -> text) at every start; a player adds
+///     written to <c>BepInEx/config/&lt;Mod&gt;/translation/English.json</c> (flat JSON, key -> text) at every start; a player adds
 ///     <c>German.json</c>, <c>French.json</c> ... next to it (the file name is the game's language name), and its texts are put into the game
 ///     when that language is selected. A key a language file lacks stays English. Only English ships with the mod; the files are local.
 /// </summary>
@@ -119,12 +119,41 @@ internal static class TranslationFile
         return null;
     }
 
+    private static readonly HashSet<string> Moved = new HashSet<string>();
+
+    /// <summary>
+    ///     The translation folder of a mod: BepInEx/config/&lt;Mod&gt;/translation (user 2026-12-11: everything of a mod in the mod's own config folder). The folder an
+    ///     older KydlCore used (BepInEx/config/&lt;Mod&gt;-translation) is moved there once, so the players' language files are kept.
+    ///     Expected outcome: the new folder path; a failed move is logged and leaves the old folder where it is (never throws).
+    /// </summary>
+    internal static string MoveOld(string config, string mod)
+    {
+        if (CoreLog.On) ModLog.Every("TranslationFile.MoveOld", 2d, $"TranslationFile.MoveOld(config={config}, mod={mod})");
+        string folder = Path.Combine(Path.Combine(config, mod), "translation");
+        string old = Path.Combine(config, mod + "-translation");
+        if (Moved.Add(folder) && Directory.Exists(old) && !Directory.Exists(folder))
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.Combine(config, mod));
+                Directory.Move(old, folder);
+                ModLog.Info("TranslationFile: moved " + old + " to " + folder);
+            }
+            catch (Exception e)
+            {
+                ModLog.Warn("TranslationFile: could not move " + old + " to " + folder + ": " + e.GetType().Name + ": " + e.Message);
+            }
+        }
+
+        { var returnedAt = folder; if (CoreLog.On) ModLog.Every("TranslationFile.MoveOld:ret", 2d, $"TranslationFile.MoveOld: returns {returnedAt} (old folder {old})"); return returnedAt; }
+    }
+
     /// <summary>The folder of a mod's translation files (null when BepInEx's config folder is unknown, as in unit tests).</summary>
     internal static string Folder(ModContext ctx)
     {
         if (CoreLog.On) ModLog.Every("TranslationFile.Folder", 2d, $"TranslationFile.Folder(ctx={ctx})");
         string config = BepInEx.Paths.ConfigPath;
-        { var returnedAt127 = string.IsNullOrEmpty(config) || ctx == null ? null : Path.Combine(config, ctx.Name + "-translation"); if (CoreLog.On) ModLog.Every("TranslationFile.Folder:127", 2d, $"TranslationFile.Folder: returns {returnedAt127} (line 127)"); return returnedAt127; }
+        { var returnedAt127 = string.IsNullOrEmpty(config) || ctx == null ? null : MoveOld(config, ctx.Name); if (CoreLog.On) ModLog.Every("TranslationFile.Folder:127", 2d, $"TranslationFile.Folder: returns {returnedAt127} (line 127)"); return returnedAt127; }
     }
 
     /// <summary>
