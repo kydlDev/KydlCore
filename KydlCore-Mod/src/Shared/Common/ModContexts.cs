@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
 
@@ -147,6 +147,56 @@ public static class ModContexts
         }
 
         return false;
+    }
+
+    /// <summary>
+    ///     A text where the game printed "[key]" for a word it lacks (also inside a longer text, e.g. "[a]: [b]") gets the registered English text
+    ///     of each such key back; brackets that are not a registered key stay. Expected outcome: the text with every registered "[key]" replaced
+    ///     (the same text when there is none; null stays null).
+    /// </summary>
+    internal static string ReplaceMissing(string text)
+    {
+        if (string.IsNullOrEmpty(text) || text.IndexOf('[') < 0)
+        {
+            return text;
+        }
+
+        System.Text.StringBuilder sb = null;
+        int copied = 0;
+        int open = text.IndexOf('[');
+        while (open >= 0)
+        {
+            int close = text.IndexOf(']', open + 1);
+            if (close < 0)
+            {
+                break;
+            }
+
+            string key = text.Substring(open + 1, close - open - 1);
+            int inner = key.LastIndexOf('[');
+            if (inner >= 0)
+            {
+                open += 1 + inner; // "[[key]]": the key starts at the last '[' before the ']'
+                continue;
+            }
+
+            if (key.Length > 0 && TryEnglish(key, out string english))
+            {
+                sb ??= new System.Text.StringBuilder(text.Length + 16);
+                sb.Append(text, copied, open - copied).Append(english);
+                copied = close + 1;
+            }
+
+            open = text.IndexOf('[', close + 1);
+        }
+
+        if (sb == null)
+        {
+            return text;
+        }
+
+        sb.Append(text, copied, text.Length - copied);
+        return sb.ToString();
     }
 
     /// Test support: the names of all contexts created so far.
