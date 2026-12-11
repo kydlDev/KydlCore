@@ -1,4 +1,4 @@
-﻿# Changelog
+# Changelog
 
 ## 1.2.4
 
@@ -6,8 +6,9 @@
 - Mod texts could show their bare key in brackets (for example `[mymod_tab_name]`) instead of the English text for some players. The game's own [key] replacement now also works inside longer texts (`[a]: [b]`), and `Loc.T` repairs its own result, so it no longer depends on the order of patches or on another mod that clears the game's text table.
 
 ### Testing
-- Unit tests: 667 passed.
-- Integration tests, TestLab tests: not run for this version yet.
+- Unit tests: 682 passed (the translation files and the `[key]` repair).
+- Integration tests: 39 passed.
+- TestLab tests: not run for this version yet.
 
 ## 1.2.3
 

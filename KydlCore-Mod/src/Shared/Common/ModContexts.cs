@@ -150,6 +150,32 @@ public static class ModContexts
     }
 
     /// <summary>
+    ///     The players' translation files of every mod for one game language (TranslationFile: BepInEx/config/&lt;Mod&gt;-translation/&lt;Language&gt;.json).
+    ///     Expected outcome: one table per mod that has a valid file for the language (none for English).
+    /// </summary>
+    internal static List<Dictionary<string, string>> Overlays(string language)
+    {
+        var tables = new List<Dictionary<string, string>>();
+        List<ModContext> all;
+        lock (Gate)
+        {
+            all = new List<ModContext>(ByAssembly.Values);
+        }
+
+        foreach (ModContext c in all)
+        {
+            Dictionary<string, string> t = c.English != null && c.English.Count > 0 ? TranslationFile.Load(c, language) : null;
+            if (t != null && t.Count > 0)
+            {
+                tables.Add(t);
+            }
+        }
+
+        ModLog.Verbose($"ModContexts.Overlays: language '{language}' - {tables.Count} translation file(s) of {all.Count} mod(s) in use");
+        return tables;
+    }
+
+    /// <summary>
     ///     A text where the game printed "[key]" for a word it lacks (also inside a longer text, e.g. "[a]: [b]") gets the registered English text
     ///     of each such key back; brackets that are not a registered key stay. Expected outcome: the text with every registered "[key]" replaced
     ///     (the same text when there is none; null stays null).
