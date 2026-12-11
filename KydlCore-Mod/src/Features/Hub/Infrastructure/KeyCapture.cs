@@ -78,14 +78,14 @@ internal static class KeyCapture
         }
 
         {
-            bool returnedAt54 = !Active;
+            bool cancel = !Active;
             if (CoreLog.Due("KeyCapture.Cancel:54", 2d))
             {
                 ModLog.Every("KeyCapture.Cancel:54", 2d,
-                    $"KeyCapture.Cancel: returns {CoreLog.Shown(returnedAt54)} (line 54)");
+                    $"KeyCapture.Cancel: returns {CoreLog.Shown(cancel)} (line 54)");
             }
 
-            return returnedAt54;
+            return cancel;
         }
     }
 

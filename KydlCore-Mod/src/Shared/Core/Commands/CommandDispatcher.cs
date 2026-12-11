@@ -59,13 +59,13 @@ public sealed class CommandDispatcher
             $"CommandDispatcher: {(replaced ? "replaced" : "registered")} the handler of {typeof(TCommand).Name} " +
             $"({_handlers.Count} command types)");
         {
-            bool returnedAt30 = Handles(typeof(TCommand));
+            bool handlesResult = Handles(typeof(TCommand));
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"CommandDispatcher.Register: returns {CoreLog.Shown(returnedAt30)} (line 30)");
+                CoreLog.Verbose($"CommandDispatcher.Register: returns {CoreLog.Shown(handlesResult)} (line 30)");
             }
 
-            return returnedAt30;
+            return handlesResult;
         }
     }
 
@@ -178,13 +178,13 @@ public sealed class CommandDispatcher
 
         Trace($"CommandDispatcher: {command} -> {response}");
         {
-            OperationResponse<TResult> returnedAt63 = response;
+            OperationResponse<TResult> done = response;
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"CommandDispatcher.Done: returns {CoreLog.Shown(returnedAt63)} (line 63)");
+                CoreLog.Verbose($"CommandDispatcher.Done: returns {CoreLog.Shown(done)} (line 63)");
             }
 
-            return returnedAt63;
+            return done;
         }
     }
 

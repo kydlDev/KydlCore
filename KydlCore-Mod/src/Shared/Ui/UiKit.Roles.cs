@@ -17,64 +17,64 @@ public static partial class UiKit
             case TextRole.Section:
             case TextRole.SectionMuted:
             {
-                int returnedAt224 = SectionSize;
+                int sectionSize = SectionSize;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(returnedAt224)} (line 224)");
+                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(sectionSize)} (line 224)");
                 }
 
-                return returnedAt224;
+                return sectionSize;
             }
             case TextRole.Name:
             {
-                int returnedAt225 = NameSize;
+                int nameSize = NameSize;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(returnedAt225)} (line 225)");
+                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(nameSize)} (line 225)");
                 }
 
-                return returnedAt225;
+                return nameSize;
             }
             case TextRole.Button:
             {
-                int returnedAt226 = ButtonSize;
+                int buttonSize = ButtonSize;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(returnedAt226)} (line 226)");
+                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(buttonSize)} (line 226)");
                 }
 
-                return returnedAt226;
+                return buttonSize;
             }
             case TextRole.Small:
             case TextRole.SmallNote:
             {
-                int returnedAt227 = SmallSize;
+                int smallSize = SmallSize;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(returnedAt227)} (line 227)");
+                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(smallSize)} (line 227)");
                 }
 
-                return returnedAt227;
+                return smallSize;
             }
             case TextRole.Chip:
             {
-                int returnedAt228 = ChipSize;
+                int chipSize = ChipSize;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(returnedAt228)} (line 228)");
+                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(chipSize)} (line 228)");
                 }
 
-                return returnedAt228;
+                return chipSize;
             }
             default:
             {
-                int returnedAt229 = FontSize;
+                int fontSize = FontSize;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(returnedAt229)} (line 229)");
+                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(fontSize)} (line 229)");
                 }
 
-                return returnedAt229;
+                return fontSize;
             }
         }
     }
@@ -91,66 +91,66 @@ public static partial class UiKit
         {
             case TextRole.Name:
             {
-                Color returnedAt239 = NameColor;
+                Color nameColor = NameColor;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(returnedAt239)} (line 239)");
+                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(nameColor)} (line 239)");
                 }
 
-                return returnedAt239;
+                return nameColor;
             }
             case TextRole.Value:
             case TextRole.Section:
             {
-                Color returnedAt240 = ValueColor;
+                Color valueColor = ValueColor;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(returnedAt240)} (line 240)");
+                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(valueColor)} (line 240)");
                 }
 
-                return returnedAt240;
+                return valueColor;
             }
             case TextRole.Note:
             case TextRole.SmallNote:
             case TextRole.SectionMuted:
             {
-                Color returnedAt241 = TextDim;
+                Color textDim = TextDim;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(returnedAt241)} (line 241)");
+                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(textDim)} (line 241)");
                 }
 
-                return returnedAt241;
+                return textDim;
             }
             case TextRole.Good:
             {
-                Color returnedAt242 = Good;
+                Color good = Good;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(returnedAt242)} (line 242)");
+                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(good)} (line 242)");
                 }
 
-                return returnedAt242;
+                return good;
             }
             case TextRole.Bad:
             {
-                Color returnedAt243 = Bad;
+                Color bad = Bad;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(returnedAt243)} (line 243)");
+                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(bad)} (line 243)");
                 }
 
-                return returnedAt243;
+                return bad;
             }
             default:
             {
-                Color returnedAt244 = Text;
+                Color colorOf = Text;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(returnedAt244)} (line 244)");
+                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(colorOf)} (line 244)");
                 }
 
-                return returnedAt244;
+                return colorOf;
             }
         }
     }

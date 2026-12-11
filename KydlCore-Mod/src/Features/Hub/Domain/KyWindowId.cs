@@ -31,14 +31,14 @@ internal static class KyWindowId
         }
 
         {
-            string returnedAt17 = $"{modGuid.Trim()}:{id.Trim()}";
+            string make = $"{modGuid.Trim()}:{id.Trim()}";
             if (CoreLog.Due("KyWindowId.Make:17", 2d))
             {
                 CoreLog.Every("KyWindowId.Make:17", 2d,
-                    $"KyWindowId.Make: returns {CoreLog.Shown(returnedAt17)} (line 17)");
+                    $"KyWindowId.Make: returns {CoreLog.Shown(make)} (line 17)");
             }
 
-            return returnedAt17;
+            return make;
         }
     }
 }

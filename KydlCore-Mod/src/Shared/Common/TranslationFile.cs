@@ -32,7 +32,7 @@ internal static class TranslationFile
             }
         }
 
-        { var returnedAt35 = sb.Append('}').ToString(); if (CoreLog.On) ModLog.Every("TranslationFile.Write:35", 2d, $"TranslationFile.Write: returns {returnedAt35} (line 35)"); return returnedAt35; }
+        { var append = sb.Append('}').ToString(); if (CoreLog.On) ModLog.Every("TranslationFile.Write:35", 2d, $"TranslationFile.Write: returns {append} (line 35)"); return append; }
     }
 
     /// <summary>
@@ -62,7 +62,7 @@ internal static class TranslationFile
         Skip(s, ref i);
         if (i < s.Length && s[i] == '}')
         {
-            { var returnedAt65 = table; if (CoreLog.On) ModLog.Every("TranslationFile.Parse:65", 2d, $"TranslationFile.Parse: returns {returnedAt65} (line 65)"); return returnedAt65; }
+            { var parse = table; if (CoreLog.On) ModLog.Every("TranslationFile.Parse:65", 2d, $"TranslationFile.Parse: returns {parse} (line 65)"); return parse; }
         }
 
         while (i < s.Length)
@@ -108,7 +108,7 @@ internal static class TranslationFile
 
             if (i < s.Length && s[i] == '}')
             {
-                { var returnedAt111 = table; if (CoreLog.On) ModLog.Every("TranslationFile.Parse:111", 2d, $"TranslationFile.Parse: returns {returnedAt111} (line 111)"); return returnedAt111; }
+                { var parseResult = table; if (CoreLog.On) ModLog.Every("TranslationFile.Parse:111", 2d, $"TranslationFile.Parse: returns {parseResult} (line 111)"); return parseResult; }
             }
 
             problem = "no ',' or '}' after \"" + key + "\"";
@@ -145,7 +145,7 @@ internal static class TranslationFile
             }
         }
 
-        { var returnedAt = folder; if (CoreLog.On) ModLog.Every("TranslationFile.MoveOld:ret", 2d, $"TranslationFile.MoveOld: returns {returnedAt} (old folder {old})"); return returnedAt; }
+        { var moveOld = folder; if (CoreLog.On) ModLog.Every("TranslationFile.MoveOld:ret", 2d, $"TranslationFile.MoveOld: returns {moveOld} (old folder {old})"); return moveOld; }
     }
 
     /// <summary>The folder of a mod's translation files (null when BepInEx's config folder is unknown, as in unit tests).</summary>
@@ -153,7 +153,7 @@ internal static class TranslationFile
     {
         if (CoreLog.On) ModLog.Every("TranslationFile.Folder", 2d, $"TranslationFile.Folder(ctx={ctx})");
         string config = BepInEx.Paths.ConfigPath;
-        { var returnedAt127 = string.IsNullOrEmpty(config) || ctx == null ? null : MoveOld(config, ctx.Name); if (CoreLog.On) ModLog.Every("TranslationFile.Folder:127", 2d, $"TranslationFile.Folder: returns {returnedAt127} (line 127)"); return returnedAt127; }
+        { var folderResult = string.IsNullOrEmpty(config) || ctx == null ? null : MoveOld(config, ctx.Name); if (CoreLog.On) ModLog.Every("TranslationFile.Folder:127", 2d, $"TranslationFile.Folder: returns {folderResult} (line 127)"); return folderResult; }
     }
 
     /// <summary>
@@ -213,7 +213,7 @@ internal static class TranslationFile
                 ModLog.Warn(ctx, $"TranslationFile: '{file}' is ignored - {problem}");
             }
 
-            { var returnedAt187 = table; if (CoreLog.On) ModLog.Verbose($"TranslationFile.Load: returns {returnedAt187} (line 187)"); return returnedAt187; }
+            { var load = table; if (CoreLog.On) ModLog.Verbose($"TranslationFile.Load: returns {load} (line 187)"); return load; }
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
         {
@@ -344,14 +344,14 @@ internal static class TranslationFile
             {
                 if (depth == 0)
                 {
-                    { var returnedAt318 = i > start; if (CoreLog.On) ModLog.Every("TranslationFile.SkipValue:318", 2d, $"TranslationFile.SkipValue: returns {returnedAt318} (line 318)"); return returnedAt318; }
+                    { var skipValue = i > start; if (CoreLog.On) ModLog.Every("TranslationFile.SkipValue:318", 2d, $"TranslationFile.SkipValue: returns {skipValue} (line 318)"); return skipValue; }
                 }
 
                 depth--;
             }
             else if (c == ',' && depth == 0)
             {
-                { var returnedAt325 = i > start; if (CoreLog.On) ModLog.Every("TranslationFile.SkipValue:325", 2d, $"TranslationFile.SkipValue: returns {returnedAt325} (line 325)"); return returnedAt325; }
+                { var skipValueResult = i > start; if (CoreLog.On) ModLog.Every("TranslationFile.SkipValue:325", 2d, $"TranslationFile.SkipValue: returns {skipValueResult} (line 325)"); return skipValueResult; }
             }
 
             i++;

@@ -58,14 +58,14 @@ internal sealed class FlightRing<T>
         }
 
         {
-            int returnedAt52 = Count;
+            int add = Count;
             if (CoreLog.Due("FlightRing.Add:52", 2d))
             {
                 CoreLog.Every("FlightRing.Add:52", 2d,
-                    $"FlightRing.Add: returns {CoreLog.Shown(returnedAt52)} (line 52)");
+                    $"FlightRing.Add: returns {CoreLog.Shown(add)} (line 52)");
             }
 
-            return returnedAt52;
+            return add;
         }
     }
 
@@ -91,14 +91,14 @@ internal sealed class FlightRing<T>
         }
 
         {
-            List<T> returnedAt69 = list;
+            List<T> itemsResult = list;
             if (CoreLog.Due("FlightRing.Items:69", 2d))
             {
                 CoreLog.Every("FlightRing.Items:69", 2d,
-                    $"FlightRing.Items: returns {CoreLog.Shown(returnedAt69)} (line 69)");
+                    $"FlightRing.Items: returns {CoreLog.Shown(itemsResult)} (line 69)");
             }
 
-            return returnedAt69;
+            return itemsResult;
         }
     }
 }

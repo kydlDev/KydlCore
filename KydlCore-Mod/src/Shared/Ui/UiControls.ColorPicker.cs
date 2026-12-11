@@ -114,13 +114,13 @@ public static partial class UiControls
             }
         };
         {
-            VisualElement returnedAt371 = box;
+            VisualElement colorPicker = box;
             if (UiLog.On)
             {
-                UiLog.Verbose($"UiControls.ColorPicker: returns {UiLog.Shown(returnedAt371)} (line 371)");
+                UiLog.Verbose($"UiControls.ColorPicker: returns {UiLog.Shown(colorPicker)} (line 371)");
             }
 
-            return returnedAt371;
+            return colorPicker;
         }
     }
 

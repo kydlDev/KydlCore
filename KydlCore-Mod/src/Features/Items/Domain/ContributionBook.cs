@@ -49,55 +49,55 @@ internal sealed class ContributionBook
 
         if (string.IsNullOrEmpty(record.Prefab))
         {
-            var returnedAt33 = OperationResponse<int>.Rejected(NoPrefab);
+            var add = OperationResponse<int>.Rejected(NoPrefab);
             if (CoreLog.Due("ContributionBook.Add:33", 2d))
             {
                 CoreLog.Every("ContributionBook.Add:33", 2d,
-                    $"ContributionBook.Add: returns {CoreLog.Shown(returnedAt33)} (line 33)");
+                    $"ContributionBook.Add: returns {CoreLog.Shown(add)} (line 33)");
             }
 
-            return returnedAt33;
+            return add;
         }
 
         ContributionRecord holder;
         if (_byId.TryGetValue(record.Id, out holder))
         {
-            var returnedAt35 =
+            var addResult =
                 OperationResponse<int>.Rejected($"the id '{record.Id}' is already registered by {holder.ModGuid}");
             if (CoreLog.Due("ContributionBook.Add:35", 2d))
             {
                 CoreLog.Every("ContributionBook.Add:35", 2d,
-                    $"ContributionBook.Add: returns {CoreLog.Shown(returnedAt35)} (line 35)");
+                    $"ContributionBook.Add: returns {CoreLog.Shown(addResult)} (line 35)");
             }
 
-            return returnedAt35;
+            return addResult;
         }
 
         string otherId;
         if (_idByPrefab.TryGetValue(record.Prefab, out otherId))
         {
-            var returnedAt37 =
+            var rejectedResult =
                 OperationResponse<int>.Rejected($"the prefab '{record.Prefab}' is already contributed as '{otherId}'");
             if (CoreLog.Due("ContributionBook.Add:37", 2d))
             {
                 CoreLog.Every("ContributionBook.Add:37", 2d,
-                    $"ContributionBook.Add: returns {CoreLog.Shown(returnedAt37)} (line 37)");
+                    $"ContributionBook.Add: returns {CoreLog.Shown(rejectedResult)} (line 37)");
             }
 
-            return returnedAt37;
+            return rejectedResult;
         }
 
         _byId[record.Id] = record;
         _idByPrefab[record.Prefab] = record.Id;
         {
-            var returnedAt40 = OperationResponse<int>.Success(_byId.Count);
+            var success = OperationResponse<int>.Success(_byId.Count);
             if (CoreLog.Due("ContributionBook.Add:40", 2d))
             {
                 CoreLog.Every("ContributionBook.Add:40", 2d,
-                    $"ContributionBook.Add: returns {CoreLog.Shown(returnedAt40)} (line 40)");
+                    $"ContributionBook.Add: returns {CoreLog.Shown(success)} (line 40)");
             }
 
-            return returnedAt40;
+            return success;
         }
     }
 
@@ -119,14 +119,14 @@ internal sealed class ContributionBook
         }
 
         {
-            bool returnedAt49 = !Contains(id);
+            bool remove = !Contains(id);
             if (CoreLog.Due("ContributionBook.Remove:49", 2d))
             {
                 CoreLog.Every("ContributionBook.Remove:49", 2d,
-                    $"ContributionBook.Remove: returns {CoreLog.Shown(returnedAt49)} (line 49)");
+                    $"ContributionBook.Remove: returns {CoreLog.Shown(remove)} (line 49)");
             }
 
-            return returnedAt49;
+            return remove;
         }
     }
 
@@ -142,15 +142,15 @@ internal sealed class ContributionBook
             // assigned up front: a chained out-variable breaks Stryker mutants (Safe Mode)
             r = default(ContributionRecord);
         {
-            ContributionRecord returnedAt57 =
+            ContributionRecord find =
                 id != null && _byId.TryGetValue(id, out r) ? r : new ContributionRecord(id, "", "");
             if (CoreLog.Due("ContributionBook.Find:57", 2d))
             {
                 CoreLog.Every("ContributionBook.Find:57", 2d,
-                    $"ContributionBook.Find: returns {CoreLog.Shown(returnedAt57)} (line 57)");
+                    $"ContributionBook.Find: returns {CoreLog.Shown(find)} (line 57)");
             }
 
-            return returnedAt57;
+            return find;
         }
     }
 }

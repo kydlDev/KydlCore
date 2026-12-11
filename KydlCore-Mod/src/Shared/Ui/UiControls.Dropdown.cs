@@ -44,13 +44,13 @@ public static partial class UiControls
             CloseDrop(left);
         }));
         {
-            Button returnedAt305 = b;
+            Button bResult = b;
             if (UiLog.On)
             {
-                UiLog.Verbose($"UiControls.Dropdown: returns {UiLog.Shown(returnedAt305)} (line 305)");
+                UiLog.Verbose($"UiControls.Dropdown: returns {UiLog.Shown(bResult)} (line 305)");
             }
 
-            return returnedAt305;
+            return bResult;
         }
     }
 

@@ -115,13 +115,13 @@ public static class Loc
         }
 
         {
-            string returnedAt70 = s;
+            string tResult = s;
             if (CoreLog.Due("Loc.T:70", 2d))
             {
-                ModLog.Every("Loc.T:70", 2d, $"Loc.T: returns {CoreLog.Shown(returnedAt70)} (line 70)");
+                ModLog.Every("Loc.T:70", 2d, $"Loc.T: returns {CoreLog.Shown(tResult)} (line 70)");
             }
 
-            return returnedAt70;
+            return tResult;
         }
     }
 }

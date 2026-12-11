@@ -90,14 +90,14 @@ internal sealed partial class ConfigPage
 
         _followers[entry] = () => field.SetValueWithoutNotify(shown() ?? "");
         {
-            TextField returnedAt294 = field;
+            TextField follow = field;
             if (CoreLog.Due("ConfigPage.Follow:294", 2d))
             {
                 ModLog.Every("ConfigPage.Follow:294", 2d,
-                    $"ConfigPage.Follow: returns {CoreLog.Shown(returnedAt294)} (line 294)");
+                    $"ConfigPage.Follow: returns {CoreLog.Shown(follow)} (line 294)");
             }
 
-            return returnedAt294;
+            return follow;
         }
     }
 
@@ -113,14 +113,14 @@ internal sealed partial class ConfigPage
         box.name = name;
         box.style.width = width;
         {
-            VisualElement returnedAt302 = box;
+            VisualElement sized = box;
             if (CoreLog.Due("ConfigPage.Sized:302", 2d))
             {
                 ModLog.Every("ConfigPage.Sized:302", 2d,
-                    $"ConfigPage.Sized: returns {CoreLog.Shown(returnedAt302)} (line 302)");
+                    $"ConfigPage.Sized: returns {CoreLog.Shown(sized)} (line 302)");
             }
 
-            return returnedAt302;
+            return sized;
         }
     }
 
@@ -144,14 +144,14 @@ internal sealed partial class ConfigPage
         }
 
         {
-            VisualElement returnedAt314 = slider;
+            VisualElement sliderResult = slider;
             if (CoreLog.Due("ConfigPage.Slider:314", 2d))
             {
                 ModLog.Every("ConfigPage.Slider:314", 2d,
-                    $"ConfigPage.Slider: returns {CoreLog.Shown(returnedAt314)} (line 314)");
+                    $"ConfigPage.Slider: returns {CoreLog.Shown(sliderResult)} (line 314)");
             }
 
-            return returnedAt314;
+            return sliderResult;
         }
     }
 
@@ -175,14 +175,14 @@ internal sealed partial class ConfigPage
         t.style.paddingLeft = 0;
         t.style.marginRight = 0;
         {
-            VisualElement returnedAt328 = t;
+            VisualElement toggleResult = t;
             if (CoreLog.Due("ConfigPage.Toggle:328", 2d))
             {
                 ModLog.Every("ConfigPage.Toggle:328", 2d,
-                    $"ConfigPage.Toggle: returns {CoreLog.Shown(returnedAt328)} (line 328)");
+                    $"ConfigPage.Toggle: returns {CoreLog.Shown(toggleResult)} (line 328)");
             }
 
-            return returnedAt328;
+            return toggleResult;
         }
     }
 
@@ -228,14 +228,14 @@ internal sealed partial class ConfigPage
         });
         button.name = "kydl-key";
         {
-            Button returnedAt358 = button;
+            Button rebindButton = button;
             if (CoreLog.Due("ConfigPage.RebindButton:358", 2d))
             {
                 ModLog.Every("ConfigPage.RebindButton:358", 2d,
-                    $"ConfigPage.RebindButton: returns {CoreLog.Shown(returnedAt358)} (line 358)");
+                    $"ConfigPage.RebindButton: returns {CoreLog.Shown(rebindButton)} (line 358)");
             }
 
-            return returnedAt358;
+            return rebindButton;
         }
     }
 
@@ -247,14 +247,14 @@ internal sealed partial class ConfigPage
         }
 
         {
-            string returnedAt364 = KeyCaptureRules.ShortcutText(s.MainKey, new List<KeyCode>(s.Modifiers));
+            string shortcutText = KeyCaptureRules.ShortcutText(s.MainKey, new List<KeyCode>(s.Modifiers));
             if (CoreLog.Due("ConfigPage.ShortcutLabel:364", 2d))
             {
                 ModLog.Every("ConfigPage.ShortcutLabel:364", 2d,
-                    $"ConfigPage.ShortcutLabel: returns {CoreLog.Shown(returnedAt364)} (line 364)");
+                    $"ConfigPage.ShortcutLabel: returns {CoreLog.Shown(shortcutText)} (line 364)");
             }
 
-            return returnedAt364;
+            return shortcutText;
         }
     }
 
@@ -285,14 +285,14 @@ internal sealed partial class ConfigPage
         }, out set);
         picker.name = "kydl-color";
         {
-            VisualElement returnedAt380 = picker;
+            VisualElement colorEditor = picker;
             if (CoreLog.Due("ConfigPage.ColorEditor:380", 2d))
             {
                 ModLog.Every("ConfigPage.ColorEditor:380", 2d,
-                    $"ConfigPage.ColorEditor: returns {CoreLog.Shown(returnedAt380)} (line 380)");
+                    $"ConfigPage.ColorEditor: returns {CoreLog.Shown(colorEditor)} (line 380)");
             }
 
-            return returnedAt380;
+            return colorEditor;
         }
     }
 
@@ -393,14 +393,14 @@ internal sealed partial class ConfigPage
         PropertyInfo p = av.GetType().GetProperty("AcceptableValues");
         string[] values = p == null ? null : p.GetValue(av, null) as string[];
         {
-            string[] returnedAt415 = values;
+            string[] listOf = values;
             if (CoreLog.Due("ConfigPage.ListOf:415", 2d))
             {
                 ModLog.Every("ConfigPage.ListOf:415", 2d,
-                    $"ConfigPage.ListOf: returns {CoreLog.Shown(returnedAt415)} (line 415)");
+                    $"ConfigPage.ListOf: returns {CoreLog.Shown(listOf)} (line 415)");
             }
 
-            return returnedAt415;
+            return listOf;
         }
     }
 }

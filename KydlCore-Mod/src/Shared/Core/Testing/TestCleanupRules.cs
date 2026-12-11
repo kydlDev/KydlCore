@@ -54,13 +54,13 @@ public static class TestCleanupRules
         }
 
         {
-            bool returnedAt22 = remove;
+            bool shouldRemove = remove;
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"TestCleanupRules.ShouldRemove: returns {CoreLog.Shown(returnedAt22)} (line 22)");
+                CoreLog.Verbose($"TestCleanupRules.ShouldRemove: returns {CoreLog.Shown(shouldRemove)} (line 22)");
             }
 
-            return returnedAt22;
+            return shouldRemove;
         }
     }
 
@@ -79,13 +79,13 @@ public static class TestCleanupRules
         var key = ((int)Math.Floor((x + ZoneSizeMetres / 2f) / ZoneSizeMetres),
             (int)Math.Floor((z + ZoneSizeMetres / 2f) / ZoneSizeMetres));
         {
-            (int, int) returnedAt35 = key;
+            (int, int) terrainKey = key;
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"TestCleanupRules.TerrainKey: returns {CoreLog.Shown(returnedAt35)} (line 35)");
+                CoreLog.Verbose($"TestCleanupRules.TerrainKey: returns {CoreLog.Shown(terrainKey)} (line 35)");
             }
 
-            return returnedAt35;
+            return terrainKey;
         }
     }
 
@@ -104,13 +104,13 @@ public static class TestCleanupRules
         }
 
         {
-            bool returnedAt44 = changed;
+            bool terrainChanged = changed;
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"TestCleanupRules.TerrainChanged: returns {CoreLog.Shown(returnedAt44)} (line 44)");
+                CoreLog.Verbose($"TestCleanupRules.TerrainChanged: returns {CoreLog.Shown(terrainChanged)} (line 44)");
             }
 
-            return returnedAt44;
+            return terrainChanged;
         }
     }
 }

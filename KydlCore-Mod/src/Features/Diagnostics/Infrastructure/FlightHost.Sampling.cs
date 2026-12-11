@@ -126,14 +126,14 @@ internal static partial class FlightHost
             sample = new FlightSample(now, p.x, p.y, p.z, Speed(e, p, now),
                 FlightSampler.Facts(e.Character, e.Ai, e.View, p) + FlightSampler.ModFacts(e.Facts));
             {
-                bool returnedAt342 = sample.Time >= 0;
+                bool trySample = sample.Time >= 0;
                 if (CoreLog.Due("Entry.TrySample:342", 2d))
                 {
                     ModLog.Every("Entry.TrySample:342", 2d,
-                        $"Entry.TrySample: returns {CoreLog.Shown(returnedAt342)} (line 342)");
+                        $"Entry.TrySample: returns {CoreLog.Shown(trySample)} (line 342)");
                 }
 
-                return returnedAt342;
+                return trySample;
             }
         }
 
@@ -145,27 +145,27 @@ internal static partial class FlightHost
             Vector3 p = zdo.GetPosition();
             sample = new FlightSample(now, p.x, p.y, p.z, Speed(e, p, now), FlightSampler.UnloadedFacts(zdo, p));
             {
-                bool returnedAt351 = sample.Time >= 0;
+                bool trySampleResult = sample.Time >= 0;
                 if (CoreLog.Due("Entry.TrySample:351", 2d))
                 {
                     ModLog.Every("Entry.TrySample:351", 2d,
-                        $"Entry.TrySample: returns {CoreLog.Shown(returnedAt351)} (line 351)");
+                        $"Entry.TrySample: returns {CoreLog.Shown(trySampleResult)} (line 351)");
                 }
 
-                return returnedAt351;
+                return trySampleResult;
             }
         }
 
         sample = default;
         {
-            bool returnedAt355 = zdo != null;
+            bool trySampleValue = zdo != null;
             if (CoreLog.Due("Entry.TrySample:355", 2d))
             {
                 ModLog.Every("Entry.TrySample:355", 2d,
-                    $"Entry.TrySample: returns {CoreLog.Shown(returnedAt355)} (line 355)");
+                    $"Entry.TrySample: returns {CoreLog.Shown(trySampleValue)} (line 355)");
             }
 
-            return returnedAt355;
+            return trySampleValue;
         }
     }
 
@@ -181,13 +181,13 @@ internal static partial class FlightHost
         e.LastPos = p;
         e.LastTime = now;
         {
-            double returnedAt364 = speed;
+            double speedResult = speed;
             if (CoreLog.Due("Entry.Speed:364", 2d))
             {
-                ModLog.Every("Entry.Speed:364", 2d, $"Entry.Speed: returns {CoreLog.Shown(returnedAt364)} (line 364)");
+                ModLog.Every("Entry.Speed:364", 2d, $"Entry.Speed: returns {CoreLog.Shown(speedResult)} (line 364)");
             }
 
-            return returnedAt364;
+            return speedResult;
         }
     }
 }

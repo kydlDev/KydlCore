@@ -149,14 +149,14 @@ internal sealed partial class ConfigPage : IDisposable
         }
 
         {
-            string returnedAt92 = sb.ToString();
+            string toString = sb.ToString();
             if (CoreLog.Due("ConfigPage.LockSignature:92", 2d))
             {
                 ModLog.Every("ConfigPage.LockSignature:92", 2d,
-                    $"ConfigPage.LockSignature: returns {CoreLog.Shown(returnedAt92)} (line 92)");
+                    $"ConfigPage.LockSignature: returns {CoreLog.Shown(toString)} (line 92)");
             }
 
-            return returnedAt92;
+            return toString;
         }
     }
 
@@ -228,14 +228,14 @@ internal sealed partial class ConfigPage : IDisposable
         }
 
         {
-            bool returnedAt131 = _sections == null || Array.IndexOf(_sections, section) >= 0;
+            bool inSections = _sections == null || Array.IndexOf(_sections, section) >= 0;
             if (CoreLog.Due("ConfigPage.InSections:131", 2d))
             {
                 ModLog.Every("ConfigPage.InSections:131", 2d,
-                    $"ConfigPage.InSections: returns {CoreLog.Shown(returnedAt131)} (line 131)");
+                    $"ConfigPage.InSections: returns {CoreLog.Shown(inSections)} (line 131)");
             }
 
-            return returnedAt131;
+            return inSections;
         }
     }
 
@@ -247,14 +247,14 @@ internal sealed partial class ConfigPage : IDisposable
         }
 
         {
-            object[] returnedAt137 = entry.Description == null ? null : entry.Description.Tags;
+            object[] tagsResult = entry.Description == null ? null : entry.Description.Tags;
             if (CoreLog.Due("ConfigPage.Tags:137", 2d))
             {
                 ModLog.Every("ConfigPage.Tags:137", 2d,
-                    $"ConfigPage.Tags: returns {CoreLog.Shown(returnedAt137)} (line 137)");
+                    $"ConfigPage.Tags: returns {CoreLog.Shown(tagsResult)} (line 137)");
             }
 
-            return returnedAt137;
+            return tagsResult;
         }
     }
 
@@ -303,14 +303,14 @@ internal sealed partial class ConfigPage : IDisposable
         }
 
         {
-            bool returnedAt259 = ZNet.instance == null || ZNet.instance.IsServer();
+            bool mayEditAdminOnly = ZNet.instance == null || ZNet.instance.IsServer();
             if (CoreLog.Due("ConfigPage.MayEditAdminOnly:259", 2d))
             {
                 ModLog.Every("ConfigPage.MayEditAdminOnly:259", 2d,
-                    $"ConfigPage.MayEditAdminOnly: returns {CoreLog.Shown(returnedAt259)} (line 259)");
+                    $"ConfigPage.MayEditAdminOnly: returns {CoreLog.Shown(mayEditAdminOnly)} (line 259)");
             }
 
-            return returnedAt259;
+            return mayEditAdminOnly;
         }
     }
 
@@ -322,14 +322,14 @@ internal sealed partial class ConfigPage : IDisposable
         }
 
         {
-            Label returnedAt265 = UiControls.Note(entry.GetSerializedValue());
+            Label note = UiControls.Note(entry.GetSerializedValue());
             if (CoreLog.Due("ConfigPage.LockedValue:265", 2d))
             {
                 ModLog.Every("ConfigPage.LockedValue:265", 2d,
-                    $"ConfigPage.LockedValue: returns {CoreLog.Shown(returnedAt265)} (line 265)");
+                    $"ConfigPage.LockedValue: returns {CoreLog.Shown(note)} (line 265)");
             }
 
-            return returnedAt265;
+            return note;
         }
     }
 }

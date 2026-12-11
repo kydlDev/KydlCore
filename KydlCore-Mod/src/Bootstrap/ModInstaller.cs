@@ -60,13 +60,13 @@ internal sealed class ModInstaller
         }
 
         {
-            bool returnedAt45 = r.IsSuccess;
+            bool isSuccess = r.IsSuccess;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"ModInstaller.Uninstall: returns {CoreLog.Shown(returnedAt45)} (line 45)");
+                ModLog.Verbose($"ModInstaller.Uninstall: returns {CoreLog.Shown(isSuccess)} (line 45)");
             }
 
-            return returnedAt45;
+            return isSuccess;
         }
     }
 

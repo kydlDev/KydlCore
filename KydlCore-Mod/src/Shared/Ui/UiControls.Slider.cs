@@ -139,13 +139,13 @@ public static partial class UiControls
             () => $"Slider {v.ToString(format)}");
         Show();
         {
-            VisualElement returnedAt238 = box;
+            VisualElement sliderResult = box;
             if (UiLog.On)
             {
-                UiLog.Verbose($"UiControls.Slider: returns {UiLog.Shown(returnedAt238)} (line 238)");
+                UiLog.Verbose($"UiControls.Slider: returns {UiLog.Shown(sliderResult)} (line 238)");
             }
 
-            return returnedAt238;
+            return sliderResult;
         }
     }
 

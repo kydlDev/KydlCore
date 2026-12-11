@@ -41,13 +41,13 @@ public sealed class ManualClock : IClock
         }
 
         {
-            bool returnedAt21 = Now >= before;
+            bool advance = Now >= before;
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"ManualClock.Advance: returns {CoreLog.Shown(returnedAt21)} (line 21)");
+                CoreLog.Verbose($"ManualClock.Advance: returns {CoreLog.Shown(advance)} (line 21)");
             }
 
-            return returnedAt21;
+            return advance;
         }
     }
 }

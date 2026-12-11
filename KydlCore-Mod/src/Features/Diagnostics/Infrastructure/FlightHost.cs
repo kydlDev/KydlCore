@@ -112,13 +112,13 @@ internal static partial class FlightHost
                        " dump(s) per game start, " + pruned
                        + " old dump(s) removed, folder " + FlightFiles.Dir());
         {
-            bool returnedAt106 = _started;
+            bool startResult = _started;
             if (CoreLog.Due("Entry.Start:106", 2d))
             {
-                ModLog.Every("Entry.Start:106", 2d, $"Entry.Start: returns {CoreLog.Shown(returnedAt106)} (line 106)");
+                ModLog.Every("Entry.Start:106", 2d, $"Entry.Start: returns {CoreLog.Shown(startResult)} (line 106)");
             }
 
-            return returnedAt106;
+            return startResult;
         }
     }
 
@@ -158,14 +158,14 @@ internal static partial class FlightHost
         if (!_started || target == null)
         {
             {
-                bool returnedAt134 = _started && target != null;
+                bool track = _started && target != null;
                 if (CoreLog.Due("Entry.Track:134", 2d))
                 {
                     ModLog.Every("Entry.Track:134", 2d,
-                        $"Entry.Track: returns {CoreLog.Shown(returnedAt134)} (line 134)");
+                        $"Entry.Track: returns {CoreLog.Shown(track)} (line 134)");
                 }
 
-                return returnedAt134;
+                return track;
             }
         }
 
@@ -181,14 +181,14 @@ internal static partial class FlightHost
                 {
                     WarnFullOnce(mod.Name, label);
                     {
-                        bool returnedAt148 = Entries.ContainsKey(key);
+                        bool containsKey = Entries.ContainsKey(key);
                         if (CoreLog.Due("Entry.Track:148", 2d))
                         {
                             ModLog.Every("Entry.Track:148", 2d,
-                                $"Entry.Track: returns {CoreLog.Shown(returnedAt148)} (line 148)");
+                                $"Entry.Track: returns {CoreLog.Shown(containsKey)} (line 148)");
                         }
 
-                        return returnedAt148;
+                        return containsKey;
                     }
                 }
 
@@ -210,14 +210,14 @@ internal static partial class FlightHost
             _book.Start(key, e.Mod, e.Label, Now);
             _book.Note(new FlightNote(Now, e.Mod, $"tracking {e.Label} ({key})"));
             {
-                bool returnedAt168 = _book.IsTracked(key);
+                bool isTracked = _book.IsTracked(key);
                 if (CoreLog.Due("Entry.Track:168", 2d))
                 {
                     ModLog.Every("Entry.Track:168", 2d,
-                        $"Entry.Track: returns {CoreLog.Shown(returnedAt168)} (line 168)");
+                        $"Entry.Track: returns {CoreLog.Shown(isTracked)} (line 168)");
                 }
 
-                return returnedAt168;
+                return isTracked;
             }
         }
     }
@@ -243,13 +243,13 @@ internal static partial class FlightHost
         if (target == null)
         {
             {
-                bool returnedAt178 = target != null;
+                bool untrackResult = target != null;
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose($"Entry.Untrack: returns {CoreLog.Shown(returnedAt178)} (line 178)");
+                    ModLog.Verbose($"Entry.Untrack: returns {CoreLog.Shown(untrackResult)} (line 178)");
                 }
 
-                return returnedAt178;
+                return untrackResult;
             }
         }
 
@@ -272,13 +272,13 @@ internal static partial class FlightHost
             }
 
             {
-                bool returnedAt199 = removed;
+                bool removedResult = removed;
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose($"Entry.Untrack: returns {CoreLog.Shown(returnedAt199)} (line 199)");
+                    ModLog.Verbose($"Entry.Untrack: returns {CoreLog.Shown(removedResult)} (line 199)");
                 }
 
-                return returnedAt199;
+                return removedResult;
             }
         }
     }
@@ -294,14 +294,14 @@ internal static partial class FlightHost
         lock (Gate)
         {
             {
-                bool returnedAt209 = _book != null && _book.Note(new FlightNote(Now, source, text)) > 0;
+                bool note = _book != null && _book.Note(new FlightNote(Now, source, text)) > 0;
                 if (CoreLog.Due("Entry.Note:209", 2d))
                 {
                     ModLog.Every("Entry.Note:209", 2d,
-                        $"Entry.Note: returns {CoreLog.Shown(returnedAt209)} (line 209)");
+                        $"Entry.Note: returns {CoreLog.Shown(note)} (line 209)");
                 }
 
-                return returnedAt209;
+                return note;
             }
         }
     }

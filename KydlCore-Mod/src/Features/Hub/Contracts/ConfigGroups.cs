@@ -30,24 +30,24 @@ internal static class ConfigGroups
 
         if (string.IsNullOrEmpty(section))
         {
-            string returnedAt30 = section;
+            string nameOf = section;
             if (CoreLog.Due("Group.NameOf:30", 2d))
             {
-                ModLog.Every("Group.NameOf:30", 2d, $"Group.NameOf: returns {CoreLog.Shown(returnedAt30)} (line 30)");
+                ModLog.Every("Group.NameOf:30", 2d, $"Group.NameOf: returns {CoreLog.Shown(nameOf)} (line 30)");
             }
 
-            return returnedAt30;
+            return nameOf;
         }
 
         int cut = section.IndexOf(Separator, StringComparison.Ordinal);
         {
-            string returnedAt32 = cut > 0 ? section.Substring(0, cut) : section;
+            string nameOfResult = cut > 0 ? section.Substring(0, cut) : section;
             if (CoreLog.Due("Group.NameOf:32", 2d))
             {
-                ModLog.Every("Group.NameOf:32", 2d, $"Group.NameOf: returns {CoreLog.Shown(returnedAt32)} (line 32)");
+                ModLog.Every("Group.NameOf:32", 2d, $"Group.NameOf: returns {CoreLog.Shown(nameOfResult)} (line 32)");
             }
 
-            return returnedAt32;
+            return nameOfResult;
         }
     }
 
@@ -67,13 +67,13 @@ internal static class ConfigGroups
         var groups = new List<Group>();
         if (sections == null)
         {
-            List<Group> returnedAt43 = groups;
+            List<Group> ofResult = groups;
             if (CoreLog.Due("Group.Of:43", 2d))
             {
-                ModLog.Every("Group.Of:43", 2d, $"Group.Of: returns {CoreLog.Shown(returnedAt43)} (line 43)");
+                ModLog.Every("Group.Of:43", 2d, $"Group.Of: returns {CoreLog.Shown(ofResult)} (line 43)");
             }
 
-            return returnedAt43;
+            return ofResult;
         }
 
         foreach (string section in sections)
@@ -100,13 +100,13 @@ internal static class ConfigGroups
         Move(groups, First, 0);
         Move(groups, Last, groups.Count - 1);
         {
-            List<Group> returnedAt55 = groups;
+            List<Group> groupsResult = groups;
             if (CoreLog.Due("Group.Of:55", 2d))
             {
-                ModLog.Every("Group.Of:55", 2d, $"Group.Of: returns {CoreLog.Shown(returnedAt55)} (line 55)");
+                ModLog.Every("Group.Of:55", 2d, $"Group.Of: returns {CoreLog.Shown(groupsResult)} (line 55)");
             }
 
-            return returnedAt55;
+            return groupsResult;
         }
     }
 
@@ -125,13 +125,13 @@ internal static class ConfigGroups
         var shown = new List<string>();
         if (sections == null)
         {
-            List<string> returnedAt66 = shown;
+            List<string> shownResult = shown;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"Group.Shown: returns {CoreLog.Shown(returnedAt66)} (line 66)");
+                ModLog.Verbose($"Group.Shown: returns {CoreLog.Shown(shownResult)} (line 66)");
             }
 
-            return returnedAt66;
+            return shownResult;
         }
 
         foreach (string section in sections)
@@ -143,13 +143,13 @@ internal static class ConfigGroups
         }
 
         {
-            List<string> returnedAt69 = shown;
+            List<string> shownValue = shown;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"Group.Shown: returns {CoreLog.Shown(returnedAt69)} (line 69)");
+                ModLog.Verbose($"Group.Shown: returns {CoreLog.Shown(shownValue)} (line 69)");
             }
 
-            return returnedAt69;
+            return shownValue;
         }
     }
 

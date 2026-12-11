@@ -40,13 +40,13 @@ public sealed class KySection
 
         _rows.Add(new KyValueRow(label, value, maxValue));
         {
-            KySection returnedAt27 = this;
+            KySection valueResult = this;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KySection.Value: returns {CoreLog.Shown(returnedAt27)} (line 27)");
+                ModLog.Verbose($"KySection.Value: returns {CoreLog.Shown(valueResult)} (line 27)");
             }
 
-            return returnedAt27;
+            return valueResult;
         }
     }
 
@@ -63,13 +63,13 @@ public sealed class KySection
 
         _rows.Add(new KyColumnsRow(value, maxValue));
         {
-            KySection returnedAt35 = this;
+            KySection columnsResult = this;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KySection.Columns: returns {CoreLog.Shown(returnedAt35)} (line 35)");
+                ModLog.Verbose($"KySection.Columns: returns {CoreLog.Shown(columnsResult)} (line 35)");
             }
 
-            return returnedAt35;
+            return columnsResult;
         }
     }
 
@@ -88,13 +88,13 @@ public sealed class KySection
 
         _rows.Add(new KyHostedRow(build));
         {
-            KySection returnedAt46 = this;
+            KySection hosted = this;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KySection.Hosted: returns {CoreLog.Shown(returnedAt46)} (line 46)");
+                ModLog.Verbose($"KySection.Hosted: returns {CoreLog.Shown(hosted)} (line 46)");
             }
 
-            return returnedAt46;
+            return hosted;
         }
     }
 
@@ -108,14 +108,14 @@ public sealed class KySection
 
         _rows.Add(new KyNoteRow(text));
         {
-            KySection returnedAt54 = this;
+            KySection note = this;
             if (CoreLog.Due("KySection.Note:54", 2d))
             {
                 ModLog.Every("KySection.Note:54", 2d,
-                    $"KySection.Note: returns {CoreLog.Shown(returnedAt54)} (line 54)");
+                    $"KySection.Note: returns {CoreLog.Shown(note)} (line 54)");
             }
 
-            return returnedAt54;
+            return note;
         }
     }
 
@@ -134,13 +134,13 @@ public sealed class KySection
 
         _rows.Add(new KyChoiceRow(label, choices, selected, chosen));
         {
-            KySection returnedAt62 = this;
+            KySection choice = this;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KySection.Choice: returns {CoreLog.Shown(returnedAt62)} (line 62)");
+                ModLog.Verbose($"KySection.Choice: returns {CoreLog.Shown(choice)} (line 62)");
             }
 
-            return returnedAt62;
+            return choice;
         }
     }
 
@@ -158,13 +158,13 @@ public sealed class KySection
 
         _rows.Add(new KyTableRow(headers, rows));
         {
-            KySection returnedAt70 = this;
+            KySection tableResult = this;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KySection.Table: returns {CoreLog.Shown(returnedAt70)} (line 70)");
+                ModLog.Verbose($"KySection.Table: returns {CoreLog.Shown(tableResult)} (line 70)");
             }
 
-            return returnedAt70;
+            return tableResult;
         }
     }
 
@@ -183,14 +183,14 @@ public sealed class KySection
 
         _rows.Add(new KyToggleRow(label, on, changed));
         {
-            KySection returnedAt78 = this;
+            KySection toggle = this;
             if (CoreLog.Due("KySection.Toggle:78", 2d))
             {
                 ModLog.Every("KySection.Toggle:78", 2d,
-                    $"KySection.Toggle: returns {CoreLog.Shown(returnedAt78)} (line 78)");
+                    $"KySection.Toggle: returns {CoreLog.Shown(toggle)} (line 78)");
             }
 
-            return returnedAt78;
+            return toggle;
         }
     }
 
@@ -209,14 +209,14 @@ public sealed class KySection
 
         _rows.Add(new KySliderRow(label, min, max, value, format, changed));
         {
-            KySection returnedAt86 = this;
+            KySection sliderResult = this;
             if (CoreLog.Due("KySection.Slider:86", 2d))
             {
                 ModLog.Every("KySection.Slider:86", 2d,
-                    $"KySection.Slider: returns {CoreLog.Shown(returnedAt86)} (line 86)");
+                    $"KySection.Slider: returns {CoreLog.Shown(sliderResult)} (line 86)");
             }
 
-            return returnedAt86;
+            return sliderResult;
         }
     }
 
@@ -232,13 +232,13 @@ public sealed class KySection
 
         _rows.Add(new KyTextRow(label, value, maxLength, changed));
         {
-            KySection returnedAt94 = this;
+            KySection textBox = this;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KySection.TextBox: returns {CoreLog.Shown(returnedAt94)} (line 94)");
+                ModLog.Verbose($"KySection.TextBox: returns {CoreLog.Shown(textBox)} (line 94)");
             }
 
-            return returnedAt94;
+            return textBox;
         }
     }
 
@@ -252,13 +252,13 @@ public sealed class KySection
 
         _rows.Add(new KyListRow(title, items));
         {
-            KySection returnedAt102 = this;
+            KySection listResult = this;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KySection.List: returns {CoreLog.Shown(returnedAt102)} (line 102)");
+                ModLog.Verbose($"KySection.List: returns {CoreLog.Shown(listResult)} (line 102)");
             }
 
-            return returnedAt102;
+            return listResult;
         }
     }
 
@@ -273,14 +273,14 @@ public sealed class KySection
 
         _rows.Add(new KyButtonRow(label, clicked));
         {
-            KySection returnedAt110 = this;
+            KySection buttonResult = this;
             if (CoreLog.Due("KySection.Button:110", 2d))
             {
                 ModLog.Every("KySection.Button:110", 2d,
-                    $"KySection.Button: returns {CoreLog.Shown(returnedAt110)} (line 110)");
+                    $"KySection.Button: returns {CoreLog.Shown(buttonResult)} (line 110)");
             }
 
-            return returnedAt110;
+            return buttonResult;
         }
     }
 }

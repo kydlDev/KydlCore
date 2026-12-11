@@ -114,13 +114,13 @@ public static class KyItems
         KyResult refusal = Admit(c, out id);
         if (refusal != null)
         {
-            KyResult returnedAt68 = refusal;
+            KyResult contribute = refusal;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(returnedAt68)} (line 68)");
+                ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(contribute)} (line 68)");
             }
 
-            return returnedAt68;
+            return contribute;
         }
 
         KyEntry entry = Make(c.Prefab, c.ModGuid, c.ModGuid, c.Kind, c.Tags, "Contribute");
@@ -156,13 +156,13 @@ public static class KyItems
         }
 
         {
-            var returnedAt89 = KyResult.Ok(id, listed ? "" : "listed already");
+            var contributeResult = KyResult.Ok(id, listed ? "" : "listed already");
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(returnedAt89)} (line 89)");
+                ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(contributeResult)} (line 89)");
             }
 
-            return returnedAt89;
+            return contributeResult;
         }
     }
 
@@ -183,13 +183,13 @@ public static class KyItems
         OperationResponse<int> added = Book.Add(new ContributionRecord(id, c.ModGuid, c.Prefab.name));
         if (!added.IsSuccess)
         {
-            KyResult returnedAt74 = Refuse(id, added.Reason);
+            KyResult refuse = Refuse(id, added.Reason);
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(returnedAt74)} (line 74)");
+                ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(refuse)} (line 74)");
             }
 
-            return returnedAt74;
+            return refuse;
         }
 
         refused = RegisterGame(c, id);
@@ -286,13 +286,13 @@ public static class KyItems
         }
 
         {
-            bool returnedAt106 = FindById(id) == null && !Book.Contains(id);
+            bool findById = FindById(id) == null && !Book.Contains(id);
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyItems.Withdraw: returns {CoreLog.Shown(returnedAt106)} (line 106)");
+                ModLog.Verbose($"KyItems.Withdraw: returns {CoreLog.Shown(findById)} (line 106)");
             }
 
-            return returnedAt106;
+            return findById;
         }
     }
 
@@ -326,13 +326,13 @@ public static class KyItems
         }
 
         {
-            bool returnedAt126 = added;
+            bool register = added;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyItems.Register: returns {CoreLog.Shown(returnedAt126)} (line 126)");
+                ModLog.Verbose($"KyItems.Register: returns {CoreLog.Shown(register)} (line 126)");
             }
 
-            return returnedAt126;
+            return register;
         }
     }
 
@@ -344,14 +344,14 @@ public static class KyItems
     {
         if (_hooked)
         {
-            bool returnedAt135 = _hooked;
+            bool init = _hooked;
             if (CoreLog.Due("KyItems.Init:135", 2d))
             {
                 ModLog.Every("KyItems.Init:135", 2d,
-                    $"KyItems.Init: returns {CoreLog.Shown(returnedAt135)} (line 135)");
+                    $"KyItems.Init: returns {CoreLog.Shown(init)} (line 135)");
             }
 
-            return returnedAt135;
+            return init;
         }
 
         _hooked = Game.Hook(Refresh);

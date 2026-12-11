@@ -32,13 +32,13 @@ public static class PieceLearning
         }
 
         {
-            bool returnedAt30 = p != null && piece != null && Recipes(p).Contains(piece.m_name);
+            bool knowsPiece = p != null && piece != null && Recipes(p).Contains(piece.m_name);
             if (CoreLog.On)
             {
-                ModLog.Verbose($"PieceLearning.KnowsPiece: returns {CoreLog.Shown(returnedAt30)} (line 30)");
+                ModLog.Verbose($"PieceLearning.KnowsPiece: returns {CoreLog.Shown(knowsPiece)} (line 30)");
             }
 
-            return returnedAt30;
+            return knowsPiece;
         }
     }
 
@@ -67,13 +67,13 @@ public static class PieceLearning
         GameObject go = ObjectDB.instance.GetItemPrefab(itemPrefab);
         ItemDrop drop = go != null ? go.GetComponent<ItemDrop>() : null;
         {
-            bool returnedAt44 = drop != null && Materials(p).Contains(drop.m_itemData.m_shared.m_name);
+            bool knowsMaterial = drop != null && Materials(p).Contains(drop.m_itemData.m_shared.m_name);
             if (CoreLog.On)
             {
-                ModLog.Verbose($"PieceLearning.KnowsMaterial: returns {CoreLog.Shown(returnedAt44)} (line 44)");
+                ModLog.Verbose($"PieceLearning.KnowsMaterial: returns {CoreLog.Shown(knowsMaterial)} (line 44)");
             }
 
-            return returnedAt44;
+            return knowsMaterial;
         }
     }
 
@@ -114,13 +114,13 @@ public static class PieceLearning
             {
                 add.Invoke(p, new object[] { piece });
                 {
-                    bool returnedAt72 = KnowsPiece(p, piece);
+                    bool knowsPiece = KnowsPiece(p, piece);
                     if (CoreLog.On)
                     {
-                        ModLog.Verbose($"PieceLearning.Learn: returns {CoreLog.Shown(returnedAt72)} (line 72)");
+                        ModLog.Verbose($"PieceLearning.Learn: returns {CoreLog.Shown(knowsPiece)} (line 72)");
                     }
 
-                    return returnedAt72;
+                    return knowsPiece;
                 }
             }
         }

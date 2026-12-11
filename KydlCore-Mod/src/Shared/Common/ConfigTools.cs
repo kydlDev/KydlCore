@@ -41,16 +41,16 @@ public static class ConfigTools
         try
         {
             {
-                string[] returnedAt31 =
+                string[] capture =
                     c != null && !string.IsNullOrEmpty(c.ConfigFilePath) && File.Exists(c.ConfigFilePath)
                         ? File.ReadAllLines(c.ConfigFilePath)
                         : null;
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose($"ConfigTools.Capture: returns {CoreLog.Shown(returnedAt31)} (line 31)");
+                    ModLog.Verbose($"ConfigTools.Capture: returns {CoreLog.Shown(capture)} (line 31)");
                 }
 
-                return returnedAt31;
+                return capture;
             }
         }
         catch (IOException e)

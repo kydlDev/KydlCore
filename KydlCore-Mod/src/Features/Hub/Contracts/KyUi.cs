@@ -42,13 +42,13 @@ public static class KyUi
         }
 
         {
-            KyWindow returnedAt32 = KyWindows.Add(modGuid, id, window, onClosed);
+            KyWindow add = KyWindows.Add(modGuid, id, window, onClosed);
             if (CoreLog.Due("KyUi.Open:32", 2d))
             {
-                ModLog.Every("KyUi.Open:32", 2d, $"KyUi.Open: returns {CoreLog.Shown(returnedAt32)} (line 32)");
+                ModLog.Every("KyUi.Open:32", 2d, $"KyUi.Open: returns {CoreLog.Shown(add)} (line 32)");
             }
 
-            return returnedAt32;
+            return add;
         }
     }
 
@@ -99,13 +99,13 @@ public static class KyUi
 
         string full = KyWindowId.Make(modGuid, id);
         {
-            bool returnedAt59 = full != null && KyWindows.Stack.IsOpen(full);
+            bool isOpen = full != null && KyWindows.Stack.IsOpen(full);
             if (CoreLog.Due("KyUi.IsOpen:59", 2d))
             {
-                ModLog.Every("KyUi.IsOpen:59", 2d, $"KyUi.IsOpen: returns {CoreLog.Shown(returnedAt59)} (line 59)");
+                ModLog.Every("KyUi.IsOpen:59", 2d, $"KyUi.IsOpen: returns {CoreLog.Shown(isOpen)} (line 59)");
             }
 
-            return returnedAt59;
+            return isOpen;
         }
     }
 }

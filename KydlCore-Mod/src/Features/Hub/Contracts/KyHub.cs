@@ -105,13 +105,13 @@ public static class KyHub
         }
 
         {
-            bool returnedAt108 = SetGroupPanel(modGuid, group, build, replaces, false);
+            bool setGroupPanel = SetGroupPanel(modGuid, group, build, replaces, false);
             if (CoreLog.On)
             {
-                ModLog.Verbose($"GroupPanel.SetGroupPanel: returns {CoreLog.Shown(returnedAt108)} (line 108)");
+                ModLog.Verbose($"GroupPanel.SetGroupPanel: returns {CoreLog.Shown(setGroupPanel)} (line 108)");
             }
 
-            return returnedAt108;
+            return setGroupPanel;
         }
     }
 
@@ -177,13 +177,13 @@ public static class KyHub
 
         GroupPanel panel;
         {
-            GroupPanel returnedAt153 = GroupPanels.TryGetValue(Key(modGuid, group), out panel) ? panel : null;
+            GroupPanel panelOf = GroupPanels.TryGetValue(Key(modGuid, group), out panel) ? panel : null;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"GroupPanel.PanelOf: returns {CoreLog.Shown(returnedAt153)} (line 153)");
+                ModLog.Verbose($"GroupPanel.PanelOf: returns {CoreLog.Shown(panelOf)} (line 153)");
             }
 
-            return returnedAt153;
+            return panelOf;
         }
     }
 
@@ -214,13 +214,13 @@ public static class KyHub
 
         bool valid = !string.IsNullOrEmpty(modGuid) && !string.IsNullOrEmpty(id);
         {
-            bool returnedAt172 = valid && Model.HasTab(modGuid, id);
+            bool hasTab = valid && Model.HasTab(modGuid, id);
             if (CoreLog.On)
             {
-                ModLog.Verbose($"GroupPanel.HasTab: returns {CoreLog.Shown(returnedAt172)} (line 172)");
+                ModLog.Verbose($"GroupPanel.HasTab: returns {CoreLog.Shown(hasTab)} (line 172)");
             }
 
-            return returnedAt172;
+            return hasTab;
         }
     }
 
@@ -288,14 +288,14 @@ public static class KyHub
         page.Root.RegisterCallback<DetachFromPanelEvent>(e =>
             page.Dispose()); // the page stops listening when it leaves the screen
         {
-            VisualElement returnedAt213 = page.Root;
+            VisualElement configEntries = page.Root;
             if (CoreLog.Due("GroupPanel.ConfigEntries:213", 2d))
             {
                 ModLog.Every("GroupPanel.ConfigEntries:213", 2d,
-                    $"GroupPanel.ConfigEntries: returns {CoreLog.Shown(returnedAt213)} (line 213)");
+                    $"GroupPanel.ConfigEntries: returns {CoreLog.Shown(configEntries)} (line 213)");
             }
 
-            return returnedAt213;
+            return configEntries;
         }
         // Stryker restore all
     }
@@ -309,14 +309,14 @@ public static class KyHub
 
         string t;
         {
-            string returnedAt221 = Titles.TryGetValue(modGuid, out t) ? t : null;
+            string titleOf = Titles.TryGetValue(modGuid, out t) ? t : null;
             if (CoreLog.Due("GroupPanel.TitleOf:221", 2d))
             {
                 ModLog.Every("GroupPanel.TitleOf:221", 2d,
-                    $"GroupPanel.TitleOf: returns {CoreLog.Shown(returnedAt221)} (line 221)");
+                    $"GroupPanel.TitleOf: returns {CoreLog.Shown(titleOf)} (line 221)");
             }
 
-            return returnedAt221;
+            return titleOf;
         }
     }
 

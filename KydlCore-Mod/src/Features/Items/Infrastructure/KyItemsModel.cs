@@ -78,14 +78,14 @@ internal sealed class KyItemsModel
         KyEntry e;
         _byPrefab.TryGetValue(prefab, out e); // e stays null when the name is unknown
         {
-            KyEntry returnedAt45 = e;
+            KyEntry find = e;
             if (CoreLog.Due("KyItemsModel.Find:45", 2d))
             {
                 ModLog.Every("KyItemsModel.Find:45", 2d,
-                    $"KyItemsModel.Find: returns {CoreLog.Shown(returnedAt45)} (line 45)");
+                    $"KyItemsModel.Find: returns {CoreLog.Shown(find)} (line 45)");
             }
 
-            return returnedAt45;
+            return find;
         }
     }
 
@@ -99,13 +99,13 @@ internal sealed class KyItemsModel
 
         if (string.IsNullOrEmpty(modGuid))
         {
-            IEnumerable<KyEntry> returnedAt52 = Enumerable.Empty<KyEntry>();
+            IEnumerable<KyEntry> byMod = Enumerable.Empty<KyEntry>();
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyItemsModel.ByMod: returns {CoreLog.Shown(returnedAt52)} (line 52)");
+                ModLog.Verbose($"KyItemsModel.ByMod: returns {CoreLog.Shown(byMod)} (line 52)");
             }
 
-            return returnedAt52;
+            return byMod;
         }
 
         return _all.Where(e => string.Equals(e.ModGuid, modGuid, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -133,14 +133,14 @@ internal sealed class KyItemsModel
         }
 
         {
-            bool returnedAt66 = changed;
+            bool replaceWith = changed;
             if (CoreLog.Due("KyItemsModel.ReplaceWith:66", 2d))
             {
                 ModLog.Every("KyItemsModel.ReplaceWith:66", 2d,
-                    $"KyItemsModel.ReplaceWith: returns {CoreLog.Shown(returnedAt66)} (line 66)");
+                    $"KyItemsModel.ReplaceWith: returns {CoreLog.Shown(replaceWith)} (line 66)");
             }
 
-            return returnedAt66;
+            return replaceWith;
         }
     }
 

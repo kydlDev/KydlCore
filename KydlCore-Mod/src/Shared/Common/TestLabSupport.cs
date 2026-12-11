@@ -86,25 +86,25 @@ public static class TestLabSupport
 
         if (pass + skip + fail == 0)
         {
-            string returnedAt47 = $"FAIL: {tests.Name} has no Startup_* / World_* methods";
+            string runInGameTests = $"FAIL: {tests.Name} has no Startup_* / World_* methods";
             if (CoreLog.On)
             {
-                ModLog.Verbose($"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(returnedAt47)} (line 47)");
+                ModLog.Verbose($"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(runInGameTests)} (line 47)");
             }
 
-            return returnedAt47;
+            return runInGameTests;
         }
 
         {
-            string returnedAt48 = fail == 0
+            string runInGameTestsResult = fail == 0
                 ? $"PASS: {pass} passed, {skip} skipped"
                 : $"FAIL: {fail} of {pass + skip + fail} failed - {bad}";
             if (CoreLog.On)
             {
-                ModLog.Verbose($"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(returnedAt48)} (line 48)");
+                ModLog.Verbose($"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(runInGameTestsResult)} (line 48)");
             }
 
-            return returnedAt48;
+            return runInGameTestsResult;
         }
     }
 }

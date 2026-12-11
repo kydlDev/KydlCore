@@ -203,13 +203,13 @@ internal static partial class FlightHost
         _next = now + Interval();
         Note(mod, $"dump asked: {reason}");
         {
-            string returnedAt100 = WriteDump($"manual:{mod}", full, now);
+            string writeDump = WriteDump($"manual:{mod}", full, now);
             if (CoreLog.On)
             {
-                ModLog.Verbose($"FlightHost.DumpNow: returns {CoreLog.Shown(returnedAt100)} (line 100)");
+                ModLog.Verbose($"FlightHost.DumpNow: returns {CoreLog.Shown(writeDump)} (line 100)");
             }
 
-            return returnedAt100;
+            return writeDump;
         }
     }
 
@@ -274,14 +274,14 @@ internal static partial class FlightHost
         }
 
         {
-            string returnedAt141 = path;
+            string writeDump = path;
             if (CoreLog.Due("FlightHost.WriteDump:141", 2d))
             {
                 ModLog.Every("FlightHost.WriteDump:141", 2d,
-                    $"FlightHost.WriteDump: returns {CoreLog.Shown(returnedAt141)} (line 141)");
+                    $"FlightHost.WriteDump: returns {CoreLog.Shown(writeDump)} (line 141)");
             }
 
-            return returnedAt141;
+            return writeDump;
         }
     }
 

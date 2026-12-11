@@ -91,13 +91,13 @@ internal static partial class HubPad
         }
 
         {
-            int returnedAt233 = best;
+            int nearestResult = best;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.Nearest:233", 2d, $"HubPad.Nearest: returns {returnedAt233} (line 233)");
+                ModLog.Every("HubPad.Nearest:233", 2d, $"HubPad.Nearest: returns {nearestResult} (line 233)");
             }
 
-            return returnedAt233;
+            return nearestResult;
         }
     }
 

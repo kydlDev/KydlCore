@@ -56,14 +56,14 @@ internal static partial class KyPageView
         r.style.marginTop = 3;
         r.style.marginBottom = 3;
         {
-            VisualElement returnedAt124 = r;
+            VisualElement lineResult = r;
             if (CoreLog.Due("KyPageView.Line:124", 2d))
             {
                 ModLog.Every("KyPageView.Line:124", 2d,
-                    $"KyPageView.Line: returns {CoreLog.Shown(returnedAt124)} (line 124)");
+                    $"KyPageView.Line: returns {CoreLog.Shown(lineResult)} (line 124)");
             }
 
-            return returnedAt124;
+            return lineResult;
         }
     }
 
@@ -92,14 +92,14 @@ internal static partial class KyPageView
         if (c.Kind == KyCell.Kinds.Text)
         {
             {
-                VisualElement returnedAt138 = TextCell(c, column, live);
+                VisualElement textCell = TextCell(c, column, live);
                 if (CoreLog.Due("KyPageView.CellElement:138", 2d))
                 {
                     ModLog.Every("KyPageView.CellElement:138", 2d,
-                        $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt138)} (line 138)");
+                        $"KyPageView.CellElement: returns {CoreLog.Shown(textCell)} (line 138)");
                 }
 
-                return returnedAt138;
+                return textCell;
             }
         }
 
@@ -107,27 +107,27 @@ internal static partial class KyPageView
         {
             VisualElement drop = DropCell(c, rebuild);
             {
-                VisualElement returnedAt147 = drop;
+                VisualElement cellElement = drop;
                 if (CoreLog.Due("KyPageView.CellElement:147", 2d))
                 {
                     ModLog.Every("KyPageView.CellElement:147", 2d,
-                        $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt147)} (line 147)");
+                        $"KyPageView.CellElement: returns {CoreLog.Shown(cellElement)} (line 147)");
                 }
 
-                return returnedAt147;
+                return cellElement;
             }
         }
 
         VisualElement box = ButtonCell(c, rebuild);
         {
-            VisualElement returnedAt167 = box;
+            VisualElement cellElementResult = box;
             if (CoreLog.Due("KyPageView.CellElement:167", 2d))
             {
                 ModLog.Every("KyPageView.CellElement:167", 2d,
-                    $"KyPageView.CellElement: returns {CoreLog.Shown(returnedAt167)} (line 167)");
+                    $"KyPageView.CellElement: returns {CoreLog.Shown(cellElementResult)} (line 167)");
             }
 
-            return returnedAt167;
+            return cellElementResult;
         }
     }
 

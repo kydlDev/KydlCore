@@ -71,14 +71,14 @@ internal sealed partial class ConfigPage : IDisposable
 
         r.Add(control);
         {
-            VisualElement returnedAt182 = r;
+            VisualElement rowResult = r;
             if (CoreLog.Due("ConfigPage.Row:182", 2d))
             {
                 ModLog.Every("ConfigPage.Row:182", 2d,
-                    $"ConfigPage.Row: returns {CoreLog.Shown(returnedAt182)} (line 182)");
+                    $"ConfigPage.Row: returns {CoreLog.Shown(rowResult)} (line 182)");
             }
 
-            return returnedAt182;
+            return rowResult;
         }
     }
 

@@ -62,13 +62,13 @@ public sealed class OperationPipeline<TInput, TOutput>
         _names.Add(name ?? $"check {_checks.Count + 1}");
         _checks.Add(check);
         {
-            OperationPipeline<TInput, TOutput> returnedAt40 = this;
+            OperationPipeline<TInput, TOutput> validate = this;
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"OperationPipeline.Validate: returns {CoreLog.Shown(returnedAt40)} (line 40)");
+                CoreLog.Verbose($"OperationPipeline.Validate: returns {CoreLog.Shown(validate)} (line 40)");
             }
 
-            return returnedAt40;
+            return validate;
         }
     }
 
@@ -96,14 +96,14 @@ public sealed class OperationPipeline<TInput, TOutput>
             }
 
             {
-                OperationResponse<TOutput> returnedAt53 = stop;
+                OperationResponse<TOutput> runResult = stop;
                 if (CoreLog.Due("OperationPipeline.Run:53", 2d))
                 {
                     CoreLog.Every("OperationPipeline.Run:53", 2d,
-                        $"OperationPipeline.Run: returns {CoreLog.Shown(returnedAt53)} (line 53)");
+                        $"OperationPipeline.Run: returns {CoreLog.Shown(runResult)} (line 53)");
                 }
 
-                return returnedAt53;
+                return runResult;
             }
         }
 
@@ -114,14 +114,14 @@ public sealed class OperationPipeline<TInput, TOutput>
         }
 
         {
-            OperationResponse<TOutput> returnedAt57 = r;
+            OperationResponse<TOutput> rResult = r;
             if (CoreLog.Due("OperationPipeline.Run:57", 2d))
             {
                 CoreLog.Every("OperationPipeline.Run:57", 2d,
-                    $"OperationPipeline.Run: returns {CoreLog.Shown(returnedAt57)} (line 57)");
+                    $"OperationPipeline.Run: returns {CoreLog.Shown(rResult)} (line 57)");
             }
 
-            return returnedAt57;
+            return rResult;
         }
     }
 }
