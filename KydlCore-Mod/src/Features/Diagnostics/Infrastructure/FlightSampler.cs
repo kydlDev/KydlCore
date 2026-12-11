@@ -43,14 +43,14 @@ internal static class FlightSampler
         sb.Append(" | player ").Append(p != null ? Pos(p.transform.position) : "none");
         sb.Append(" | tracked ").Append(tracked);
         {
-            string returnedAt37 = sb.ToString();
+            string toString = sb.ToString();
             if (CoreLog.Due("FlightSampler.Environment:37", 2d))
             {
                 ModLog.Every("FlightSampler.Environment:37", 2d,
-                    $"FlightSampler.Environment: returns {CoreLog.Shown(returnedAt37)} (line 37)");
+                    $"FlightSampler.Environment: returns {CoreLog.Shown(toString)} (line 37)");
             }
 
-            return returnedAt37;
+            return toString;
         }
     }
 
@@ -77,16 +77,16 @@ internal static class FlightSampler
 
         SimulationDistance sim = ZNet.instance.GetSyncedSimulationDistance();
         {
-            string returnedAt50 =
+            string simulationResult =
                 $"near {sim.NearSimulationDistance} " +
                 $"total {sim.TotalSimulationDistance}{(sim.IsClassic ? " classic" : "")}";
             if (CoreLog.Due("FlightSampler.Simulation:50", 2d))
             {
                 ModLog.Every("FlightSampler.Simulation:50", 2d,
-                    $"FlightSampler.Simulation: returns {CoreLog.Shown(returnedAt50)} (line 50)");
+                    $"FlightSampler.Simulation: returns {CoreLog.Shown(simulationResult)} (line 50)");
             }
 
-            return returnedAt50;
+            return simulationResult;
         }
     }
 
@@ -131,14 +131,14 @@ internal static class FlightSampler
         }
 
         {
-            string returnedAt83 = AppendWhere(sb, position).ToString();
+            string appendWhere = AppendWhere(sb, position).ToString();
             if (CoreLog.Due("FlightSampler.Facts:83", 2d))
             {
                 ModLog.Every("FlightSampler.Facts:83", 2d,
-                    $"FlightSampler.Facts: returns {CoreLog.Shown(returnedAt83)} (line 83)");
+                    $"FlightSampler.Facts: returns {CoreLog.Shown(appendWhere)} (line 83)");
             }
 
-            return returnedAt83;
+            return appendWhere;
         }
     }
 
@@ -155,14 +155,14 @@ internal static class FlightSampler
         sb.Append(", owner ")
             .Append(zdo.GetOwner() == 0L ? "nobody" : zdo.GetOwner().ToString(CultureInfo.InvariantCulture));
         {
-            string returnedAt92 = AppendWhere(sb, position).ToString();
+            string appendWhere = AppendWhere(sb, position).ToString();
             if (CoreLog.Due("FlightSampler.UnloadedFacts:92", 2d))
             {
                 ModLog.Every("FlightSampler.UnloadedFacts:92", 2d,
-                    $"FlightSampler.UnloadedFacts: returns {CoreLog.Shown(returnedAt92)} (line 92)");
+                    $"FlightSampler.UnloadedFacts: returns {CoreLog.Shown(appendWhere)} (line 92)");
             }
 
-            return returnedAt92;
+            return appendWhere;
         }
     }
 
@@ -187,14 +187,14 @@ internal static class FlightSampler
         }
 
         {
-            StringBuilder returnedAt109 = sb;
+            StringBuilder appendWhere = sb;
             if (CoreLog.Due("FlightSampler.AppendWhere:109", 2d))
             {
                 ModLog.Every("FlightSampler.AppendWhere:109", 2d,
-                    $"FlightSampler.AppendWhere: returns {CoreLog.Shown(returnedAt109)} (line 109)");
+                    $"FlightSampler.AppendWhere: returns {CoreLog.Shown(appendWhere)} (line 109)");
             }
 
-            return returnedAt109;
+            return appendWhere;
         }
     }
 
@@ -238,40 +238,40 @@ internal static class FlightSampler
         {
             string s = facts();
             {
-                string returnedAt129 = string.IsNullOrEmpty(s) ? "" : $" | {s}";
+                string modFacts = string.IsNullOrEmpty(s) ? "" : $" | {s}";
                 if (CoreLog.Due("FlightSampler.ModFacts:129", 2d))
                 {
                     ModLog.Every("FlightSampler.ModFacts:129", 2d,
-                        $"FlightSampler.ModFacts: returns {CoreLog.Shown(returnedAt129)} (line 129)");
+                        $"FlightSampler.ModFacts: returns {CoreLog.Shown(modFacts)} (line 129)");
                 }
 
-                return returnedAt129;
+                return modFacts;
             }
         }
         catch (NullReferenceException e)
         {
             {
-                string returnedAt133 = $" | (the mod's facts failed: {e.Message})";
+                string modFactsResult = $" | (the mod's facts failed: {e.Message})";
                 if (CoreLog.Due("FlightSampler.ModFacts:133", 2d))
                 {
                     ModLog.Every("FlightSampler.ModFacts:133", 2d,
-                        $"FlightSampler.ModFacts: returns {CoreLog.Shown(returnedAt133)} (line 133)");
+                        $"FlightSampler.ModFacts: returns {CoreLog.Shown(modFactsResult)} (line 133)");
                 }
 
-                return returnedAt133;
+                return modFactsResult;
             }
         }
         catch (Exception e) // last resort: foreign code
         {
             {
-                string returnedAt137 = $" | (the mod's facts failed: {e.GetType().Name}: {e.Message})";
+                string modFactsValue = $" | (the mod's facts failed: {e.GetType().Name}: {e.Message})";
                 if (CoreLog.Due("FlightSampler.ModFacts:137", 2d))
                 {
                     ModLog.Every("FlightSampler.ModFacts:137", 2d,
-                        $"FlightSampler.ModFacts: returns {CoreLog.Shown(returnedAt137)} (line 137)");
+                        $"FlightSampler.ModFacts: returns {CoreLog.Shown(modFactsValue)} (line 137)");
                 }
 
-                return returnedAt137;
+                return modFactsValue;
             }
         }
     }

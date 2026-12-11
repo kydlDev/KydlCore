@@ -38,13 +38,13 @@ internal static class PageRules
         }
 
         {
-            bool returnedAt13 = !string.Equals(shown, next, StringComparison.Ordinal);
+            bool needsRebuild = !string.Equals(shown, next, StringComparison.Ordinal);
             if (CoreLog.IsOn())
             {
-                CoreLog.Verbose($"PageRules.NeedsRebuild: returns {CoreLog.Shown(returnedAt13)} (line 13)");
+                CoreLog.Verbose($"PageRules.NeedsRebuild: returns {CoreLog.Shown(needsRebuild)} (line 13)");
             }
 
-            return returnedAt13;
+            return needsRebuild;
         }
     }
 }

@@ -119,13 +119,13 @@ public static class TestTerrainRestore
         }
 
         {
-            int returnedAt62 = restored;
+            int run = restored;
             if (CoreLog.On)
             {
-                ModLog.Verbose(ctx, $"TestTerrainRestore.Run: returns {CoreLog.Shown(returnedAt62)} (line 62)");
+                ModLog.Verbose(ctx, $"TestTerrainRestore.Run: returns {CoreLog.Shown(run)} (line 62)");
             }
 
-            return returnedAt62;
+            return run;
         }
     }
 }

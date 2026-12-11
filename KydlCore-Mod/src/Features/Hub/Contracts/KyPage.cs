@@ -43,13 +43,13 @@ public sealed class KyPage
         var s = new KySection(title);
         _sections.Add(s);
         {
-            KySection returnedAt34 = s;
+            KySection sectionResult = s;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyPage.Section: returns {CoreLog.Shown(returnedAt34)} (line 34)");
+                ModLog.Verbose($"KyPage.Section: returns {CoreLog.Shown(sectionResult)} (line 34)");
             }
 
-            return returnedAt34;
+            return sectionResult;
         }
     }
 }

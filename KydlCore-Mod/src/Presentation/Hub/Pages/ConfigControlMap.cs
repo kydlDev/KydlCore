@@ -115,15 +115,15 @@ internal static partial class ConfigControlMap
         }
 
         {
-            bool returnedAt64 = valueType == typeof(int) || valueType == typeof(long) || valueType == typeof(float) ||
+            bool isNumber = valueType == typeof(int) || valueType == typeof(long) || valueType == typeof(float) ||
                                 valueType == typeof(double);
             if (CoreLog.Due("ConfigControlMap.IsNumber:64", 2d))
             {
                 ModLog.Every("ConfigControlMap.IsNumber:64", 2d,
-                    $"ConfigControlMap.IsNumber: returns {CoreLog.Shown(returnedAt64)} (line 64)");
+                    $"ConfigControlMap.IsNumber: returns {CoreLog.Shown(isNumber)} (line 64)");
             }
 
-            return returnedAt64;
+            return isNumber;
         }
     }
 
@@ -141,38 +141,38 @@ internal static partial class ConfigControlMap
 
         if (value == null || !IsNumber(valueType))
         {
-            string returnedAt71 = value == null ? "" : value.ToString();
+            string formatResult = value == null ? "" : value.ToString();
             if (CoreLog.Due("ConfigControlMap.Format:71", 2d))
             {
                 ModLog.Every("ConfigControlMap.Format:71", 2d,
-                    $"ConfigControlMap.Format: returns {CoreLog.Shown(returnedAt71)} (line 71)");
+                    $"ConfigControlMap.Format: returns {CoreLog.Shown(formatResult)} (line 71)");
             }
 
-            return returnedAt71;
+            return formatResult;
         }
 
         if (IsWhole(valueType))
         {
-            string returnedAt72 = Convert.ToString(value, CultureInfo.InvariantCulture);
+            string toString = Convert.ToString(value, CultureInfo.InvariantCulture);
             if (CoreLog.Due("ConfigControlMap.Format:72", 2d))
             {
                 ModLog.Every("ConfigControlMap.Format:72", 2d,
-                    $"ConfigControlMap.Format: returns {CoreLog.Shown(returnedAt72)} (line 72)");
+                    $"ConfigControlMap.Format: returns {CoreLog.Shown(toString)} (line 72)");
             }
 
-            return returnedAt72;
+            return toString;
         } // not through double: a long keeps every digit
 
         {
-            string returnedAt73 = Convert.ToDouble(value, CultureInfo.InvariantCulture)
+            string toDouble = Convert.ToDouble(value, CultureInfo.InvariantCulture)
                 .ToString("0.##", CultureInfo.InvariantCulture);
             if (CoreLog.Due("ConfigControlMap.Format:73", 2d))
             {
                 ModLog.Every("ConfigControlMap.Format:73", 2d,
-                    $"ConfigControlMap.Format: returns {CoreLog.Shown(returnedAt73)} (line 73)");
+                    $"ConfigControlMap.Format: returns {CoreLog.Shown(toDouble)} (line 73)");
             }
 
-            return returnedAt73;
+            return toDouble;
         }
     }
 
@@ -186,14 +186,14 @@ internal static partial class ConfigControlMap
         }
 
         {
-            string returnedAt80 = IsWhole(valueType) ? "0" : "0.##";
+            string sliderFormat = IsWhole(valueType) ? "0" : "0.##";
             if (CoreLog.Due("ConfigControlMap.SliderFormat:80", 2d))
             {
                 ModLog.Every("ConfigControlMap.SliderFormat:80", 2d,
-                    $"ConfigControlMap.SliderFormat: returns {CoreLog.Shown(returnedAt80)} (line 80)");
+                    $"ConfigControlMap.SliderFormat: returns {CoreLog.Shown(sliderFormat)} (line 80)");
             }
 
-            return returnedAt80;
+            return sliderFormat;
         }
     }
 
@@ -223,14 +223,14 @@ internal static partial class ConfigControlMap
         string s = text.Trim().Replace(',', '.');
         if (IsWhole(valueType))
         {
-            object returnedAt92 = ParseWhole(valueType, s);
+            object parseWhole = ParseWhole(valueType, s);
             if (CoreLog.Due("ConfigControlMap.Parse:92", 2d))
             {
                 ModLog.Every("ConfigControlMap.Parse:92", 2d,
-                    $"ConfigControlMap.Parse: returns {CoreLog.Shown(returnedAt92)} (line 92)");
+                    $"ConfigControlMap.Parse: returns {CoreLog.Shown(parseWhole)} (line 92)");
             }
 
-            return returnedAt92;
+            return parseWhole;
         }
 
         double d;
@@ -246,14 +246,14 @@ internal static partial class ConfigControlMap
         }
 
         {
-            object returnedAt95 = ParseFloating(valueType, d);
+            object parseFloating = ParseFloating(valueType, d);
             if (CoreLog.Due("ConfigControlMap.Parse:95", 2d))
             {
                 ModLog.Every("ConfigControlMap.Parse:95", 2d,
-                    $"ConfigControlMap.Parse: returns {CoreLog.Shown(returnedAt95)} (line 95)");
+                    $"ConfigControlMap.Parse: returns {CoreLog.Shown(parseFloating)} (line 95)");
             }
 
-            return returnedAt95;
+            return parseFloating;
         }
     }
 
@@ -291,49 +291,49 @@ internal static partial class ConfigControlMap
         double d = Math.Max(min, Math.Min(max, value));
         if (valueType == typeof(int))
         {
-            int returnedAt104 = (int)Math.Round(d);
+            int clamp = (int)Math.Round(d);
             if (CoreLog.Due("ConfigControlMap.Clamp:104", 2d))
             {
                 ModLog.Every("ConfigControlMap.Clamp:104", 2d,
-                    $"ConfigControlMap.Clamp: returns {CoreLog.Shown(returnedAt104)} (line 104)");
+                    $"ConfigControlMap.Clamp: returns {CoreLog.Shown(clamp)} (line 104)");
             }
 
-            return returnedAt104;
+            return clamp;
         }
 
         if (valueType == typeof(long))
         {
-            long returnedAt105 = (long)Math.Round(d);
+            long clampResult = (long)Math.Round(d);
             if (CoreLog.Due("ConfigControlMap.Clamp:105", 2d))
             {
                 ModLog.Every("ConfigControlMap.Clamp:105", 2d,
-                    $"ConfigControlMap.Clamp: returns {CoreLog.Shown(returnedAt105)} (line 105)");
+                    $"ConfigControlMap.Clamp: returns {CoreLog.Shown(clampResult)} (line 105)");
             }
 
-            return returnedAt105;
+            return clampResult;
         }
 
         if (valueType == typeof(float))
         {
-            float returnedAt106 = (float)d;
+            float clampValue = (float)d;
             if (CoreLog.Due("ConfigControlMap.Clamp:106", 2d))
             {
                 ModLog.Every("ConfigControlMap.Clamp:106", 2d,
-                    $"ConfigControlMap.Clamp: returns {CoreLog.Shown(returnedAt106)} (line 106)");
+                    $"ConfigControlMap.Clamp: returns {CoreLog.Shown(clampValue)} (line 106)");
             }
 
-            return returnedAt106;
+            return clampValue;
         }
 
         {
-            double returnedAt107 = d;
+            double dResult = d;
             if (CoreLog.Due("ConfigControlMap.Clamp:107", 2d))
             {
                 ModLog.Every("ConfigControlMap.Clamp:107", 2d,
-                    $"ConfigControlMap.Clamp: returns {CoreLog.Shown(returnedAt107)} (line 107)");
+                    $"ConfigControlMap.Clamp: returns {CoreLog.Shown(dResult)} (line 107)");
             }
 
-            return returnedAt107;
+            return dResult;
         }
     }
 
@@ -346,14 +346,14 @@ internal static partial class ConfigControlMap
         }
 
         {
-            bool returnedAt114 = Flag(tags, BrowsableName) == false;
+            bool isHidden = Flag(tags, BrowsableName) == false;
             if (CoreLog.Due("ConfigControlMap.IsHidden:114", 2d))
             {
                 ModLog.Every("ConfigControlMap.IsHidden:114", 2d,
-                    $"ConfigControlMap.IsHidden: returns {CoreLog.Shown(returnedAt114)} (line 114)");
+                    $"ConfigControlMap.IsHidden: returns {CoreLog.Shown(isHidden)} (line 114)");
             }
 
-            return returnedAt114;
+            return isHidden;
         }
     }
 
@@ -367,14 +367,14 @@ internal static partial class ConfigControlMap
         }
 
         {
-            bool returnedAt121 = Flag(tags, AdminOnlyName) == true;
+            bool isAdminOnly = Flag(tags, AdminOnlyName) == true;
             if (CoreLog.Due("ConfigControlMap.IsAdminOnly:121", 2d))
             {
                 ModLog.Every("ConfigControlMap.IsAdminOnly:121", 2d,
-                    $"ConfigControlMap.IsAdminOnly: returns {CoreLog.Shown(returnedAt121)} (line 121)");
+                    $"ConfigControlMap.IsAdminOnly: returns {CoreLog.Shown(isAdminOnly)} (line 121)");
             }
 
-            return returnedAt121;
+            return isAdminOnly;
         }
     }
 
@@ -391,14 +391,14 @@ internal static partial class ConfigControlMap
         }
 
         {
-            bool returnedAt132 = Flag(tags, ReadOnlyName) == true;
+            bool isReadOnly = Flag(tags, ReadOnlyName) == true;
             if (CoreLog.Due("ConfigControlMap.IsReadOnly:132", 2d))
             {
                 ModLog.Every("ConfigControlMap.IsReadOnly:132", 2d,
-                    $"ConfigControlMap.IsReadOnly: returns {CoreLog.Shown(returnedAt132)} (line 132)");
+                    $"ConfigControlMap.IsReadOnly: returns {CoreLog.Shown(isReadOnly)} (line 132)");
             }
 
-            return returnedAt132;
+            return isReadOnly;
         }
     }
 
@@ -411,14 +411,14 @@ internal static partial class ConfigControlMap
         }
 
         {
-            bool returnedAt162 = valueType == typeof(int) || valueType == typeof(long);
+            bool isWhole = valueType == typeof(int) || valueType == typeof(long);
             if (CoreLog.Due("ConfigControlMap.IsWhole:162", 2d))
             {
                 ModLog.Every("ConfigControlMap.IsWhole:162", 2d,
-                    $"ConfigControlMap.IsWhole: returns {CoreLog.Shown(returnedAt162)} (line 162)");
+                    $"ConfigControlMap.IsWhole: returns {CoreLog.Shown(isWhole)} (line 162)");
             }
 
-            return returnedAt162;
+            return isWhole;
         }
     }
 
@@ -444,25 +444,25 @@ internal static partial class ConfigControlMap
 
         if (valueType == typeof(long))
         {
-            long returnedAt170 = n;
+            long parseWhole = n;
             if (CoreLog.Due("ConfigControlMap.ParseWhole:170", 2d))
             {
                 ModLog.Every("ConfigControlMap.ParseWhole:170", 2d,
-                    $"ConfigControlMap.ParseWhole: returns {CoreLog.Shown(returnedAt170)} (line 170)");
+                    $"ConfigControlMap.ParseWhole: returns {CoreLog.Shown(parseWhole)} (line 170)");
             }
 
-            return returnedAt170;
+            return parseWhole;
         }
 
         {
-            object returnedAt171 = n < int.MinValue || n > int.MaxValue ? null : (int)n;
+            object parseWholeResult = n < int.MinValue || n > int.MaxValue ? null : (int)n;
             if (CoreLog.Due("ConfigControlMap.ParseWhole:171", 2d))
             {
                 ModLog.Every("ConfigControlMap.ParseWhole:171", 2d,
-                    $"ConfigControlMap.ParseWhole: returns {CoreLog.Shown(returnedAt171)} (line 171)");
+                    $"ConfigControlMap.ParseWhole: returns {CoreLog.Shown(parseWholeResult)} (line 171)");
             }
 
-            return returnedAt171;
+            return parseWholeResult;
         }
     }
 }

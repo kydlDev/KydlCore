@@ -203,13 +203,13 @@ public static class TestArena
         }
 
         {
-            Vector3 returnedAt117 = _ranked[rank % _ranked.Length];
+            Vector3 laneOf = _ranked[rank % _ranked.Length];
             if (CoreLog.On)
             {
-                ModLog.Verbose($"TestArena.LaneOf: returns {CoreLog.Shown(returnedAt117)} (line 117)");
+                ModLog.Verbose($"TestArena.LaneOf: returns {CoreLog.Shown(laneOf)} (line 117)");
             }
 
-            return returnedAt117;
+            return laneOf;
         }
     }
 

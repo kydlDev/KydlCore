@@ -99,36 +99,36 @@ public sealed class KyEntry
         {
             Sprite[] icons = drop.m_itemData.m_shared.m_icons;
             {
-                Sprite returnedAt53 = icons != null && icons.Length > 0 ? icons[0] : null;
+                Sprite liveIcon = icons != null && icons.Length > 0 ? icons[0] : null;
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose($"KyEntry.LiveIcon: returns {CoreLog.Shown(returnedAt53)} (line 53)");
+                    ModLog.Verbose($"KyEntry.LiveIcon: returns {CoreLog.Shown(liveIcon)} (line 53)");
                 }
 
-                return returnedAt53;
+                return liveIcon;
             }
         }
 
         Piece piece = PrefabObject.GetComponent<Piece>();
         if (piece != null)
         {
-            Sprite returnedAt56 = piece.m_icon;
+            Sprite liveIconResult = piece.m_icon;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyEntry.LiveIcon: returns {CoreLog.Shown(returnedAt56)} (line 56)");
+                ModLog.Verbose($"KyEntry.LiveIcon: returns {CoreLog.Shown(liveIconResult)} (line 56)");
             }
 
-            return returnedAt56;
+            return liveIconResult;
         }
 
         {
-            Sprite returnedAt57 = DepositIcon(PrefabObject);
+            Sprite depositIcon = DepositIcon(PrefabObject);
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyEntry.LiveIcon: returns {CoreLog.Shown(returnedAt57)} (line 57)");
+                ModLog.Verbose($"KyEntry.LiveIcon: returns {CoreLog.Shown(depositIcon)} (line 57)");
             }
 
-            return returnedAt57;
+            return depositIcon;
         }
     }
 
@@ -146,14 +146,14 @@ public sealed class KyEntry
         ItemDrop yields = pick != null && pick.m_itemPrefab != null ? pick.m_itemPrefab.GetComponent<ItemDrop>() : null;
         Sprite[] icons = yields != null ? yields.m_itemData.m_shared.m_icons : null;
         {
-            Sprite returnedAt67 = icons != null && icons.Length > 0 ? icons[0] : null;
+            Sprite depositIcon = icons != null && icons.Length > 0 ? icons[0] : null;
             if (CoreLog.Due("KyEntry.DepositIcon:67", 2d))
             {
                 ModLog.Every("KyEntry.DepositIcon:67", 2d,
-                    $"KyEntry.DepositIcon: returns {CoreLog.Shown(returnedAt67)} (line 67)");
+                    $"KyEntry.DepositIcon: returns {CoreLog.Shown(depositIcon)} (line 67)");
             }
 
-            return returnedAt67;
+            return depositIcon;
         }
     }
 }

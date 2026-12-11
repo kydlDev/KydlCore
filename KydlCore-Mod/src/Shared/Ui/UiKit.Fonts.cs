@@ -47,13 +47,13 @@ public static partial class UiKit
 
         _titleFont = _bodyFont;
         {
-            string returnedAt132 = MakeAssets(emoji);
+            string makeAssets = MakeAssets(emoji);
             if (UiLog.On)
             {
-                UiLog.Verbose($"UiKit.LoadFonts: returns {UiLog.Shown(returnedAt132)} (line 132)");
+                UiLog.Verbose($"UiKit.LoadFonts: returns {UiLog.Shown(makeAssets)} (line 132)");
             }
 
-            return returnedAt132;
+            return makeAssets;
         }
     }
 
@@ -75,15 +75,15 @@ public static partial class UiKit
         _bodyAsset = MakeAsset(_bodyFont, emojiAsset);
         _titleAsset = _titleFont == _bodyFont ? _bodyAsset : MakeAsset(_titleFont, emojiAsset);
         {
-            string returnedAt143 =
+            string makeAssets =
                 $"text font {Describe(_bodyFont, _bodyAsset)}, title font {Describe(_titleFont, _titleAsset)}, emoji " +
                 $"font {Describe(emoji, emojiAsset)}";
             if (UiLog.On)
             {
-                UiLog.Verbose($"UiKit.MakeAssets: returns {UiLog.Shown(returnedAt143)} (line 143)");
+                UiLog.Verbose($"UiKit.MakeAssets: returns {UiLog.Shown(makeAssets)} (line 143)");
             }
 
-            return returnedAt143;
+            return makeAssets;
         }
     }
 
@@ -134,13 +134,13 @@ public static partial class UiKit
             }
 
             {
-                FontAsset returnedAt162 = a;
+                FontAsset makeAsset = a;
                 if (UiLog.On)
                 {
-                    UiLog.Verbose($"UiKit.MakeAsset: returns {UiLog.Shown(returnedAt162)} (line 162)");
+                    UiLog.Verbose($"UiKit.MakeAsset: returns {UiLog.Shown(makeAsset)} (line 162)");
                 }
 
-                return returnedAt162;
+                return makeAsset;
             }
         }
         catch (Exception e)

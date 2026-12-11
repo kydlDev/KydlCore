@@ -39,13 +39,13 @@ internal static class TriggerRules
         if (source != LabSource || string.IsNullOrEmpty(text))
         {
             {
-                bool returnedAt34 = test != null;
+                bool tryLabResult = test != null;
                 if (CoreLog.IsOn())
                 {
-                    CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(returnedAt34)} (line 34)");
+                    CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(tryLabResult)} (line 34)");
                 }
 
-                return returnedAt34;
+                return tryLabResult;
             }
         }
 
@@ -57,26 +57,26 @@ internal static class TriggerRules
         catch (RegexMatchTimeoutException)
         {
             {
-                bool returnedAt44 = test != null;
+                bool tryLabResultResult = test != null;
                 if (CoreLog.IsOn())
                 {
-                    CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(returnedAt44)} (line 44)");
+                    CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(tryLabResultResult)} (line 44)");
                 }
 
-                return returnedAt44;
+                return tryLabResultResult;
             }
         }
 
         if (!m.Success)
         {
             {
-                bool returnedAt49 = test != null;
+                bool tryLabResultValue = test != null;
                 if (CoreLog.IsOn())
                 {
-                    CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(returnedAt49)} (line 49)");
+                    CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(tryLabResultValue)} (line 49)");
                 }
 
-                return returnedAt49;
+                return tryLabResultValue;
             }
         }
 
@@ -84,13 +84,13 @@ internal static class TriggerRules
         failed = m.Groups["result"].Value == "Failed";
         why = m.Groups["why"].Success ? m.Groups["why"].Value : "";
         {
-            bool returnedAt55 = test != null;
+            bool tryLabResult2 = test != null;
             if (CoreLog.IsOn())
             {
-                CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(returnedAt55)} (line 55)");
+                CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(tryLabResult2)} (line 55)");
             }
 
-            return returnedAt55;
+            return tryLabResult2;
         }
     }
 
@@ -135,14 +135,14 @@ internal static class TriggerRules
 
         string slug = sb.ToString().Trim('-');
         {
-            string returnedAt88 = slug.Length == 0 ? "dump" : slug;
+            string slugResult = slug.Length == 0 ? "dump" : slug;
             if (CoreLog.Due("TriggerRules.Slug:88", 2d))
             {
                 CoreLog.Every("TriggerRules.Slug:88", 2d,
-                    $"TriggerRules.Slug: returns {CoreLog.Shown(returnedAt88)} (line 88)");
+                    $"TriggerRules.Slug: returns {CoreLog.Shown(slugResult)} (line 88)");
             }
 
-            return returnedAt88;
+            return slugResult;
         }
     }
 
@@ -158,13 +158,13 @@ internal static class TriggerRules
 
         string first = (text ?? "").Split('\n')[0].TrimEnd('\r');
         {
-            string returnedAt96 = first.Length <= max ? first : $"{first.Substring(0, Math.Max(0, max))}...";
+            string shortResult = first.Length <= max ? first : $"{first.Substring(0, Math.Max(0, max))}...";
             if (CoreLog.IsOn())
             {
-                CoreLog.Verbose($"TriggerRules.Short: returns {CoreLog.Shown(returnedAt96)} (line 96)");
+                CoreLog.Verbose($"TriggerRules.Short: returns {CoreLog.Shown(shortResult)} (line 96)");
             }
 
-            return returnedAt96;
+            return shortResult;
         }
     }
 }

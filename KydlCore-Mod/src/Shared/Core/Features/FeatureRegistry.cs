@@ -64,54 +64,54 @@ public sealed class FeatureRegistry
 
         if (feature == null)
         {
-            var returnedAt31 = OperationResponse<int>.Rejected("null feature");
+            var rejected = OperationResponse<int>.Rejected("null feature");
             if (CoreLog.Due("FeatureRegistry.Add:31", 2d))
             {
                 CoreLog.Every("FeatureRegistry.Add:31", 2d,
-                    $"FeatureRegistry.Add: returns {CoreLog.Shown(returnedAt31)} (line 31)");
+                    $"FeatureRegistry.Add: returns {CoreLog.Shown(rejected)} (line 31)");
             }
 
-            return returnedAt31;
+            return rejected;
         }
 
         if (string.IsNullOrEmpty(feature.Id))
         {
-            var returnedAt32 = OperationResponse<int>.Rejected("feature without an id");
+            var add = OperationResponse<int>.Rejected("feature without an id");
             if (CoreLog.Due("FeatureRegistry.Add:32", 2d))
             {
                 CoreLog.Every("FeatureRegistry.Add:32", 2d,
-                    $"FeatureRegistry.Add: returns {CoreLog.Shown(returnedAt32)} (line 32)");
+                    $"FeatureRegistry.Add: returns {CoreLog.Shown(add)} (line 32)");
             }
 
-            return returnedAt32;
+            return add;
         }
 
         foreach (IFeature f in _features)
         {
             if (string.Equals(f.Id, feature.Id, StringComparison.OrdinalIgnoreCase))
             {
-                var returnedAt34 = OperationResponse<int>.Rejected($"duplicate feature id '{feature.Id}'");
+                var addResult = OperationResponse<int>.Rejected($"duplicate feature id '{feature.Id}'");
                 if (CoreLog.Due("FeatureRegistry.Add:34", 2d))
                 {
                     CoreLog.Every("FeatureRegistry.Add:34", 2d,
-                        $"FeatureRegistry.Add: returns {CoreLog.Shown(returnedAt34)} (line 34)");
+                        $"FeatureRegistry.Add: returns {CoreLog.Shown(addResult)} (line 34)");
                 }
 
-                return returnedAt34;
+                return addResult;
             }
         }
 
         _features.Add(feature);
         Trace($"FeatureRegistry: added '{feature.Id}' ({_features.Count} features)");
         {
-            var returnedAt37 = OperationResponse<int>.Success(_features.Count);
+            var success = OperationResponse<int>.Success(_features.Count);
             if (CoreLog.Due("FeatureRegistry.Add:37", 2d))
             {
                 CoreLog.Every("FeatureRegistry.Add:37", 2d,
-                    $"FeatureRegistry.Add: returns {CoreLog.Shown(returnedAt37)} (line 37)");
+                    $"FeatureRegistry.Add: returns {CoreLog.Shown(success)} (line 37)");
             }
 
-            return returnedAt37;
+            return success;
         }
     }
 
@@ -227,23 +227,23 @@ public sealed class FeatureRegistry
 
         if (failed != null)
         {
-            var returnedAt75 = OperationResponse<int>.Failed($"could not stop: {failed}");
+            var stopAll = OperationResponse<int>.Failed($"could not stop: {failed}");
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"FeatureRegistry.StopAll: returns {CoreLog.Shown(returnedAt75)} (line 75)");
+                CoreLog.Verbose($"FeatureRegistry.StopAll: returns {CoreLog.Shown(stopAll)} (line 75)");
             }
 
-            return returnedAt75;
+            return stopAll;
         }
 
         {
-            var returnedAt76 = OperationResponse<int>.Success(stopped);
+            var success = OperationResponse<int>.Success(stopped);
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"FeatureRegistry.StopAll: returns {CoreLog.Shown(returnedAt76)} (line 76)");
+                CoreLog.Verbose($"FeatureRegistry.StopAll: returns {CoreLog.Shown(success)} (line 76)");
             }
 
-            return returnedAt76;
+            return success;
         }
     }
 
@@ -266,14 +266,14 @@ public sealed class FeatureRegistry
         }
 
         {
-            bool returnedAt89 = on;
+            bool safeGate = on;
             if (CoreLog.Due("FeatureRegistry.SafeGate:89", 2d))
             {
                 CoreLog.Every("FeatureRegistry.SafeGate:89", 2d,
-                    $"FeatureRegistry.SafeGate: returns {CoreLog.Shown(returnedAt89)} (line 89)");
+                    $"FeatureRegistry.SafeGate: returns {CoreLog.Shown(safeGate)} (line 89)");
             }
 
-            return returnedAt89;
+            return safeGate;
         }
     }
 
@@ -301,14 +301,14 @@ public sealed class FeatureRegistry
         }
 
         {
-            bool returnedAt106 = finished;
+            bool run = finished;
             if (CoreLog.Due("FeatureRegistry.Run:106", 2d))
             {
                 CoreLog.Every("FeatureRegistry.Run:106", 2d,
-                    $"FeatureRegistry.Run: returns {CoreLog.Shown(returnedAt106)} (line 106)");
+                    $"FeatureRegistry.Run: returns {CoreLog.Shown(run)} (line 106)");
             }
 
-            return returnedAt106;
+            return run;
         }
     }
 

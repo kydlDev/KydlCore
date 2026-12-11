@@ -57,13 +57,13 @@ internal static class HubHost
     {
         if (KeyCapture.Blocks)
         {
-            bool returnedAt39 = IsOpen;
+            bool isOpen = IsOpen;
             if (CoreLog.Due("HubHost.Tick:36", 2d))
             {
-                ModLog.Every("HubHost.Tick:39", 2d, $"HubHost.Tick: returns {CoreLog.Shown(returnedAt39)} (line 39)");
+                ModLog.Every("HubHost.Tick:39", 2d, $"HubHost.Tick: returns {CoreLog.Shown(isOpen)} (line 39)");
             }
 
-            return returnedAt39;
+            return isOpen;
         } // a key is being chosen for a setting (maybe this very key): it must not toggle the hub
 
         KeyCode key = ModSettings.HubKey != null ? ModSettings.HubKey.Value : KeyCode.None;
@@ -83,13 +83,13 @@ internal static class HubHost
         }
 
         {
-            bool returnedAt53 = IsOpen;
+            bool tick = IsOpen;
             if (CoreLog.Due("HubHost.Tick:50", 2d))
             {
-                ModLog.Every("HubHost.Tick:53", 2d, $"HubHost.Tick: returns {CoreLog.Shown(returnedAt53)} (line 53)");
+                ModLog.Every("HubHost.Tick:53", 2d, $"HubHost.Tick: returns {CoreLog.Shown(tick)} (line 53)");
             }
 
-            return returnedAt53;
+            return tick;
         }
     }
 
@@ -113,13 +113,13 @@ internal static class HubHost
 
         Open(null, null);
         {
-            bool returnedAt50 = IsOpen;
+            bool isOpen = IsOpen;
             if (CoreLog.Due("HubHost.Tick:47", 2d))
             {
-                ModLog.Every("HubHost.Tick:50", 2d, $"HubHost.Tick: returns {CoreLog.Shown(returnedAt50)} (line 50)");
+                ModLog.Every("HubHost.Tick:50", 2d, $"HubHost.Tick: returns {CoreLog.Shown(isOpen)} (line 50)");
             }
 
-            return returnedAt50;
+            return isOpen;
         }
     }
 
@@ -133,13 +133,13 @@ internal static class HubHost
         {
             Close(why);
             {
-                bool returnedAt59 = IsOpen;
+                bool isOpen = IsOpen;
                 if (CoreLog.On)
                 {
-                    ModLog.Every("HubHost.Toggle:59", 2d, $"HubHost.Toggle: returns {returnedAt59} (line 59)");
+                    ModLog.Every("HubHost.Toggle:59", 2d, $"HubHost.Toggle: returns {isOpen} (line 59)");
                 }
 
-                return returnedAt59;
+                return isOpen;
             }
         }
 
@@ -326,24 +326,24 @@ internal static class HubHost
 
             if (panel == null)
             {
-                VisualElement returnedAt162 = _config.Root;
+                VisualElement groupPage = _config.Root;
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(returnedAt162)} (line 162)");
+                    ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(groupPage)} (line 162)");
                 }
 
-                return returnedAt162;
+                return groupPage;
             }
 
             VisualElement page = PanelPage(panel);
             {
-                VisualElement returnedAt170 = page;
+                VisualElement groupPageResult = page;
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(returnedAt170)} (line 170)");
+                    ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(groupPageResult)} (line 170)");
                 }
 
-                return returnedAt170;
+                return groupPageResult;
             }
         }
         catch (Exception e)
@@ -430,13 +430,13 @@ internal static class HubHost
 
         KyHub.RaiseTabShown(mod, tab);
         {
-            VisualElement returnedAt197 = page;
+            VisualElement pageResult = page;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"HubHost.Page: returns {CoreLog.Shown(returnedAt197)} (line 197)");
+                ModLog.Verbose($"HubHost.Page: returns {CoreLog.Shown(pageResult)} (line 197)");
             }
 
-            return returnedAt197;
+            return pageResult;
         }
     }
 
@@ -453,13 +453,13 @@ internal static class HubHost
         {
             _config = new ConfigPage(info.Instance.Config);
             {
-                VisualElement returnedAt213 = _config.Root;
+                VisualElement autoPage = _config.Root;
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose($"HubHost.AutoPage: returns {CoreLog.Shown(returnedAt213)} (line 213)");
+                    ModLog.Verbose($"HubHost.AutoPage: returns {CoreLog.Shown(autoPage)} (line 213)");
                 }
 
-                return returnedAt213;
+                return autoPage;
             }
         }
         catch (Exception e)

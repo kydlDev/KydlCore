@@ -263,14 +263,14 @@ internal static class KyWindows
         }
 
         {
-            int returnedAt103 = ids.Count;
+            int count = ids.Count;
             if (CoreLog.Due("KyWindows.CloseAll:103", 2d))
             {
                 ModLog.Every("KyWindows.CloseAll:103", 2d,
-                    $"KyWindows.CloseAll: returns {CoreLog.Shown(returnedAt103)} (line 103)");
+                    $"KyWindows.CloseAll: returns {CoreLog.Shown(count)} (line 103)");
             }
 
-            return returnedAt103;
+            return count;
         }
     }
 }

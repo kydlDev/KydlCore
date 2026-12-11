@@ -59,38 +59,38 @@ internal static class KeyCaptureRules
         modifiers = new List<KeyCode>();
         if (pressed == null)
         {
-            CaptureStep returnedAt44 = CaptureStep.Waiting;
+            CaptureStep waitingResult = CaptureStep.Waiting;
             if (CoreLog.Due("KeyCaptureRules.Decide:44", 2d))
             {
                 ModLog.Every("KeyCaptureRules.Decide:44", 2d,
-                    $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt44)} (line 44)");
+                    $"KeyCaptureRules.Decide: returns {CoreLog.Shown(waitingResult)} (line 44)");
             }
 
-            return returnedAt44;
+            return waitingResult;
         }
 
         if (pressed.Contains(KeyCode.Escape))
         {
-            CaptureStep returnedAt45 = CaptureStep.Cancelled;
+            CaptureStep cancelled = CaptureStep.Cancelled;
             if (CoreLog.Due("KeyCaptureRules.Decide:45", 2d))
             {
                 ModLog.Every("KeyCaptureRules.Decide:45", 2d,
-                    $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt45)} (line 45)");
+                    $"KeyCaptureRules.Decide: returns {CoreLog.Shown(cancelled)} (line 45)");
             }
 
-            return returnedAt45;
+            return cancelled;
         }
 
         main = PickMain(pressed, held, withModifiers, modifiers);
         {
-            CaptureStep returnedAt56 = main != KeyCode.None ? CaptureStep.Done : CaptureStep.Waiting;
+            CaptureStep result = main != KeyCode.None ? CaptureStep.Done : CaptureStep.Waiting;
             if (CoreLog.Due("KeyCaptureRules.Decide:56", 2d))
             {
                 ModLog.Every("KeyCaptureRules.Decide:56", 2d,
-                    $"KeyCaptureRules.Decide: returns {CoreLog.Shown(returnedAt56)} (line 56)");
+                    $"KeyCaptureRules.Decide: returns {CoreLog.Shown(result)} (line 56)");
             }
 
-            return returnedAt56;
+            return result;
         }
     }
 
@@ -178,25 +178,25 @@ internal static class KeyCaptureRules
 
         if (key >= KeyCode.Alpha0 && key <= KeyCode.Alpha9)
         {
-            string returnedAt64 = ((int)key - (int)KeyCode.Alpha0).ToString();
+            string keyName = ((int)key - (int)KeyCode.Alpha0).ToString();
             if (CoreLog.Due("KeyCaptureRules.KeyName:64", 2d))
             {
                 ModLog.Every("KeyCaptureRules.KeyName:64", 2d,
-                    $"KeyCaptureRules.KeyName: returns {CoreLog.Shown(returnedAt64)} (line 64)");
+                    $"KeyCaptureRules.KeyName: returns {CoreLog.Shown(keyName)} (line 64)");
             }
 
-            return returnedAt64;
+            return keyName;
         }
 
         {
-            string returnedAt65 = key.ToString();
+            string toString = key.ToString();
             if (CoreLog.Due("KeyCaptureRules.KeyName:65", 2d))
             {
                 ModLog.Every("KeyCaptureRules.KeyName:65", 2d,
-                    $"KeyCaptureRules.KeyName: returns {CoreLog.Shown(returnedAt65)} (line 65)");
+                    $"KeyCaptureRules.KeyName: returns {CoreLog.Shown(toString)} (line 65)");
             }
 
-            return returnedAt65;
+            return toString;
         }
     }
 
@@ -233,14 +233,14 @@ internal static class KeyCaptureRules
 
         parts.Add(KeyName(main));
         {
-            string returnedAt76 = string.Join(" + ", parts.ToArray());
+            string shortcutText = string.Join(" + ", parts.ToArray());
             if (CoreLog.Due("KeyCaptureRules.ShortcutText:76", 2d))
             {
                 ModLog.Every("KeyCaptureRules.ShortcutText:76", 2d,
-                    $"KeyCaptureRules.ShortcutText: returns {CoreLog.Shown(returnedAt76)} (line 76)");
+                    $"KeyCaptureRules.ShortcutText: returns {CoreLog.Shown(shortcutText)} (line 76)");
             }
 
-            return returnedAt76;
+            return shortcutText;
         }
     }
 }

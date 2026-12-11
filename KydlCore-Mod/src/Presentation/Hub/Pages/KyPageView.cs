@@ -74,13 +74,13 @@ internal static partial class KyPageView
         host.RegisterCallback<DetachFromPanelEvent>(e => tick.Pause());
         host.RegisterCallback<AttachToPanelEvent>(e => tick.Resume());
         {
-            VisualElement returnedAt46 = host;
+            VisualElement hostResult = host;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyPageView.Host: returns {CoreLog.Shown(returnedAt46)} (line 46)");
+                ModLog.Verbose($"KyPageView.Host: returns {CoreLog.Shown(hostResult)} (line 46)");
             }
 
-            return returnedAt46;
+            return hostResult;
         }
     }
 
@@ -328,14 +328,14 @@ internal static partial class KyPageView
         r.Add(Cell(row.Value, ValueWidth, UiKit.TextDim));
         r.Add(Cell(row.MaxValue, ValueWidth, UiKit.TextDim));
         {
-            VisualElement returnedAt188 = r;
+            VisualElement columnsLine = r;
             if (CoreLog.Due("KyPageView.ColumnsLine:188", 2d))
             {
                 ModLog.Every("KyPageView.ColumnsLine:188", 2d,
-                    $"KyPageView.ColumnsLine: returns {CoreLog.Shown(returnedAt188)} (line 188)");
+                    $"KyPageView.ColumnsLine: returns {CoreLog.Shown(columnsLine)} (line 188)");
             }
 
-            return returnedAt188;
+            return columnsLine;
         }
     }
 
@@ -361,14 +361,14 @@ internal static partial class KyPageView
         }
 
         {
-            VisualElement returnedAt201 = r;
+            VisualElement valueLine = r;
             if (CoreLog.Due("KyPageView.ValueLine:201", 2d))
             {
                 ModLog.Every("KyPageView.ValueLine:201", 2d,
-                    $"KyPageView.ValueLine: returns {CoreLog.Shown(returnedAt201)} (line 201)");
+                    $"KyPageView.ValueLine: returns {CoreLog.Shown(valueLine)} (line 201)");
             }
 
-            return returnedAt201;
+            return valueLine;
         }
     }
 
@@ -395,14 +395,14 @@ internal static partial class KyPageView
         }
 
         {
-            Label returnedAt211 = l;
+            Label cell = l;
             if (CoreLog.Due("KyPageView.Cell:211", 2d))
             {
                 ModLog.Every("KyPageView.Cell:211", 2d,
-                    $"KyPageView.Cell: returns {CoreLog.Shown(returnedAt211)} (line 211)");
+                    $"KyPageView.Cell: returns {CoreLog.Shown(cell)} (line 211)");
             }
 
-            return returnedAt211;
+            return cell;
         }
     }
 
@@ -439,14 +439,14 @@ internal static partial class KyPageView
             rebuild();
         });
         {
-            VisualElement returnedAt222 = UiControls.Row(row.Label, drop);
+            VisualElement choiceLine = UiControls.Row(row.Label, drop);
             if (CoreLog.Due("KyPageView.ChoiceLine:222", 2d))
             {
                 ModLog.Every("KyPageView.ChoiceLine:222", 2d,
-                    $"KyPageView.ChoiceLine: returns {CoreLog.Shown(returnedAt222)} (line 222)");
+                    $"KyPageView.ChoiceLine: returns {CoreLog.Shown(choiceLine)} (line 222)");
             }
 
-            return returnedAt222;
+            return choiceLine;
         }
     }
 }

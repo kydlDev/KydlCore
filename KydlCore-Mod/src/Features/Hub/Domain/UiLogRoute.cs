@@ -22,13 +22,13 @@ internal static class UiLogRoute
         }
 
         {
-            bool returnedAt15 = owner == null ? coreDebugOn : ownerDebugOn;
+            bool showVerbose = owner == null ? coreDebugOn : ownerDebugOn;
             if (CoreLog.IsOn())
             {
-                CoreLog.Verbose($"UiLogRoute.ShowVerbose: returns {CoreLog.Shown(returnedAt15)} (line 15)");
+                CoreLog.Verbose($"UiLogRoute.ShowVerbose: returns {CoreLog.Shown(showVerbose)} (line 15)");
             }
 
-            return returnedAt15;
+            return showVerbose;
         }
     }
 
@@ -41,13 +41,13 @@ internal static class UiLogRoute
         }
 
         {
-            string returnedAt22 = string.IsNullOrEmpty(ownerName) ? message : $"[{ownerName}] {message}";
+            string tag = string.IsNullOrEmpty(ownerName) ? message : $"[{ownerName}] {message}";
             if (CoreLog.IsOn())
             {
-                CoreLog.Verbose($"UiLogRoute.Tag: returns {CoreLog.Shown(returnedAt22)} (line 22)");
+                CoreLog.Verbose($"UiLogRoute.Tag: returns {CoreLog.Shown(tag)} (line 22)");
             }
 
-            return returnedAt22;
+            return tag;
         }
     }
 }

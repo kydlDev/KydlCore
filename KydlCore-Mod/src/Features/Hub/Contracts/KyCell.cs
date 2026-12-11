@@ -81,7 +81,7 @@ public sealed class KyCell
         }
 
         {
-            var returnedAt237 = new KyCell
+            var dropResult = new KyCell
             {
                 Kind = Kinds.Drop,
                 Choices = choices ?? new List<KyChoice>(),
@@ -90,10 +90,10 @@ public sealed class KyCell
             };
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyCell.Drop: returns {CoreLog.Shown(returnedAt237)} (line 237)");
+                ModLog.Verbose($"KyCell.Drop: returns {CoreLog.Shown(dropResult)} (line 237)");
             }
 
-            return returnedAt237;
+            return dropResult;
         }
     }
 
@@ -113,13 +113,13 @@ public sealed class KyCell
         YesText = yes ?? "";
         NoText = no ?? "";
         {
-            KyCell returnedAt245 = this;
+            KyCell confirm = this;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyCell.Confirm: returns {CoreLog.Shown(returnedAt245)} (line 245)");
+                ModLog.Verbose($"KyCell.Confirm: returns {CoreLog.Shown(confirm)} (line 245)");
             }
 
-            return returnedAt245;
+            return confirm;
         }
     }
 

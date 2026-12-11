@@ -174,13 +174,13 @@ internal sealed class WindowStack
         string top = _ids[_ids.Count - 1];
         Close(top);
         {
-            string returnedAt84 = top;
+            string closeTop = top;
             if (CoreLog.IsOn())
             {
-                CoreLog.Verbose($"WindowStack.CloseTop: returns {CoreLog.Shown(returnedAt84)} (line 84)");
+                CoreLog.Verbose($"WindowStack.CloseTop: returns {CoreLog.Shown(closeTop)} (line 84)");
             }
 
-            return returnedAt84;
+            return closeTop;
         }
     }
 

@@ -95,13 +95,13 @@ public static class TestWorldCleanup
         }
 
         {
-            string returnedAt49 = text;
+            string run = text;
             if (CoreLog.On)
             {
-                ModLog.Verbose(ctx, $"TestWorldCleanup.Run: returns {CoreLog.Shown(returnedAt49)} (line 49)");
+                ModLog.Verbose(ctx, $"TestWorldCleanup.Run: returns {CoreLog.Shown(run)} (line 49)");
             }
 
-            return returnedAt49;
+            return run;
         }
     }
 
@@ -141,13 +141,13 @@ public static class TestWorldCleanup
         }
 
         {
-            CleanupKind returnedAt62 = kind;
+            CleanupKind kindOf = kind;
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"TestWorldCleanup.KindOf: returns {CoreLog.Shown(returnedAt62)} (line 62)");
+                CoreLog.Verbose($"TestWorldCleanup.KindOf: returns {CoreLog.Shown(kindOf)} (line 62)");
             }
 
-            return returnedAt62;
+            return kindOf;
         }
     }
 }

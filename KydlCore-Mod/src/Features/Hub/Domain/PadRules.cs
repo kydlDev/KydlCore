@@ -103,13 +103,13 @@ internal static class PadRules
 
         if (current < 0 || current >= boxes.Count)
         {
-            int returnedAt62 = First(boxes);
+            int nextResult = First(boxes);
             if (CoreLog.On)
             {
-                CoreLog.Every("PadRules.Next:62", 2d, $"PadRules.Next: returns {returnedAt62} (line 62)");
+                CoreLog.Every("PadRules.Next:62", 2d, $"PadRules.Next: returns {nextResult} (line 62)");
             }
 
-            return returnedAt62;
+            return nextResult;
         }
 
         PadBox from = boxes[current];
@@ -169,13 +169,13 @@ internal static class PadRules
         };
         if (ahead < Ahead)
         {
-            float returnedAt88 = float.MaxValue;
+            float maxValue = float.MaxValue;
             if (CoreLog.On)
             {
-                CoreLog.Every("PadRules.Score:88", 2d, $"PadRules.Score: returns {returnedAt88} (line 88)");
+                CoreLog.Every("PadRules.Score:88", 2d, $"PadRules.Score: returns {maxValue} (line 88)");
             }
 
-            return returnedAt88;
+            return maxValue;
         }
 
         bool overlaps = vertical
@@ -184,13 +184,13 @@ internal static class PadRules
         float centreGap = vertical ? to.CenterX - from.CenterX : to.CenterY - from.CenterY;
         float side = overlaps ? 0f : Math.Abs(centreGap);
         {
-            float returnedAt91 = ahead + side * SideWeight;
+            float scoreResult = ahead + side * SideWeight;
             if (CoreLog.On)
             {
-                CoreLog.Every("PadRules.Score:91", 2d, $"PadRules.Score: returns {returnedAt91} (line 91)");
+                CoreLog.Every("PadRules.Score:91", 2d, $"PadRules.Score: returns {scoreResult} (line 91)");
             }
 
-            return returnedAt91;
+            return scoreResult;
         }
     }
 
@@ -281,51 +281,51 @@ internal static class PadRules
 
         if (heldNow <= 0f)
         {
-            bool returnedAt129 = heldNow > 0f;
+            bool repeatFires = heldNow > 0f;
             if (CoreLog.On)
             {
                 CoreLog.Every("PadRules.RepeatFires:129", 2d,
-                    $"PadRules.RepeatFires: returns {returnedAt129} (line 129)");
+                    $"PadRules.RepeatFires: returns {repeatFires} (line 129)");
             }
 
-            return returnedAt129;
+            return repeatFires;
         }
 
         if (heldBefore <= 0f)
         {
-            bool returnedAt130 = heldNow > 0f;
+            bool repeatFiresResult = heldNow > 0f;
             if (CoreLog.On)
             {
                 CoreLog.Every("PadRules.RepeatFires:130", 2d,
-                    $"PadRules.RepeatFires: returns {returnedAt130} (line 130)");
+                    $"PadRules.RepeatFires: returns {repeatFiresResult} (line 130)");
             }
 
-            return returnedAt130;
+            return repeatFiresResult;
         }
 
         if (heldNow < delay || interval <= 0f)
         {
-            bool returnedAt131 = heldNow < 0f;
+            bool repeatFiresValue = heldNow < 0f;
             if (CoreLog.On)
             {
                 CoreLog.Every("PadRules.RepeatFires:131", 2d,
-                    $"PadRules.RepeatFires: returns {returnedAt131} (line 131)");
+                    $"PadRules.RepeatFires: returns {repeatFiresValue} (line 131)");
             }
 
-            return returnedAt131;
+            return repeatFiresValue;
         }
 
         int before = heldBefore < delay ? -1 : (int)Math.Floor((heldBefore - delay) / interval);
         int now = (int)Math.Floor((heldNow - delay) / interval);
         {
-            bool returnedAt134 = now > before;
+            bool repeatFires2 = now > before;
             if (CoreLog.On)
             {
                 CoreLog.Every("PadRules.RepeatFires:134", 2d,
-                    $"PadRules.RepeatFires: returns {returnedAt134} (line 134)");
+                    $"PadRules.RepeatFires: returns {repeatFires2} (line 134)");
             }
 
-            return returnedAt134;
+            return repeatFires2;
         }
     }
 }

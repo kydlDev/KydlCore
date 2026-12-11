@@ -31,15 +31,15 @@ internal static class KyItemRules
         }
 
         {
-            bool returnedAt20 = guid != null && guid.Length > GuidPrefix.Length &&
+            bool isUserGuid = guid != null && guid.Length > GuidPrefix.Length &&
                                 guid.StartsWith(GuidPrefix, StringComparison.OrdinalIgnoreCase);
             if (CoreLog.Due("KyItemRules.IsUserGuid:20", 2d))
             {
                 CoreLog.Every("KyItemRules.IsUserGuid:20", 2d,
-                    $"KyItemRules.IsUserGuid: returns {CoreLog.Shown(returnedAt20)} (line 20)");
+                    $"KyItemRules.IsUserGuid: returns {CoreLog.Shown(isUserGuid)} (line 20)");
             }
 
-            return returnedAt20;
+            return isUserGuid;
         }
     }
 

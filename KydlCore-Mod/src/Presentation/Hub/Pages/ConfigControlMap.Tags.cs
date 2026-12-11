@@ -35,14 +35,14 @@ internal static partial class ConfigControlMap
             bool? v = tag == null ? null : MemberFlag(tag, name);
             if (v.HasValue)
             {
-                bool? returnedAt143 = v;
+                bool? flag = v;
                 if (CoreLog.Due("ConfigControlMap.Flag:143", 2d))
                 {
                     ModLog.Every("ConfigControlMap.Flag:143", 2d,
-                        $"ConfigControlMap.Flag: returns {CoreLog.Shown(returnedAt143)} (line 143)");
+                        $"ConfigControlMap.Flag: returns {CoreLog.Shown(flag)} (line 143)");
                 }
 
-                return returnedAt143;
+                return flag;
             }
         }
 
@@ -69,27 +69,27 @@ internal static partial class ConfigControlMap
         FieldInfo f = t.GetField(name, all);
         if (f != null)
         {
-            bool? returnedAt154 = f.GetValue(tag) as bool?;
+            bool? memberFlag = f.GetValue(tag) as bool?;
             if (CoreLog.Due("ConfigControlMap.MemberFlag:154", 2d))
             {
                 ModLog.Every("ConfigControlMap.MemberFlag:154", 2d,
-                    $"ConfigControlMap.MemberFlag: returns {CoreLog.Shown(returnedAt154)} (line 154)");
+                    $"ConfigControlMap.MemberFlag: returns {CoreLog.Shown(memberFlag)} (line 154)");
             }
 
-            return returnedAt154;
+            return memberFlag;
         }
 
         PropertyInfo p = t.GetProperty(name, all);
         {
-            bool? returnedAt156 =
+            bool? memberFlagResult =
                 p != null && p.GetIndexParameters().Length == 0 ? p.GetValue(tag, null) as bool? : null;
             if (CoreLog.Due("ConfigControlMap.MemberFlag:156", 2d))
             {
                 ModLog.Every("ConfigControlMap.MemberFlag:156", 2d,
-                    $"ConfigControlMap.MemberFlag: returns {CoreLog.Shown(returnedAt156)} (line 156)");
+                    $"ConfigControlMap.MemberFlag: returns {CoreLog.Shown(memberFlagResult)} (line 156)");
             }
 
-            return returnedAt156;
+            return memberFlagResult;
         }
     }
 }

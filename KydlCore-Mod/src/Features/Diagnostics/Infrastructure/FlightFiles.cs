@@ -30,14 +30,14 @@ internal static class FlightFiles
         string dir = Path.Combine(ModCache.Dir(CacheOwner), Folder);
         Directory.CreateDirectory(dir);
         {
-            string returnedAt27 = dir;
+            string dirResult = dir;
             if (CoreLog.Due("FlightFiles.Dir:27", 2d))
             {
                 ModLog.Every("FlightFiles.Dir:27", 2d,
-                    $"FlightFiles.Dir: returns {CoreLog.Shown(returnedAt27)} (line 27)");
+                    $"FlightFiles.Dir: returns {CoreLog.Shown(dirResult)} (line 27)");
             }
 
-            return returnedAt27;
+            return dirResult;
         }
     }
 
@@ -63,14 +63,14 @@ internal static class FlightFiles
         }
 
         {
-            string returnedAt50 = File.Exists(path) ? path : null;
+            string writeResult = File.Exists(path) ? path : null;
             if (CoreLog.Due("FlightFiles.Write:50", 2d))
             {
                 ModLog.Every("FlightFiles.Write:50", 2d,
-                    $"FlightFiles.Write: returns {CoreLog.Shown(returnedAt50)} (line 50)");
+                    $"FlightFiles.Write: returns {CoreLog.Shown(writeResult)} (line 50)");
             }
 
-            return returnedAt50;
+            return writeResult;
         }
     }
 
@@ -107,14 +107,14 @@ internal static class FlightFiles
         }
 
         {
-            int returnedAt82 = removed;
+            int prune = removed;
             if (CoreLog.Due("FlightFiles.Prune:82", 2d))
             {
                 ModLog.Every("FlightFiles.Prune:82", 2d,
-                    $"FlightFiles.Prune: returns {CoreLog.Shown(returnedAt82)} (line 82)");
+                    $"FlightFiles.Prune: returns {CoreLog.Shown(prune)} (line 82)");
             }
 
-            return returnedAt82;
+            return prune;
         }
     }
 }

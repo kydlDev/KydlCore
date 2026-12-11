@@ -116,48 +116,48 @@ public sealed class Tunable<T>
         // Stryker disable once Logical : Min and Max are always both set or both unset (constructors)
         if (Min == null || Max == null)
         {
-            T returnedAt62 = v;
+            T clamp = v;
             if (CoreLog.Due("Tunable.Clamp:62", 2d))
             {
-                ModLog.Every("Tunable.Clamp:62", 2d, $"Tunable.Clamp: returns {CoreLog.Shown(returnedAt62)} (line 62)");
+                ModLog.Every("Tunable.Clamp:62", 2d, $"Tunable.Clamp: returns {CoreLog.Shown(clamp)} (line 62)");
             }
 
-            return returnedAt62;
+            return clamp;
         }
 
         Comparer<T> c = Comparer<T>.Default;
         // Stryker disable Equality : at v == Min / Max returning the bound IS returning v
         if (c.Compare(v, (T)Min) < 0)
         {
-            var returnedAt65 = (T)Min;
+            var clampResult = (T)Min;
             if (CoreLog.Due("Tunable.Clamp:65", 2d))
             {
-                ModLog.Every("Tunable.Clamp:65", 2d, $"Tunable.Clamp: returns {CoreLog.Shown(returnedAt65)} (line 65)");
+                ModLog.Every("Tunable.Clamp:65", 2d, $"Tunable.Clamp: returns {CoreLog.Shown(clampResult)} (line 65)");
             }
 
-            return returnedAt65;
+            return clampResult;
         }
 
         if (c.Compare(v, (T)Max) > 0)
         {
-            var returnedAt66 = (T)Max;
+            var clampValue = (T)Max;
             if (CoreLog.Due("Tunable.Clamp:66", 2d))
             {
-                ModLog.Every("Tunable.Clamp:66", 2d, $"Tunable.Clamp: returns {CoreLog.Shown(returnedAt66)} (line 66)");
+                ModLog.Every("Tunable.Clamp:66", 2d, $"Tunable.Clamp: returns {CoreLog.Shown(clampValue)} (line 66)");
             }
 
-            return returnedAt66;
+            return clampValue;
         }
 
         // Stryker restore Equality
         {
-            T returnedAt68 = v;
+            T vResult = v;
             if (CoreLog.Due("Tunable.Clamp:68", 2d))
             {
-                ModLog.Every("Tunable.Clamp:68", 2d, $"Tunable.Clamp: returns {CoreLog.Shown(returnedAt68)} (line 68)");
+                ModLog.Every("Tunable.Clamp:68", 2d, $"Tunable.Clamp: returns {CoreLog.Shown(vResult)} (line 68)");
             }
 
-            return returnedAt68;
+            return vResult;
         }
     }
 

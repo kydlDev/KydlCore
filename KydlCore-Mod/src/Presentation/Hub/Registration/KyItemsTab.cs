@@ -163,14 +163,14 @@ internal static class KyItemsTab
         HubHost.Refresh(Plugin.ModGuid, ItemsId);
         HubHost.Refresh(Plugin.ModGuid, MaterialsId);
         {
-            bool returnedAt97 = Grid;
+            bool toggleView = Grid;
             if (CoreLog.Due("KyItemsTab.ToggleView:97", 2d))
             {
                 ModLog.Every("KyItemsTab.ToggleView:97", 2d,
-                    $"KyItemsTab.ToggleView: returns {CoreLog.Shown(returnedAt97)} (line 97)");
+                    $"KyItemsTab.ToggleView: returns {CoreLog.Shown(toggleView)} (line 97)");
             }
 
-            return returnedAt97;
+            return toggleView;
         }
     }
 
@@ -196,14 +196,14 @@ internal static class KyItemsTab
         toggle.style.marginLeft = 12;
         row.Add(toggle);
         {
-            VisualElement returnedAt112 = row;
+            VisualElement headerResult = row;
             if (CoreLog.Due("KyItemsTab.Header:112", 2d))
             {
                 ModLog.Every("KyItemsTab.Header:112", 2d,
-                    $"KyItemsTab.Header: returns {CoreLog.Shown(returnedAt112)} (line 112)");
+                    $"KyItemsTab.Header: returns {CoreLog.Shown(headerResult)} (line 112)");
             }
 
-            return returnedAt112;
+            return headerResult;
         }
     }
 
@@ -215,13 +215,13 @@ internal static class KyItemsTab
         }
 
         {
-            var returnedAt118 = new ItemCard { Title = entry.DisplayName, Subtitle = entry.Prefab, Icon = entry.Icon };
+            var card = new ItemCard { Title = entry.DisplayName, Subtitle = entry.Prefab, Icon = entry.Icon };
             if (CoreLog.On)
             {
-                ModLog.Verbose($"KyItemsTab.Card: returns {CoreLog.Shown(returnedAt118)} (line 118)");
+                ModLog.Verbose($"KyItemsTab.Card: returns {CoreLog.Shown(card)} (line 118)");
             }
 
-            return returnedAt118;
+            return card;
         }
     }
 
@@ -256,14 +256,14 @@ internal static class KyItemsTab
         r.Add(UiKit.Label($"{entry.Kind}  {(string.IsNullOrEmpty(entry.Id) ? entry.Prefab : entry.Id)}",
             UiKit.SmallSize, UiKit.TextDim));
         {
-            VisualElement returnedAt134 = r;
+            VisualElement rowResult = r;
             if (CoreLog.Due("KyItemsTab.Row:134", 2d))
             {
                 ModLog.Every("KyItemsTab.Row:134", 2d,
-                    $"KyItemsTab.Row: returns {CoreLog.Shown(returnedAt134)} (line 134)");
+                    $"KyItemsTab.Row: returns {CoreLog.Shown(rowResult)} (line 134)");
             }
 
-            return returnedAt134;
+            return rowResult;
         }
     }
 }

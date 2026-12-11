@@ -52,14 +52,14 @@ internal sealed class DumpGate
         }
 
         {
-            bool returnedAt46 = allowed;
+            bool allow = allowed;
             if (CoreLog.Due("DumpGate.Allow:46", 2d))
             {
                 CoreLog.Every("DumpGate.Allow:46", 2d,
-                    $"DumpGate.Allow: returns {CoreLog.Shown(returnedAt46)} (line 46)");
+                    $"DumpGate.Allow: returns {CoreLog.Shown(allow)} (line 46)");
             }
 
-            return returnedAt46;
+            return allow;
         }
     }
 }

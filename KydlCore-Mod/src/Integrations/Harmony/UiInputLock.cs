@@ -34,13 +34,13 @@ public static class UiInputLock
     {
         if (_harmony != null)
         {
-            bool returnedAt28 = _patched > 0;
+            bool installResult = _patched > 0;
             if (CoreLog.On)
             {
-                ModLog.Verbose($"UiInputLock.Install: returns {CoreLog.Shown(returnedAt28)} (line 28)");
+                ModLog.Verbose($"UiInputLock.Install: returns {CoreLog.Shown(installResult)} (line 28)");
             }
 
-            return returnedAt28;
+            return installResult;
         }
 
         try

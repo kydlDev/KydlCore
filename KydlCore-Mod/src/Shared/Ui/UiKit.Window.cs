@@ -61,13 +61,13 @@ public static partial class UiKit
         foot.style.flexShrink = 0;
         w.Add(foot);
         {
-            VisualElement returnedAt350 = w;
+            VisualElement windowResult = w;
             if (UiLog.On)
             {
-                UiLog.Verbose($"UiKit.Window: returns {UiLog.Shown(returnedAt350)} (line 350)");
+                UiLog.Verbose($"UiKit.Window: returns {UiLog.Shown(windowResult)} (line 350)");
             }
 
-            return returnedAt350;
+            return windowResult;
         }
     }
 

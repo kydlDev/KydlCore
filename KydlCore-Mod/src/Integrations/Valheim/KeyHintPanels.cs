@@ -66,13 +66,13 @@ internal static class KeyHintPanels
             $"template" +
             $" {(_basePad != null ? $"ready ('{padRow?.name}')" : NoPadRowText)}");
         {
-            bool returnedAt51 = _baseKey != null;
+            bool start = _baseKey != null;
             if (CoreLog.On)
             {
-                ModLog.Every("KeyHintPanels.Start:51", 2d, $"KeyHintPanels.Start: returns {returnedAt51} (line 51)");
+                ModLog.Every("KeyHintPanels.Start:51", 2d, $"KeyHintPanels.Start: returns {start} (line 51)");
             }
 
-            return returnedAt51;
+            return start;
         }
     }
 
@@ -349,14 +349,14 @@ internal static class KeyHintPanels
             KeyHintRules.PadRowText(Localized(hint.Hint), PadGlyph(hint)));
         row.SetActive(true);
         {
-            bool returnedAt193 = set;
+            bool addPadRow = set;
             if (CoreLog.On)
             {
                 ModLog.Every("KeyHintPanels.AddPadRow:193", 2d,
-                    $"KeyHintPanels.AddPadRow: returns {returnedAt193} (line 193)");
+                    $"KeyHintPanels.AddPadRow: returns {addPadRow} (line 193)");
             }
 
-            return returnedAt193;
+            return addPadRow;
         }
     }
 

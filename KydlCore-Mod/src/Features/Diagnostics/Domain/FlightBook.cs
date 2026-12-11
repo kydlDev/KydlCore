@@ -70,14 +70,14 @@ internal sealed class FlightBook
         if (string.IsNullOrEmpty(key))
         {
             {
-                bool returnedAt59 = IsTracked(key);
+                bool isTracked = IsTracked(key);
                 if (CoreLog.Due("Track.Start:59", 2d))
                 {
                     CoreLog.Every("Track.Start:59", 2d,
-                        $"Track.Start: returns {CoreLog.Shown(returnedAt59)} (line 59)");
+                        $"Track.Start: returns {CoreLog.Shown(isTracked)} (line 59)");
                 }
 
-                return returnedAt59;
+                return isTracked;
             }
         }
 
@@ -92,13 +92,13 @@ internal sealed class FlightBook
         t.LastActivity = now;
         t.GoneAt = -1;
         {
-            bool returnedAt72 = IsTracked(key);
+            bool start = IsTracked(key);
             if (CoreLog.Due("Track.Start:72", 2d))
             {
-                CoreLog.Every("Track.Start:72", 2d, $"Track.Start: returns {CoreLog.Shown(returnedAt72)} (line 72)");
+                CoreLog.Every("Track.Start:72", 2d, $"Track.Start: returns {CoreLog.Shown(start)} (line 72)");
             }
 
-            return returnedAt72;
+            return start;
         }
     }
 
@@ -123,13 +123,13 @@ internal sealed class FlightBook
         if (key == null || !_tracks.TryGetValue(key, out Track t))
         {
             {
-                bool returnedAt86 = IsTracked(key);
+                bool isTracked = IsTracked(key);
                 if (CoreLog.Due("Track.Add:86", 2d))
                 {
-                    CoreLog.Every("Track.Add:86", 2d, $"Track.Add: returns {CoreLog.Shown(returnedAt86)} (line 86)");
+                    CoreLog.Every("Track.Add:86", 2d, $"Track.Add: returns {CoreLog.Shown(isTracked)} (line 86)");
                 }
 
-                return returnedAt86;
+                return isTracked;
             }
         }
 
@@ -137,13 +137,13 @@ internal sealed class FlightBook
         t.LastActivity = sample.Time;
         t.GoneAt = -1;
         {
-            bool returnedAt92 = t.Samples.Count > 0;
+            bool add = t.Samples.Count > 0;
             if (CoreLog.Due("Track.Add:92", 2d))
             {
-                CoreLog.Every("Track.Add:92", 2d, $"Track.Add: returns {CoreLog.Shown(returnedAt92)} (line 92)");
+                CoreLog.Every("Track.Add:92", 2d, $"Track.Add: returns {CoreLog.Shown(add)} (line 92)");
             }
 
-            return returnedAt92;
+            return add;
         }
     }
 
@@ -162,14 +162,14 @@ internal sealed class FlightBook
         if (key == null || !_tracks.TryGetValue(key, out Track t))
         {
             {
-                bool returnedAt102 = IsTracked(key);
+                bool isTracked = IsTracked(key);
                 if (CoreLog.Due("Track.MarkGone:102", 2d))
                 {
                     CoreLog.Every("Track.MarkGone:102", 2d,
-                        $"Track.MarkGone: returns {CoreLog.Shown(returnedAt102)} (line 102)");
+                        $"Track.MarkGone: returns {CoreLog.Shown(isTracked)} (line 102)");
                 }
 
-                return returnedAt102;
+                return isTracked;
             }
         }
 
@@ -179,14 +179,14 @@ internal sealed class FlightBook
         }
 
         {
-            bool returnedAt110 = t.GoneAt >= 0;
+            bool markGone = t.GoneAt >= 0;
             if (CoreLog.Due("Track.MarkGone:110", 2d))
             {
                 CoreLog.Every("Track.MarkGone:110", 2d,
-                    $"Track.MarkGone: returns {CoreLog.Shown(returnedAt110)} (line 110)");
+                    $"Track.MarkGone: returns {CoreLog.Shown(markGone)} (line 110)");
             }
 
-            return returnedAt110;
+            return markGone;
         }
     }
 
@@ -208,13 +208,13 @@ internal sealed class FlightBook
         }
 
         {
-            int returnedAt124 = old.Count;
+            int count = old.Count;
             if (CoreLog.Due("Track.Prune:124", 2d))
             {
-                CoreLog.Every("Track.Prune:124", 2d, $"Track.Prune: returns {CoreLog.Shown(returnedAt124)} (line 124)");
+                CoreLog.Every("Track.Prune:124", 2d, $"Track.Prune: returns {CoreLog.Shown(count)} (line 124)");
             }
 
-            return returnedAt124;
+            return count;
         }
     }
 
@@ -281,14 +281,14 @@ internal sealed class FlightBook
         }
 
         {
-            string returnedAt172 = sb.ToString();
+            string toString = sb.ToString();
             if (CoreLog.Due("Track.Format:172", 2d))
             {
                 CoreLog.Every("Track.Format:172", 2d,
-                    $"Track.Format: returns {CoreLog.Shown(returnedAt172)} (line 172)");
+                    $"Track.Format: returns {CoreLog.Shown(toString)} (line 172)");
             }
 
-            return returnedAt172;
+            return toString;
         }
     }
 

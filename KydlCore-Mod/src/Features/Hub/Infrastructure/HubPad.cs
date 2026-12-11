@@ -58,13 +58,13 @@ internal static partial class HubPad
         {
             Forget();
             {
-                bool returnedAt41 = combo;
+                bool tick = combo;
                 if (CoreLog.On)
                 {
-                    ModLog.Every("HubPad.Tick:41", 2d, $"HubPad.Tick: returns {returnedAt41} (line 41)");
+                    ModLog.Every("HubPad.Tick:41", 2d, $"HubPad.Tick: returns {tick} (line 41)");
                 }
 
-                return returnedAt41;
+                return tick;
             }
         }
 
@@ -142,13 +142,13 @@ internal static partial class HubPad
         }
 
         {
-            bool returnedAt67 = any;
+            bool pressed = any;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.Pressed:67", 2d, $"HubPad.Pressed: returns {returnedAt67} (line 67)");
+                ModLog.Every("HubPad.Pressed:67", 2d, $"HubPad.Pressed: returns {pressed} (line 67)");
             }
 
-            return returnedAt67;
+            return pressed;
         }
     }
 
@@ -200,13 +200,13 @@ internal static partial class HubPad
         }
 
         {
-            bool returnedAt85 = used;
+            bool shoulders = used;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.Shoulders:85", 2d, $"HubPad.Shoulders: returns {returnedAt85} (line 85)");
+                ModLog.Every("HubPad.Shoulders:85", 2d, $"HubPad.Shoulders: returns {shoulders} (line 85)");
             }
 
-            return returnedAt85;
+            return shoulders;
         }
     }
 
@@ -218,13 +218,13 @@ internal static partial class HubPad
                      ComboPressed(text);
         if (!fired)
         {
-            bool returnedAt93 = fired;
+            bool checkCombo = fired;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.CheckCombo:93", 2d, $"HubPad.CheckCombo: returns {returnedAt93} (line 93)");
+                ModLog.Every("HubPad.CheckCombo:93", 2d, $"HubPad.CheckCombo: returns {checkCombo} (line 93)");
             }
 
-            return returnedAt93;
+            return checkCombo;
         }
 
         _comboTouched = true;
@@ -250,13 +250,13 @@ internal static partial class HubPad
         }
 
         {
-            bool returnedAt115 = all;
+            bool comboPressed = all;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.ComboPressed:115", 2d, $"HubPad.ComboPressed: returns {returnedAt115} (line 115)");
+                ModLog.Every("HubPad.ComboPressed:115", 2d, $"HubPad.ComboPressed: returns {comboPressed} (line 115)");
             }
 
-            return returnedAt115;
+            return comboPressed;
         }
     }
 
@@ -282,13 +282,13 @@ internal static partial class HubPad
         VisualElement root = UiKit.Root;
         VisualElement list = root?.Q(DropdownName);
         {
-            VisualElement returnedAt133 = list ?? KyWindows.FrontElement();
+            VisualElement scopeResult = list ?? KyWindows.FrontElement();
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.Scope:133", 2d, $"HubPad.Scope: returns {returnedAt133} (line 133)");
+                ModLog.Every("HubPad.Scope:133", 2d, $"HubPad.Scope: returns {scopeResult} (line 133)");
             }
 
-            return returnedAt133;
+            return scopeResult;
         }
     }
 

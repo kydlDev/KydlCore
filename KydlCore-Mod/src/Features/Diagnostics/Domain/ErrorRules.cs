@@ -28,13 +28,13 @@ internal static class ErrorRules
                                                   && (string.Equals(source, m, StringComparison.OrdinalIgnoreCase) ||
                                                       NamesType(text, m)));
         {
-            bool returnedAt22 = ours;
+            bool isOurs = ours;
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"ErrorRules.IsOurs: returns {returnedAt22} (line 22)");
+                CoreLog.Verbose($"ErrorRules.IsOurs: returns {isOurs} (line 22)");
             }
 
-            return returnedAt22;
+            return isOurs;
         }
     }
 
@@ -52,13 +52,13 @@ internal static class ErrorRules
         bool found = false;
         if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(mod))
         {
-            bool returnedAt30 = found;
+            bool namesType = found;
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"ErrorRules.NamesType: returns {returnedAt30} (line 30)");
+                CoreLog.Verbose($"ErrorRules.NamesType: returns {namesType} (line 30)");
             }
 
-            return returnedAt30;
+            return namesType;
         }
 
         string token = mod + ".";
@@ -74,13 +74,13 @@ internal static class ErrorRules
         }
 
         {
-            bool returnedAt42 = found;
+            bool namesTypeResult = found;
             if (CoreLog.On)
             {
-                CoreLog.Verbose($"ErrorRules.NamesType: returns {returnedAt42} (line 42)");
+                CoreLog.Verbose($"ErrorRules.NamesType: returns {namesTypeResult} (line 42)");
             }
 
-            return returnedAt42;
+            return namesTypeResult;
         }
     }
 

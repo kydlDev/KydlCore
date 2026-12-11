@@ -24,13 +24,13 @@ public static class ModCache
         string dir = Path.Combine(Paths.CachePath, modName);
         Directory.CreateDirectory(dir);
         {
-            string returnedAt19 = dir;
+            string dirResult = dir;
             if (CoreLog.Due("ModCache.Dir:19", 2d))
             {
-                ModLog.Every("ModCache.Dir:19", 2d, $"ModCache.Dir: returns {CoreLog.Shown(returnedAt19)} (line 19)");
+                ModLog.Every("ModCache.Dir:19", 2d, $"ModCache.Dir: returns {CoreLog.Shown(dirResult)} (line 19)");
             }
 
-            return returnedAt19;
+            return dirResult;
         }
     }
 
