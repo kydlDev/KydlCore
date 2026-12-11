@@ -36,13 +36,25 @@ public static class Loc
 
     internal static bool Register(ModContext ctx, Dictionary<string, string> en)
     {
-        ctx.English = en ?? new Dictionary<string, string>();
+        // 1.2.4 (user 2026-12-11, French game: every SteveTheTroll text showed as [key]): a mod may register several tables (SteveTheTroll: UiText.En, then HubText.En). The
+        // second call used to REPLACE the first, so after a language change (the game clears its table, GameText adds every mod's table again) only the last table came back.
+        // Now the tables of one mod are merged (a key registered again takes the newer text); the caller's own dictionary is never changed.
+        var merged = new Dictionary<string, string>(ctx.English ?? new Dictionary<string, string>());
+        if (en != null)
+        {
+            foreach (KeyValuePair<string, string> kv in en)
+            {
+                merged[kv.Key] = kv.Value;
+            }
+        }
+
+        ctx.English = merged;
         TranslationFile.WriteEnglish(ctx); // the reference file a player copies to translate (1.2.4)
-        int now = GameSink != null ? GameSink(ctx.English) : 0;
+        int now = GameSink != null ? GameSink(en ?? new Dictionary<string, string>()) : 0;
         ModLog.Verbose(ctx,
-            $"Loc: {ctx.English.Count} English text(s) registered, {now} put into the game now (the rest when the " +
+            $"Loc: {en?.Count ?? 0} English text(s) registered ({ctx.English.Count} in all for this mod), {now} put into the game now (the rest when the " +
             $"game loads its language)");
-        return ctx.English.Count == (en != null ? en.Count : 0);
+        return en == null || ctx.English.Count >= en.Count;
     }
 
     /// Older mods still pass a German table: it is ignored (English only, user 2026-10-22). Kept only so those mods
