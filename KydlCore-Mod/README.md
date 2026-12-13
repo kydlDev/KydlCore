@@ -32,6 +32,10 @@ Shared runtime for all KydlDev mods: one UI root and theme, the KY hub window (F
 
 Edits to the file are picked up while the game runs.
 
+## Translations
+
+Every KydlDev mod writes its English texts to `BepInEx/config/<Mod>/translation/English.json` at each game start. To translate a mod, copy that file next to itself, name the copy after the game language (`German.json`, `French.json` ...), and translate the texts on the right of each line; leave the keys on the left alone. The texts are used when you select that language in the game. A text your file does not have stays English. Only English comes with the mods; your own files stay on your PC.
+
 ## Multiplayer
 KydlCore can be installed on your game only: you can join a server without it. When the server has it too, both must have exactly the same version.
 The KydlDev gameplay mods themselves must be on every player and the server (each says so in its own description).
