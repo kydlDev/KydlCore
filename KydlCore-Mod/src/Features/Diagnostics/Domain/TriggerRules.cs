@@ -60,7 +60,8 @@ internal static class TriggerRules
                 bool tryLabResultResult = test != null;
                 if (CoreLog.IsOn())
                 {
-                    CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(tryLabResultResult)} (line 44)");
+                    CoreLog.Verbose(
+                        $"TriggerRules.TryLabResult: returns {CoreLog.Shown(tryLabResultResult)} (line 44)");
                 }
 
                 return tryLabResultResult;

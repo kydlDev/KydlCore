@@ -265,7 +265,7 @@ public sealed class UiColorPicker
         SetColor(c, true, false);
         {
             bool toHtmlStringRGB = ColorUtility.ToHtmlStringRGB(_c) ==
-                                 ColorUtility.ToHtmlStringRGB(new Color(c.r, c.g, c.b, 1f));
+                                   ColorUtility.ToHtmlStringRGB(new Color(c.r, c.g, c.b, 1f));
             if (UiLog.On)
             {
                 UiLog.Verbose($"UiColorPicker.Set: returns {UiLog.Shown(toHtmlStringRGB)} (line 131)");

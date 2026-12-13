@@ -1,26 +1,38 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Reflection;
-using NUnit.Framework;
 
 namespace KydlCore.Tests.Unit;
 
-/// 1.2.4 (user 2026-12-11, game in French: all of SteveTheTroll's texts showed as [key]): a mod that registers two English tables keeps both; the second used to replace the first,
-/// so after a language change only the last table was put back into the game.
+/// 1.2.4 (user 2026-12-11, game in French: all of SteveTheTroll's texts showed as [key]): a mod that registers two
+/// English tables keeps both; the second used to replace the first, so after a language change only the last table was
+/// put back into the game.
 public class LocRegisterMergeTests
 {
     private const string ContextsType = "KydlCore.Common.ModContexts";
     private const string LocType = "KydlCore.Common.Loc";
 
     [SetUp]
-    public void Reset() => ModAssembly.Call(ContextsType, "ResetAllForTests");
+    public void Reset()
+    {
+        ModAssembly.Call(ContextsType, "ResetAllForTests");
+    }
 
     [TearDown]
-    public void Clean() => ModAssembly.Call(ContextsType, "ResetAllForTests");
+    public void Clean()
+    {
+        ModAssembly.Call(ContextsType, "ResetAllForTests");
+    }
 
-    private static object Ctx() => ModAssembly.Call(ContextsType, "For", typeof(LocRegisterMergeTests).Assembly);
+    private static object Ctx()
+    {
+        return ModAssembly.Call(ContextsType, "For", typeof(LocRegisterMergeTests).Assembly);
+    }
 
-    private static Dictionary<string, string> English(object ctx) =>
-        (Dictionary<string, string>)ctx.GetType().GetField("English", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public).GetValue(ctx);
+    private static Dictionary<string, string> English(object ctx)
+    {
+        return (Dictionary<string, string>)ctx.GetType()
+            .GetField("English", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public).GetValue(ctx);
+    }
 
     [Test]
     public void TwoTables_OfOneMod_AreBothKept()

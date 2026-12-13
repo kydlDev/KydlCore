@@ -1,4 +1,4 @@
-﻿using System.Diagnostics.CodeAnalysis;
+using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
@@ -37,7 +37,8 @@ internal static class LocalizeMissingWord
     {
         bool missing = __result != null && __result.IndexOf('[') >= 0 && __result.IndexOf(']') > 0;
         string replaced = missing ? ModContexts.ReplaceMissing(__result) : __result;
-        bool known = missing && !ReferenceEquals(replaced, __result); // also "[a]: [b]" inside a longer text (KydlCore 1.2.4)
+        bool known =
+            missing && !ReferenceEquals(replaced, __result); // also "[a]: [b]" inside a longer text (KydlCore 1.2.4)
         if (known)
         {
             __result = replaced;

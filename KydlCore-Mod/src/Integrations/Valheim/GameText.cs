@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
@@ -61,8 +61,8 @@ internal static class GameText
     }
 
     /// <summary>
-    ///     The players' translation files for the selected language go in after the English texts (a key the file lacks stays English).
-    ///     Expected outcome: the number of words added (0 for English or when no mod has a file).
+    ///     The players' translation files for the selected language go in after the English texts (a key the file lacks
+    ///     stays English). Expected outcome: the number of words added (0 for English or when no mod has a file).
     /// </summary>
     private static int AddOverlays(Localization localization)
     {
