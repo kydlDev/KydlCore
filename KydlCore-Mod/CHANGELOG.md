@@ -13,9 +13,10 @@
 - README: a Translations section; the FAQ has a new question, how to translate a KydlDev mod.
 
 ### Testing
-- Unit tests: 684 passed (the translation files, the `[key]` repair and the merged tables).
-- Integration tests: 39 passed.
-- TestLab tests: not run for this version yet.
+- Unit tests: 685 passed (the translation files, the `[key]` repair and the merged tables).
+- Integration tests: 48 passed.
+- TestLab tests (in game with DrakesTestLab): the full suite of 11 tests per run, run 3 times in a row on the release build with the other KydlDev mods switched on, all green (the release requirement).
+- Visual tests: 0 (no icon or view changed).
 
 ## 1.2.3
 
