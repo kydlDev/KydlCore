@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Text;
 using BepInEx;
@@ -15,7 +14,7 @@ namespace KydlCore.Common;
 ///     texts are put into the game when that language is selected. A key a language file lacks stays English. Only
 ///     English ships with the mod; the files are local.
 /// </summary>
-internal static class TranslationFile
+internal static partial class TranslationFile
 {
     private static readonly HashSet<string> Moved = new();
 
@@ -53,8 +52,8 @@ internal static class TranslationFile
     }
 
     /// <summary>
-    ///     Reads a flat JSON object of strings. Values that are not strings are skipped. Expected outcome: the table,
-    ///     or null when the text is not such an object (the message says where).
+    ///     Reads a flat JSON object of strings. Values that are not strings are skipped. Expected outcome: the table;
+    ///     an empty table and a <paramref name="problem" /> that says where, when the text is not such an object.
     /// </summary>
     internal static Dictionary<string, string> Parse(string json, out string problem)
     {
@@ -63,146 +62,22 @@ internal static class TranslationFile
             ModLog.Every("TranslationFile.Parse", 2d, $"TranslationFile.Parse(json={json})");
         }
 
-        problem = null;
         var table = new Dictionary<string, string>();
-        int i = 0;
         string s = json ?? "";
-        if (s.Length > 0 && s[0] == '﻿')
+        int i = s.Length > 0 && s[0] == '\uFEFF' ? 1 : 0;
+        problem = ReadObject(s, ref i, table);
+        if (problem != null)
         {
-            i = 1;
+            table.Clear();
         }
 
-        Skip(s, ref i);
-        if (i >= s.Length || s[i] != '{')
+        if (CoreLog.On)
         {
-            problem = "no '{' at the start";
-            {
-                if (CoreLog.On)
-                {
-                    ModLog.Every("TranslationFile.Parse:58", 2d,
-                        $"TranslationFile.Parse: returns null (line 58) - inputs (json={json})");
-                }
-
-                return null;
-            }
+            ModLog.Every("TranslationFile.Parse:end", 2d,
+                $"TranslationFile.Parse: returns {table.Count} text(s), problem {problem}");
         }
 
-        i++;
-        Skip(s, ref i);
-        if (i < s.Length && s[i] == '}')
-        {
-            {
-                Dictionary<string, string> parse = table;
-                if (CoreLog.On)
-                {
-                    ModLog.Every("TranslationFile.Parse:65", 2d, $"TranslationFile.Parse: returns {parse} (line 65)");
-                }
-
-                return parse;
-            }
-        }
-
-        while (i < s.Length)
-        {
-            if (!ReadString(s, ref i, out string key))
-            {
-                problem = "a key is not a string near position " + i;
-                {
-                    if (CoreLog.On)
-                    {
-                        ModLog.Every("TranslationFile.Parse:73", 2d,
-                            $"TranslationFile.Parse: returns null (line 73) - inputs (json={json})");
-                    }
-
-                    return null;
-                }
-            }
-
-            Skip(s, ref i);
-            if (i >= s.Length || s[i] != ':')
-            {
-                problem = "no ':' after \"" + key + "\"";
-                {
-                    if (CoreLog.On)
-                    {
-                        ModLog.Every("TranslationFile.Parse:80", 2d,
-                            $"TranslationFile.Parse: returns null (line 80) - inputs (json={json})");
-                    }
-
-                    return null;
-                }
-            }
-
-            i++;
-            Skip(s, ref i);
-            if (i < s.Length && s[i] == '"')
-            {
-                if (!ReadString(s, ref i, out string value))
-                {
-                    problem = "the text of \"" + key + "\" is not closed";
-                    {
-                        if (CoreLog.On)
-                        {
-                            ModLog.Every("TranslationFile.Parse:90", 2d,
-                                $"TranslationFile.Parse: returns null (line 90) - inputs (json={json})");
-                        }
-
-                        return null;
-                    }
-                }
-
-                table[key] = value;
-            }
-            else if (!SkipValue(s, ref i))
-            {
-                problem = "the value of \"" + key + "\" is not valid";
-                {
-                    if (CoreLog.On)
-                    {
-                        ModLog.Every("TranslationFile.Parse:98", 2d,
-                            $"TranslationFile.Parse: returns null (line 98) - inputs (json={json})");
-                    }
-
-                    return null;
-                }
-            }
-
-            Skip(s, ref i);
-            if (i < s.Length && s[i] == ',')
-            {
-                i++;
-                Skip(s, ref i);
-                continue;
-            }
-
-            if (i < s.Length && s[i] == '}')
-            {
-                {
-                    Dictionary<string, string> parseResult = table;
-                    if (CoreLog.On)
-                    {
-                        ModLog.Every("TranslationFile.Parse:111", 2d,
-                            $"TranslationFile.Parse: returns {parseResult} (line 111)");
-                    }
-
-                    return parseResult;
-                }
-            }
-
-            problem = "no ',' or '}' after \"" + key + "\"";
-            {
-                if (CoreLog.On)
-                {
-                    ModLog.Every("TranslationFile.Parse:115", 2d,
-                        $"TranslationFile.Parse: returns null (line 115) - inputs (json={json})");
-                }
-
-                return null;
-            }
-        }
-
-        problem = "the object is not closed";
-        return null;
+        return table;
     }
 
     /// <summary>
@@ -323,296 +198,37 @@ internal static class TranslationFile
 
     /// <summary>
     ///     The texts of a mod in <paramref name="language" /> from its translation folder. Expected outcome: the table;
-    ///     null when English is asked, the file is missing or it is not valid (a bad file is logged once per read).
+    ///     empty when English is asked, the file is missing or it is not valid (a bad file is logged once per read).
     /// </summary>
     internal static Dictionary<string, string> Load(ModContext ctx, string language)
     {
+        var table = new Dictionary<string, string>();
         string folder = Folder(ctx);
-        if (folder == null || string.IsNullOrEmpty(language) || language == "English")
+        if (folder != null && !string.IsNullOrEmpty(language) && language != "English")
         {
+            string file = Path.Combine(folder, language + ".json");
+            try
             {
-                if (CoreLog.On)
+                if (File.Exists(file))
                 {
-                    ModLog.Verbose(
-                        $"TranslationFile.Load: returns null (line 170) - inputs (ctx={ctx}, language={language})");
-                }
-
-                return null;
-            }
-        }
-
-        string file = Path.Combine(folder, language + ".json");
-        try
-        {
-            if (!File.Exists(file))
-            {
-                {
-                    if (CoreLog.On)
+                    table = Parse(File.ReadAllText(file, Encoding.UTF8), out string problem);
+                    if (problem != null)
                     {
-                        ModLog.Verbose(
-                            $"TranslationFile.Load: returns null (line 178) - inputs (ctx={ctx}, language={language})");
+                        ModLog.Warn(ctx, $"TranslationFile: '{file}' is ignored - {problem}");
                     }
-
-                    return null;
                 }
             }
-
-            Dictionary<string, string> table = Parse(File.ReadAllText(file, Encoding.UTF8), out string problem);
-            if (table == null)
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
-                ModLog.Warn(ctx, $"TranslationFile: '{file}' is ignored - {problem}");
-            }
-
-            {
-                Dictionary<string, string> load = table;
-                if (CoreLog.On)
-                {
-                    ModLog.Verbose($"TranslationFile.Load: returns {load} (line 187)");
-                }
-
-                return load;
+                ModLog.Warn(ctx, $"TranslationFile: '{file}' not read - {e.GetType().Name}: {e.Message}");
             }
         }
-        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
-        {
-            ModLog.Warn(ctx, $"TranslationFile: '{file}' not read - {e.GetType().Name}: {e.Message}");
-            return null;
-        }
-    }
 
-    private static string Quote(string s)
-    {
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.Quote", 2d, $"TranslationFile.Quote(s={s})");
+            ModLog.Verbose($"TranslationFile.Load: returns {table.Count} text(s) (ctx={ctx}, language={language})");
         }
 
-        var sb = new StringBuilder("\"");
-        foreach (char c in s)
-        {
-            switch (c)
-            {
-                case '"': sb.Append("\\\""); break;
-                case '\\': sb.Append("\\\\"); break;
-                case '\n': sb.Append("\\n"); break;
-                case '\r': sb.Append("\\r"); break;
-                case '\t': sb.Append("\\t"); break;
-                default:
-                    if (c < 0x20)
-                    {
-                        sb.Append("\\u").Append(((int)c).ToString("x4"));
-                    }
-                    else
-                    {
-                        sb.Append(c);
-                    }
-
-                    break;
-            }
-        }
-
-        {
-            string returnedAtQuote = sb.Append('"').ToString();
-            if (CoreLog.On)
-            {
-                ModLog.Every("TranslationFile.Quote:end", 2d, $"TranslationFile.Quote: returns {returnedAtQuote}");
-            }
-
-            return returnedAtQuote;
-        }
-    }
-
-    private static void Skip(string s, ref int i)
-    {
-        if (CoreLog.On)
-        {
-            ModLog.Every("TranslationFile.Skip", 2d, $"TranslationFile.Skip(s={s}, i={i})");
-        }
-
-        while (i < s.Length && char.IsWhiteSpace(s[i]))
-        {
-            i++;
-        }
-    }
-
-    private static bool ReadString(string s, ref int i, out string value)
-    {
-        if (CoreLog.On)
-        {
-            ModLog.Every("TranslationFile.ReadString", 2d, $"TranslationFile.ReadString(s={s}, i={i})");
-        }
-
-        value = null;
-        if (i >= s.Length || s[i] != '"')
-        {
-            {
-                if (CoreLog.On)
-                {
-                    ModLog.Every("TranslationFile.ReadString:241", 2d,
-                        $"TranslationFile.ReadString: returns false (line 241) - inputs (s={s}, i={i})");
-                }
-
-                return false;
-            }
-        }
-
-        var sb = new StringBuilder();
-        i++;
-        while (i < s.Length)
-        {
-            char c = s[i++];
-            if (c == '"')
-            {
-                value = sb.ToString();
-                {
-                    if (CoreLog.On)
-                    {
-                        ModLog.Every("TranslationFile.ReadString:252", 2d,
-                            $"TranslationFile.ReadString: returns true (line 252) - inputs (s={s}, i={i})");
-                    }
-
-                    return true;
-                }
-            }
-
-            if (c != '\\')
-            {
-                sb.Append(c);
-                continue;
-            }
-
-            if (i >= s.Length)
-            {
-                {
-                    if (CoreLog.On)
-                    {
-                        ModLog.Every("TranslationFile.ReadString:263", 2d,
-                            $"TranslationFile.ReadString: returns false (line 263) - inputs (s={s}, i={i})");
-                    }
-
-                    return false;
-                }
-            }
-
-            char e = s[i++];
-            switch (e)
-            {
-                case 'n': sb.Append('\n'); break;
-                case 'r': sb.Append('\r'); break;
-                case 't': sb.Append('\t'); break;
-                case 'b': sb.Append('\b'); break;
-                case 'f': sb.Append('\f'); break;
-                case 'u':
-                    if (i + 4 > s.Length || !int.TryParse(s.Substring(i, 4), NumberStyles.HexNumber,
-                            CultureInfo.InvariantCulture, out int code))
-                    {
-                        {
-                            if (CoreLog.On)
-                            {
-                                ModLog.Every("TranslationFile.ReadString:278", 2d,
-                                    $"TranslationFile.ReadString: returns false (line 278) - inputs (s={s}, i={i})");
-                            }
-
-                            return false;
-                        }
-                    }
-
-                    sb.Append((char)code);
-                    i += 4;
-                    break;
-                default: sb.Append(e); break; // \" \\ \/
-            }
-        }
-
-        {
-            if (CoreLog.On)
-            {
-                ModLog.Every("TranslationFile.ReadString:288", 2d,
-                    $"TranslationFile.ReadString: returns false (line 288) - inputs (s={s}, i={i})");
-            }
-
-            return false;
-        }
-    }
-
-    /// Skips a number, true / false / null, or a nested object / array (counted by its brackets, strings skipped).
-    private static bool SkipValue(string s, ref int i)
-    {
-        if (CoreLog.On)
-        {
-            ModLog.Every("TranslationFile.SkipValue", 2d, $"TranslationFile.SkipValue(s={s}, i={i})");
-        }
-
-        int depth = 0;
-        int start = i;
-        while (i < s.Length)
-        {
-            char c = s[i];
-            if (c == '"')
-            {
-                if (!ReadString(s, ref i, out _))
-                {
-                    {
-                        if (CoreLog.On)
-                        {
-                            ModLog.Every("TranslationFile.SkipValue:304", 2d,
-                                $"TranslationFile.SkipValue: returns false (line 304) - inputs (s={s}, i={i})");
-                        }
-
-                        return false;
-                    }
-                }
-
-                continue;
-            }
-
-            if (c == '{' || c == '[')
-            {
-                depth++;
-            }
-            else if (c == '}' || c == ']')
-            {
-                if (depth == 0)
-                {
-                    {
-                        bool skipValue = i > start;
-                        if (CoreLog.On)
-                        {
-                            ModLog.Every("TranslationFile.SkipValue:318", 2d,
-                                $"TranslationFile.SkipValue: returns {skipValue} (line 318)");
-                        }
-
-                        return skipValue;
-                    }
-                }
-
-                depth--;
-            }
-            else if (c == ',' && depth == 0)
-            {
-                {
-                    bool skipValueResult = i > start;
-                    if (CoreLog.On)
-                    {
-                        ModLog.Every("TranslationFile.SkipValue:325", 2d,
-                            $"TranslationFile.SkipValue: returns {skipValueResult} (line 325)");
-                    }
-
-                    return skipValueResult;
-                }
-            }
-
-            i++;
-        }
-
-        {
-            if (CoreLog.On)
-            {
-                ModLog.Every("TranslationFile.SkipValue:331", 2d,
-                    $"TranslationFile.SkipValue: returns false (line 331) - inputs (s={s}, i={i})");
-            }
-
-            return false;
-        }
+        return table;
     }
 }
