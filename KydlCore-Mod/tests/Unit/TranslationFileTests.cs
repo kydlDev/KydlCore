@@ -68,9 +68,9 @@ public class TranslationFileTests
     [TestCase("{\"a\": \"x")]
     [TestCase("{a: \"x\"}")]
     [TestCase("{\"a\": \"x\" \"b\": \"y\"}")]
-    public void Parse_Broken_IsNullWithAProblem(string json)
+    public void Parse_Broken_IsEmptyWithAProblem(string json)
     {
-        Assert.That(Parse(json, out string problem), Is.Null);
+        Assert.That(Parse(json, out string problem), Is.Empty);
         Assert.That(problem, Is.Not.Empty);
     }
 
