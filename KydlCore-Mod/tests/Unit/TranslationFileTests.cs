@@ -1,5 +1,6 @@
+using System;
 using System.Collections.Generic;
-using NUnit.Framework;
+using System.IO;
 
 namespace KydlCore.Tests.Unit;
 
@@ -16,7 +17,10 @@ public class TranslationFileTests
         return table;
     }
 
-    private static string Write(Dictionary<string, string> t) => (string)ModAssembly.Call(FileType, "Write", t);
+    private static string Write(Dictionary<string, string> t)
+    {
+        return (string)ModAssembly.Call(FileType, "Write", t);
+    }
 
     [Test]
     public void RoundTrip_KeepsEverything_EvenQuotesNewlinesAndUmlauts()
@@ -40,7 +44,7 @@ public class TranslationFileTests
     }
 
     [TestCase("{\"a\": \"x\", \"b\": \"y\"}", 2)]
-    [TestCase("\uFEFF{ \"a\" : \"x\" }", 1)]                       // BOM
+    [TestCase("\uFEFF{ \"a\" : \"x\" }", 1)] // BOM
     [TestCase("{\"a\": \"x\", \"n\": 5, \"o\": {\"z\": [1,2]}}", 1)] // non-text values are skipped
     [TestCase("{\"a\": \"\\u00e4\\/\"}", 1)]
     [TestCase("{}", 0)]
@@ -73,20 +77,21 @@ public class TranslationFileTests
     [Test]
     public void MoveOld_PutsTheOldTranslationFolderInsideTheModFolder_AndKeepsTheFiles()
     {
-        string config = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "kydl-tr-" + System.Guid.NewGuid().ToString("N"));
-        string old = System.IO.Path.Combine(config, "MyMod-translation");
-        System.IO.Directory.CreateDirectory(old);
-        System.IO.File.WriteAllText(System.IO.Path.Combine(old, "German.json"), "{\"a\": \"x\"}");
+        string config = Path.Combine(Path.GetTempPath(), "kydl-tr-" + Guid.NewGuid().ToString("N"));
+        string old = Path.Combine(config, "MyMod-translation");
+        Directory.CreateDirectory(old);
+        File.WriteAllText(Path.Combine(old, "German.json"), "{\"a\": \"x\"}");
         try
         {
             string folder = (string)ModAssembly.Call(FileType, "MoveOld", config, "MyMod");
-            Assert.That(folder, Is.EqualTo(System.IO.Path.Combine(System.IO.Path.Combine(config, "MyMod"), "translation")));
-            Assert.That(System.IO.File.Exists(System.IO.Path.Combine(folder, "German.json")), Is.True, "the players file moved with the folder");
-            Assert.That(System.IO.Directory.Exists(old), Is.False, "the old folder is gone");
+            Assert.That(folder, Is.EqualTo(Path.Combine(Path.Combine(config, "MyMod"), "translation")));
+            Assert.That(File.Exists(Path.Combine(folder, "German.json")), Is.True,
+                "the players file moved with the folder");
+            Assert.That(Directory.Exists(old), Is.False, "the old folder is gone");
         }
         finally
         {
-            System.IO.Directory.Delete(config, true);
+            Directory.Delete(config, true);
         }
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Text;
 
 namespace KydlCore.Common;
 
@@ -150,8 +151,10 @@ public static class ModContexts
     }
 
     /// <summary>
-    ///     The players' translation files of every mod for one game language (TranslationFile: BepInEx/config/&lt;Mod&gt;/translation/&lt;Language&gt;.json).
-    ///     Expected outcome: one table per mod that has a valid file for the language (none for English).
+    ///     The players' translation files of every mod for one game language (TranslationFile:
+    ///     BepInEx/config/&lt;Mod&gt;
+    ///     /translation/&lt;Language&gt;.json). Expected outcome: one table per mod that has a valid file for the
+    ///     language (none for English).
     /// </summary>
     internal static List<Dictionary<string, string>> Overlays(string language)
     {
@@ -164,21 +167,26 @@ public static class ModContexts
 
         foreach (ModContext c in all)
         {
-            Dictionary<string, string> t = c.English != null && c.English.Count > 0 ? TranslationFile.Load(c, language) : null;
+            Dictionary<string, string> t = c.English != null && c.English.Count > 0
+                ? TranslationFile.Load(c, language)
+                : null;
             if (t != null && t.Count > 0)
             {
                 tables.Add(t);
             }
         }
 
-        ModLog.Verbose($"ModContexts.Overlays: language '{language}' - {tables.Count} translation file(s) of {all.Count} mod(s) in use");
+        ModLog.Verbose(
+            $"ModContexts.Overlays: language '{language}' - {tables.Count} translation file(s) of {all.Count} mod(s) " +
+            $"in use");
         return tables;
     }
 
     /// <summary>
-    ///     A text where the game printed "[key]" for a word it lacks (also inside a longer text, e.g. "[a]: [b]") gets the registered English text
-    ///     of each such key back; brackets that are not a registered key stay. Expected outcome: the text with every registered "[key]" replaced
-    ///     (the same text when there is none; null stays null).
+    ///     A text where the game printed "[key]" for a word it lacks (also inside a longer text, e.g. "[a]: [b]") gets
+    ///     the registered English text of each such key back; brackets that are not a registered key stay. Expected
+    ///     outcome: the text with every registered "[key]" replaced (the same text when there is none; null stays
+    ///     null).
     /// </summary>
     internal static string ReplaceMissing(string text)
     {
@@ -187,7 +195,7 @@ public static class ModContexts
             return text;
         }
 
-        System.Text.StringBuilder sb = null;
+        StringBuilder sb = null;
         int copied = 0;
         int open = text.IndexOf('[');
         while (open >= 0)
@@ -208,7 +216,7 @@ public static class ModContexts
 
             if (key.Length > 0 && TryEnglish(key, out string english))
             {
-                sb ??= new System.Text.StringBuilder(text.Length + 16);
+                sb ??= new StringBuilder(text.Length + 16);
                 sb.Append(text, copied, open - copied).Append(english);
                 copied = close + 1;
             }

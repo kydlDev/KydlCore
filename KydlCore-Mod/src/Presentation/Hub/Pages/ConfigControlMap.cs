@@ -116,7 +116,7 @@ internal static partial class ConfigControlMap
 
         {
             bool isNumber = valueType == typeof(int) || valueType == typeof(long) || valueType == typeof(float) ||
-                                valueType == typeof(double);
+                            valueType == typeof(double);
             if (CoreLog.Due("ConfigControlMap.IsNumber:64", 2d))
             {
                 ModLog.Every("ConfigControlMap.IsNumber:64", 2d,

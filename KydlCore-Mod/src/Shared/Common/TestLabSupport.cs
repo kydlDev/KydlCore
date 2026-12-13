@@ -101,7 +101,8 @@ public static class TestLabSupport
                 : $"FAIL: {fail} of {pass + skip + fail} failed - {bad}";
             if (CoreLog.On)
             {
-                ModLog.Verbose($"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(runInGameTestsResult)} (line 48)");
+                ModLog.Verbose(
+                    $"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(runInGameTestsResult)} (line 48)");
             }
 
             return runInGameTestsResult;

@@ -32,7 +32,7 @@ internal static class KyItemRules
 
         {
             bool isUserGuid = guid != null && guid.Length > GuidPrefix.Length &&
-                                guid.StartsWith(GuidPrefix, StringComparison.OrdinalIgnoreCase);
+                              guid.StartsWith(GuidPrefix, StringComparison.OrdinalIgnoreCase);
             if (CoreLog.Due("KyItemRules.IsUserGuid:20", 2d))
             {
                 CoreLog.Every("KyItemRules.IsUserGuid:20", 2d,
