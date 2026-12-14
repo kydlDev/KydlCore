@@ -32,87 +32,70 @@ public static class TestLabSupport
     /// </summary>
     public static string RunInGameTests(Type tests, bool includeStartup)
     {
-        if (tests == null)
+        string result = tests == null ? "FAIL: no InGameTests class" : RunAll(tests, includeStartup);
+        if (CoreLog.On)
         {
-            if (CoreLog.On)
-            {
-                ModLog.Verbose("TestLabSupport.RunInGameTests: returns \"FAIL: no InGameTests class\" (line 29)");
-            }
-
-            return "FAIL: no InGameTests class";
+            ModLog.Verbose($"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(result)}");
         }
 
+        return result;
+    }
+
+    private static bool IsSelfTest(MethodInfo m, bool includeStartup)
+    {
+        bool startup = m.Name.StartsWith("Startup_", StringComparison.Ordinal);
+        bool world = m.Name.StartsWith("World_", StringComparison.Ordinal);
+        bool named = (startup && includeStartup) || world;
+        bool shaped = m.GetParameters().Length == 0 && m.ReturnType == typeof(string);
+        bool selfTest = named && shaped;
+        ModLog.Verbose($"TestLabSupport.IsSelfTest({m.Name}): returns {selfTest}");
+        return selfTest;
+    }
+
+    private static string RunOne(MethodInfo m)
+    {
+        string r;
+        try
+        {
+            r = (string)m.Invoke(null, null);
+        }
+        catch (Exception e)
+        {
+            r = $"FAIL: exception {(e.InnerException ?? e).GetType().Name}: {(e.InnerException ?? e).Message}";
+        }
+
+        r = r ?? "FAIL: null";
+        ModLog.Verbose($"TestLabSupport.RunOne({m.Name}): returns {r}");
+        return r;
+    }
+
+    private static string RunAll(Type tests, bool includeStartup)
+    {
         ModContext ctx = ModContexts.For(tests);
         int pass = 0, skip = 0, fail = 0;
         var bad = new StringBuilder();
-        foreach (MethodInfo m in AccessTools.GetDeclaredMethods(tests).Where(x => x.IsStatic))
+        foreach (MethodInfo m in AccessTools.GetDeclaredMethods(tests).Where(x => x.IsStatic && IsSelfTest(x, includeStartup)))
         {
-            bool startup = m.Name.StartsWith("Startup_", StringComparison.Ordinal),
-                world = m.Name.StartsWith("World_", StringComparison.Ordinal);
-            if (!(startup && includeStartup) && !world)
+            string r = RunOne(m);
+            pass += r.StartsWith("PASS", StringComparison.Ordinal) ? 1 : 0;
+            skip += r.StartsWith("SKIP", StringComparison.Ordinal) ? 1 : 0;
+            bool failed = !r.StartsWith("PASS", StringComparison.Ordinal) && !r.StartsWith("SKIP", StringComparison.Ordinal);
+            fail += failed ? 1 : 0;
+            if (failed && bad.Length < Length600)
             {
-                continue;
-            }
-
-            if (m.GetParameters().Length != 0 || m.ReturnType != typeof(string))
-            {
-                continue;
-            }
-
-            string r;
-            try
-            {
-                r = (string)m.Invoke(null, null);
-            }
-            catch (Exception e)
-            {
-                r = $"FAIL: exception {(e.InnerException ?? e).GetType().Name}: {(e.InnerException ?? e).Message}";
-            }
-
-            r = r ?? "FAIL: null";
-            if (r.StartsWith("PASS", StringComparison.Ordinal))
-            {
-                pass++;
-            }
-            else if (r.StartsWith("SKIP", StringComparison.Ordinal))
-            {
-                skip++;
-            }
-            else
-            {
-                fail++;
-                if (bad.Length < Length600)
-                {
-                    bad.Append(bad.Length > 0 ? "; " : "").Append(m.Name).Append(": ")
-                        .Append(r.Length > Length160 ? r.Substring(0, Substring160) : r);
-                }
+                bad.Append(bad.Length > 0 ? "; " : "").Append(m.Name).Append(": ")
+                    .Append(r.Length > Length160 ? r.Substring(0, Substring160) : r);
             }
 
             ModLog.Info(ctx, $"TestLab self-test {m.Name} -> {(r.Length > SelfTestShown ? r.Substring(0, SelfTestShown) : r)}");
         }
 
-        if (pass + skip + fail == 0)
-        {
-            string runInGameTests = $"FAIL: {tests.Name} has no Startup_* / World_* methods";
-            if (CoreLog.On)
-            {
-                ModLog.Verbose($"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(runInGameTests)} (line 47)");
-            }
-
-            return runInGameTests;
-        }
-
-        {
-            string runInGameTestsResult = fail == 0
+        string result = pass + skip + fail == 0
+            ? $"FAIL: {tests.Name} has no Startup_* / World_* methods"
+            : fail == 0
                 ? $"PASS: {pass} passed, {skip} skipped"
                 : $"FAIL: {fail} of {pass + skip + fail} failed - {bad}";
-            if (CoreLog.On)
-            {
-                ModLog.Verbose(
-                    $"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(runInGameTestsResult)} (line 48)");
-            }
-
-            return runInGameTestsResult;
-        }
+        ModLog.Verbose($"TestLabSupport.RunAll: returns {CoreLog.Shown(result)}");
+        return result;
     }
 }

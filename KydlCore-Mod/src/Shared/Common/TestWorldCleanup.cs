@@ -1,6 +1,7 @@
 // TestWorldCleanup.cs - The start-of-test cleanup of the TestLab world (user 2026-11-20, D-142; replaces the "killall + removedrops at
 
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using KydlCore.Core;
 using UnityEngine;
@@ -33,51 +34,21 @@ public static class TestWorldCleanup
         }
 
         ZNetView[] views = Object.FindObjectsByType<ZNetView>(FindObjectsSortMode.None);
-        AppDomain domain = AppDomain.CurrentDomain;
-        if (!(domain.GetData(TemplateKey) is HashSet<ZDOID> template))
-        {
-            template = new HashSet<ZDOID>();
-            foreach (ZNetView v in views)
-            {
-                if (v != null && v.IsValid())
-                {
-                    template.Add(v.GetZDO().m_uid);
-                }
-            }
-
-            domain.SetData(TemplateKey, template);
-            ModLog.Info(ctx,
-                $"TestWorldCleanup: template snapshot of {template.Count} object(s) taken at the first test");
-        }
-
+        HashSet<ZDOID> template = TemplateOf(ctx, views);
         int[] removed = new int[6];
         foreach (ZNetView v in views)
         {
-            if (v == null || !v.IsValid())
+            CleanupKind kind = v == null || !v.IsValid() ? CleanupKind.Other : KindOf(v.gameObject);
+            if (kind != CleanupKind.Other && IsLeftOver(v, kind, template, spot))
             {
-                continue;
-            }
+                if (!v.IsOwner())
+                {
+                    v.ClaimOwnership();
+                }
 
-            CleanupKind kind = KindOf(v.gameObject);
-            if (kind == CleanupKind.Other)
-            {
-                continue;
+                v.Destroy();
+                removed[(int)kind]++;
             }
-
-            Vector3 d = v.transform.position - spot;
-            d.y = 0f;
-            if (!TestCleanupRules.ShouldRemove(kind, template.Contains(v.GetZDO().m_uid), d.magnitude))
-            {
-                continue;
-            }
-
-            if (!v.IsOwner())
-            {
-                v.ClaimOwnership();
-            }
-
-            v.Destroy();
-            removed[(int)kind]++;
         }
 
         int total = removed[1] + removed[2] + removed[3] + removed[4] + removed[5];
@@ -91,15 +62,41 @@ public static class TestWorldCleanup
             ModLog.Info(ctx, $"TestWorldCleanup: {text}");
         }
 
+        if (CoreLog.On)
         {
-            string run = text;
-            if (CoreLog.On)
-            {
-                ModLog.Verbose(ctx, $"TestWorldCleanup.Run: returns {CoreLog.Shown(run)} (line 49)");
-            }
-
-            return run;
+            ModLog.Verbose(ctx, $"TestWorldCleanup.Run: returns {CoreLog.Shown(text)}");
         }
+
+        return text;
+    }
+
+    private static HashSet<ZDOID> TemplateOf(ModContext ctx, ZNetView[] views)
+    {
+        AppDomain domain = AppDomain.CurrentDomain;
+        if (domain.GetData(TemplateKey) is HashSet<ZDOID> known)
+        {
+            ModLog.Verbose(ctx, $"TestWorldCleanup.TemplateOf: returns the snapshot of {known.Count} object(s)");
+            return known;
+        }
+
+        var template = new HashSet<ZDOID>();
+        foreach (ZNetView v in views.Where(x => x != null && x.IsValid()))
+        {
+            template.Add(v.GetZDO().m_uid);
+        }
+
+        domain.SetData(TemplateKey, template);
+        ModLog.Info(ctx, $"TestWorldCleanup: template snapshot of {template.Count} object(s) taken at the first test");
+        return template;
+    }
+
+    private static bool IsLeftOver(ZNetView v, CleanupKind kind, HashSet<ZDOID> template, Vector3 spot)
+    {
+        Vector3 d = v.transform.position - spot;
+        d.y = 0f;
+        bool leftOver = TestCleanupRules.ShouldRemove(kind, template.Contains(v.GetZDO().m_uid), d.magnitude);
+        ModLog.Verbose($"TestWorldCleanup.IsLeftOver: returns {leftOver}");
+        return leftOver;
     }
 
     /// What a world object is (the local player and everything the cleanup never touches are Other).
@@ -110,45 +107,31 @@ public static class TestWorldCleanup
             CoreLog.Verbose($"TestWorldCleanup.KindOf(go={CoreLog.Shown(go)})");
         }
 
-        CleanupKind kind = CleanupKind.Other;
-        if (go.GetComponent<Player>() != null)
+        CleanupKind kind = KindByComponent(go);
+        if (CoreLog.On)
         {
-            kind = CleanupKind.Other;
-        }
-        else if (go.GetComponent<ItemDrop>() != null)
-        {
-            kind = CleanupKind.Drop;
-        }
-        else if (go.GetComponent<Character>() != null)
-        {
-            kind = CleanupKind.Creature;
-        }
-        else if (go.GetComponent<TreeLog>() != null)
-        {
-            kind = CleanupKind.Log;
-        }
-        else if (go.GetComponent<Piece>() != null || go.GetComponent<TerrainModifier>() != null)
-        {
-            kind = CleanupKind.Piece; // a TerrainModifier keeps levelling the ground for as long as it exists
-        }
-        else if (go.GetComponent<Destructible>() != null &&
-                 go.name.IndexOf("_stub", StringComparison.OrdinalIgnoreCase) >= 0)
-        {
-            kind = CleanupKind.Stump;
-        }
-        else
-        {
-            // no other case needs anything here
+            CoreLog.Verbose($"TestWorldCleanup.KindOf: returns {CoreLog.Shown(kind)}");
         }
 
-        {
-            CleanupKind kindOf = kind;
-            if (CoreLog.On)
-            {
-                CoreLog.Verbose($"TestWorldCleanup.KindOf: returns {CoreLog.Shown(kindOf)} (line 62)");
-            }
+        return kind;
+    }
 
-            return kindOf;
-        }
+    private static CleanupKind KindByComponent(GameObject go)
+    {
+        bool isStump = go.GetComponent<Destructible>() != null &&
+                       go.name.IndexOf("_stub", StringComparison.OrdinalIgnoreCase) >= 0;
+        bool isPiece = go.GetComponent<Piece>() != null || go.GetComponent<TerrainModifier>() != null; // a TerrainModifier keeps levelling the ground for as long as it exists
+        (bool Matches, CleanupKind Kind)[] order =
+        {
+            (go.GetComponent<Player>() != null, CleanupKind.Other),
+            (go.GetComponent<ItemDrop>() != null, CleanupKind.Drop),
+            (go.GetComponent<Character>() != null, CleanupKind.Creature),
+            (go.GetComponent<TreeLog>() != null, CleanupKind.Log),
+            (isPiece, CleanupKind.Piece),
+            (isStump, CleanupKind.Stump)
+        };
+        CleanupKind kind = order.FirstOrDefault(x => x.Matches).Kind;
+        ModLog.Verbose($"TestWorldCleanup.KindByComponent: returns {kind}");
+        return kind;
     }
 }
