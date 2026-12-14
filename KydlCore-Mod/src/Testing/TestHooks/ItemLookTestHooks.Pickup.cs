@@ -260,13 +260,7 @@ internal static partial class ItemLookTestHooks
             }
             else
             {
-                foreach (object o in c)
-                {
-                    if (o is GameObject go && go != null && go.activeInHierarchy)
-                    {
-                        shown++;
-                    }
-                }
+                shown += c.Cast<object>().Count(o => o is GameObject go && go != null && go.activeInHierarchy);
             }
         }
 

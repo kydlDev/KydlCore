@@ -146,19 +146,25 @@ internal static partial class KyBuildCategory
         return changed;
     }
 
+    private static void LearnVanillaLabels(PieceTable t)
+    {
+        ModLog.Verbose($"KyBuildCategory.LearnVanillaLabels: table '{t.name}' has {t.m_categories.Count} categories");
+        for (int j = 0; j < t.m_categories.Count && j < t.m_categoryLabels.Count; j++)
+        {
+            if (!VanillaLabels.ContainsKey(t.m_categories[j]) && !string.IsNullOrEmpty(t.m_categoryLabels[j]))
+            {
+                VanillaLabels[t.m_categories[j]] = t.m_categoryLabels[j];
+            }
+        }
+    }
+
     private static string VanillaLabel(Piece.PieceCategory cat)
     {
         if (!VanillaLabels.ContainsKey(cat))
         {
             foreach (PieceTable t in Resources.FindObjectsOfTypeAll<PieceTable>())
             {
-                for (int j = 0; j < t.m_categories.Count && j < t.m_categoryLabels.Count; j++)
-                {
-                    if (!VanillaLabels.ContainsKey(t.m_categories[j]) && !string.IsNullOrEmpty(t.m_categoryLabels[j]))
-                    {
-                        VanillaLabels[t.m_categories[j]] = t.m_categoryLabels[j];
-                    }
-                }
+                LearnVanillaLabels(t);
             }
         }
 

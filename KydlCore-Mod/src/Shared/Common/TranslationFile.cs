@@ -202,6 +202,18 @@ internal static partial class TranslationFile
     ///     The texts of a mod in <paramref name="language" /> from its translation folder. Expected outcome: the table;
     ///     empty when English is asked, the file is missing or it is not valid (a bad file is logged once per read).
     /// </summary>
+    private static Dictionary<string, string> ParseFile(ModContext ctx, string file)
+    {
+        Dictionary<string, string> table = Parse(File.ReadAllText(file, Encoding.UTF8), out string problem);
+        if (problem != null)
+        {
+            ModLog.Warn(ctx, $"TranslationFile: '{file}' is ignored - {problem}");
+        }
+
+        ModLog.Verbose(ctx, $"TranslationFile.ParseFile: '{file}' -> {table.Count} entries");
+        return table;
+    }
+
     internal static Dictionary<string, string> Load(ModContext ctx, string language)
     {
         var table = new Dictionary<string, string>();
@@ -213,11 +225,7 @@ internal static partial class TranslationFile
             {
                 if (File.Exists(file))
                 {
-                    table = Parse(File.ReadAllText(file, Encoding.UTF8), out string problem);
-                    if (problem != null)
-                    {
-                        ModLog.Warn(ctx, $"TranslationFile: '{file}' is ignored - {problem}");
-                    }
+                    table = ParseFile(ctx, file);
                 }
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)

@@ -362,6 +362,26 @@ internal sealed class ModelViewerRig : IModelScene
 
     // The scene's ambient light and fog belong to the world (night = dark, mist = grey): for this one render they are
     // set to a fixed studio look and put back right after, so the model looks the same at any time of day.
+    private int SwitchLightsOff()
+    {
+        int stillOn = 0;
+        for (int i = 0; i < _lights.Count; i++)
+        {
+            if (_lights[i] == null)
+            {
+                continue;
+            }
+
+            _lights[i].enabled = false;
+            if (_lights[i].enabled)
+            {
+                stillOn++;
+            }
+        }
+
+        return stillOn;
+    }
+
     private void RenderLit()
     {
         AmbientMode mode = RenderSettings.ambientMode;
@@ -398,19 +418,7 @@ internal sealed class ModelViewerRig : IModelScene
         }
         finally
         {
-            int stillOn = 0;
-            for (int i = 0; i < _lights.Count; i++)
-            {
-                if (_lights[i] != null)
-                {
-                    _lights[i].enabled = false;
-                    if (_lights[i].enabled)
-                    {
-                        stillOn++;
-                    }
-                }
-            }
-
+            int stillOn = SwitchLightsOff();
             float now = Time.realtimeSinceStartup;
             if (now - _lastLightLog >= _lastLightLog2)
             {

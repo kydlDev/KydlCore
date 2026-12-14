@@ -228,6 +228,22 @@ public static class KyMaterials
         return result;
     }
 
+    private static int SwapRendererShader(Renderer renderer, Shader shader)
+    {
+        int changed = 0;
+        foreach (Material material in renderer.sharedMaterials)
+        {
+            if (material != null && material.shader != shader)
+            {
+                material.shader = shader;
+                changed++;
+            }
+        }
+
+        ModLog.Verbose($"KyMaterials.SwapRendererShader: '{renderer.name}' changed={changed}");
+        return changed;
+    }
+
     private static void SwapOneShaderJob(ShaderJob job)
     {
         if (job.Prefab == null)
@@ -243,14 +259,7 @@ public static class KyMaterials
         {
             foreach (Renderer renderer in job.Prefab.GetComponentsInChildren<Renderer>(true))
             {
-                foreach (Material material in renderer.sharedMaterials)
-                {
-                    if (material != null && material.shader != shader)
-                    {
-                        material.shader = shader;
-                        changed++;
-                    }
-                }
+                changed += SwapRendererShader(renderer, shader);
             }
         }
 

@@ -22,6 +22,8 @@ public class PublicApiTests
 {
     private const string ApprovedName = "PublicApi.approved.txt", ReceivedName = "PublicApi.received.txt";
 
+    private static readonly string[] LookWords = { "Font", "Size", "Color", "Colour", "Style", "Width", "Height" };
+
     private static readonly string[] PageTypeNames = { "KyPage", "KySection", "KyCell" };
 
     private static bool IsPageType(string name)
@@ -195,12 +197,9 @@ public class PublicApiTests
                 foreach (IMemberDefinition m in t.Methods.Where(x => x.IsPublic).Cast<IMemberDefinition>()
                              .Concat(t.Properties).Concat(t.Fields.Where(f => f.IsPublic)))
                 {
-                    foreach (string word in new[] { "Font", "Size", "Color", "Colour", "Style", "Width", "Height" })
+                    if (LookWords.Any(word => m.Name.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0))
                     {
-                        if (m.Name.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0)
-                        {
-                            bad.Add(t.Name + "." + m.Name);
-                        }
+                        bad.Add(t.Name + "." + m.Name);
                     }
                 }
             }
