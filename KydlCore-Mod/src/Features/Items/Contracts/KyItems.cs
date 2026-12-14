@@ -17,8 +17,8 @@ namespace KydlCore.Features.Items.Contracts;
 ///     CONTRIBUTES its items with <see cref="Contribute" /> (namespaced id, owner, display name, prefab, recipe,
 ///     callbacks; duplicates rejected) - MIGRATION_DECISIONS B13: the registry knows no game code, the game side
 ///     (adding prefabs / recipes, the build category) is the <see cref="IKyGameSide" /> adapter in
-///     src/Integrations/Valheim. LEGACY sources stay until every mod is ported: the KY-Items build category and
-///     <see cref="Register" />. One entry per prefab name (the first source wins: Contribute, Register, then legacy).
+///     src/Integrations/Valheim. One entry per prefab name. The legacy sources (Register, the build-category scan) were
+///     removed in 1.3.0 (T-102): every mod contributes through the spec API.
 /// </summary>
 public static partial class KyItems
 {
@@ -28,7 +28,6 @@ public static partial class KyItems
     private static readonly KyItemsModel Model = new();
     private static readonly ContributionBook Book = new();
     private static readonly List<KyEntry> Contributed = new(); // Contribute calls; they survive every refresh
-    private static readonly List<KyEntry> Explicit = new(); // legacy Register calls
     private static bool _hooked;
 
     /// <summary>The game side (Valheim). Internal: swapped only by tests / a later adapter.</summary>
@@ -135,7 +134,7 @@ public static partial class KyItems
             $"from" +
             $" {c.ModGuid}" +
             $"{(c.RegisterInGame ? ", added to the game" : "")}" +
-            $"{(listed ? "" : " (prefab already listed by a legacy source)")}");
+            $"{(listed ? "" : " (prefab already listed)")}");
         try
         {
             if (c.OnRegistered != null)
@@ -295,46 +294,6 @@ public static partial class KyItems
     }
 
     /// <summary>
-    ///     LEGACY (before the spec API; use <see cref="Contribute" />): adds a prefab of the calling mod to the
-    ///     registry. Expected outcome: true when it is new; false for a null prefab, an empty mod GUID, or a prefab
-    ///     name that is already listed.
-    /// </summary>
-    public static bool Register(GameObject prefab, string modGuid, KyKind kind, params string[] tags)
-    {
-        bool refused = prefab == null || string.IsNullOrEmpty(modGuid) || Explicit.Any(e =>
-            string.Equals(e.Prefab, prefab.name, StringComparison.OrdinalIgnoreCase));
-        bool added = !refused;
-        if (refused)
-        {
-            ModLog.Verbose(
-                $"KyItems: Register refused ({(prefab == null ? "no prefab" : prefab.name)}, mod '{modGuid}')");
-        }
-        else
-        {
-            KyEntry entry = Make(prefab, modGuid, modGuid, kind, tags, "Register");
-            Explicit.Add(entry);
-            added = Model.Add(entry);
-            ModLog.Verbose(
-                $"KyItems: '{prefab.name}' registered by {modGuid} (legacy " +
-                $"Register){(added ? "" : " (already found by another source)")}");
-            if (added && Ready)
-            {
-                RaiseChanged();
-            }
-        }
-
-        {
-            bool register = added;
-            if (CoreLog.On)
-            {
-                ModLog.Verbose($"KyItems.Register: returns {CoreLog.Shown(register)} (line 126)");
-            }
-
-            return register;
-        }
-    }
-
-    /// <summary>
     ///     Called once by the ItemsFeature: reads the game each time it has registered all items and pieces. Expected
     ///     outcome: true when hooked.
     /// </summary>
@@ -358,7 +317,7 @@ public static partial class KyItems
     }
 
     /// <summary>
-    ///     Rebuilds the list (contributions first, then legacy Register, then the KY-Items build category) and raises
+    ///     Rebuilds the list (contributions) and raises
     ///     Changed when the set of prefabs changed.
     /// </summary>
     internal static void Refresh(string why)
@@ -369,31 +328,11 @@ public static partial class KyItems
             next.Add(e);
         }
 
-        foreach (KyEntry e in Explicit)
-        {
-            next.Add(e);
-        }
-
-        int category = 0;
-        Piece.PieceCategory? ky = Category;
-        if (ky.HasValue)
-        {
-            foreach (GameObject go in Game.PiecesIn(ky.Value))
-            {
-                if (next.Add(Make(go, "", $"build category {CategoryName}", KyKind.Piece, null, "category")))
-                {
-                    category++;
-                }
-            }
-        }
-
         bool changed = Model.ReplaceWith(next);
         bool first = !Ready;
         Ready = true;
-        ModLog.Verbose("KyItems: " + Model.All.Count + " prefab(s) (" + Contributed.Count + " contributed, " +
-                       Explicit.Count + " registered, "
-                       + category + " more in the '" + CategoryName + "' category) - " + why +
-                       (ky.HasValue ? "" : " - category not registered") + (changed ? " - changed" : ""));
+        ModLog.Verbose("KyItems: " + Model.All.Count + " prefab(s) (" + Contributed.Count + " contributed) - " + why +
+                       (changed ? " - changed" : ""));
         if (changed || (first && Model.All.Count > 0))
         {
             ItemLookGuard.Check(Model.All);
