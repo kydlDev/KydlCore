@@ -1,3 +1,5 @@
+// KyVegetation.cs - What a mod says about a plant, rock or other thing the world generator scatters (KyVegetation): the prefab and
+
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;

@@ -1,4 +1,4 @@
-// KyConfigTextRules (KydlCore 1.3.0): the translation keys of a config file's texts on the F6 settings page.
+// KyConfigTextRulesTests.cs - KyClock in the built mod DLL (reached by reflection, like the other public classes of Common)
 
 using System;
 using System.Reflection;

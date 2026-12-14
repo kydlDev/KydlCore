@@ -1,4 +1,4 @@
-// KyMaterialRules, KyStatusEffectRules and the skill loss of KySkillRules (KydlCore 1.3.0).
+// KyMaterialAndEffectRulesTests.cs - the ky material and effect rules tests
 
 using KydlCore.Core;
 

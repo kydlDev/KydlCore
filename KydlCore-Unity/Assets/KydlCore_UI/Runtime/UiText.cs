@@ -1,3 +1,5 @@
+// UiText.cs - Player-facing text of the mod, English only (user rule: no other languages)
+
 using System.Collections.Generic;
 
 namespace KydlCore.Ui;

@@ -1,3 +1,5 @@
+// ModelViewerRig.cs - The 3D viewer's scene (IModelScene; from WhipItUp's WeaponViewerRig, shared through the mod template): one cam
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;

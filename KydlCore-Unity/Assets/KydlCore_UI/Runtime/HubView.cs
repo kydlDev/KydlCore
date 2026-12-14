@@ -1,3 +1,5 @@
+// HubView.cs - The KY hub window (F6, DESIGN 5, PLAN T-032): title bar, row 1 = one tab per KydlDev mod, a gold line, row 2 =
+
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;

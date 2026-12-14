@@ -1,3 +1,5 @@
+// KySliderRow.cs - A slider (made by )
+
 using System;
 using KydlCore.Common;
 using KydlCore.Core;

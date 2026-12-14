@@ -1,3 +1,5 @@
+// LocationPatches.cs - Before the game's zone system sets its locations up, the mods' locations and vegetation go into its lists
+
 using HarmonyLib;
 using KydlCore.Common;
 

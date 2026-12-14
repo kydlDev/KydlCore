@@ -1,3 +1,5 @@
+// ItemLookTestHooks.cs - Hooks that look at what a PLAYER sees of a mod's items (user, 2026-11-30: slippers shown as the bare key, whip
+
 using System;
 using System.Collections;
 using System.Collections.Generic;

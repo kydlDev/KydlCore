@@ -1,3 +1,5 @@
+// UiPad.cs - SHARED (KydlCore D-176, user 2026-11-28: everything in the KY hub and its windows usable with a gamepad)
+
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;

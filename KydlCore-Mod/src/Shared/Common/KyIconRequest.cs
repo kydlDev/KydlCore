@@ -1,3 +1,5 @@
+// KyIconRequest.cs - How draws a prefab (KydlCore 1.2.0, D-104)
+
 using UnityEngine;
 
 namespace KydlCore.Common;

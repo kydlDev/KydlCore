@@ -33,5 +33,12 @@
     <Compile Include="..\KydlCore-Unity\Assets\KydlCore_UI\Runtime\*.cs" Link="UiViews\%(Filename)%(Extension)" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- TimeProvider for KyClock (user 2026-12-14: use the NuGet package, no own clock class). Compile-time only: the DLL of the package
+         is embedded into KydlCore.dll (below) and loaded from there, so the mod stays one file. -->
+    <PackageReference Include="Microsoft.Bcl.TimeProvider" Version="8.0.1" GeneratePathProperty="true" ExcludeAssets="runtime" />
+    <EmbeddedResource Include="$(PkgMicrosoft_Bcl_TimeProvider)\lib\net462\Microsoft.Bcl.TimeProvider.dll" LogicalName="KydlCore.Embedded.Microsoft.Bcl.TimeProvider.dll" Visible="false" />
+  </ItemGroup>
+
   <Import Project="..\..\Claude\shared\Kydl.Mod.targets" />
 </Project>

@@ -1,3 +1,5 @@
+// ValheimItems.cs - The Valheim side of KY-Items (KydlCore 1.2.0, D-104)
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

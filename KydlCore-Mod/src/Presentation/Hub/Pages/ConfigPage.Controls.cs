@@ -1,3 +1,5 @@
+// ConfigPage.Controls.cs - ConfigPage, part 2 (G04 class size, KydlCore 1.1.2): the control builders - slider, toggle, dropdown, rebind b
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;

@@ -1,3 +1,5 @@
+// LocalizationPatch.cs - The game loads its language files in Localization.SetupLanguage (and clears its table on a language change): e
+
 using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;

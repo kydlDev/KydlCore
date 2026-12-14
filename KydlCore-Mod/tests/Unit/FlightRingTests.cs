@@ -1,3 +1,5 @@
+// FlightRingTests.cs - The flight recorder's ring: keeps only the newest items, hands them out oldest first
+
 using System;
 using System.Linq;
 using FsCheck;

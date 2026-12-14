@@ -1,3 +1,5 @@
+// FlightSampler.cs - The game side of the flight recorder: reads what a sample needs from the running game (main thread only)
+
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;

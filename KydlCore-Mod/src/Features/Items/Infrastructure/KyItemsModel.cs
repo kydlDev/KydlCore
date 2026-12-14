@@ -1,3 +1,5 @@
+// KyItemsModel.cs - The pure part of the KY-Items registry (PLAN T-040, DESIGN 6): the list of entries with one entry per prefab n
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

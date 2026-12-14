@@ -1,3 +1,5 @@
+// HubModelTests.cs - HubModel (PLAN T-031, DESIGN 5): row 1 = the loaded KydlDev mods ordered by title, row 2 = the selected mod's 
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

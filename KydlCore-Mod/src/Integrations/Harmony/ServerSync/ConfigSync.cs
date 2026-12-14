@@ -1,4 +1,5 @@
-// --------------------------------------------------------------------------- ServerSync
+// ConfigSync.cs - ValheimDiscordRelay: send this mod's version to the other side even when ModRequired is false
+
 // (https://github.com/blaxxun-boop/ServerSync) Copyright 2021 Tykea. Permission notice: see LICENSE.txt in this folder.
 //
 // Vendored copy of upstream ConfigSync.cs @ c57c2aa (2025-04-06), taken from ValheimDiscordRelay on 2026-11-25 and

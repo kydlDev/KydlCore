@@ -1,3 +1,5 @@
+// ConfigControlMap.cs - The control the auto "Settings" page shows for one config entry
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;

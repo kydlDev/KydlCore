@@ -1,3 +1,5 @@
+// WindowStack.cs - Which Core windows are open and in which order (DESIGN 4, PLAN T-021)
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Core;

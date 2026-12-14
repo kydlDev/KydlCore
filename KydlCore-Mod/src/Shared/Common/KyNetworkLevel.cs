@@ -1,3 +1,5 @@
+// KyNetworkLevel.cs - How strictly a KydlDev mod checks the other side of a connection (KydlCore 1.2.0, D-104)
+
 namespace KydlCore.Common;
 
 /// <summary>How strictly a KydlDev mod checks the other side of a connection (KydlCore 1.2.0, D-104).</summary>

@@ -1,3 +1,5 @@
+// UiKit.Roles.cs - The text size of a role, in px at the 1080p reference
+
 using UnityEngine;
 
 namespace KydlCore.Ui;

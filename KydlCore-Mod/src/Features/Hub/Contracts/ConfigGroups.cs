@@ -1,3 +1,5 @@
+// ConfigGroups.cs - How the config sections of a mod become row-2 tabs of the KY hub (user, 2026-11-16: every category gets its ow
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Common;

@@ -1,3 +1,5 @@
+// KyWindows.cs - The GAME side of the window order (PLAN T-038): the ONE of the hub and every window, the input lock that goes 
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Common;

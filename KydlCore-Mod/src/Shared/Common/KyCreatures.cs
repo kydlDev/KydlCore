@@ -1,3 +1,5 @@
+// KyCreatures.cs - SHARED (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's CreatureManager)
+
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;

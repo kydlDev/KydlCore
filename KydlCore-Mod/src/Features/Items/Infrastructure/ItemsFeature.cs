@@ -1,3 +1,5 @@
+// ItemsFeature.cs - The KY-Items registry (spec 5)
+
 using KydlCore.Common;
 using KydlCore.Core;
 using KydlCore.Features.Items.Contracts;

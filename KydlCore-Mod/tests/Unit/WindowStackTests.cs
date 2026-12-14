@@ -1,3 +1,5 @@
+// WindowStackTests.cs - WindowStack (PLAN T-021, DESIGN 4): open pushes, an id is in the stack once, a click brings a window to the fr
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

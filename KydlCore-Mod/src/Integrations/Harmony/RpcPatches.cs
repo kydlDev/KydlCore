@@ -1,3 +1,5 @@
+// RpcPatches.cs - ZNet.Awake makes the world session's ZRoutedRpc: the mods' KyRpc messages are registered in it right after (D-
+
 using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;

@@ -1,3 +1,5 @@
+// ModSettings.cs - All settings in one place (user rule, every mod): * PLAYER CONFIG (BepInEx entries below, bound once from Plug
+
 using System.Diagnostics.CodeAnalysis;
 using BepInEx.Configuration;
 using KydlCore.Common;

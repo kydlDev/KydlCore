@@ -1,3 +1,5 @@
+// Architecture.cs - Which architecture this DLL is built with; the lab wrapper refuses a DLL without the tag (lab-guarded.ps1 -Mar
+
 namespace KydlCore.Core;
 
 /// <summary>

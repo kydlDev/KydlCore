@@ -1,3 +1,5 @@
+// KyValueRow.cs - Label and value (made by )
+
 using KydlCore.Common;
 
 namespace KydlCore.Features.Hub.Contracts;

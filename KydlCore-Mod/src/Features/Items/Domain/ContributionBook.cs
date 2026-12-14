@@ -1,3 +1,5 @@
+// ContributionBook.cs - One accepted contribution: id, owner, prefab name
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Core;

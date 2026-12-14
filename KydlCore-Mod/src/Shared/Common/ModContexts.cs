@@ -1,3 +1,5 @@
+// ModContexts.cs - Finds the of a mod
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;

@@ -1,3 +1,5 @@
+// MutationGapTests.cs - Pins down what Stryker found open on 2026-11-16 in four files that were below 80 % (every file must reach 80 %
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

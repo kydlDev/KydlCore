@@ -1,3 +1,5 @@
+// KyNoteRow.cs - Explaining text (made by )
+
 using KydlCore.Common;
 
 namespace KydlCore.Features.Hub.Contracts;

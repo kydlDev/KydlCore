@@ -1,3 +1,5 @@
+// DiagnosticsFeature.cs - The flight recorder (user, 2026-11-06)
+
 using KydlCore.Common;
 using KydlCore.Core;
 

@@ -1,3 +1,5 @@
+// LocRegisterMergeTests.cs - the loc register merge tests
+
 using System.Collections.Generic;
 using System.Reflection;
 

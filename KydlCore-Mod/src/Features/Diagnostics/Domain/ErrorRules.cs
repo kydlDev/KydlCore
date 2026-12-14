@@ -1,3 +1,5 @@
+// ErrorRules.cs - D-176 (user 2026-11-28: "this looks like hiding errors"): which error log lines belong to a KydlDev mod
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

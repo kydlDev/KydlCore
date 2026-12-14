@@ -1,3 +1,5 @@
+// UiLogSinks.cs - The log sinks of the shared UI kit (D-071)
+
 using BepInEx;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;

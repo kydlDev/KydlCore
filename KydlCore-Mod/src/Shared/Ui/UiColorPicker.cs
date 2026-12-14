@@ -1,3 +1,5 @@
+// UiColorPicker.cs - SHARED (added 2026-10-26 for ChestDecor; user: "shared + brightness adjustments")
+
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;

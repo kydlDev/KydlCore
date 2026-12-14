@@ -1,3 +1,5 @@
+// KyTextRow.cs - A text box (made by )
+
 using System;
 using KydlCore.Common;
 

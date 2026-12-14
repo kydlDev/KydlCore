@@ -1,3 +1,5 @@
+// PadComboRules.cs - D-177 (user 2026-11-28: every keyboard action of a mod gets a gamepad way too, default "hold LT + LB and press
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,3 +1,5 @@
+// TestCleanupRulesTests.cs - The decision of the TestLab start-of-test cleanup (D-142): what a test leaves behind is removed, the template'
+
 using KydlCore.Core;
 
 namespace KydlCore.Tests.Unit;

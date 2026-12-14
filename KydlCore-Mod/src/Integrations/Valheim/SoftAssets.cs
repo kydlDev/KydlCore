@@ -1,3 +1,5 @@
+// SoftAssets.cs - The game finds a location prefab through a "soft reference" into its asset loader
+
 using System;
 using System.Collections;
 using System.Reflection;

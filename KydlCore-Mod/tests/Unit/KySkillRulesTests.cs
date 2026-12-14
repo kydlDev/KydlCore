@@ -1,4 +1,5 @@
-// KySkillRules (D-104): a mod skill's number is Valheim's GetStableHashCode of its identifier, so saved skill levels
+// KySkillRulesTests.cs - the ky skill rules tests
+
 // keep their skill.
 
 using KydlCore.Core;

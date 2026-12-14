@@ -1,3 +1,5 @@
+// ModCache.cs - Files a mod writes for itself that are not config (dumps, generated data, caches) go to BepInEx/cache/&lt;mod 
+
 using System.IO;
 using BepInEx;
 using KydlCore.Core;

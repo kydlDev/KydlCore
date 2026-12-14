@@ -1,3 +1,5 @@
+// SkillLossPatches.cs - A death takes a share of every skill
+
 using System.Collections.Generic;
 using HarmonyLib;
 using KydlCore.Common;

@@ -1,3 +1,5 @@
+// KyItems.cs - The KY-Items registry: the user's own items and pieces (spec 5, PLAN T-040)
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;

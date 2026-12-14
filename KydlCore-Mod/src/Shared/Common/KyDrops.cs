@@ -1,3 +1,5 @@
+// KyDrops.cs - One drop of an item from a creature: which creature, which item, the chance and the amounts
+
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;

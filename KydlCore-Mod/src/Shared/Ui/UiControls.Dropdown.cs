@@ -1,3 +1,5 @@
+// UiControls.Dropdown.cs - The drop-down of the controls (see UiControls): a field that opens a list of options over the window
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;

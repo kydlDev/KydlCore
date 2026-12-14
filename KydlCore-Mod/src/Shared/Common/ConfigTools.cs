@@ -1,3 +1,5 @@
+// ConfigTools.cs - SHARED helpers around the player's BepInEx config (lessons from DrainTarPit): * CommaFix: "3,5" typed by hand 
+
 using System;
 using System.Collections;
 using System.Diagnostics.CodeAnalysis;

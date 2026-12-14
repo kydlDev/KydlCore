@@ -1,3 +1,5 @@
+// TunableTests.cs - Shared KydlCore.Common.Tunable&lt;T&gt; (dev-only setting KydlTools pushes values into)
+
 using System;
 using System.Reflection;
 using FsCheck;

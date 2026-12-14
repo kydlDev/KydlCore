@@ -1,3 +1,5 @@
+// KeyCaptureRules.cs - What a press-to-rebind capture does with one frame of key presses
+
 using System.Collections.Generic;
 using KydlCore.Common;
 using KydlCore.Core;

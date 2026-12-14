@@ -1,3 +1,5 @@
+// KyHub.cs - The KY hub (F6): the one menu of every KydlDev mod (DESIGN 3 / 5, PLAN T-034)
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;

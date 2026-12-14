@@ -1,3 +1,5 @@
+// KeyHintAndErrorRulesTests.cs - D-176: the gamepad side of the KyKeyHints panels (which binding a row shows, the game's gamepad-hint text) and
+
 using System;
 using System.Reflection;
 

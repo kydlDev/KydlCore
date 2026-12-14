@@ -1,3 +1,5 @@
+// KyHostedRow.cs - An element the mod builds (made by )
+
 using System;
 using KydlCore.Common;
 using UnityEngine.UIElements;

@@ -1,3 +1,5 @@
+// TabBar.cs - A row of tabs in the shared KydlCore.Ui look (flat buttons, the chosen one gold with a gold underline)
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;

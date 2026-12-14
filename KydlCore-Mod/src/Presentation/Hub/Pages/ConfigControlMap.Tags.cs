@@ -1,3 +1,5 @@
+// ConfigControlMap.Tags.cs - The first tag member called `name` (public or not, field or property) of type bool / bool?; null when no tag h
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;

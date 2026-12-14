@@ -1,3 +1,5 @@
+// KyChoice.cs - One entry of a drop-down
+
 using KydlCore.Common;
 
 namespace KydlCore.Features.Hub.Contracts;

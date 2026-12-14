@@ -1,3 +1,5 @@
+// ItemLookGuard.cs - Safeguard (user, 2026-11-30: slippers shown as the bare key "[stevethetroll_slippers]", whips and crops drawn 
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Common;

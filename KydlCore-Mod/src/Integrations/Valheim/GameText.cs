@@ -1,3 +1,5 @@
+// GameText.cs - Puts the mods' English texts (Loc.Register) into the game's own Localization (KydlCore 1.2.0, D-104)
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;

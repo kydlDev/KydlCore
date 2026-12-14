@@ -1,3 +1,5 @@
+// TestLabSupport.cs - Helpers the per-mod Testing/TestHooks.cs files share (KydlCore D-084)
+
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;

@@ -1,3 +1,5 @@
+// TestTerrainRestore.cs - Puts the arena's ground back to the template (user 2026-11-20, D-142, "Template as loaded"): the first time a 
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;

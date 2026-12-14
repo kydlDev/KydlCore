@@ -1,3 +1,5 @@
+// KyCell.cs - One cell of a table row
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Common;

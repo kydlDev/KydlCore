@@ -1,4 +1,5 @@
-// BuildCategoryRules (D-181): KydlCore's build-category numbers next to any other mod that adds categories, without
+// BuildCategoryRulesTests.cs - the build category rules tests
+
 // knowing that mod.
 
 using KydlCore.Features.Items.Domain;

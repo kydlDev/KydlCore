@@ -1,3 +1,5 @@
+// PadRules.cs - A direction of the gamepad's D-pad / left stick (D-176)
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Core;

@@ -1,3 +1,5 @@
+// KyUiTests.cs - KyUi.Open with a window BUILDER (D-086): Core runs the builder as the mod (KydlCore.Ui.UiLog.Owner = the mod's
+
 using System;
 using System.Linq;
 using System.Linq.Expressions;

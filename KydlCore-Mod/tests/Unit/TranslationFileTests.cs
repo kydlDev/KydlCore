@@ -1,3 +1,5 @@
+// TranslationFileTests.cs - the translation file tests
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,5 @@
+// UiLogRoute.cs - The rules for a line written by the shared UI code (KydlCore.Ui.UiLog) while KydlCore draws one mod's tab (PLA
+
 using KydlCore.Core;
 
 namespace KydlCore.Features.Hub.Domain;

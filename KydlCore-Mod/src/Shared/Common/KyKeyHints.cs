@@ -1,3 +1,5 @@
+// KyKeyHints.cs - SHARED (KydlCore 1.2.0, D-104)
+
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;

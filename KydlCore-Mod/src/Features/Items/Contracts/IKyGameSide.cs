@@ -1,3 +1,5 @@
+// IKyGameSide.cs - The game-side part of KY-Items (MIGRATION_DECISIONS B13): the registry itself knows no game code; this capabil
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;

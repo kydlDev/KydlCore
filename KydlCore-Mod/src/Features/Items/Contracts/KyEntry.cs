@@ -1,3 +1,5 @@
+// KyEntry.cs - One of the user's prefabs in the registry (DESIGN 3 / 6): where it comes from (mod GUID and name), what it is 
+
 using System.Collections.Generic;
 using KydlCore.Common;
 using KydlCore.Core;

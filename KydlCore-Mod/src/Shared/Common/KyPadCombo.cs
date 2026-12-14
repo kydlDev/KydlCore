@@ -1,3 +1,5 @@
+// KyPadCombo.cs - SHARED (KydlCore 1.2.0, D-177; user 2026-11-28: "every keyboard action gets a gamepad way too")
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

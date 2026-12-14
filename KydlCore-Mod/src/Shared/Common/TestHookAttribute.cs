@@ -1,3 +1,5 @@
+// TestHookAttribute.cs - KydlCore D-084: the attribute DrakesTestLab finds by NAME
+
 using System;
 
 namespace KydlCore.Common;

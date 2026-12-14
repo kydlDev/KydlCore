@@ -1,3 +1,5 @@
+// KySection.cs - A block of rows under one heading
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Common;

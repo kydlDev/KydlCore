@@ -1,3 +1,5 @@
+// KyHubTests.cs - KyHub / KyTab (PLAN T-034, DESIGN 3): what a mod can do with the public hub API without the game: add, update 
+
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;

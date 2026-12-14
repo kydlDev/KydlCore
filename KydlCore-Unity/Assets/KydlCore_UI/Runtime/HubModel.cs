@@ -1,3 +1,5 @@
+// HubModel.cs - What the KY hub (F6) shows and what is selected (DESIGN 5, PLAN T-031)
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

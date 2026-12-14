@@ -1,3 +1,5 @@
+// FlightHost.Sampling.cs - the flight host  sampling
+
 using System.Collections.Generic;
 using System.Globalization;
 using KydlCore.Common;

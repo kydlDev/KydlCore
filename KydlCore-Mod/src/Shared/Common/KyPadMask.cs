@@ -1,3 +1,5 @@
+// KyPadMask.cs - SHARED (KydlCore 1.2.0, D-177; user 2026-11-28: GunPowdered's crank turns with the D-pad "and the game gets no
+
 using System;
 using System.Collections;
 using System.Collections.Generic;

@@ -1,3 +1,5 @@
+// KyCategory.cs - SHARED
+
 using System.Reflection;
 using System.Runtime.CompilerServices;
 

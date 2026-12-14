@@ -1,3 +1,5 @@
+// ModLog.cs - SHARED, lives in KydlCore.dll (KydlCore-Mod\src\Shared\Common)
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

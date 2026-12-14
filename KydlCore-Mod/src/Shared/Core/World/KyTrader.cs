@@ -1,3 +1,5 @@
+// KyTrader.cs - Which of the game's traders sells an item (KyTrade)
+
 using System;
 
 namespace KydlCore.Core;

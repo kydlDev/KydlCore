@@ -1,3 +1,5 @@
+// PageRules.cs - T-098: the game-free decision of the page host (unit-tested)
+
 using System;
 using KydlCore.Core;
 

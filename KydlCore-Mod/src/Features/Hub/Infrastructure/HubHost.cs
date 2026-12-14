@@ -1,3 +1,5 @@
+// HubHost.cs - The GAME side of the KY hub (PLAN T-034): the key, the window, the input lock, the list of loaded KydlDev mods
+
 using System;
 using System.Collections.Generic;
 using BepInEx;

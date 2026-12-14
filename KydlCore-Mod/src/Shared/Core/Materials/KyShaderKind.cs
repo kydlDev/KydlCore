@@ -1,3 +1,5 @@
+// KyShaderKind.cs - Which of the game's own shaders a mod prefab should use (KyMaterials.SwapShaders)
+
 namespace KydlCore.Core;
 
 /// <summary>

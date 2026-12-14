@@ -1,3 +1,5 @@
+// TestWorldCleanup.cs - The start-of-test cleanup of the TestLab world (user 2026-11-20, D-142; replaces the "killall + removedrops at
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;

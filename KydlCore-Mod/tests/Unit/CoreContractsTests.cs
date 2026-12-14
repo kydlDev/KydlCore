@@ -1,4 +1,5 @@
-// Unit tests of the shared pure contracts (KydlCore.Core, src/Shared/Core). Moved here from
+// CoreContractsTests.cs - the core contracts tests
+
 // Claude\shared\Kydl.Core.Tests on 2026-11-03.
 
 using System;

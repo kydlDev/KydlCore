@@ -1,3 +1,5 @@
+// KyBuildCategory.cs - Custom Hammer build categories (the shared "KY-Items" tab, rule 10; D-104 / D-106): a PieceCategory number abo
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,3 +1,5 @@
+// TestArena.cs - The shared TestLab arena (MIGRATION_DECISIONS C26, lessons TESTLAB_PLAYBOOK "Geometry", from SteveTheTroll D-1
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,3 +1,5 @@
+// WorldRegistryPatches.cs - When the game's prefabs are set up (ZNetScene.Awake, after KyPrefabs put the mods' prefabs in), the station co
+
 using System.Collections.Generic;
 using HarmonyLib;
 using KydlCore.Common;

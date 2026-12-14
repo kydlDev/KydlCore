@@ -1,3 +1,5 @@
+// PublicApiTests.cs - The public API of KydlCore.dll is a contract: every other KydlDev mod builds against it (D-040 / D-042, PLAN T
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -1,3 +1,5 @@
+// ItemLookTestHooks.Pickup.cs - The real way a player gets a recipe (user, 2026-12-01: no "nocost", spawn what the recipes need and have the p
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
