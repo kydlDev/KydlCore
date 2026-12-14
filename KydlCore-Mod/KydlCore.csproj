@@ -41,6 +41,9 @@
          is embedded into KydlCore.dll (below) and loaded from there, so the mod stays one file. -->
     <PackageReference Include="Microsoft.Bcl.TimeProvider" Version="8.0.1" GeneratePathProperty="true" ExcludeAssets="runtime" />
     <EmbeddedResource Include="$(PkgMicrosoft_Bcl_TimeProvider)\lib\net462\Microsoft.Bcl.TimeProvider.dll" LogicalName="KydlCore.Embedded.Microsoft.Bcl.TimeProvider.dll" Visible="false" />
+    <!-- the package above needs this one when the runtime reads its types (HarmonyX scans every loaded assembly) -->
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" GeneratePathProperty="true" ExcludeAssets="runtime" />
+    <EmbeddedResource Include="$(PkgMicrosoft_Bcl_AsyncInterfaces)\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll" LogicalName="KydlCore.Embedded.Microsoft.Bcl.AsyncInterfaces.dll" Visible="false" />
   </ItemGroup>
 
   <Import Project="..\..\Claude\shared\Kydl.Mod.targets" />

@@ -382,9 +382,6 @@ internal static partial class TranslationFile
             case 'f':
                 unescaped = '\f';
                 break;
-            default:
-                // any other character stands for itself
-                break;
         }
 
         if (CoreLog.On)
