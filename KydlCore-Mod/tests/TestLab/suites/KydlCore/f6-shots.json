@@ -9,7 +9,10 @@
     { "do": "wait", "seconds": 20 },
     { "do": "wait", "seconds": 20 },
     { "do": "hook", "name": "kc.f6ShotsStatus", "contains": "done", "label": "all pages photographed" },
-    { "do": "hook", "name": "kc.errorsThisTest", "expect": "errors 0", "label": "no errors of any KydlDev mod" },
-    { "do": "check", "check": "noErrors", "source": "KydlCore", "label": "no errors in this mod's log" }
+    { "do": "console", "command": "killall" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "KydlCore" }
   ]
 }
