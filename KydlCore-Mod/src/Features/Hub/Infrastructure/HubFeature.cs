@@ -14,6 +14,9 @@ namespace KydlCore.Features.Hub.Infrastructure;
 /// </summary>
 internal sealed class HubFeature : IFeature
 {
+    private const string LogHubFeatureIsEnabled22 = "HubFeature.IsEnabled:22";
+    private const string LogHubFeatureIsEnabledReturns = "HubFeature.IsEnabled returns";
+
     internal const string FeatureId = "hub";
     private const bool AlwaysOn = true;
 
@@ -21,7 +24,7 @@ internal sealed class HubFeature : IFeature
 
     public bool IsEnabled()
     {
-        ModLog.Every("HubFeature.IsEnabled:22", 2d, "HubFeature.IsEnabled returns");
+        ModLog.Every(LogHubFeatureIsEnabled22, CoreLog.Brief, LogHubFeatureIsEnabledReturns);
         return AlwaysOn;
     }
 

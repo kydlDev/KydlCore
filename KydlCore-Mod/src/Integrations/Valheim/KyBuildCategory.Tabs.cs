@@ -21,9 +21,9 @@ internal static partial class KyBuildCategory
         Hud hud = Hud.instance;
         if (hud == null || hud.m_pieceCategoryTabs == null || hud.m_pieceCategoryTabs.Length == 0)
         {
-            if (CoreLog.Due("KyBuildCategory.CreateTabs:0", 5d))
+            if (CoreLog.Due("KyBuildCategory.CreateTabs:0", CoreLog.Normal))
             {
-                ModLog.Every("KyBuildCategory.CreateTabs:0", 5d,
+                ModLog.Every("KyBuildCategory.CreateTabs:0", CoreLog.Normal,
                     $"KyBuildCategory.CreateTabs: no Hud tabs yet - hud={hud != null}");
             }
 

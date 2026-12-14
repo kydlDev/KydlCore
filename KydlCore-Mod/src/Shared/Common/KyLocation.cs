@@ -12,64 +12,64 @@ namespace KydlCore.Common;
 public sealed class KyLocation
 {
     /// <summary>The location prefab; it must have a <c>Location</c> component.</summary>
-    public GameObject Prefab;
+    public GameObject Prefab { get; set; }
 
     /// <summary>False = the world generator leaves it out.</summary>
-    public bool CanSpawn = true;
+    public bool CanSpawn { get; set; } = true;
 
     /// <summary>The biomes it is placed in.</summary>
-    public Heightmap.Biome Biome = Heightmap.Biome.Meadows;
+    public Heightmap.Biome Biome { get; set; } = Heightmap.Biome.Meadows;
 
     /// <summary>Towards the edge, the middle or anywhere in the biome.</summary>
-    public Heightmap.BiomeArea Area = Heightmap.BiomeArea.Everything;
+    public Heightmap.BiomeArea Area { get; set; } = Heightmap.BiomeArea.Everything;
 
     /// <summary>How many the generator tries to place.</summary>
-    public int Count = 1;
+    public int Count { get; set; } = 1;
 
     /// <summary>True = it wins over other locations that would take the same place.</summary>
-    public bool Prioritize;
+    public bool Prioritize { get; set; }
 
     /// <summary>True = as close to the middle of the map as possible.</summary>
-    public bool PreferCenter;
+    public bool PreferCenter { get; set; }
 
     /// <summary>True = once a player found one, the others are removed.</summary>
-    public bool Unique;
+    public bool Unique { get; set; }
 
     /// <summary>The group name; locations of one group keep <see cref="MinDistanceFromGroup" /> apart.</summary>
-    public string Group = "";
+    public string Group { get; set; } = "";
 
     /// <summary>The least distance to another location of the same group.</summary>
-    public float MinDistanceFromGroup;
+    public float MinDistanceFromGroup { get; set; }
 
     /// <summary>When the map shows its icon (needs <see cref="Icon" />).</summary>
-    public KyMapIcon ShowIcon = KyMapIcon.Never;
+    public KyMapIcon ShowIcon { get; set; } = KyMapIcon.Never;
 
     /// <summary>The map icon (null = none).</summary>
-    public Sprite Icon;
+    public Sprite Icon { get; set; }
 
     /// <summary>How it is turned.</summary>
-    public KyRotation Rotation = KyRotation.Random;
+    public KyRotation Rotation { get; set; } = KyRotation.Random;
 
     /// <summary>The lowest height difference of the ground below it.</summary>
-    public float MinHeightDelta;
+    public float MinHeightDelta { get; set; }
 
     /// <summary>The highest height difference of the ground below it.</summary>
-    public float MaxHeightDelta = 2f;
+    public float MaxHeightDelta { get; set; } = 2f;
 
     /// <summary>True = it is placed at the water's edge.</summary>
-    public bool SnapToWater;
+    public bool SnapToWater { get; set; }
 
     /// <summary>The forest density range it accepts (above 1.15 the game counts it as forest).</summary>
-    public Vector2 ForestThreshold = new(0f, 2.19f);
+    public Vector2 ForestThreshold { get; set; } = new(0f, 2.19f);
 
     /// <summary>The distance from the middle of the map (least, most).</summary>
-    public Vector2 Distance = new(0f, 10000f);
+    public Vector2 Distance { get; set; } = new(0f, 10000f);
 
     /// <summary>The height above the sea (lowest, highest).</summary>
-    public Vector2 Altitude = new(-1000f, 1000f);
+    public Vector2 Altitude { get; set; } = new(-1000f, 1000f);
 
     /// <summary>True = the vegetation inside its outer radius is removed.</summary>
-    public bool ClearArea;
+    public bool ClearArea { get; set; }
 
     internal ZoneSystem.ZoneLocation Applied;
 }

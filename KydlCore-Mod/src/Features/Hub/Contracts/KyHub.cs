@@ -24,6 +24,14 @@ namespace KydlCore.Features.Hub.Contracts;
 /// </summary>
 public static class KyHub
 {
+    private const string LogKyHubClose = "KyHub: Close";
+    private const string LogKyHubConfigEntries282 = "KyHub.ConfigEntries:282";
+    private const string LogKyHubConfigEntriesReturns = "KyHub.ConfigEntries returns";
+    private const string LogGroupPanelBuildPageReturnsNullLine = "GroupPanel.BuildPage: returns null (line 228)";
+    private const string LogGroupPanelRaiseTabShownReturnsLine237 = "GroupPanel.RaiseTabShown: returns (line 237)";
+    private const string LogKyHubKey380 = "KyHub.Key:380";
+    private const string LogKyHubKeyReturns = "KyHub.Key returns";
+
     internal static readonly HubModel Model = new();
     private static readonly Dictionary<string, Func<VisualElement>> Builders = new();
     private static readonly Dictionary<string, string> Titles = new();
@@ -265,7 +273,7 @@ public static class KyHub
     // Stryker disable once Block : the body only calls the game-side window (nothing to see while no hub is open)
     public static void Close()
     {
-        ModLog.Verbose("KyHub: Close");
+        ModLog.Verbose(LogKyHubClose);
         // Stryker disable once all : only does something while the hub window is open (game)
         HubHost.Close("KyHub.Close");
     }
@@ -284,7 +292,7 @@ public static class KyHub
             $" {(sections == null || sections.Length == 0 ? "all sections" : string.Join(", ", sections))}");
         if (file == null)
         {
-            ModLog.Every("KyHub.ConfigEntries:282", 2d, "KyHub.ConfigEntries returns");
+            ModLog.Every(LogKyHubConfigEntries282, CoreLog.Brief, LogKyHubConfigEntriesReturns);
             return null;
         }
 
@@ -294,9 +302,9 @@ public static class KyHub
             page.Dispose()); // the page stops listening when it leaves the screen
         {
             VisualElement configEntries = page.Root;
-            if (CoreLog.Due("GroupPanel.ConfigEntries:213", 2d))
+            if (CoreLog.Due("GroupPanel.ConfigEntries:213", CoreLog.Brief))
             {
-                ModLog.Every("GroupPanel.ConfigEntries:213", 2d,
+                ModLog.Every("GroupPanel.ConfigEntries:213", CoreLog.Brief,
                     $"GroupPanel.ConfigEntries: returns {CoreLog.Shown(configEntries)} (line 213)");
             }
 
@@ -307,17 +315,17 @@ public static class KyHub
 
     internal static string TitleOf(string modGuid)
     {
-        if (CoreLog.Due("GroupPanel.TitleOf", 2d))
+        if (CoreLog.Due("GroupPanel.TitleOf", CoreLog.Brief))
         {
-            ModLog.Every("GroupPanel.TitleOf", 2d, $"GroupPanel.TitleOf(modGuid={CoreLog.Shown(modGuid)})");
+            ModLog.Every("GroupPanel.TitleOf", CoreLog.Brief, $"GroupPanel.TitleOf(modGuid={CoreLog.Shown(modGuid)})");
         }
 
         string t;
         {
             string titleOf = Titles.TryGetValue(modGuid, out t) ? t : null;
-            if (CoreLog.Due("GroupPanel.TitleOf:221", 2d))
+            if (CoreLog.Due("GroupPanel.TitleOf:221", CoreLog.Brief))
             {
-                ModLog.Every("GroupPanel.TitleOf:221", 2d,
+                ModLog.Every("GroupPanel.TitleOf:221", CoreLog.Brief,
                     $"GroupPanel.TitleOf: returns {CoreLog.Shown(titleOf)} (line 221)");
             }
 
@@ -336,7 +344,7 @@ public static class KyHub
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("GroupPanel.BuildPage: returns null (line 228)");
+                ModLog.Verbose(LogGroupPanelBuildPageReturnsNullLine);
             }
 
             return null;
@@ -361,7 +369,7 @@ public static class KyHub
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("GroupPanel.RaiseTabShown: returns (line 237)");
+                ModLog.Verbose(LogGroupPanelRaiseTabShownReturnsLine237);
             }
 
             return;
@@ -383,7 +391,7 @@ public static class KyHub
 
     private static string Key(string modGuid, string id)
     {
-        ModLog.Every("KyHub.Key:380", 2d, "KyHub.Key returns");
+        ModLog.Every(LogKyHubKey380, CoreLog.Brief, LogKyHubKeyReturns);
         return $"{modGuid}\n{id}";
     }
 

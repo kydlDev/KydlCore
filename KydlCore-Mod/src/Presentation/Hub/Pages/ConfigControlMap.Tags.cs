@@ -10,23 +10,28 @@ namespace KydlCore.Presentation.Hub.Pages;
 
 internal static partial class ConfigControlMap
 {
+    private const string LogConfigControlMapFlag139 = "ConfigControlMap.Flag:139";
+    private const string LogConfigControlMapFlagReturnsNullLine = "ConfigControlMap.Flag: returns null (line 139)";
+    private const string LogConfigControlMapFlag145 = "ConfigControlMap.Flag:145";
+    private const string LogConfigControlMapFlagReturnsNullLine2 = "ConfigControlMap.Flag: returns null (line 145)";
+
     /// <summary>
     ///     The first tag member called `name` (public or not, field or property) of type bool / bool?; null when no tag
     ///     has one or it is null.
     /// </summary>
     private static bool? Flag(IEnumerable<object> tags, string name)
     {
-        if (CoreLog.Due("ConfigControlMap.Flag", 2d))
+        if (CoreLog.Due("ConfigControlMap.Flag", CoreLog.Brief))
         {
-            ModLog.Every("ConfigControlMap.Flag", 2d,
+            ModLog.Every("ConfigControlMap.Flag", CoreLog.Brief,
                 $"ConfigControlMap.Flag(tags={CoreLog.Shown(tags)}, name={CoreLog.Shown(name)})");
         }
 
         if (tags == null)
         {
-            if (CoreLog.Due("ConfigControlMap.Flag:139", 2d))
+            if (CoreLog.Due("ConfigControlMap.Flag:139", CoreLog.Brief))
             {
-                ModLog.Every("ConfigControlMap.Flag:139", 2d, "ConfigControlMap.Flag: returns null (line 139)");
+                ModLog.Every(LogConfigControlMapFlag139, CoreLog.Brief, LogConfigControlMapFlagReturnsNullLine);
             }
 
             return null;
@@ -38,9 +43,9 @@ internal static partial class ConfigControlMap
             if (v.HasValue)
             {
                 bool? flag = v;
-                if (CoreLog.Due("ConfigControlMap.Flag:143", 2d))
+                if (CoreLog.Due("ConfigControlMap.Flag:143", CoreLog.Brief))
                 {
-                    ModLog.Every("ConfigControlMap.Flag:143", 2d,
+                    ModLog.Every("ConfigControlMap.Flag:143", CoreLog.Brief,
                         $"ConfigControlMap.Flag: returns {CoreLog.Shown(flag)} (line 143)");
                 }
 
@@ -49,9 +54,9 @@ internal static partial class ConfigControlMap
         }
 
         {
-            if (CoreLog.Due("ConfigControlMap.Flag:145", 2d))
+            if (CoreLog.Due("ConfigControlMap.Flag:145", CoreLog.Brief))
             {
-                ModLog.Every("ConfigControlMap.Flag:145", 2d, "ConfigControlMap.Flag: returns null (line 145)");
+                ModLog.Every(LogConfigControlMapFlag145, CoreLog.Brief, LogConfigControlMapFlagReturnsNullLine2);
             }
 
             return null;
@@ -60,9 +65,9 @@ internal static partial class ConfigControlMap
 
     private static bool? MemberFlag(object tag, string name)
     {
-        if (CoreLog.Due("ConfigControlMap.MemberFlag", 2d))
+        if (CoreLog.Due("ConfigControlMap.MemberFlag", CoreLog.Brief))
         {
-            ModLog.Every("ConfigControlMap.MemberFlag", 2d,
+            ModLog.Every("ConfigControlMap.MemberFlag", CoreLog.Brief,
                 $"ConfigControlMap.MemberFlag(tag={CoreLog.Shown(tag)}, name={CoreLog.Shown(name)})");
         }
 
@@ -72,9 +77,9 @@ internal static partial class ConfigControlMap
         if (f != null)
         {
             bool? memberFlag = f.GetValue(tag) as bool?;
-            if (CoreLog.Due("ConfigControlMap.MemberFlag:154", 2d))
+            if (CoreLog.Due("ConfigControlMap.MemberFlag:154", CoreLog.Brief))
             {
-                ModLog.Every("ConfigControlMap.MemberFlag:154", 2d,
+                ModLog.Every("ConfigControlMap.MemberFlag:154", CoreLog.Brief,
                     $"ConfigControlMap.MemberFlag: returns {CoreLog.Shown(memberFlag)} (line 154)");
             }
 
@@ -85,9 +90,9 @@ internal static partial class ConfigControlMap
         {
             bool? memberFlagResult =
                 p != null && p.GetIndexParameters().Length == 0 ? p.GetValue(tag, null) as bool? : null;
-            if (CoreLog.Due("ConfigControlMap.MemberFlag:156", 2d))
+            if (CoreLog.Due("ConfigControlMap.MemberFlag:156", CoreLog.Brief))
             {
-                ModLog.Every("ConfigControlMap.MemberFlag:156", 2d,
+                ModLog.Every("ConfigControlMap.MemberFlag:156", CoreLog.Brief,
                     $"ConfigControlMap.MemberFlag: returns {CoreLog.Shown(memberFlagResult)} (line 156)");
             }
 

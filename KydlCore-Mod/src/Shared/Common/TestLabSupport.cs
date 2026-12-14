@@ -19,6 +19,8 @@ namespace KydlCore.Common;
         "the scenario")]
 public static class TestLabSupport
 {
+    private const string LogTestLabSupportRunInGameTestsReturnsFAILNo = "TestLabSupport.RunInGameTests: returns \"FAIL: no InGameTests class\" (line 29)";
+
     /// <summary>
     ///     Runs every static, parameterless, string-returning `Startup_*` / `World_*` method of the mod's InGameTests
     ///     class (the ones Kydl.GameProbe runs) and sums the verdicts. Expected outcome: "PASS: n passed, m skipped" or
@@ -31,7 +33,7 @@ public static class TestLabSupport
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("TestLabSupport.RunInGameTests: returns \"FAIL: no InGameTests class\" (line 29)");
+                ModLog.Verbose(LogTestLabSupportRunInGameTestsReturnsFAILNo);
             }
 
             return "FAIL: no InGameTests class";

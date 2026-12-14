@@ -22,6 +22,12 @@ namespace KydlCore.Integrations.Valheim;
 /// </summary>
 internal static class KeyHintPanels
 {
+    private const string LogKeyHintPanelsPadTemplateTheBuildHints = "KeyHintPanels.PadTemplate: the build hints have no gamepad side - returns null";
+    private const string LogKeyHintPanelsHideOthers = "KeyHintPanels.HideOthers";
+    private const string LogKeyHintPanelsSide212 = "KeyHintPanels.Side:212";
+    private const string LogKeyHintPanelsSide = "KeyHintPanels.Side";
+    private const string LogKeyHintPanelsDropDeadLayoutsNoUIInputHintLayout = "KeyHintPanels.DropDeadLayouts: no UIInputHint layout list - returns 0";
+
     private const string NoPadRowText = "NOT found (build hints have no gamepad text row)";
     private static readonly Dictionary<string, GameObject> Panels = new();
     private static GameObject _baseKey, _basePad;
@@ -71,7 +77,7 @@ internal static class KeyHintPanels
             bool start = _baseKey != null;
             if (CoreLog.On)
             {
-                ModLog.Every("KeyHintPanels.Start:51", 2d, $"KeyHintPanels.Start: returns {start} (line 51)");
+                ModLog.Every("KeyHintPanels.Start:51", CoreLog.Brief, $"KeyHintPanels.Start: returns {start} (line 51)");
             }
 
             return start;
@@ -92,7 +98,7 @@ internal static class KeyHintPanels
     {
         if (pad == null)
         {
-            ModLog.Verbose("KeyHintPanels.PadTemplate: the build hints have no gamepad side - returns null");
+            ModLog.Verbose(LogKeyHintPanelsPadTemplateTheBuildHints);
             return null;
         }
 
@@ -127,9 +133,9 @@ internal static class KeyHintPanels
         if (panel == null || _baseKey == null || _owner != hints)
         {
             HideOthers(null);
-            if (CoreLog.Due("KeyHintPanels.Update", 5d))
+            if (CoreLog.Due("KeyHintPanels.Update", CoreLog.Normal))
             {
-                ModLog.Every("KeyHintPanels.Update", 5d,
+                ModLog.Every("KeyHintPanels.Update", CoreLog.Normal,
                     $"KeyHintPanels.Update: item {item ?? "<none>"} - game hints (panel={panel != null}, " +
                     $"template={_baseKey != null})");
             }
@@ -153,9 +159,9 @@ internal static class KeyHintPanels
             Activate(hints, item, panel, shown);
         }
 
-        if (CoreLog.Due("KeyHintPanels.Update:own", 5d))
+        if (CoreLog.Due("KeyHintPanels.Update:own", CoreLog.Normal))
         {
-            ModLog.Every("KeyHintPanels.Update:own", 5d,
+            ModLog.Every("KeyHintPanels.Update:own", CoreLog.Normal,
                 $"KeyHintPanels.Update: own panel for '{item}' - game hints skipped");
         }
 
@@ -165,9 +171,9 @@ internal static class KeyHintPanels
     // every panel of ours except `keep` goes away (keep = null: all of them)
     private static void HideOthers(GameObject keep)
     {
-        if (CoreLog.Due("KeyHintPanels.HideOthers", 5d))
+        if (CoreLog.Due("KeyHintPanels.HideOthers", CoreLog.Normal))
         {
-            ModLog.Every("KeyHintPanels.HideOthers", 5d, "KeyHintPanels.HideOthers");
+            ModLog.Every(LogKeyHintPanelsHideOthers, CoreLog.Normal, LogKeyHintPanelsHideOthers);
         }
 
         foreach (GameObject go in Panels.Values)
@@ -212,7 +218,7 @@ internal static class KeyHintPanels
 
             string Side(GameObject side)
             {
-                ModLog.Every("KeyHintPanels.Side:212", 2d, "KeyHintPanels.Side");
+                ModLog.Every(LogKeyHintPanelsSide212, CoreLog.Brief, LogKeyHintPanelsSide);
                 return side == null
                     ? "<none>"
                     : string.Join(" | ", side.GetComponentsInChildren<TMP_Text>(true).Select(t => t.text));
@@ -238,9 +244,9 @@ internal static class KeyHintPanels
                        (Chat.instance != null && Chat.instance.IsChatDialogWindowVisible()) || InventoryGui.IsVisible();
         ItemDrop.ItemData data = blocked ? null : p.GetCurrentWeapon();
         string name = data == null || data.m_dropPrefab == null ? null : data.m_dropPrefab.name;
-        if (CoreLog.Due("KeyHintPanels.ItemInHand", 5d))
+        if (CoreLog.Due("KeyHintPanels.ItemInHand", CoreLog.Normal))
         {
-            ModLog.Every("KeyHintPanels.ItemInHand", 5d,
+            ModLog.Every("KeyHintPanels.ItemInHand", CoreLog.Normal,
                 $"KeyHintPanels.ItemInHand: blocked={blocked} -> {name ?? "<none>"}");
         }
 
@@ -302,7 +308,7 @@ internal static class KeyHintPanels
     {
         if (input == null || input.m_inputLayoutSettings == null)
         {
-            ModLog.Verbose("KeyHintPanels.DropDeadLayouts: no UIInputHint layout list - returns 0");
+            ModLog.Verbose(LogKeyHintPanelsDropDeadLayoutsNoUIInputHintLayout);
             return 0;
         }
 
@@ -320,7 +326,7 @@ internal static class KeyHintPanels
     {
         if (CoreLog.On)
         {
-            ModLog.Every("KeyHintPanels.AddKeyRow", 2d, $"KeyHintPanels.AddKeyRow(keys={keys}, hint={hint})");
+            ModLog.Every("KeyHintPanels.AddKeyRow", CoreLog.Brief, $"KeyHintPanels.AddKeyRow(keys={keys}, hint={hint})");
         }
 
         GameObject row = Object.Instantiate(_baseKey, keys, false);
@@ -354,7 +360,7 @@ internal static class KeyHintPanels
             bool addPadRow = set;
             if (CoreLog.On)
             {
-                ModLog.Every("KeyHintPanels.AddPadRow:193", 2d,
+                ModLog.Every("KeyHintPanels.AddPadRow:193", CoreLog.Brief,
                     $"KeyHintPanels.AddPadRow: returns {addPadRow} (line 193)");
             }
 

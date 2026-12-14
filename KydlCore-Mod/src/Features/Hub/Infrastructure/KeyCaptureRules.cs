@@ -28,12 +28,20 @@ internal enum CaptureStep
 /// </summary>
 internal static class KeyCaptureRules
 {
+    private const string LogKeyCaptureRulesPickMainNone = "KeyCaptureRules.PickMain:none";
+    private const string LogKeyCaptureRulesPickMainReturnsNone = "KeyCaptureRules.PickMain: returns None";
+    private const string LogKeyCaptureRulesAddHeldModifiers146 = "KeyCaptureRules.AddHeldModifiers:146";
+    private const string LogKeyCaptureRulesAddHeldModifiersReturns = "KeyCaptureRules.AddHeldModifiers returns";
+    private const string LogKeyCaptureRulesKeyName63 = "KeyCaptureRules.KeyName:63";
+    private const string LogKeyCaptureRulesKeyNameReturnsNoneLine = "KeyCaptureRules.KeyName: returns \"(none)\" (line 63)";
+    private const string LogKeyCaptureRulesShortcutTextReturnsNoneLine = "KeyCaptureRules.ShortcutText: returns \"(none)\" (line 72)";
+
     /// <summary>Shift, Control and Alt (left or right) are the modifiers of a shortcut.</summary>
     public static bool IsModifier(KeyCode key)
     {
-        if (CoreLog.Due("KeyCaptureRules.IsModifier", 2d))
+        if (CoreLog.Due("KeyCaptureRules.IsModifier", CoreLog.Brief))
         {
-            ModLog.Every("KeyCaptureRules.IsModifier", 2d, $"KeyCaptureRules.IsModifier(key={CoreLog.Shown(key)})");
+            ModLog.Every("KeyCaptureRules.IsModifier", CoreLog.Brief, $"KeyCaptureRules.IsModifier(key={CoreLog.Shown(key)})");
         }
 
         return key == KeyCode.LeftShift || key == KeyCode.RightShift || key == KeyCode.LeftControl ||
@@ -50,9 +58,9 @@ internal static class KeyCaptureRules
     public static CaptureStep Decide(IList<KeyCode> pressed, IList<KeyCode> held, bool withModifiers, out KeyCode main,
         out List<KeyCode> modifiers)
     {
-        if (CoreLog.Due("KeyCaptureRules.Decide", 2d))
+        if (CoreLog.Due("KeyCaptureRules.Decide", CoreLog.Brief))
         {
-            ModLog.Every("KeyCaptureRules.Decide", 2d,
+            ModLog.Every("KeyCaptureRules.Decide", CoreLog.Brief,
                 $"KeyCaptureRules.Decide(pressed={CoreLog.Shown(pressed)}, held={CoreLog.Shown(held)}, " +
                 $"withModifiers={CoreLog.Shown(withModifiers)})");
         }
@@ -62,9 +70,9 @@ internal static class KeyCaptureRules
         if (pressed == null)
         {
             CaptureStep waitingResult = CaptureStep.Waiting;
-            if (CoreLog.Due("KeyCaptureRules.Decide:44", 2d))
+            if (CoreLog.Due("KeyCaptureRules.Decide:44", CoreLog.Brief))
             {
-                ModLog.Every("KeyCaptureRules.Decide:44", 2d,
+                ModLog.Every("KeyCaptureRules.Decide:44", CoreLog.Brief,
                     $"KeyCaptureRules.Decide: returns {CoreLog.Shown(waitingResult)} (line 44)");
             }
 
@@ -74,9 +82,9 @@ internal static class KeyCaptureRules
         if (pressed.Contains(KeyCode.Escape))
         {
             CaptureStep cancelled = CaptureStep.Cancelled;
-            if (CoreLog.Due("KeyCaptureRules.Decide:45", 2d))
+            if (CoreLog.Due("KeyCaptureRules.Decide:45", CoreLog.Brief))
             {
-                ModLog.Every("KeyCaptureRules.Decide:45", 2d,
+                ModLog.Every("KeyCaptureRules.Decide:45", CoreLog.Brief,
                     $"KeyCaptureRules.Decide: returns {CoreLog.Shown(cancelled)} (line 45)");
             }
 
@@ -86,9 +94,9 @@ internal static class KeyCaptureRules
         main = PickMain(pressed, held, withModifiers, modifiers);
         {
             CaptureStep result = main != KeyCode.None ? CaptureStep.Done : CaptureStep.Waiting;
-            if (CoreLog.Due("KeyCaptureRules.Decide:56", 2d))
+            if (CoreLog.Due("KeyCaptureRules.Decide:56", CoreLog.Brief))
             {
-                ModLog.Every("KeyCaptureRules.Decide:56", 2d,
+                ModLog.Every("KeyCaptureRules.Decide:56", CoreLog.Brief,
                     $"KeyCaptureRules.Decide: returns {CoreLog.Shown(result)} (line 56)");
             }
 
@@ -100,9 +108,9 @@ internal static class KeyCaptureRules
     private static KeyCode PickMain(IList<KeyCode> pressed, IList<KeyCode> held, bool withModifiers,
         List<KeyCode> modifiers)
     {
-        if (CoreLog.Due("KeyCaptureRules.PickMain", 2d))
+        if (CoreLog.Due("KeyCaptureRules.PickMain", CoreLog.Brief))
         {
-            ModLog.Every("KeyCaptureRules.PickMain", 2d,
+            ModLog.Every("KeyCaptureRules.PickMain", CoreLog.Brief,
                 $"KeyCaptureRules.PickMain(pressed={CoreLog.Shown(pressed)}, " +
                 $"withModifiers={CoreLog.Shown(withModifiers)})");
         }
@@ -120,17 +128,17 @@ internal static class KeyCaptureRules
             }
 
             AddHeldModifiers(held, key, withModifiers, modifiers);
-            if (CoreLog.Due("KeyCaptureRules.PickMain:key", 2d))
+            if (CoreLog.Due("KeyCaptureRules.PickMain:key", CoreLog.Brief))
             {
-                ModLog.Every("KeyCaptureRules.PickMain:key", 2d, $"KeyCaptureRules.PickMain: returns {key}");
+                ModLog.Every("KeyCaptureRules.PickMain:key", CoreLog.Brief, $"KeyCaptureRules.PickMain: returns {key}");
             }
 
             return key;
         }
 
-        if (CoreLog.Due("KeyCaptureRules.PickMain:none", 2d))
+        if (CoreLog.Due("KeyCaptureRules.PickMain:none", CoreLog.Brief))
         {
-            ModLog.Every("KeyCaptureRules.PickMain:none", 2d, "KeyCaptureRules.PickMain: returns None");
+            ModLog.Every(LogKeyCaptureRulesPickMainNone, CoreLog.Brief, LogKeyCaptureRulesPickMainReturnsNone);
         }
 
         return KeyCode.None;
@@ -138,14 +146,14 @@ internal static class KeyCaptureRules
 
     private static void AddHeldModifiers(IList<KeyCode> held, KeyCode key, bool withModifiers, List<KeyCode> modifiers)
     {
-        if (CoreLog.Due("KeyCaptureRules.AddHeldModifiers", 2d))
+        if (CoreLog.Due("KeyCaptureRules.AddHeldModifiers", CoreLog.Brief))
         {
-            ModLog.Every("KeyCaptureRules.AddHeldModifiers", 2d, $"KeyCaptureRules.AddHeldModifiers(key={key})");
+            ModLog.Every("KeyCaptureRules.AddHeldModifiers", CoreLog.Brief, $"KeyCaptureRules.AddHeldModifiers(key={key})");
         }
 
         if (!withModifiers || held == null)
         {
-            ModLog.Every("KeyCaptureRules.AddHeldModifiers:146", 2d, "KeyCaptureRules.AddHeldModifiers returns");
+            ModLog.Every(LogKeyCaptureRulesAddHeldModifiers146, CoreLog.Brief, LogKeyCaptureRulesAddHeldModifiersReturns);
             return;
         }
 
@@ -163,16 +171,16 @@ internal static class KeyCaptureRules
     /// </summary>
     public static string KeyName(KeyCode key)
     {
-        if (CoreLog.Due("KeyCaptureRules.KeyName", 2d))
+        if (CoreLog.Due("KeyCaptureRules.KeyName", CoreLog.Brief))
         {
-            ModLog.Every("KeyCaptureRules.KeyName", 2d, $"KeyCaptureRules.KeyName(key={CoreLog.Shown(key)})");
+            ModLog.Every("KeyCaptureRules.KeyName", CoreLog.Brief, $"KeyCaptureRules.KeyName(key={CoreLog.Shown(key)})");
         }
 
         if (key == KeyCode.None)
         {
-            if (CoreLog.Due("KeyCaptureRules.KeyName:63", 2d))
+            if (CoreLog.Due("KeyCaptureRules.KeyName:63", CoreLog.Brief))
             {
-                ModLog.Every("KeyCaptureRules.KeyName:63", 2d, "KeyCaptureRules.KeyName: returns \"(none)\" (line 63)");
+                ModLog.Every(LogKeyCaptureRulesKeyName63, CoreLog.Brief, LogKeyCaptureRulesKeyNameReturnsNoneLine);
             }
 
             return "(none)";
@@ -181,9 +189,9 @@ internal static class KeyCaptureRules
         if (key >= KeyCode.Alpha0 && key <= KeyCode.Alpha9)
         {
             string keyName = ((int)key - (int)KeyCode.Alpha0).ToString();
-            if (CoreLog.Due("KeyCaptureRules.KeyName:64", 2d))
+            if (CoreLog.Due("KeyCaptureRules.KeyName:64", CoreLog.Brief))
             {
-                ModLog.Every("KeyCaptureRules.KeyName:64", 2d,
+                ModLog.Every("KeyCaptureRules.KeyName:64", CoreLog.Brief,
                     $"KeyCaptureRules.KeyName: returns {CoreLog.Shown(keyName)} (line 64)");
             }
 
@@ -192,9 +200,9 @@ internal static class KeyCaptureRules
 
         {
             string toString = key.ToString();
-            if (CoreLog.Due("KeyCaptureRules.KeyName:65", 2d))
+            if (CoreLog.Due("KeyCaptureRules.KeyName:65", CoreLog.Brief))
             {
-                ModLog.Every("KeyCaptureRules.KeyName:65", 2d,
+                ModLog.Every("KeyCaptureRules.KeyName:65", CoreLog.Brief,
                     $"KeyCaptureRules.KeyName: returns {CoreLog.Shown(toString)} (line 65)");
             }
 
@@ -207,18 +215,18 @@ internal static class KeyCaptureRules
     /// </summary>
     public static string ShortcutText(KeyCode main, IList<KeyCode> modifiers)
     {
-        if (CoreLog.Due("KeyCaptureRules.ShortcutText", 2d))
+        if (CoreLog.Due("KeyCaptureRules.ShortcutText", CoreLog.Brief))
         {
-            ModLog.Every("KeyCaptureRules.ShortcutText", 2d,
+            ModLog.Every("KeyCaptureRules.ShortcutText", CoreLog.Brief,
                 $"KeyCaptureRules.ShortcutText(main={CoreLog.Shown(main)}, modifiers={CoreLog.Shown(modifiers)})");
         }
 
         if (main == KeyCode.None)
         {
-            if (CoreLog.Due("KeyCaptureRules.ShortcutText:72", 2d))
+            if (CoreLog.Due("KeyCaptureRules.ShortcutText:72", CoreLog.Brief))
             {
-                ModLog.Every("KeyCaptureRules.ShortcutText:72", 2d,
-                    "KeyCaptureRules.ShortcutText: returns \"(none)\" (line 72)");
+                ModLog.Every("KeyCaptureRules.ShortcutText:72", CoreLog.Brief,
+                    LogKeyCaptureRulesShortcutTextReturnsNoneLine);
             }
 
             return "(none)";
@@ -236,9 +244,9 @@ internal static class KeyCaptureRules
         parts.Add(KeyName(main));
         {
             string shortcutText = string.Join(" + ", parts.ToArray());
-            if (CoreLog.Due("KeyCaptureRules.ShortcutText:76", 2d))
+            if (CoreLog.Due("KeyCaptureRules.ShortcutText:76", CoreLog.Brief))
             {
-                ModLog.Every("KeyCaptureRules.ShortcutText:76", 2d,
+                ModLog.Every("KeyCaptureRules.ShortcutText:76", CoreLog.Brief,
                     $"KeyCaptureRules.ShortcutText: returns {CoreLog.Shown(shortcutText)} (line 76)");
             }
 

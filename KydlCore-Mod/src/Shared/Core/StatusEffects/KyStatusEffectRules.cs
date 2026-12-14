@@ -31,6 +31,11 @@ public static class KyStatusEffectRules
 
     private static void AppendWord(StringBuilder builder, string word)
     {
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KyStatusEffectRules.AppendWord: adds '{word}'");
+        }
+
         foreach (char c in word ?? "")
         {
             builder.Append(char.IsLetterOrDigit(c) && c < 128 ? char.ToLowerInvariant(c) : '_');

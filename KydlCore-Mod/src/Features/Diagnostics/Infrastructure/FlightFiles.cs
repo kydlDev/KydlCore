@@ -18,24 +18,27 @@ namespace KydlCore.Features.Diagnostics.Infrastructure;
 /// </summary>
 internal static class FlightFiles
 {
+    private const string LogFlightFilesDir = "FlightFiles.Dir";
+    private const string LogFlightFilesDir2 = "FlightFiles.Dir()";
+
     private const string CacheOwner = "KydlCore";
     private const string Folder = "flight";
 
     /// <summary>The dump folder (created when missing).</summary>
     internal static string Dir()
     {
-        if (CoreLog.Due("FlightFiles.Dir", 2d))
+        if (CoreLog.Due("FlightFiles.Dir", CoreLog.Brief))
         {
-            ModLog.Every("FlightFiles.Dir", 2d, "FlightFiles.Dir()");
+            ModLog.Every(LogFlightFilesDir, CoreLog.Brief, LogFlightFilesDir2);
         }
 
         string dir = Path.Combine(ModCache.Dir(CacheOwner), Folder);
         Directory.CreateDirectory(dir);
         {
             string dirResult = dir;
-            if (CoreLog.Due("FlightFiles.Dir:27", 2d))
+            if (CoreLog.Due("FlightFiles.Dir:27", CoreLog.Brief))
             {
-                ModLog.Every("FlightFiles.Dir:27", 2d,
+                ModLog.Every("FlightFiles.Dir:27", CoreLog.Brief,
                     $"FlightFiles.Dir: returns {CoreLog.Shown(dirResult)} (line 27)");
             }
 
@@ -66,9 +69,9 @@ internal static class FlightFiles
 
         {
             string writeResult = File.Exists(path) ? path : null;
-            if (CoreLog.Due("FlightFiles.Write:50", 2d))
+            if (CoreLog.Due("FlightFiles.Write:50", CoreLog.Brief))
             {
-                ModLog.Every("FlightFiles.Write:50", 2d,
+                ModLog.Every("FlightFiles.Write:50", CoreLog.Brief,
                     $"FlightFiles.Write: returns {CoreLog.Shown(writeResult)} (line 50)");
             }
 
@@ -110,9 +113,9 @@ internal static class FlightFiles
 
         {
             int prune = removed;
-            if (CoreLog.Due("FlightFiles.Prune:82", 2d))
+            if (CoreLog.Due("FlightFiles.Prune:82", CoreLog.Brief))
             {
-                ModLog.Every("FlightFiles.Prune:82", 2d,
+                ModLog.Every("FlightFiles.Prune:82", CoreLog.Brief,
                     $"FlightFiles.Prune: returns {CoreLog.Shown(prune)} (line 82)");
             }
 

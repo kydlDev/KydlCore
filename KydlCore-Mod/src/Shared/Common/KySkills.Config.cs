@@ -72,9 +72,9 @@ public static partial class KySkills
     public static float EffectFactor(Skills.SkillType type)
     {
         float factor = Settings.TryGetValue(type, out SkillSettings settings) ? settings.EffectFactor : 1f;
-        if (CoreLog.Due("KySkills.EffectFactor", 5d))
+        if (CoreLog.Due("KySkills.EffectFactor", CoreLog.Normal))
         {
-            ModLog.Every("KySkills.EffectFactor", 5d, $"KySkills.EffectFactor: {(int)type} -> {factor}");
+            ModLog.Every("KySkills.EffectFactor", CoreLog.Normal, $"KySkills.EffectFactor: {(int)type} -> {factor}");
         }
 
         return factor;

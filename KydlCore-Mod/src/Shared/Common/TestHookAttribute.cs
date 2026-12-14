@@ -1,6 +1,7 @@
 // TestHookAttribute.cs - KydlCore D-084: the attribute DrakesTestLab finds by NAME
 
 using System;
+using KydlCore.Core;
 
 namespace KydlCore.Common;
 
@@ -12,9 +13,12 @@ namespace KydlCore.Common;
 [AttributeUsage(AttributeTargets.Method)]
 public sealed class TestHookAttribute : Attribute
 {
+    private const string LogTestHookAttributeTestHookAttribute14 = "TestHookAttribute.TestHookAttribute:14";
+    private const string LogTestHookAttributeTestHookAttribute = "TestHookAttribute.TestHookAttribute";
+
     public TestHookAttribute(string name)
     {
-        ModLog.Every("TestHookAttribute.TestHookAttribute:14", 2d, "TestHookAttribute.TestHookAttribute");
+        ModLog.Every(LogTestHookAttributeTestHookAttribute14, CoreLog.Brief, LogTestHookAttributeTestHookAttribute);
         Name = name;
     }
 

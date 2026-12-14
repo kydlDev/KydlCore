@@ -13,19 +13,19 @@ namespace KydlCore.Common;
 public sealed class KyTradeItem
 {
     /// <summary>The item prefab.</summary>
-    public string Item = "";
+    public string Item { get; set; } = "";
 
     /// <summary>Which traders sell it (None = nobody).</summary>
-    public KyTrader Traders = KyTrader.Haldor;
+    public KyTrader Traders { get; set; } = KyTrader.Haldor;
 
     /// <summary>The price in coins.</summary>
-    public int Price = 100;
+    public int Price { get; set; } = 100;
 
     /// <summary>How many one purchase gives.</summary>
-    public int Stack = 1;
+    public int Stack { get; set; } = 1;
 
     /// <summary>The world key that has to be set before the trader sells it ("" = always).</summary>
-    public string RequiredGlobalKey = "";
+    public string RequiredGlobalKey { get; set; } = "";
 }
 
 /// <summary>
@@ -74,6 +74,7 @@ public static class KyTrade
                 item.RequiredGlobalKey, "The world key that has to be set first (empty = always)."));
             void Take()
             {
+                ModLog.Verbose("KyTrade.Take: trade settings applied");
                 item.Traders = traders.Value;
                 item.Price = price.Value;
                 item.Stack = stack.Value;

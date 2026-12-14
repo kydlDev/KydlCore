@@ -47,9 +47,9 @@ internal sealed class FlightRing<T>
     /// <returns>The count afterwards (never more than <see cref="Capacity" />).</returns>
     internal int Add(T item)
     {
-        if (CoreLog.Due("FlightRing.Add", 2d))
+        if (CoreLog.Due("FlightRing.Add", CoreLog.Brief))
         {
-            CoreLog.Every("FlightRing.Add", 2d, $"FlightRing.Add(item={CoreLog.Shown(item)})");
+            CoreLog.Every("FlightRing.Add", CoreLog.Brief, $"FlightRing.Add(item={CoreLog.Shown(item)})");
         }
 
         _items[_next] = item;
@@ -61,9 +61,9 @@ internal sealed class FlightRing<T>
 
         {
             int add = Count;
-            if (CoreLog.Due("FlightRing.Add:52", 2d))
+            if (CoreLog.Due("FlightRing.Add:52", CoreLog.Brief))
             {
-                CoreLog.Every("FlightRing.Add:52", 2d,
+                CoreLog.Every("FlightRing.Add:52", CoreLog.Brief,
                     $"FlightRing.Add: returns {CoreLog.Shown(add)} (line 52)");
             }
 
@@ -77,9 +77,9 @@ internal sealed class FlightRing<T>
     /// </summary>
     internal List<T> Items(Func<T, bool> keep = null)
     {
-        if (CoreLog.Due("FlightRing.Items", 2d))
+        if (CoreLog.Due("FlightRing.Items", CoreLog.Brief))
         {
-            CoreLog.Every("FlightRing.Items", 2d, $"FlightRing.Items(keep={CoreLog.Shown(keep)})");
+            CoreLog.Every("FlightRing.Items", CoreLog.Brief, $"FlightRing.Items(keep={CoreLog.Shown(keep)})");
         }
 
         var list = new List<T>(Count);
@@ -94,9 +94,9 @@ internal sealed class FlightRing<T>
 
         {
             List<T> itemsResult = list;
-            if (CoreLog.Due("FlightRing.Items:69", 2d))
+            if (CoreLog.Due("FlightRing.Items:69", CoreLog.Brief))
             {
-                CoreLog.Every("FlightRing.Items:69", 2d,
+                CoreLog.Every("FlightRing.Items:69", CoreLog.Brief,
                     $"FlightRing.Items: returns {CoreLog.Shown(itemsResult)} (line 69)");
             }
 

@@ -24,9 +24,9 @@ internal static class SkillsIsValid
             __result = true;
         }
 
-        if (CoreLog.Due("SkillsIsValid", 5d))
+        if (CoreLog.Due("SkillsIsValid", CoreLog.Normal))
         {
-            ModLog.Every("SkillsIsValid", 5d, $"SkillsIsValid: {(int)type} -> {__result}");
+            ModLog.Every("SkillsIsValid", CoreLog.Normal, $"SkillsIsValid: {(int)type} -> {__result}");
         }
     }
 }
@@ -46,9 +46,9 @@ internal static class SkillsGetDef
             __result = KySkills.Def(type);
         }
 
-        if (CoreLog.Due("SkillsGetDef", 5d))
+        if (CoreLog.Due("SkillsGetDef", CoreLog.Normal))
         {
-            ModLog.Every("SkillsGetDef", 5d, $"SkillsGetDef: {(int)type} -> {(__result == null ? "<none>" : "found")}");
+            ModLog.Every("SkillsGetDef", CoreLog.Normal, $"SkillsGetDef: {(int)type} -> {(__result == null ? "<none>" : "found")}");
         }
     }
 }
@@ -67,9 +67,9 @@ internal static class LocalizeSkillNumbers
     {
         if (text == null || text.IndexOf("$skill_-", StringComparison.Ordinal) < 0)
         {
-            if (CoreLog.Due("LocalizeSkillNumbers", 10d))
+            if (CoreLog.Due("LocalizeSkillNumbers", CoreLog.Slow))
             {
-                ModLog.Every("LocalizeSkillNumbers", 10d,
+                ModLog.Every("LocalizeSkillNumbers", CoreLog.Slow,
                     $"LocalizeSkillNumbers: unchanged (text null: {text == null})");
             }
 

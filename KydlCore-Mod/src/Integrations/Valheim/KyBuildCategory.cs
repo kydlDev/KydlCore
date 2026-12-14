@@ -132,9 +132,9 @@ internal static partial class KyBuildCategory
             listed[i] = Convert.ToInt32(values.GetValue(i));
         }
 
-        if (CoreLog.Due("KyBuildCategory.Listed", 5d))
+        if (CoreLog.Due("KyBuildCategory.Listed", CoreLog.Normal))
         {
-            ModLog.Every("KyBuildCategory.Listed", 5d,
+            ModLog.Every("KyBuildCategory.Listed", CoreLog.Normal,
                 $"KyBuildCategory.Listed: {listed.Length} category number(s) listed by the game (custom={Own.Count})");
         }
 
@@ -161,9 +161,9 @@ internal static partial class KyBuildCategory
     {
         int max = BuildCategoryRules.Slots(Listed(),
             (int)AllCategory); // the highest listed number + 1, other mods' categories included
-        if (CoreLog.Due("KyBuildCategory.MaxCategory", 5d))
+        if (CoreLog.Due("KyBuildCategory.MaxCategory", CoreLog.Normal))
         {
-            ModLog.Every("KyBuildCategory.MaxCategory", 5d,
+            ModLog.Every("KyBuildCategory.MaxCategory", CoreLog.Normal,
                 $"KyBuildCategory.MaxCategory: returns {max} (custom={Own.Count})");
         }
 
@@ -176,9 +176,9 @@ internal static partial class KyBuildCategory
     {
         if (Own.Count == 0)
         {
-            if (CoreLog.Due("KyBuildCategory.WithOwnValues:0", 5d))
+            if (CoreLog.Due("KyBuildCategory.WithOwnValues:0", CoreLog.Normal))
             {
-                ModLog.Every("KyBuildCategory.WithOwnValues:0", 5d,
+                ModLog.Every("KyBuildCategory.WithOwnValues:0", CoreLog.Normal,
                     $"KyBuildCategory.WithOwnValues: no custom category - {values.Length} value(s) unchanged");
             }
 
@@ -201,9 +201,9 @@ internal static partial class KyBuildCategory
             missing = BuildCategoryRules.MissingValues(listed, own); // another mod's list patch may already hold them
         if (missing.Count == 0)
         {
-            if (CoreLog.Due("KyBuildCategory.WithOwnValues:listed", 5d))
+            if (CoreLog.Due("KyBuildCategory.WithOwnValues:listed", CoreLog.Normal))
             {
-                ModLog.Every("KyBuildCategory.WithOwnValues:listed", 5d,
+                ModLog.Every("KyBuildCategory.WithOwnValues:listed", CoreLog.Normal,
                     $"KyBuildCategory.WithOwnValues: all {Own.Count} custom value(s) already listed " +
                     $"- {values.Length} value(s) unchanged");
             }
@@ -218,9 +218,9 @@ internal static partial class KyBuildCategory
             all[values.Length + i] = (Piece.PieceCategory)missing[i];
         }
 
-        if (CoreLog.Due("KyBuildCategory.WithOwnValues", 5d))
+        if (CoreLog.Due("KyBuildCategory.WithOwnValues", CoreLog.Normal))
         {
-            ModLog.Every("KyBuildCategory.WithOwnValues", 5d,
+            ModLog.Every("KyBuildCategory.WithOwnValues", CoreLog.Normal,
                 $"KyBuildCategory.WithOwnValues: {values.Length} + {missing.Count} missing custom = {all.Length} " +
                 $"value(s) (custom={Own.Count})");
         }
@@ -235,9 +235,9 @@ internal static partial class KyBuildCategory
                 ? new List<string>()
                 : BuildCategoryRules.MissingNames(names, Own.Keys.ToList()); // never a name twice
         string[] all = missing.Count == 0 ? names : names.AddRangeToArray(missing.ToArray());
-        if (CoreLog.Due("KyBuildCategory.WithOwnNames", 5d))
+        if (CoreLog.Due("KyBuildCategory.WithOwnNames", CoreLog.Normal))
         {
-            ModLog.Every("KyBuildCategory.WithOwnNames", 5d,
+            ModLog.Every("KyBuildCategory.WithOwnNames", CoreLog.Normal,
                 $"KyBuildCategory.WithOwnNames: {names.Length} -> {all.Length} name(s) ({missing.Count} added, " +
                 $"custom={Own.Count})");
         }
@@ -298,9 +298,9 @@ internal static partial class KyBuildCategory
         int added = 0;
         if (table == null || Own.Count == 0)
         {
-            if (CoreLog.Due("KyBuildCategory.AddUsageTags:0", 5d))
+            if (CoreLog.Due("KyBuildCategory.AddUsageTags:0", CoreLog.Normal))
             {
-                ModLog.Every("KyBuildCategory.AddUsageTags:0", 5d,
+                ModLog.Every("KyBuildCategory.AddUsageTags:0", CoreLog.Normal,
                     $"KyBuildCategory.AddUsageTags: nothing to add - table={table != null}, custom={Own.Count}");
             }
 
@@ -344,9 +344,9 @@ internal static partial class KyBuildCategory
             name = "$" + Token(Own.First(kv => kv.Value == cat).Key);
         }
 
-        if (CoreLog.Due("KyBuildCategory.TagName", 5d))
+        if (CoreLog.Due("KyBuildCategory.TagName", CoreLog.Normal))
         {
-            ModLog.Every("KyBuildCategory.TagName", 5d,
+            ModLog.Every("KyBuildCategory.TagName", CoreLog.Normal,
                 $"KyBuildCategory.TagName: index {index} -> {name ?? "<vanilla>"}");
         }
 
@@ -359,9 +359,9 @@ internal static partial class KyBuildCategory
         if (table == null || !CustomTags.TryGetValue(list, out Dictionary<int, Piece.PieceCategory> tags) ||
             !tags.TryGetValue(tagId, out Piece.PieceCategory cat))
         {
-            if (CoreLog.Due("KyBuildCategory.PiecesWithTag:0", 5d))
+            if (CoreLog.Due("KyBuildCategory.PiecesWithTag:0", CoreLog.Normal))
             {
-                ModLog.Every("KyBuildCategory.PiecesWithTag:0", 5d,
+                ModLog.Every("KyBuildCategory.PiecesWithTag:0", CoreLog.Normal,
                     $"KyBuildCategory.PiecesWithTag: tag {tagId} is not a custom one - nothing added");
             }
 
@@ -392,9 +392,9 @@ internal static partial class KyBuildCategory
     internal static bool IsCustomTagId(ByUsagePieceList list, int id)
     {
         bool custom = id < 0 || id >= UsageTags(list).Length;
-        if (CoreLog.Due("KyBuildCategory.IsCustomTagId", 5d))
+        if (CoreLog.Due("KyBuildCategory.IsCustomTagId", CoreLog.Normal))
         {
-            ModLog.Every("KyBuildCategory.IsCustomTagId", 5d,
+            ModLog.Every("KyBuildCategory.IsCustomTagId", CoreLog.Normal,
                 $"KyBuildCategory.IsCustomTagId: id {id} -> custom={custom}");
         }
 
@@ -405,9 +405,9 @@ internal static partial class KyBuildCategory
     {
         Piece.UsageTagFlags[] usage = UsageTags(list);
         Piece.UsageTagFlags flags = id < 0 || id >= usage.Length ? (Piece.UsageTagFlags)(-1) : usage[id];
-        if (CoreLog.Due("KyBuildCategory.SafeGetTagById", 5d))
+        if (CoreLog.Due("KyBuildCategory.SafeGetTagById", CoreLog.Normal))
         {
-            ModLog.Every("KyBuildCategory.SafeGetTagById", 5d,
+            ModLog.Every("KyBuildCategory.SafeGetTagById", CoreLog.Normal,
                 $"KyBuildCategory.SafeGetTagById: id {id} of {usage.Length} -> {(int)flags}");
         }
 
@@ -423,9 +423,9 @@ internal static partial class KyBuildCategory
             Refresh();
         }
 
-        if (CoreLog.Due("KyBuildCategory.RefreshIfNeeded", 5d))
+        if (CoreLog.Due("KyBuildCategory.RefreshIfNeeded", CoreLog.Normal))
         {
-            ModLog.Every("KyBuildCategory.RefreshIfNeeded", 5d, $"KyBuildCategory.RefreshIfNeeded: refreshed={was}");
+            ModLog.Every("KyBuildCategory.RefreshIfNeeded", CoreLog.Normal, $"KyBuildCategory.RefreshIfNeeded: refreshed={was}");
         }
 
         return was;

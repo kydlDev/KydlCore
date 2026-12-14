@@ -17,6 +17,13 @@ namespace KydlCore.Common;
 /// </summary>
 public static class PieceLearning
 {
+    private const string LogPieceLearningKnowsMaterialReturnsFalseLine = "PieceLearning.KnowsMaterial: returns false (line 39)";
+    private const string LogPieceLearningLearnReturnsFalseLine = "PieceLearning.Learn: returns false (line 52)";
+    private const string LogPieceLearningLearnReturnsFalseLine2 = "PieceLearning.Learn: returns false (line 59)";
+    private const string LogPieceLearningLearnReturnsTrueLine = "PieceLearning.Learn: returns true (line 86)";
+    private const string LogPieceLearningAddKnown148 = "PieceLearning.AddKnown:148";
+    private const string LogPieceLearningAddKnownReturns = "PieceLearning.AddKnown returns";
+
     private static readonly AccessTools.FieldRef<Player, HashSet<string>> Recipes =
         AccessTools.FieldRefAccess<Player, HashSet<string>>("m_knownRecipes");
 
@@ -59,7 +66,7 @@ public static class PieceLearning
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose("PieceLearning.KnowsMaterial: returns false (line 39)");
+                    ModLog.Verbose(LogPieceLearningKnowsMaterialReturnsFalseLine);
                 }
 
                 return false;
@@ -88,7 +95,7 @@ public static class PieceLearning
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose("PieceLearning.Learn: returns false (line 52)");
+                    ModLog.Verbose(LogPieceLearningLearnReturnsFalseLine);
                 }
 
                 return false;
@@ -102,7 +109,7 @@ public static class PieceLearning
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose("PieceLearning.Learn: returns false (line 59)");
+                    ModLog.Verbose(LogPieceLearningLearnReturnsFalseLine2);
                 }
 
                 return false;
@@ -138,7 +145,7 @@ public static class PieceLearning
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("PieceLearning.Learn: returns true (line 86)");
+                ModLog.Verbose(LogPieceLearningLearnReturnsTrueLine);
             }
 
             return true;
@@ -147,7 +154,7 @@ public static class PieceLearning
 
     private static MethodInfo AddKnown()
     {
-        ModLog.Every("PieceLearning.AddKnown:148", 2d, "PieceLearning.AddKnown returns");
+        ModLog.Every(LogPieceLearningAddKnown148, CoreLog.Brief, LogPieceLearningAddKnownReturns);
         return _addKnownPiece ??= AccessTools.Method(typeof(Player), "AddKnownPiece", new[] { typeof(Piece) });
     }
 

@@ -20,6 +20,19 @@ namespace KydlCore.Features.Hub.Infrastructure;
 /// </summary>
 internal static class KyWindows
 {
+    private const string LogKyWindowsEnsureWired29 = "KyWindows.EnsureWired:29";
+    private const string LogKyWindowsEnsureWiredReturnsLine29 = "KyWindows.EnsureWired: returns (line 29)";
+    private const string LogKyWindowsRemove65 = "KyWindows.Remove:65";
+    private const string LogKyWindowsRemoveReturnsFalseLine = "KyWindows.Remove: returns false (line 65)";
+    private const string LogKyWindowsFront80 = "KyWindows.Front:80";
+    private const string LogKyWindowsFrontReturnsFalseLine = "KyWindows.Front: returns false (line 80)";
+    private const string LogKyWindowsTick = "KyWindows.Tick";
+    private const string LogKyWindowsTick2 = "KyWindows.Tick()";
+    private const string LogKyWindowsTick89 = "KyWindows.Tick:89";
+    private const string LogKyWindowsTickReturnsFalseLine = "KyWindows.Tick: returns false (line 89)";
+    private const string LogKyWindowsTick90 = "KyWindows.Tick:90";
+    private const string LogKyWindowsTickReturnsFalseLine2 = "KyWindows.Tick: returns false (line 90)";
+
     private const string LockName = "KydlCore.Windows";
 
     internal static readonly WindowStack Stack = new();
@@ -34,9 +47,9 @@ internal static class KyWindows
     {
         if (_wired)
         {
-            if (CoreLog.Due("KyWindows.EnsureWired:29", 2d))
+            if (CoreLog.Due("KyWindows.EnsureWired:29", CoreLog.Brief))
             {
-                ModLog.Every("KyWindows.EnsureWired:29", 2d, "KyWindows.EnsureWired: returns (line 29)");
+                ModLog.Every(LogKyWindowsEnsureWired29, CoreLog.Brief, LogKyWindowsEnsureWiredReturnsLine29);
             }
 
             return;
@@ -99,9 +112,9 @@ internal static class KyWindows
         KyWindow w;
         if (full == null || !Windows.TryGetValue(full, out w))
         {
-            if (CoreLog.Due("KyWindows.Remove:65", 2d))
+            if (CoreLog.Due("KyWindows.Remove:65", CoreLog.Brief))
             {
-                ModLog.Every("KyWindows.Remove:65", 2d, "KyWindows.Remove: returns false (line 65)");
+                ModLog.Every(LogKyWindowsRemove65, CoreLog.Brief, LogKyWindowsRemoveReturnsFalseLine);
             }
 
             return false;
@@ -144,9 +157,9 @@ internal static class KyWindows
         KyWindow w;
         if (full == null || !Windows.TryGetValue(full, out w))
         {
-            if (CoreLog.Due("KyWindows.Front:80", 2d))
+            if (CoreLog.Due("KyWindows.Front:80", CoreLog.Brief))
             {
-                ModLog.Every("KyWindows.Front:80", 2d, "KyWindows.Front: returns false (line 80)");
+                ModLog.Every(LogKyWindowsFront80, CoreLog.Brief, LogKyWindowsFrontReturnsFalseLine);
             }
 
             return false;
@@ -168,16 +181,16 @@ internal static class KyWindows
     /// </summary>
     internal static bool Tick()
     {
-        if (CoreLog.Due("KyWindows.Tick", 2d))
+        if (CoreLog.Due("KyWindows.Tick", CoreLog.Brief))
         {
-            ModLog.Every("KyWindows.Tick", 2d, "KyWindows.Tick()");
+            ModLog.Every(LogKyWindowsTick, CoreLog.Brief, LogKyWindowsTick2);
         }
 
         if (KeyCapture.Blocks)
         {
-            if (CoreLog.Due("KyWindows.Tick:89", 2d))
+            if (CoreLog.Due("KyWindows.Tick:89", CoreLog.Brief))
             {
-                ModLog.Every("KyWindows.Tick:89", 2d, "KyWindows.Tick: returns false (line 89)");
+                ModLog.Every(LogKyWindowsTick89, CoreLog.Brief, LogKyWindowsTickReturnsFalseLine);
             }
 
             return false;
@@ -185,18 +198,18 @@ internal static class KyWindows
 
         if (!Stack.AnyOpen || !ZInput.GetKeyDown(KeyCode.Escape))
         {
-            if (CoreLog.Due("KyWindows.Tick:90", 2d))
+            if (CoreLog.Due("KyWindows.Tick:90", CoreLog.Brief))
             {
-                ModLog.Every("KyWindows.Tick:90", 2d, "KyWindows.Tick: returns false (line 90)");
+                ModLog.Every(LogKyWindowsTick90, CoreLog.Brief, LogKyWindowsTickReturnsFalseLine2);
             }
 
             return false;
         }
 
         bool closed = CloseTop("Escape");
-        if (CoreLog.Due("KyWindows.Tick:91", 2d))
+        if (CoreLog.Due("KyWindows.Tick:91", CoreLog.Brief))
         {
-            ModLog.Every("KyWindows.Tick:91", 2d, $"KyWindows.Tick: returns {closed} (line 91)");
+            ModLog.Every("KyWindows.Tick:91", CoreLog.Brief, $"KyWindows.Tick: returns {closed} (line 91)");
         }
 
         return closed;
@@ -238,9 +251,9 @@ internal static class KyWindows
         bool known = top != null && top != KyWindowId.Hub && Windows.TryGetValue(top, out w);
         VisualElement own = known ? w.Element : null;
         VisualElement front = top == KyWindowId.Hub ? HubHost.ViewRoot : own;
-        if (CoreLog.Due("KyWindows.FrontElement", 5d))
+        if (CoreLog.Due("KyWindows.FrontElement", CoreLog.Normal))
         {
-            ModLog.Every("KyWindows.FrontElement", 5d,
+            ModLog.Every("KyWindows.FrontElement", CoreLog.Normal,
                 $"KyWindows.FrontElement: top '{top ?? "<none>"}' -> {(front != null ? front.name : "<none>")}");
         }
 
@@ -253,9 +266,9 @@ internal static class KyWindows
     /// </summary>
     internal static int CloseAll(string why)
     {
-        if (CoreLog.Due("KyWindows.CloseAll", 2d))
+        if (CoreLog.Due("KyWindows.CloseAll", CoreLog.Brief))
         {
-            ModLog.Every("KyWindows.CloseAll", 2d, $"KyWindows.CloseAll(why={CoreLog.Shown(why)})");
+            ModLog.Every("KyWindows.CloseAll", CoreLog.Brief, $"KyWindows.CloseAll(why={CoreLog.Shown(why)})");
         }
 
         var ids = new List<string>(Windows.Keys);
@@ -266,9 +279,9 @@ internal static class KyWindows
 
         {
             int count = ids.Count;
-            if (CoreLog.Due("KyWindows.CloseAll:103", 2d))
+            if (CoreLog.Due("KyWindows.CloseAll:103", CoreLog.Brief))
             {
-                ModLog.Every("KyWindows.CloseAll:103", 2d,
+                ModLog.Every("KyWindows.CloseAll:103", CoreLog.Brief,
                     $"KyWindows.CloseAll: returns {CoreLog.Shown(count)} (line 103)");
             }
 

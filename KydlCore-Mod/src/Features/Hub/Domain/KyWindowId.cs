@@ -11,22 +11,25 @@ namespace KydlCore.Features.Hub.Domain;
 /// </summary>
 internal static class KyWindowId
 {
+    private const string LogKyWindowIdMake16 = "KyWindowId.Make:16";
+    private const string LogKyWindowIdMakeReturnsNullLine = "KyWindowId.Make: returns null (line 16)";
+
     internal const string Hub = "hub";
 
     /// "guid:id", or null when the GUID or the id is null / empty / blank (the caller refuses the window and says why).
     internal static string Make(string modGuid, string id)
     {
-        if (CoreLog.Due("KyWindowId.Make", 2d))
+        if (CoreLog.Due("KyWindowId.Make", CoreLog.Brief))
         {
-            CoreLog.Every("KyWindowId.Make", 2d,
+            CoreLog.Every("KyWindowId.Make", CoreLog.Brief,
                 $"KyWindowId.Make(modGuid={CoreLog.Shown(modGuid)}, id={CoreLog.Shown(id)})");
         }
 
         if (string.IsNullOrWhiteSpace(modGuid) || string.IsNullOrWhiteSpace(id))
         {
-            if (CoreLog.Due("KyWindowId.Make:16", 2d))
+            if (CoreLog.Due("KyWindowId.Make:16", CoreLog.Brief))
             {
-                CoreLog.Every("KyWindowId.Make:16", 2d, "KyWindowId.Make: returns null (line 16)");
+                CoreLog.Every(LogKyWindowIdMake16, CoreLog.Brief, LogKyWindowIdMakeReturnsNullLine);
             }
 
             return null;
@@ -34,9 +37,9 @@ internal static class KyWindowId
 
         {
             string make = $"{modGuid.Trim()}:{id.Trim()}";
-            if (CoreLog.Due("KyWindowId.Make:17", 2d))
+            if (CoreLog.Due("KyWindowId.Make:17", CoreLog.Brief))
             {
-                CoreLog.Every("KyWindowId.Make:17", 2d,
+                CoreLog.Every("KyWindowId.Make:17", CoreLog.Brief,
                     $"KyWindowId.Make: returns {CoreLog.Shown(make)} (line 17)");
             }
 

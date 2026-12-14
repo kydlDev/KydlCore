@@ -146,7 +146,11 @@ public class ArchitectureRulesTests
         Assume.That(File.Exists(TestPaths.ModDll), "build the mod first: " + TestPaths.ModDll);
         string[] allowed =
         {
-            "mscorlib", "netstandard", "System", "UnityEngine", "Unity.", "assembly_", "BepInEx", "0Harmony", "Mono."
+            "mscorlib", "netstandard", "System", "UnityEngine", "Unity.", "assembly_", "BepInEx", "0Harmony", "Mono.",
+            // user 2026-12-14: KyClock uses the TimeProvider NuGet package; its DLL is embedded in KydlCore.dll
+            "Microsoft.Bcl.TimeProvider",
+            // a game assembly (Valheim's soft references, used by KyLocations to load a prefab by name)
+            "SoftReferenceableAssets"
         };
         var refs = Assembly.ReflectionOnlyLoadFrom(TestPaths.ModDll).GetReferencedAssemblies().Select(a => a.Name)
             .ToList();

@@ -13,11 +13,14 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyClock
 {
+    private const string LogKyClockResetTheSystemClock = "KyClock.Reset: the system clock is used again";
+
     private static TimeProvider _provider;
 
     // The embedded library must be known to the runtime before any method that names TimeProvider is compiled.
     static KyClock()
     {
+        ModLog.Verbose("KyClock: the embedded TimeProvider library is registered");
         EmbeddedAssemblies.Register();
     }
 
@@ -78,7 +81,7 @@ public static class KyClock
     public static void Reset()
     {
         Provider = TimeProvider.System;
-        ModLog.Verbose("KyClock.Reset: the system clock is used again");
+        ModLog.Verbose(LogKyClockResetTheSystemClock);
     }
 
     // A clock that stands still (Set); the UTC time is what it was set to, the local time follows the local zone.
@@ -88,11 +91,13 @@ public static class KyClock
 
         internal FixedTimeProvider(DateTimeOffset utc)
         {
+            ModLog.Verbose($"KyClock.FixedTimeProvider: stands at {utc:O}");
             _utc = utc.ToUniversalTime();
         }
 
         public override DateTimeOffset GetUtcNow()
         {
+            ModLog.Verbose($"KyClock.FixedTimeProvider.GetUtcNow: returns {_utc:O}");
             return _utc;
         }
     }

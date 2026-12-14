@@ -18,6 +18,9 @@ namespace KydlCore.Features.Items.Infrastructure;
 /// </summary>
 internal static class ItemLookGuard
 {
+    private const string LogItemLookGuardBadIconNoIconTrue = "ItemLookGuard.BadIcon: no icon -> true";
+    private const string LogItemLookGuardCheckNoLocalizationOr = "ItemLookGuard.Check: no Localization or no entries yet - nothing checked";
+
     private const float MinIconPx = 64f;
     private static readonly HashSet<string> Reported = new();
 
@@ -43,7 +46,7 @@ internal static class ItemLookGuard
     {
         if (icon == null)
         {
-            ModLog.Verbose("ItemLookGuard.BadIcon: no icon -> true");
+            ModLog.Verbose(LogItemLookGuardBadIconNoIconTrue);
             return true;
         }
 
@@ -63,7 +66,7 @@ internal static class ItemLookGuard
         Localization loc = Localization.instance;
         if (loc == null || entries == null)
         {
-            ModLog.Verbose("ItemLookGuard.Check: no Localization or no entries yet - nothing checked");
+            ModLog.Verbose(LogItemLookGuardCheckNoLocalizationOr);
             return 0;
         }
 

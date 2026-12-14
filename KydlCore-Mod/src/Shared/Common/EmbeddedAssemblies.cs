@@ -13,6 +13,9 @@ namespace KydlCore.Common;
 /// </summary>
 internal static class EmbeddedAssemblies
 {
+    private const string LogEmbeddedAssembliesRegisterAlreadyRegisteredReturns = "EmbeddedAssemblies.Register: already registered, returns false";
+    private const string LogEmbeddedAssembliesRegisterRegisteredReturnsTrue = "EmbeddedAssemblies.Register: registered, returns true";
+
     private const string ResourcePrefix = "KydlCore.Embedded.";
     private static readonly object Gate = new();
     private static bool _registered;
@@ -24,7 +27,7 @@ internal static class EmbeddedAssemblies
         {
             if (_registered)
             {
-                ModLog.Verbose("EmbeddedAssemblies.Register: already registered, returns false");
+                ModLog.Verbose(LogEmbeddedAssembliesRegisterAlreadyRegisteredReturns);
                 return false;
             }
 
@@ -32,7 +35,7 @@ internal static class EmbeddedAssemblies
             _registered = true;
         }
 
-        ModLog.Verbose("EmbeddedAssemblies.Register: registered, returns true");
+        ModLog.Verbose(LogEmbeddedAssembliesRegisterRegisteredReturnsTrue);
         return true;
     }
 

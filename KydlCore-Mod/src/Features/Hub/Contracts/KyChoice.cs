@@ -1,16 +1,20 @@
 // KyChoice.cs - One entry of a drop-down
 
 using KydlCore.Common;
+using KydlCore.Core;
 
 namespace KydlCore.Features.Hub.Contracts;
 
 /// <summary>One entry of a drop-down.</summary>
 public sealed class KyChoice
 {
+    private const string LogKyChoiceKyChoice8 = "KyChoice.KyChoice:8";
+    private const string LogKyChoiceKyChoice = "KyChoice.KyChoice";
+
     /// <summary>Makes a choice.</summary>
     public KyChoice(string id, string text)
     {
-        ModLog.Every("KyChoice.KyChoice:8", 2d, "KyChoice.KyChoice");
+        ModLog.Every(LogKyChoiceKyChoice8, CoreLog.Brief, LogKyChoiceKyChoice);
         Id = id ?? "";
         Text = text ?? "";
     }

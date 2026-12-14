@@ -21,11 +21,25 @@ namespace KydlCore.Presentation.Hub.Pages;
 /// </summary>
 internal sealed partial class ConfigPage
 {
+    private const string LogPressAKeyEscCancels = "Press a key...  (Esc cancels)";
+    private const string LogConfigPageColorEditor375 = "ConfigPage.ColorEditor:375";
+    private const string LogConfigPageColorEditorReturnsLine375 = "ConfigPage.ColorEditor: returns (line 375)";
+    private const string LogConfigPageWrite386 = "ConfigPage.Write:386";
+    private const string LogConfigPageWriteReturnsLine386 = "ConfigPage.Write: returns (line 386)";
+    private const string LogConfigPageRange399 = "ConfigPage.Range:399";
+    private const string LogConfigPageRangeReturnsFalseLine = "ConfigPage.Range: returns false (line 399)";
+    private const string LogConfigPageRange402 = "ConfigPage.Range:402";
+    private const string LogConfigPageRangeReturnsFalseLine2 = "ConfigPage.Range: returns false (line 402)";
+    private const string LogConfigPageRange405 = "ConfigPage.Range:405";
+    private const string LogConfigPageRangeReturnsTrueLine = "ConfigPage.Range: returns true (line 405)";
+    private const string LogConfigPageListOf412 = "ConfigPage.ListOf:412";
+    private const string LogConfigPageListOfReturnsNullLine = "ConfigPage.ListOf: returns null (line 412)";
+
     private VisualElement Make(ConfigEntryBase entry, string key)
     {
-        if (CoreLog.Due("ConfigPage.Make", 2d))
+        if (CoreLog.Due("ConfigPage.Make", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.Make", 2d,
+            ModLog.Every("ConfigPage.Make", CoreLog.Brief,
                 $"ConfigPage.Make(entry={CoreLog.Shown(entry)}, key={CoreLog.Shown(key)})");
         }
 
@@ -71,9 +85,9 @@ internal sealed partial class ConfigPage
                 break;
         }
 
-        if (CoreLog.Due("ConfigPage.Make:made", 2d))
+        if (CoreLog.Due("ConfigPage.Make:made", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.Make:made", 2d, $"ConfigPage.Make: returns {CoreLog.Shown(made)}");
+            ModLog.Every("ConfigPage.Make:made", CoreLog.Brief, $"ConfigPage.Make: returns {CoreLog.Shown(made)}");
         }
 
         return made;
@@ -83,9 +97,9 @@ internal sealed partial class ConfigPage
     // during a write of this page.
     private TextField Follow(ConfigEntryBase entry, TextField field, Func<string> shown)
     {
-        if (CoreLog.Due("ConfigPage.Follow", 2d))
+        if (CoreLog.Due("ConfigPage.Follow", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.Follow", 2d,
+            ModLog.Every("ConfigPage.Follow", CoreLog.Brief,
                 $"ConfigPage.Follow(entry={CoreLog.Shown(entry)}, field={CoreLog.Shown(field)}, " +
                 $"shown={CoreLog.Shown(shown)})");
         }
@@ -93,9 +107,9 @@ internal sealed partial class ConfigPage
         _followers[entry] = () => field.SetValueWithoutNotify(shown() ?? "");
         {
             TextField follow = field;
-            if (CoreLog.Due("ConfigPage.Follow:294", 2d))
+            if (CoreLog.Due("ConfigPage.Follow:294", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.Follow:294", 2d,
+                ModLog.Every("ConfigPage.Follow:294", CoreLog.Brief,
                     $"ConfigPage.Follow: returns {CoreLog.Shown(follow)} (line 294)");
             }
 
@@ -105,9 +119,9 @@ internal sealed partial class ConfigPage
 
     private static VisualElement Sized(VisualElement box, float width, string name)
     {
-        if (CoreLog.Due("ConfigPage.Sized", 2d))
+        if (CoreLog.Due("ConfigPage.Sized", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.Sized", 2d,
+            ModLog.Every("ConfigPage.Sized", CoreLog.Brief,
                 $"ConfigPage.Sized(box={CoreLog.Shown(box)}, width={CoreLog.Shown(width)}, " +
                 $"name={CoreLog.Shown(name)})");
         }
@@ -116,9 +130,9 @@ internal sealed partial class ConfigPage
         box.style.width = width;
         {
             VisualElement sized = box;
-            if (CoreLog.Due("ConfigPage.Sized:302", 2d))
+            if (CoreLog.Due("ConfigPage.Sized:302", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.Sized:302", 2d,
+                ModLog.Every("ConfigPage.Sized:302", CoreLog.Brief,
                     $"ConfigPage.Sized: returns {CoreLog.Shown(sized)} (line 302)");
             }
 
@@ -128,9 +142,9 @@ internal sealed partial class ConfigPage
 
     private VisualElement Slider(ConfigEntryBase entry, double min, double max)
     {
-        if (CoreLog.Due("ConfigPage.Slider", 2d))
+        if (CoreLog.Due("ConfigPage.Slider", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.Slider", 2d,
+            ModLog.Every("ConfigPage.Slider", CoreLog.Brief,
                 $"ConfigPage.Slider(entry={CoreLog.Shown(entry)}, min={CoreLog.Shown(min)}, max={CoreLog.Shown(max)})");
         }
 
@@ -147,9 +161,9 @@ internal sealed partial class ConfigPage
 
         {
             VisualElement sliderResult = slider;
-            if (CoreLog.Due("ConfigPage.Slider:314", 2d))
+            if (CoreLog.Due("ConfigPage.Slider:314", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.Slider:314", 2d,
+                ModLog.Every("ConfigPage.Slider:314", CoreLog.Brief,
                     $"ConfigPage.Slider: returns {CoreLog.Shown(sliderResult)} (line 314)");
             }
 
@@ -159,9 +173,9 @@ internal sealed partial class ConfigPage
 
     private VisualElement Toggle(ConfigEntryBase entry, string key)
     {
-        if (CoreLog.Due("ConfigPage.Toggle", 2d))
+        if (CoreLog.Due("ConfigPage.Toggle", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.Toggle", 2d,
+            ModLog.Every("ConfigPage.Toggle", CoreLog.Brief,
                 $"ConfigPage.Toggle(entry={CoreLog.Shown(entry)}, key={CoreLog.Shown(key)})");
         }
 
@@ -178,9 +192,9 @@ internal sealed partial class ConfigPage
         t.style.marginRight = 0;
         {
             VisualElement toggleResult = t;
-            if (CoreLog.Due("ConfigPage.Toggle:328", 2d))
+            if (CoreLog.Due("ConfigPage.Toggle:328", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.Toggle:328", 2d,
+                ModLog.Every("ConfigPage.Toggle:328", CoreLog.Brief,
                     $"ConfigPage.Toggle: returns {CoreLog.Shown(toggleResult)} (line 328)");
             }
 
@@ -190,9 +204,9 @@ internal sealed partial class ConfigPage
 
     private VisualElement Dropdown(ConfigEntryBase entry, IList<string> list)
     {
-        if (CoreLog.Due("ConfigPage.Dropdown", 2d))
+        if (CoreLog.Due("ConfigPage.Dropdown", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.Dropdown", 2d,
+            ModLog.Every("ConfigPage.Dropdown", CoreLog.Brief,
                 $"ConfigPage.Dropdown(entry={CoreLog.Shown(entry)}, list={CoreLog.Shown(list)})");
         }
 
@@ -209,9 +223,9 @@ internal sealed partial class ConfigPage
     // is. KeyCapture does the waiting.
     private VisualElement RebindButton(ConfigEntryBase entry, bool shortcut)
     {
-        if (CoreLog.Due("ConfigPage.RebindButton", 2d))
+        if (CoreLog.Due("ConfigPage.RebindButton", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.RebindButton", 2d,
+            ModLog.Every("ConfigPage.RebindButton", CoreLog.Brief,
                 $"ConfigPage.RebindButton(entry={CoreLog.Shown(entry)}, shortcut={CoreLog.Shown(shortcut)})");
         }
 
@@ -222,7 +236,7 @@ internal sealed partial class ConfigPage
         Button button = null;
         button = UiControls.Button(shown(), () =>
         {
-            button.text = "Press a key...  (Esc cancels)";
+            button.text = LogPressAKeyEscCancels;
             KeyCapture.Begin(shortcut, (main, mods) =>
             {
                 Write(entry, shortcut ? new KeyboardShortcut(main, mods.ToArray()) : main);
@@ -232,9 +246,9 @@ internal sealed partial class ConfigPage
         button.name = "kydl-key";
         {
             Button rebindButton = button;
-            if (CoreLog.Due("ConfigPage.RebindButton:358", 2d))
+            if (CoreLog.Due("ConfigPage.RebindButton:358", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.RebindButton:358", 2d,
+                ModLog.Every("ConfigPage.RebindButton:358", CoreLog.Brief,
                     $"ConfigPage.RebindButton: returns {CoreLog.Shown(rebindButton)} (line 358)");
             }
 
@@ -244,16 +258,16 @@ internal sealed partial class ConfigPage
 
     private static string ShortcutLabel(KeyboardShortcut s)
     {
-        if (CoreLog.Due("ConfigPage.ShortcutLabel", 2d))
+        if (CoreLog.Due("ConfigPage.ShortcutLabel", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.ShortcutLabel", 2d, $"ConfigPage.ShortcutLabel(s={CoreLog.Shown(s)})");
+            ModLog.Every("ConfigPage.ShortcutLabel", CoreLog.Brief, $"ConfigPage.ShortcutLabel(s={CoreLog.Shown(s)})");
         }
 
         {
             string shortcutText = KeyCaptureRules.ShortcutText(s.MainKey, new List<KeyCode>(s.Modifiers));
-            if (CoreLog.Due("ConfigPage.ShortcutLabel:364", 2d))
+            if (CoreLog.Due("ConfigPage.ShortcutLabel:364", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.ShortcutLabel:364", 2d,
+                ModLog.Every("ConfigPage.ShortcutLabel:364", CoreLog.Brief,
                     $"ConfigPage.ShortcutLabel: returns {CoreLog.Shown(shortcutText)} (line 364)");
             }
 
@@ -263,9 +277,9 @@ internal sealed partial class ConfigPage
 
     private VisualElement ColorEditor(ConfigEntryBase entry)
     {
-        if (CoreLog.Due("ConfigPage.ColorEditor", 2d))
+        if (CoreLog.Due("ConfigPage.ColorEditor", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.ColorEditor", 2d, $"ConfigPage.ColorEditor(entry={CoreLog.Shown(entry)})");
+            ModLog.Every("ConfigPage.ColorEditor", CoreLog.Brief, $"ConfigPage.ColorEditor(entry={CoreLog.Shown(entry)})");
         }
 
         var now = (Color)entry.BoxedValue;
@@ -275,9 +289,9 @@ internal sealed partial class ConfigPage
             Color c;
             if (!ColorUtility.TryParseHtmlString(hex, out c))
             {
-                if (CoreLog.Due("ConfigPage.ColorEditor:375", 2d))
+                if (CoreLog.Due("ConfigPage.ColorEditor:375", CoreLog.Brief))
                 {
-                    ModLog.Every("ConfigPage.ColorEditor:375", 2d, "ConfigPage.ColorEditor: returns (line 375)");
+                    ModLog.Every(LogConfigPageColorEditor375, CoreLog.Brief, LogConfigPageColorEditorReturnsLine375);
                 }
 
                 return;
@@ -289,9 +303,9 @@ internal sealed partial class ConfigPage
         picker.name = "kydl-color";
         {
             VisualElement colorEditor = picker;
-            if (CoreLog.Due("ConfigPage.ColorEditor:380", 2d))
+            if (CoreLog.Due("ConfigPage.ColorEditor:380", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.ColorEditor:380", 2d,
+                ModLog.Every("ConfigPage.ColorEditor:380", CoreLog.Brief,
                     $"ConfigPage.ColorEditor: returns {CoreLog.Shown(colorEditor)} (line 380)");
             }
 
@@ -305,9 +319,9 @@ internal sealed partial class ConfigPage
     {
         if (value == null || Equals(entry.BoxedValue, value))
         {
-            if (CoreLog.Due("ConfigPage.Write:386", 2d))
+            if (CoreLog.Due("ConfigPage.Write:386", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.Write:386", 2d, "ConfigPage.Write: returns (line 386)");
+                ModLog.Every(LogConfigPageWrite386, CoreLog.Brief, LogConfigPageWriteReturnsLine386);
             }
 
             return;
@@ -331,18 +345,18 @@ internal sealed partial class ConfigPage
 
     private static bool Range(ConfigEntryBase entry, out double min, out double max)
     {
-        if (CoreLog.Due("ConfigPage.Range", 2d))
+        if (CoreLog.Due("ConfigPage.Range", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.Range", 2d, $"ConfigPage.Range(entry={CoreLog.Shown(entry)})");
+            ModLog.Every("ConfigPage.Range", CoreLog.Brief, $"ConfigPage.Range(entry={CoreLog.Shown(entry)})");
         }
 
         min = max = 0;
         AcceptableValueBase av = entry.Description == null ? null : entry.Description.AcceptableValues;
         if (av == null)
         {
-            if (CoreLog.Due("ConfigPage.Range:399", 2d))
+            if (CoreLog.Due("ConfigPage.Range:399", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.Range:399", 2d, "ConfigPage.Range: returns false (line 399)");
+                ModLog.Every(LogConfigPageRange399, CoreLog.Brief, LogConfigPageRangeReturnsFalseLine);
             }
 
             return false;
@@ -352,9 +366,9 @@ internal sealed partial class ConfigPage
         PropertyInfo hi = av.GetType().GetProperty("MaxValue");
         if (lo == null || hi == null)
         {
-            if (CoreLog.Due("ConfigPage.Range:402", 2d))
+            if (CoreLog.Due("ConfigPage.Range:402", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.Range:402", 2d, "ConfigPage.Range: returns false (line 402)");
+                ModLog.Every(LogConfigPageRange402, CoreLog.Brief, LogConfigPageRangeReturnsFalseLine2);
             }
 
             return false;
@@ -363,9 +377,9 @@ internal sealed partial class ConfigPage
         min = Convert.ToDouble(lo.GetValue(av, null));
         max = Convert.ToDouble(hi.GetValue(av, null));
         {
-            if (CoreLog.Due("ConfigPage.Range:405", 2d))
+            if (CoreLog.Due("ConfigPage.Range:405", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.Range:405", 2d, "ConfigPage.Range: returns true (line 405)");
+                ModLog.Every(LogConfigPageRange405, CoreLog.Brief, LogConfigPageRangeReturnsTrueLine);
             }
 
             return true;
@@ -377,17 +391,17 @@ internal sealed partial class ConfigPage
             "null means no such list or the file could not be read; callers tell that apart from an empty list")]
     private static IList<string> ListOf(ConfigEntryBase entry)
     {
-        if (CoreLog.Due("ConfigPage.ListOf", 2d))
+        if (CoreLog.Due("ConfigPage.ListOf", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.ListOf", 2d, $"ConfigPage.ListOf(entry={CoreLog.Shown(entry)})");
+            ModLog.Every("ConfigPage.ListOf", CoreLog.Brief, $"ConfigPage.ListOf(entry={CoreLog.Shown(entry)})");
         }
 
         AcceptableValueBase av = entry.Description == null ? null : entry.Description.AcceptableValues;
         if (av == null)
         {
-            if (CoreLog.Due("ConfigPage.ListOf:412", 2d))
+            if (CoreLog.Due("ConfigPage.ListOf:412", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.ListOf:412", 2d, "ConfigPage.ListOf: returns null (line 412)");
+                ModLog.Every(LogConfigPageListOf412, CoreLog.Brief, LogConfigPageListOfReturnsNullLine);
             }
 
             return null;
@@ -397,9 +411,9 @@ internal sealed partial class ConfigPage
         string[] values = p == null ? null : p.GetValue(av, null) as string[];
         {
             string[] listOf = values;
-            if (CoreLog.Due("ConfigPage.ListOf:415", 2d))
+            if (CoreLog.Due("ConfigPage.ListOf:415", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.ListOf:415", 2d,
+                ModLog.Every("ConfigPage.ListOf:415", CoreLog.Brief,
                     $"ConfigPage.ListOf: returns {CoreLog.Shown(listOf)} (line 415)");
             }
 

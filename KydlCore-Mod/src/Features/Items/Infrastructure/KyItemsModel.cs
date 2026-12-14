@@ -17,6 +17,15 @@ namespace KydlCore.Features.Items.Infrastructure;
 /// </summary>
 internal sealed class KyItemsModel
 {
+    private const string LogKyItemsModelAdd32 = "KyItemsModel.Add:32";
+    private const string LogKyItemsModelAddReturnsFalseLine = "KyItemsModel.Add: returns false (line 32)";
+    private const string LogKyItemsModelAdd35 = "KyItemsModel.Add:35";
+    private const string LogKyItemsModelAddReturnsTrueLine = "KyItemsModel.Add: returns true (line 35)";
+    private const string LogKyItemsModelFind42 = "KyItemsModel.Find:42";
+    private const string LogKyItemsModelFindReturnsNullLine = "KyItemsModel.Find: returns null (line 42)";
+    private const string LogKyItemsModelIsUserGuid153 = "KyItemsModel.IsUserGuid:153";
+    private const string LogKyItemsModelIsUserGuidReturns = "KyItemsModel.IsUserGuid returns";
+
     internal const string GuidPrefix = "com.kydldev.";
 
     private readonly List<KyEntry> _all = new();
@@ -32,16 +41,16 @@ internal sealed class KyItemsModel
     /// </summary>
     internal bool Add(KyEntry entry)
     {
-        if (CoreLog.Due("KyItemsModel.Add", 2d))
+        if (CoreLog.Due("KyItemsModel.Add", CoreLog.Brief))
         {
-            ModLog.Every("KyItemsModel.Add", 2d, $"KyItemsModel.Add(entry={CoreLog.Shown(entry)})");
+            ModLog.Every("KyItemsModel.Add", CoreLog.Brief, $"KyItemsModel.Add(entry={CoreLog.Shown(entry)})");
         }
 
         if (entry == null || string.IsNullOrEmpty(entry.Prefab) || _byPrefab.ContainsKey(entry.Prefab))
         {
-            if (CoreLog.Due("KyItemsModel.Add:32", 2d))
+            if (CoreLog.Due("KyItemsModel.Add:32", CoreLog.Brief))
             {
-                ModLog.Every("KyItemsModel.Add:32", 2d, "KyItemsModel.Add: returns false (line 32)");
+                ModLog.Every(LogKyItemsModelAdd32, CoreLog.Brief, LogKyItemsModelAddReturnsFalseLine);
             }
 
             return false;
@@ -50,9 +59,9 @@ internal sealed class KyItemsModel
         _byPrefab[entry.Prefab] = entry;
         _all.Add(entry);
         {
-            if (CoreLog.Due("KyItemsModel.Add:35", 2d))
+            if (CoreLog.Due("KyItemsModel.Add:35", CoreLog.Brief))
             {
-                ModLog.Every("KyItemsModel.Add:35", 2d, "KyItemsModel.Add: returns true (line 35)");
+                ModLog.Every(LogKyItemsModelAdd35, CoreLog.Brief, LogKyItemsModelAddReturnsTrueLine);
             }
 
             return true;
@@ -62,16 +71,16 @@ internal sealed class KyItemsModel
     /// <summary>The entry of a prefab name (case ignored), or null.</summary>
     internal KyEntry Find(string prefab)
     {
-        if (CoreLog.Due("KyItemsModel.Find", 2d))
+        if (CoreLog.Due("KyItemsModel.Find", CoreLog.Brief))
         {
-            ModLog.Every("KyItemsModel.Find", 2d, $"KyItemsModel.Find(prefab={CoreLog.Shown(prefab)})");
+            ModLog.Every("KyItemsModel.Find", CoreLog.Brief, $"KyItemsModel.Find(prefab={CoreLog.Shown(prefab)})");
         }
 
         if (prefab == null)
         {
-            if (CoreLog.Due("KyItemsModel.Find:42", 2d))
+            if (CoreLog.Due("KyItemsModel.Find:42", CoreLog.Brief))
             {
-                ModLog.Every("KyItemsModel.Find:42", 2d, "KyItemsModel.Find: returns null (line 42)");
+                ModLog.Every(LogKyItemsModelFind42, CoreLog.Brief, LogKyItemsModelFindReturnsNullLine);
             }
 
             return null;
@@ -81,9 +90,9 @@ internal sealed class KyItemsModel
         _byPrefab.TryGetValue(prefab, out e); // e stays null when the name is unknown
         {
             KyEntry find = e;
-            if (CoreLog.Due("KyItemsModel.Find:45", 2d))
+            if (CoreLog.Due("KyItemsModel.Find:45", CoreLog.Brief))
             {
-                ModLog.Every("KyItemsModel.Find:45", 2d,
+                ModLog.Every("KyItemsModel.Find:45", CoreLog.Brief,
                     $"KyItemsModel.Find: returns {CoreLog.Shown(find)} (line 45)");
             }
 
@@ -120,9 +129,9 @@ internal sealed class KyItemsModel
     /// </summary>
     internal bool ReplaceWith(KyItemsModel next)
     {
-        if (CoreLog.Due("KyItemsModel.ReplaceWith", 2d))
+        if (CoreLog.Due("KyItemsModel.ReplaceWith", CoreLog.Brief))
         {
-            ModLog.Every("KyItemsModel.ReplaceWith", 2d, $"KyItemsModel.ReplaceWith(next={CoreLog.Shown(next)})");
+            ModLog.Every("KyItemsModel.ReplaceWith", CoreLog.Brief, $"KyItemsModel.ReplaceWith(next={CoreLog.Shown(next)})");
         }
 
         bool changed =
@@ -136,9 +145,9 @@ internal sealed class KyItemsModel
 
         {
             bool replaceWith = changed;
-            if (CoreLog.Due("KyItemsModel.ReplaceWith:66", 2d))
+            if (CoreLog.Due("KyItemsModel.ReplaceWith:66", CoreLog.Brief))
             {
-                ModLog.Every("KyItemsModel.ReplaceWith:66", 2d,
+                ModLog.Every("KyItemsModel.ReplaceWith:66", CoreLog.Brief,
                     $"KyItemsModel.ReplaceWith: returns {CoreLog.Shown(replaceWith)} (line 66)");
             }
 
@@ -152,7 +161,7 @@ internal sealed class KyItemsModel
     /// </summary>
     internal static bool IsUserGuid(string guid)
     {
-        ModLog.Every("KyItemsModel.IsUserGuid:153", 2d, "KyItemsModel.IsUserGuid returns");
+        ModLog.Every(LogKyItemsModelIsUserGuid153, CoreLog.Brief, LogKyItemsModelIsUserGuidReturns);
         return KyItemRules.IsUserGuid(guid);
     }
 }

@@ -13,6 +13,11 @@ internal readonly struct RecipeIngredient
 {
     internal RecipeIngredient(string item, int amount, int amountPerLevel)
     {
+        if (CoreLog.On)
+            {
+                CoreLog.Verbose($"RecipeIngredient: {item} x{amount} (+{amountPerLevel} per level)");
+            }
+
         Item = item;
         Amount = amount;
         AmountPerLevel = amountPerLevel;

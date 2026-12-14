@@ -13,9 +13,9 @@ internal readonly struct FlightNote
     /// <summary>Creates a note.</summary>
     internal FlightNote(double time, string source, string text)
     {
-        if (CoreLog.Due("FlightNote.FlightNote", 2d))
+        if (CoreLog.Due("FlightNote.FlightNote", CoreLog.Brief))
         {
-            CoreLog.Every("FlightNote.FlightNote", 2d,
+            CoreLog.Every("FlightNote.FlightNote", CoreLog.Brief,
                 $"FlightNote.FlightNote(time={CoreLog.Shown(time)}, source={CoreLog.Shown(source)}, " +
                 $"text={CoreLog.Shown(text)})");
         }

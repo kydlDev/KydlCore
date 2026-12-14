@@ -13,9 +13,9 @@ internal static partial class FlightHost
 {
     private static void Sample(double now)
     {
-        if (CoreLog.Due("Entry.Sample", 2d))
+        if (CoreLog.Due("Entry.Sample", CoreLog.Brief))
         {
-            ModLog.Every("Entry.Sample", 2d, $"Entry.Sample(now={CoreLog.Shown(now)})");
+            ModLog.Every("Entry.Sample", CoreLog.Brief, $"Entry.Sample(now={CoreLog.Shown(now)})");
         }
 
         List<KeyValuePair<string, Entry>> list;
@@ -55,9 +55,9 @@ internal static partial class FlightHost
     private static void Store(double now, string env, List<KeyValuePair<string, FlightSample>> samples,
         List<KeyValuePair<string, string>> gone)
     {
-        if (CoreLog.Due("Entry.Store", 2d))
+        if (CoreLog.Due("Entry.Store", CoreLog.Brief))
         {
-            ModLog.Every("Entry.Store", 2d,
+            ModLog.Every("Entry.Store", CoreLog.Brief,
                 $"Entry.Store(now={CoreLog.Shown(now)}, samples={samples.Count}, gone={gone.Count})");
         }
 
@@ -97,9 +97,9 @@ internal static partial class FlightHost
     // A changed window or interval (KydlTools) starts a fresh recording; the tracked objects stay tracked.
     private static void Rebuild(int capacity, double now)
     {
-        if (CoreLog.Due("Entry.Rebuild", 2d))
+        if (CoreLog.Due("Entry.Rebuild", CoreLog.Brief))
         {
-            ModLog.Every("Entry.Rebuild", 2d,
+            ModLog.Every("Entry.Rebuild", CoreLog.Brief,
                 $"Entry.Rebuild(capacity={CoreLog.Shown(capacity)}, now={CoreLog.Shown(now)})");
         }
 
@@ -117,9 +117,9 @@ internal static partial class FlightHost
 
     private static bool TrySample(Entry e, double now, out FlightSample sample)
     {
-        if (CoreLog.Due("Entry.TrySample", 2d))
+        if (CoreLog.Due("Entry.TrySample", CoreLog.Brief))
         {
-            ModLog.Every("Entry.TrySample", 2d, $"Entry.TrySample(e={CoreLog.Shown(e)}, now={CoreLog.Shown(now)})");
+            ModLog.Every("Entry.TrySample", CoreLog.Brief, $"Entry.TrySample(e={CoreLog.Shown(e)}, now={CoreLog.Shown(now)})");
         }
 
         if (e.Target != null) // Unity's check: false once the object is destroyed or unloaded
@@ -129,9 +129,9 @@ internal static partial class FlightHost
                 FlightSampler.Facts(e.Character, e.Ai, e.View, p) + FlightSampler.ModFacts(e.Facts));
             {
                 bool trySample = sample.Time >= 0;
-                if (CoreLog.Due("Entry.TrySample:342", 2d))
+                if (CoreLog.Due("Entry.TrySample:342", CoreLog.Brief))
                 {
-                    ModLog.Every("Entry.TrySample:342", 2d,
+                    ModLog.Every("Entry.TrySample:342", CoreLog.Brief,
                         $"Entry.TrySample: returns {CoreLog.Shown(trySample)} (line 342)");
                 }
 
@@ -148,9 +148,9 @@ internal static partial class FlightHost
             sample = new FlightSample(now, p.x, p.y, p.z, Speed(e, p, now), FlightSampler.UnloadedFacts(zdo, p));
             {
                 bool trySampleResult = sample.Time >= 0;
-                if (CoreLog.Due("Entry.TrySample:351", 2d))
+                if (CoreLog.Due("Entry.TrySample:351", CoreLog.Brief))
                 {
-                    ModLog.Every("Entry.TrySample:351", 2d,
+                    ModLog.Every("Entry.TrySample:351", CoreLog.Brief,
                         $"Entry.TrySample: returns {CoreLog.Shown(trySampleResult)} (line 351)");
                 }
 
@@ -161,9 +161,9 @@ internal static partial class FlightHost
         sample = default;
         {
             bool trySampleValue = zdo != null;
-            if (CoreLog.Due("Entry.TrySample:355", 2d))
+            if (CoreLog.Due("Entry.TrySample:355", CoreLog.Brief))
             {
-                ModLog.Every("Entry.TrySample:355", 2d,
+                ModLog.Every("Entry.TrySample:355", CoreLog.Brief,
                     $"Entry.TrySample: returns {CoreLog.Shown(trySampleValue)} (line 355)");
             }
 
@@ -173,9 +173,9 @@ internal static partial class FlightHost
 
     private static double Speed(Entry e, Vector3 p, double now)
     {
-        if (CoreLog.Due("Entry.Speed", 2d))
+        if (CoreLog.Due("Entry.Speed", CoreLog.Brief))
         {
-            ModLog.Every("Entry.Speed", 2d,
+            ModLog.Every("Entry.Speed", CoreLog.Brief,
                 $"Entry.Speed(e={CoreLog.Shown(e)}, p={CoreLog.Shown(p)}, now={CoreLog.Shown(now)})");
         }
 
@@ -184,9 +184,9 @@ internal static partial class FlightHost
         e.LastTime = now;
         {
             double speedResult = speed;
-            if (CoreLog.Due("Entry.Speed:364", 2d))
+            if (CoreLog.Due("Entry.Speed:364", CoreLog.Brief))
             {
-                ModLog.Every("Entry.Speed:364", 2d, $"Entry.Speed: returns {CoreLog.Shown(speedResult)} (line 364)");
+                ModLog.Every("Entry.Speed:364", CoreLog.Brief, $"Entry.Speed: returns {CoreLog.Shown(speedResult)} (line 364)");
             }
 
             return speedResult;

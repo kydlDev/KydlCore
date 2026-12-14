@@ -28,6 +28,13 @@ namespace KydlCore.Features.Diagnostics.Infrastructure;
 /// </summary>
 internal static partial class FlightHost
 {
+    private const string LogEntryWarnFullOnce220 = "Entry.WarnFullOnce:220";
+    private const string LogEntryWarnFullOnceReturnsLine220 = "Entry.WarnFullOnce: returns (line 220)";
+    private const string LogEntryTick = "Entry.Tick";
+    private const string LogEntryTick2 = "Entry.Tick()";
+    private const string LogEntryTick235 = "Entry.Tick:235";
+    private const string LogEntryTickReturnsLine235 = "Entry.Tick: returns (line 235)";
+
     private const int MaxTracked = 200;
     private const int NotesKept = 800;
     private const int MaxTracksInDump = 40;
@@ -115,9 +122,9 @@ internal static partial class FlightHost
                        + " old dump(s) removed, folder " + FlightFiles.Dir());
         {
             bool startResult = _started;
-            if (CoreLog.Due("Entry.Start:106", 2d))
+            if (CoreLog.Due("Entry.Start:106", CoreLog.Brief))
             {
-                ModLog.Every("Entry.Start:106", 2d, $"Entry.Start: returns {CoreLog.Shown(startResult)} (line 106)");
+                ModLog.Every("Entry.Start:106", CoreLog.Brief, $"Entry.Start: returns {CoreLog.Shown(startResult)} (line 106)");
             }
 
             return startResult;
@@ -150,9 +157,9 @@ internal static partial class FlightHost
     /// <returns>Whether it is tracked afterwards.</returns>
     internal static bool Track(ModContext mod, Component target, string label, Func<string> facts)
     {
-        if (CoreLog.Due("Entry.Track", 2d))
+        if (CoreLog.Due("Entry.Track", CoreLog.Brief))
         {
-            ModLog.Every("Entry.Track", 2d,
+            ModLog.Every("Entry.Track", CoreLog.Brief,
                 $"Entry.Track(mod={CoreLog.Shown(mod)}, target={CoreLog.Shown(target)}, " +
                 $"label={CoreLog.Shown(label)}, facts={CoreLog.Shown(facts)})");
         }
@@ -161,9 +168,9 @@ internal static partial class FlightHost
         {
             {
                 bool track = _started && target != null;
-                if (CoreLog.Due("Entry.Track:134", 2d))
+                if (CoreLog.Due("Entry.Track:134", CoreLog.Brief))
                 {
-                    ModLog.Every("Entry.Track:134", 2d,
+                    ModLog.Every("Entry.Track:134", CoreLog.Brief,
                         $"Entry.Track: returns {CoreLog.Shown(track)} (line 134)");
                 }
 
@@ -184,9 +191,9 @@ internal static partial class FlightHost
                     WarnFullOnce(mod.Name, label);
                     {
                         bool containsKey = Entries.ContainsKey(key);
-                        if (CoreLog.Due("Entry.Track:148", 2d))
+                        if (CoreLog.Due("Entry.Track:148", CoreLog.Brief))
                         {
-                            ModLog.Every("Entry.Track:148", 2d,
+                            ModLog.Every("Entry.Track:148", CoreLog.Brief,
                                 $"Entry.Track: returns {CoreLog.Shown(containsKey)} (line 148)");
                         }
 
@@ -213,9 +220,9 @@ internal static partial class FlightHost
             _book.Note(new FlightNote(Now, e.Mod, $"tracking {e.Label} ({key})"));
             {
                 bool isTracked = _book.IsTracked(key);
-                if (CoreLog.Due("Entry.Track:168", 2d))
+                if (CoreLog.Due("Entry.Track:168", CoreLog.Brief))
                 {
-                    ModLog.Every("Entry.Track:168", 2d,
+                    ModLog.Every("Entry.Track:168", CoreLog.Brief,
                         $"Entry.Track: returns {CoreLog.Shown(isTracked)} (line 168)");
                 }
 
@@ -288,18 +295,18 @@ internal static partial class FlightHost
     /// <summary>A line on the timeline (any thread). Returns whether it was stored.</summary>
     internal static bool Note(string source, string text)
     {
-        if (CoreLog.Due("Entry.Note", 2d))
+        if (CoreLog.Due("Entry.Note", CoreLog.Brief))
         {
-            ModLog.Every("Entry.Note", 2d, $"Entry.Note(source={CoreLog.Shown(source)}, text={CoreLog.Shown(text)})");
+            ModLog.Every("Entry.Note", CoreLog.Brief, $"Entry.Note(source={CoreLog.Shown(source)}, text={CoreLog.Shown(text)})");
         }
 
         lock (Gate)
         {
             {
                 bool note = _book != null && _book.Note(new FlightNote(Now, source, text)) > 0;
-                if (CoreLog.Due("Entry.Note:209", 2d))
+                if (CoreLog.Due("Entry.Note:209", CoreLog.Brief))
                 {
-                    ModLog.Every("Entry.Note:209", 2d,
+                    ModLog.Every("Entry.Note:209", CoreLog.Brief,
                         $"Entry.Note: returns {CoreLog.Shown(note)} (line 209)");
                 }
 
@@ -318,9 +325,9 @@ internal static partial class FlightHost
         if (_fullWarned)
         {
             {
-                if (CoreLog.Due("Entry.WarnFullOnce:220", 2d))
+                if (CoreLog.Due("Entry.WarnFullOnce:220", CoreLog.Brief))
                 {
-                    ModLog.Every("Entry.WarnFullOnce:220", 2d, "Entry.WarnFullOnce: returns (line 220)");
+                    ModLog.Every(LogEntryWarnFullOnce220, CoreLog.Brief, LogEntryWarnFullOnceReturnsLine220);
                 }
 
                 return;
@@ -343,17 +350,17 @@ internal static partial class FlightHost
             "cover the whole chain, and the failure is logged")]
     internal static void Tick()
     {
-        if (CoreLog.Due("Entry.Tick", 2d))
+        if (CoreLog.Due("Entry.Tick", CoreLog.Brief))
         {
-            ModLog.Every("Entry.Tick", 2d, "Entry.Tick()");
+            ModLog.Every(LogEntryTick, CoreLog.Brief, LogEntryTick2);
         }
 
         if (!_started)
         {
             {
-                if (CoreLog.Due("Entry.Tick:235", 2d))
+                if (CoreLog.Due("Entry.Tick:235", CoreLog.Brief))
                 {
-                    ModLog.Every("Entry.Tick:235", 2d, "Entry.Tick: returns (line 235)");
+                    ModLog.Every(LogEntryTick235, CoreLog.Brief, LogEntryTickReturnsLine235);
                 }
 
                 return;

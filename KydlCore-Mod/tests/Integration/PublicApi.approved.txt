@@ -45,6 +45,12 @@ sealed class KydlCore.Common.ExpectedWarning
 static class KydlCore.Common.KyCategory
   field KydlCore.Common.KyCategory::Name : System.String = KY-Items
   method System.String KydlCore.Common.KyCategory::For(System.String)
+static class KydlCore.Common.KyClock
+  method System.DateTimeOffset KydlCore.Common.KyClock::get_Now()
+  method System.DateTimeOffset KydlCore.Common.KyClock::get_UtcNow()
+  method System.Void KydlCore.Common.KyClock::Advance(System.TimeSpan)
+  method System.Void KydlCore.Common.KyClock::Reset()
+  method System.Void KydlCore.Common.KyClock::Set(System.DateTimeOffset)
 abstract class KydlCore.Common.KyCommand
   method System.Boolean KydlCore.Common.KyCommand::get_IsCheat()
   method System.Collections.Generic.List`1<System.String> KydlCore.Common.KyCommand::Options()
@@ -55,6 +61,97 @@ abstract class KydlCore.Common.KyCommand
 static class KydlCore.Common.KyCommands
   field KydlCore.Common.KyCommands::KydlToolsGuid : System.String = com.kydldev.KydlTools
   method System.Boolean KydlCore.Common.KyCommands::Add(KydlCore.Common.KyCommand)
+static class KydlCore.Common.KyConfigText
+  method System.Int32 KydlCore.Common.KyConfigText::Register(BepInEx.Configuration.ConfigFile)
+sealed class KydlCore.Common.KyConversion
+  method System.String KydlCore.Common.KyConversion::get_Input()
+  method System.String KydlCore.Common.KyConversion::get_Output()
+  method System.String KydlCore.Common.KyConversion::get_Station()
+  method System.Void KydlCore.Common.KyConversion::.ctor()
+  method System.Void KydlCore.Common.KyConversion::set_Input(System.String)
+  method System.Void KydlCore.Common.KyConversion::set_Output(System.String)
+  method System.Void KydlCore.Common.KyConversion::set_Station(System.String)
+static class KydlCore.Common.KyConversions
+  method System.Boolean KydlCore.Common.KyConversions::Add(KydlCore.Common.KyConversion)
+  method System.Boolean KydlCore.Common.KyConversions::Bind(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,KydlCore.Common.KyConversion,System.String)
+sealed class KydlCore.Common.KyCreature
+  method Heightmap/Biome KydlCore.Common.KyCreature::get_Biome()
+  method KydlCore.Core.KyForest KydlCore.Common.KyCreature::get_Forest()
+  method KydlCore.Core.KySpawnTime KydlCore.Common.KyCreature::get_Time()
+  method System.Boolean KydlCore.Common.KyCreature::get_AttackImmediately()
+  method System.Boolean KydlCore.Common.KyCreature::get_CanBeTamed()
+  method System.Boolean KydlCore.Common.KyCreature::get_CanHaveStars()
+  method System.Boolean KydlCore.Common.KyCreature::get_Spawns()
+  method System.Boolean KydlCore.Common.KyCreature::get_SpawnsTamed()
+  method System.Int32 KydlCore.Common.KyCreature::get_CheckInterval()
+  method System.Int32 KydlCore.Common.KyCreature::get_GroupMax()
+  method System.Int32 KydlCore.Common.KyCreature::get_GroupMin()
+  method System.Int32 KydlCore.Common.KyCreature::get_Maximum()
+  method System.Single KydlCore.Common.KyCreature::get_FedDuration()
+  method System.Single KydlCore.Common.KyCreature::get_MaxAltitude()
+  method System.Single KydlCore.Common.KyCreature::get_MinAltitude()
+  method System.Single KydlCore.Common.KyCreature::get_SpawnChance()
+  method System.Single KydlCore.Common.KyCreature::get_TamingTime()
+  method System.String KydlCore.Common.KyCreature::get_FoodItems()
+  method System.String KydlCore.Common.KyCreature::get_Prefab()
+  method System.String KydlCore.Common.KyCreature::get_RequiredGlobalKey()
+  method System.String KydlCore.Common.KyCreature::get_RequiredWeather()
+  method System.Void KydlCore.Common.KyCreature::.ctor()
+  method System.Void KydlCore.Common.KyCreature::set_AttackImmediately(System.Boolean)
+  method System.Void KydlCore.Common.KyCreature::set_Biome(Heightmap/Biome)
+  method System.Void KydlCore.Common.KyCreature::set_CanBeTamed(System.Boolean)
+  method System.Void KydlCore.Common.KyCreature::set_CanHaveStars(System.Boolean)
+  method System.Void KydlCore.Common.KyCreature::set_CheckInterval(System.Int32)
+  method System.Void KydlCore.Common.KyCreature::set_FedDuration(System.Single)
+  method System.Void KydlCore.Common.KyCreature::set_FoodItems(System.String)
+  method System.Void KydlCore.Common.KyCreature::set_Forest(KydlCore.Core.KyForest)
+  method System.Void KydlCore.Common.KyCreature::set_GroupMax(System.Int32)
+  method System.Void KydlCore.Common.KyCreature::set_GroupMin(System.Int32)
+  method System.Void KydlCore.Common.KyCreature::set_MaxAltitude(System.Single)
+  method System.Void KydlCore.Common.KyCreature::set_Maximum(System.Int32)
+  method System.Void KydlCore.Common.KyCreature::set_MinAltitude(System.Single)
+  method System.Void KydlCore.Common.KyCreature::set_Prefab(System.String)
+  method System.Void KydlCore.Common.KyCreature::set_RequiredGlobalKey(System.String)
+  method System.Void KydlCore.Common.KyCreature::set_RequiredWeather(System.String)
+  method System.Void KydlCore.Common.KyCreature::set_SpawnChance(System.Single)
+  method System.Void KydlCore.Common.KyCreature::set_Spawns(System.Boolean)
+  method System.Void KydlCore.Common.KyCreature::set_SpawnsTamed(System.Boolean)
+  method System.Void KydlCore.Common.KyCreature::set_TamingTime(System.Single)
+  method System.Void KydlCore.Common.KyCreature::set_Time(KydlCore.Core.KySpawnTime)
+static class KydlCore.Common.KyCreatures
+  method System.Boolean KydlCore.Common.KyCreatures::Add(KydlCore.Common.KyCreature)
+  method System.Boolean KydlCore.Common.KyCreatures::Bind(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,KydlCore.Common.KyCreature,System.String)
+sealed class KydlCore.Common.KyDrop
+  method System.Boolean KydlCore.Common.KyDrop::get_LevelMultiplier()
+  method System.Int32 KydlCore.Common.KyDrop::get_Max()
+  method System.Int32 KydlCore.Common.KyDrop::get_Min()
+  method System.Single KydlCore.Common.KyDrop::get_Chance()
+  method System.String KydlCore.Common.KyDrop::get_Creature()
+  method System.String KydlCore.Common.KyDrop::get_Item()
+  method System.Void KydlCore.Common.KyDrop::.ctor()
+  method System.Void KydlCore.Common.KyDrop::set_Chance(System.Single)
+  method System.Void KydlCore.Common.KyDrop::set_Creature(System.String)
+  method System.Void KydlCore.Common.KyDrop::set_Item(System.String)
+  method System.Void KydlCore.Common.KyDrop::set_LevelMultiplier(System.Boolean)
+  method System.Void KydlCore.Common.KyDrop::set_Max(System.Int32)
+  method System.Void KydlCore.Common.KyDrop::set_Min(System.Int32)
+static class KydlCore.Common.KyDrops
+  method System.Boolean KydlCore.Common.KyDrops::Add(KydlCore.Common.KyDrop)
+  method System.Boolean KydlCore.Common.KyDrops::Bind(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,KydlCore.Common.KyDrop,System.String)
+sealed class KydlCore.Common.KyEffectSetting
+  method System.Action`1<System.Single> KydlCore.Common.KyEffectSetting::get_Apply()
+  method System.Single KydlCore.Common.KyEffectSetting::get_Default()
+  method System.Single KydlCore.Common.KyEffectSetting::get_Max()
+  method System.Single KydlCore.Common.KyEffectSetting::get_Min()
+  method System.String KydlCore.Common.KyEffectSetting::get_Description()
+  method System.String KydlCore.Common.KyEffectSetting::get_Key()
+  method System.Void KydlCore.Common.KyEffectSetting::.ctor(System.String,System.Single,System.Single,System.Single,System.String,System.Action`1<System.Single>)
+  method System.Void KydlCore.Common.KyEffectSetting::set_Apply(System.Action`1<System.Single>)
+  method System.Void KydlCore.Common.KyEffectSetting::set_Default(System.Single)
+  method System.Void KydlCore.Common.KyEffectSetting::set_Description(System.String)
+  method System.Void KydlCore.Common.KyEffectSetting::set_Key(System.String)
+  method System.Void KydlCore.Common.KyEffectSetting::set_Max(System.Single)
+  method System.Void KydlCore.Common.KyEffectSetting::set_Min(System.Single)
 sealed class KydlCore.Common.KyIconRequest
   field KydlCore.Common.KyIconRequest::DistanceMultiplier : System.Single
   field KydlCore.Common.KyIconRequest::FieldOfView : System.Single
@@ -77,6 +174,55 @@ sealed class KydlCore.Common.KyKeyHint
 static class KydlCore.Common.KyKeyHints
   method System.Boolean KydlCore.Common.KyKeyHints::Add(System.String,KydlCore.Common.KyKeyHint[])
   method System.Int32 KydlCore.Common.KyKeyHints::Redraw()
+sealed class KydlCore.Common.KyLocation
+  method Heightmap/Biome KydlCore.Common.KyLocation::get_Biome()
+  method Heightmap/BiomeArea KydlCore.Common.KyLocation::get_Area()
+  method KydlCore.Core.KyMapIcon KydlCore.Common.KyLocation::get_ShowIcon()
+  method KydlCore.Core.KyRotation KydlCore.Common.KyLocation::get_Rotation()
+  method System.Boolean KydlCore.Common.KyLocation::get_CanSpawn()
+  method System.Boolean KydlCore.Common.KyLocation::get_ClearArea()
+  method System.Boolean KydlCore.Common.KyLocation::get_PreferCenter()
+  method System.Boolean KydlCore.Common.KyLocation::get_Prioritize()
+  method System.Boolean KydlCore.Common.KyLocation::get_SnapToWater()
+  method System.Boolean KydlCore.Common.KyLocation::get_Unique()
+  method System.Int32 KydlCore.Common.KyLocation::get_Count()
+  method System.Single KydlCore.Common.KyLocation::get_MaxHeightDelta()
+  method System.Single KydlCore.Common.KyLocation::get_MinDistanceFromGroup()
+  method System.Single KydlCore.Common.KyLocation::get_MinHeightDelta()
+  method System.String KydlCore.Common.KyLocation::get_Group()
+  method System.Void KydlCore.Common.KyLocation::.ctor()
+  method System.Void KydlCore.Common.KyLocation::set_Altitude(UnityEngine.Vector2)
+  method System.Void KydlCore.Common.KyLocation::set_Area(Heightmap/BiomeArea)
+  method System.Void KydlCore.Common.KyLocation::set_Biome(Heightmap/Biome)
+  method System.Void KydlCore.Common.KyLocation::set_CanSpawn(System.Boolean)
+  method System.Void KydlCore.Common.KyLocation::set_ClearArea(System.Boolean)
+  method System.Void KydlCore.Common.KyLocation::set_Count(System.Int32)
+  method System.Void KydlCore.Common.KyLocation::set_Distance(UnityEngine.Vector2)
+  method System.Void KydlCore.Common.KyLocation::set_ForestThreshold(UnityEngine.Vector2)
+  method System.Void KydlCore.Common.KyLocation::set_Group(System.String)
+  method System.Void KydlCore.Common.KyLocation::set_Icon(UnityEngine.Sprite)
+  method System.Void KydlCore.Common.KyLocation::set_MaxHeightDelta(System.Single)
+  method System.Void KydlCore.Common.KyLocation::set_MinDistanceFromGroup(System.Single)
+  method System.Void KydlCore.Common.KyLocation::set_MinHeightDelta(System.Single)
+  method System.Void KydlCore.Common.KyLocation::set_Prefab(UnityEngine.GameObject)
+  method System.Void KydlCore.Common.KyLocation::set_PreferCenter(System.Boolean)
+  method System.Void KydlCore.Common.KyLocation::set_Prioritize(System.Boolean)
+  method System.Void KydlCore.Common.KyLocation::set_Rotation(KydlCore.Core.KyRotation)
+  method System.Void KydlCore.Common.KyLocation::set_ShowIcon(KydlCore.Core.KyMapIcon)
+  method System.Void KydlCore.Common.KyLocation::set_SnapToWater(System.Boolean)
+  method System.Void KydlCore.Common.KyLocation::set_Unique(System.Boolean)
+  method UnityEngine.GameObject KydlCore.Common.KyLocation::get_Prefab()
+  method UnityEngine.Sprite KydlCore.Common.KyLocation::get_Icon()
+  method UnityEngine.Vector2 KydlCore.Common.KyLocation::get_Altitude()
+  method UnityEngine.Vector2 KydlCore.Common.KyLocation::get_Distance()
+  method UnityEngine.Vector2 KydlCore.Common.KyLocation::get_ForestThreshold()
+static class KydlCore.Common.KyLocations
+  method System.Boolean KydlCore.Common.KyLocations::Add(KydlCore.Common.KyLocation)
+  method System.Boolean KydlCore.Common.KyLocations::Bind(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,KydlCore.Common.KyLocation,System.String)
+static class KydlCore.Common.KyMaterials
+  method System.Boolean KydlCore.Common.KyMaterials::SwapMaterials(UnityEngine.GameObject,System.Boolean)
+  method System.Boolean KydlCore.Common.KyMaterials::SwapShaders(UnityEngine.GameObject,KydlCore.Core.KyShaderKind)
+  method System.Boolean KydlCore.Common.KyMaterials::get_Applied()
 static class KydlCore.Common.KyNetwork
   method BepInEx.Configuration.ConfigEntry`1<T> KydlCore.Common.KyNetwork::Share(KydlCore.ServerSync.ConfigSync,BepInEx.Configuration.ConfigEntry`1<T>)
   method KydlCore.ServerSync.ConfigSync KydlCore.Common.KyNetwork::Register(System.String,System.String,System.String,KydlCore.Common.KyNetworkLevel)
@@ -121,9 +267,62 @@ static class KydlCore.Common.KyRpc
   method System.Boolean KydlCore.Common.KyRpc::get_IsServer()
 static class KydlCore.Common.KySkills
   method Skills/SkillType KydlCore.Common.KySkills::Add(System.String,System.String,System.String,UnityEngine.Sprite,System.Single)
+  method System.Boolean KydlCore.Common.KySkills::Configure(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,Skills/SkillType,System.String,System.Int32)
   method System.Boolean KydlCore.Common.KySkills::SetIcon(Skills/SkillType,UnityEngine.Sprite)
+  method System.Single KydlCore.Common.KySkills::EffectFactor(Skills/SkillType)
 static class KydlCore.Common.KyStatusEffects
   method System.Boolean KydlCore.Common.KyStatusEffects::Add(StatusEffect)
+  method System.Boolean KydlCore.Common.KyStatusEffects::Describe(StatusEffect,System.String,System.String,UnityEngine.Sprite)
+  method System.Int32 KydlCore.Common.KyStatusEffects::Configure(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,System.String,KydlCore.Common.KyEffectSetting[])
+static class KydlCore.Common.KyTrade
+  method System.Boolean KydlCore.Common.KyTrade::Add(KydlCore.Common.KyTradeItem)
+  method System.Boolean KydlCore.Common.KyTrade::Bind(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,KydlCore.Common.KyTradeItem,System.String)
+sealed class KydlCore.Common.KyTradeItem
+  method KydlCore.Core.KyTrader KydlCore.Common.KyTradeItem::get_Traders()
+  method System.Int32 KydlCore.Common.KyTradeItem::get_Price()
+  method System.Int32 KydlCore.Common.KyTradeItem::get_Stack()
+  method System.String KydlCore.Common.KyTradeItem::get_Item()
+  method System.String KydlCore.Common.KyTradeItem::get_RequiredGlobalKey()
+  method System.Void KydlCore.Common.KyTradeItem::.ctor()
+  method System.Void KydlCore.Common.KyTradeItem::set_Item(System.String)
+  method System.Void KydlCore.Common.KyTradeItem::set_Price(System.Int32)
+  method System.Void KydlCore.Common.KyTradeItem::set_RequiredGlobalKey(System.String)
+  method System.Void KydlCore.Common.KyTradeItem::set_Stack(System.Int32)
+  method System.Void KydlCore.Common.KyTradeItem::set_Traders(KydlCore.Core.KyTrader)
+static class KydlCore.Common.KyVegetation
+  method System.Boolean KydlCore.Common.KyVegetation::Add(KydlCore.Common.KyVegetationEntry)
+sealed class KydlCore.Common.KyVegetationEntry
+  method Heightmap/Biome KydlCore.Common.KyVegetationEntry::get_Biome()
+  method Heightmap/BiomeArea KydlCore.Common.KyVegetationEntry::get_Area()
+  method System.Boolean KydlCore.Common.KyVegetationEntry::get_Enabled()
+  method System.Boolean KydlCore.Common.KyVegetationEntry::get_InForest()
+  method System.Int32 KydlCore.Common.KyVegetationEntry::get_GroupMax()
+  method System.Int32 KydlCore.Common.KyVegetationEntry::get_GroupMin()
+  method System.Single KydlCore.Common.KyVegetationEntry::get_GroundOffset()
+  method System.Single KydlCore.Common.KyVegetationEntry::get_GroupRadius()
+  method System.Single KydlCore.Common.KyVegetationEntry::get_Max()
+  method System.Single KydlCore.Common.KyVegetationEntry::get_MaxAltitude()
+  method System.Single KydlCore.Common.KyVegetationEntry::get_Min()
+  method System.Single KydlCore.Common.KyVegetationEntry::get_MinAltitude()
+  method System.Single KydlCore.Common.KyVegetationEntry::get_ScaleMax()
+  method System.Single KydlCore.Common.KyVegetationEntry::get_ScaleMin()
+  method System.Void KydlCore.Common.KyVegetationEntry::.ctor()
+  method System.Void KydlCore.Common.KyVegetationEntry::set_Area(Heightmap/BiomeArea)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_Biome(Heightmap/Biome)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_Enabled(System.Boolean)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_GroundOffset(System.Single)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_GroupMax(System.Int32)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_GroupMin(System.Int32)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_GroupRadius(System.Single)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_InForest(System.Boolean)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_Max(System.Single)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_MaxAltitude(System.Single)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_Min(System.Single)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_MinAltitude(System.Single)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_Prefab(UnityEngine.GameObject)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_ScaleMax(System.Single)
+  method System.Void KydlCore.Common.KyVegetationEntry::set_ScaleMin(System.Single)
+  method UnityEngine.GameObject KydlCore.Common.KyVegetationEntry::get_Prefab()
 static class KydlCore.Common.Loc
   method System.Boolean KydlCore.Common.Loc::Register(System.Collections.Generic.Dictionary`2<System.String,System.String>)
   method System.Boolean KydlCore.Common.Loc::Register(System.Collections.Generic.Dictionary`2<System.String,System.String>,System.Collections.Generic.Dictionary`2<System.String,System.String>)
@@ -243,14 +442,80 @@ interface KydlCore.Core.IOperationStep`2
 interface KydlCore.Core.IOwnership
   method System.Boolean KydlCore.Core.IOwnership::get_IsOwner()
   method System.Int64 KydlCore.Core.IOwnership::get_OwnerId()
+static class KydlCore.Core.KyConfigTextRules
+  field KydlCore.Core.KyConfigTextRules::DescriptionSuffix : System.String = _desc
+  field KydlCore.Core.KyConfigTextRules::PartSeparator : System.String = __
+  field KydlCore.Core.KyConfigTextRules::Prefix : System.String = cfg_
+  field KydlCore.Core.KyConfigTextRules::ValueMark : System.String = _v_
+  method System.String KydlCore.Core.KyConfigTextRules::DescriptionKey(System.String,System.String,System.String)
+  method System.String KydlCore.Core.KyConfigTextRules::NameKey(System.String,System.String,System.String)
+  method System.String KydlCore.Core.KyConfigTextRules::SectionKey(System.String,System.String)
+  method System.String KydlCore.Core.KyConfigTextRules::Slug(System.String)
+  method System.String KydlCore.Core.KyConfigTextRules::ValueKey(System.String,System.String,System.String,System.String)
+static class KydlCore.Core.KyCreatureRules
+  method System.Collections.Generic.List`1<System.String> KydlCore.Core.KyCreatureRules::Names(System.String)
+  method System.Int32 KydlCore.Core.KyCreatureRules::MaxLevel(System.Boolean)
+  method System.Void KydlCore.Core.KyCreatureRules::ForestFlags(KydlCore.Core.KyForest,System.Boolean&,System.Boolean&)
+  method System.Void KydlCore.Core.KyCreatureRules::TimeFlags(KydlCore.Core.KySpawnTime,System.Boolean&,System.Boolean&)
+enum KydlCore.Core.KyForest
+  field KydlCore.Core.KyForest::Both : KydlCore.Core.KyForest = 0
+  field KydlCore.Core.KyForest::No : KydlCore.Core.KyForest = 2
+  field KydlCore.Core.KyForest::Yes : KydlCore.Core.KyForest = 1
+  field KydlCore.Core.KyForest::value__ : System.Int32
+static class KydlCore.Core.KyLocationRules
+  method System.Void KydlCore.Core.KyLocationRules::IconFlags(KydlCore.Core.KyMapIcon,System.Boolean&,System.Boolean&)
+  method System.Void KydlCore.Core.KyLocationRules::RotationFlags(KydlCore.Core.KyRotation,System.Boolean&,System.Boolean&)
+enum KydlCore.Core.KyMapIcon
+  field KydlCore.Core.KyMapIcon::Always : KydlCore.Core.KyMapIcon = 1
+  field KydlCore.Core.KyMapIcon::Explored : KydlCore.Core.KyMapIcon = 2
+  field KydlCore.Core.KyMapIcon::Never : KydlCore.Core.KyMapIcon = 0
+  field KydlCore.Core.KyMapIcon::value__ : System.Int32
+static class KydlCore.Core.KyMaterialRules
+  field KydlCore.Core.KyMaterialRules::MockPrefix : System.String = JVLmock_
+  field KydlCore.Core.KyMaterialRules::ReplacePrefix : System.String = _REPLACE_
+  method System.Boolean KydlCore.Core.KyMaterialRules::IsPlaceholder(System.String,System.Boolean)
+  method System.String KydlCore.Core.KyMaterialRules::GameMaterialName(System.String,System.Boolean)
+  method System.String KydlCore.Core.KyMaterialRules::ShaderName(KydlCore.Core.KyShaderKind)
 static class KydlCore.Core.KyNetworkRules
   method System.Boolean KydlCore.Core.KyNetworkRules::IsAdminOnly(System.Collections.Generic.IEnumerable`1<System.Object>)
   method System.Boolean KydlCore.Core.KyNetworkRules::ModRequired(System.Enum)
   method System.Boolean KydlCore.Core.KyNetworkRules::ModRequired(System.Int32)
+enum KydlCore.Core.KyRotation
+  field KydlCore.Core.KyRotation::Fixed : KydlCore.Core.KyRotation = 0
+  field KydlCore.Core.KyRotation::Random : KydlCore.Core.KyRotation = 1
+  field KydlCore.Core.KyRotation::Slope : KydlCore.Core.KyRotation = 2
+  field KydlCore.Core.KyRotation::value__ : System.Int32
+enum KydlCore.Core.KyShaderKind
+  field KydlCore.Core.KyShaderKind::Creature : KydlCore.Core.KyShaderKind = 5
+  field KydlCore.Core.KyShaderKind::Grass : KydlCore.Core.KyShaderKind = 4
+  field KydlCore.Core.KyShaderKind::Piece : KydlCore.Core.KyShaderKind = 0
+  field KydlCore.Core.KyShaderKind::Rug : KydlCore.Core.KyShaderKind = 3
+  field KydlCore.Core.KyShaderKind::Standard : KydlCore.Core.KyShaderKind = 6
+  field KydlCore.Core.KyShaderKind::StaticRock : KydlCore.Core.KyShaderKind = 2
+  field KydlCore.Core.KyShaderKind::Vegetation : KydlCore.Core.KyShaderKind = 1
+  field KydlCore.Core.KyShaderKind::value__ : System.Int32
 static class KydlCore.Core.KySkillRules
   method System.Int32 KydlCore.Core.KySkillRules::TypeNumber(System.String)
+  method System.Single KydlCore.Core.KySkillRules::LevelAfterLoss(System.Single,System.Int32)
   method System.String KydlCore.Core.KySkillRules::SafeSkillText(System.String)
   method System.String KydlCore.Core.KySkillRules::TokenFor(System.Int32)
+enum KydlCore.Core.KySpawnTime
+  field KydlCore.Core.KySpawnTime::Always : KydlCore.Core.KySpawnTime = 0
+  field KydlCore.Core.KySpawnTime::Day : KydlCore.Core.KySpawnTime = 1
+  field KydlCore.Core.KySpawnTime::Night : KydlCore.Core.KySpawnTime = 2
+  field KydlCore.Core.KySpawnTime::value__ : System.Int32
+static class KydlCore.Core.KyStatusEffectRules
+  method System.String KydlCore.Core.KyStatusEffectRules::TextKey(System.String,System.String)
+enum KydlCore.Core.KyTrader
+  field KydlCore.Core.KyTrader::BogWitch : KydlCore.Core.KyTrader = 4
+  field KydlCore.Core.KyTrader::Haldor : KydlCore.Core.KyTrader = 1
+  field KydlCore.Core.KyTrader::Hildir : KydlCore.Core.KyTrader = 2
+  field KydlCore.Core.KyTrader::None : KydlCore.Core.KyTrader = 0
+  field KydlCore.Core.KyTrader::value__ : System.Int32
+static class KydlCore.Core.KyWorldRules
+  method KydlCore.Core.KyTrader KydlCore.Core.KyWorldRules::TraderOf(System.String)
+  method System.Int32 KydlCore.Core.KyWorldRules::MaxAmount(System.Int32,System.Int32)
+  method System.Single KydlCore.Core.KyWorldRules::Chance(System.Single)
 sealed class KydlCore.Core.ManualClock
   method System.Boolean KydlCore.Core.ManualClock::Advance(System.Single)
   method System.Single KydlCore.Core.ManualClock::get_Now()
@@ -489,6 +754,8 @@ sealed class KydlCore.Features.Items.Contracts.KyRecipe
   field KydlCore.Features.Items.Contracts.KyRecipe::MinStationLevel : System.Int32
   field KydlCore.Features.Items.Contracts.KyRecipe::Resources : KydlCore.Features.Items.Contracts.KyResource[]
   method System.Void KydlCore.Features.Items.Contracts.KyRecipe::.ctor()
+static class KydlCore.Features.Items.Contracts.KyRecipeConfig
+  method System.Boolean KydlCore.Features.Items.Contracts.KyRecipeConfig::Bind(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,KydlCore.Features.Items.Contracts.KyContribution,System.String)
 sealed class KydlCore.Features.Items.Contracts.KyResource
   field KydlCore.Features.Items.Contracts.KyResource::Amount : System.Int32
   field KydlCore.Features.Items.Contracts.KyResource::AmountPerLevel : System.Int32

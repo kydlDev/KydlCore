@@ -14,49 +14,49 @@ namespace KydlCore.Common;
 public sealed class KyVegetationEntry
 {
     /// <summary>The prefab (with a networked object if it must be saved).</summary>
-    public GameObject Prefab;
+    public GameObject Prefab { get; set; }
 
     /// <summary>False = the generator leaves it out.</summary>
-    public bool Enabled = true;
+    public bool Enabled { get; set; } = true;
 
     /// <summary>The biomes it appears in.</summary>
-    public Heightmap.Biome Biome = Heightmap.Biome.Meadows;
+    public Heightmap.Biome Biome { get; set; } = Heightmap.Biome.Meadows;
 
     /// <summary>Towards the edge, the middle or anywhere in the biome.</summary>
-    public Heightmap.BiomeArea Area = Heightmap.BiomeArea.Everything;
+    public Heightmap.BiomeArea Area { get; set; } = Heightmap.BiomeArea.Everything;
 
     /// <summary>The fewest placed in each zone.</summary>
-    public float Min = 1f;
+    public float Min { get; set; } = 1f;
 
     /// <summary>The most placed in each zone.</summary>
-    public float Max = 10f;
+    public float Max { get; set; } = 10f;
 
     /// <summary>The smallest group.</summary>
-    public int GroupMin = 1;
+    public int GroupMin { get; set; } = 1;
 
     /// <summary>The largest group.</summary>
-    public int GroupMax = 1;
+    public int GroupMax { get; set; } = 1;
 
     /// <summary>The radius of a group.</summary>
-    public float GroupRadius = 4f;
+    public float GroupRadius { get; set; } = 4f;
 
     /// <summary>The smallest scale.</summary>
-    public float ScaleMin = 1f;
+    public float ScaleMin { get; set; } = 1f;
 
     /// <summary>The largest scale.</summary>
-    public float ScaleMax = 1f;
+    public float ScaleMax { get; set; } = 1f;
 
     /// <summary>The lowest height above the sea.</summary>
-    public float MinAltitude = 5f;
+    public float MinAltitude { get; set; } = 5f;
 
     /// <summary>The highest height above the sea.</summary>
-    public float MaxAltitude = 1000f;
+    public float MaxAltitude { get; set; } = 1000f;
 
     /// <summary>True = it also grows inside forest.</summary>
-    public bool InForest = true;
+    public bool InForest { get; set; } = true;
 
     /// <summary>The height off the ground.</summary>
-    public float GroundOffset;
+    public float GroundOffset { get; set; }
 }
 
 /// <summary>

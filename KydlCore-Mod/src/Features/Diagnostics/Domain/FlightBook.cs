@@ -31,9 +31,9 @@ internal sealed class FlightBook
     /// <param name="envSamples">Environment samples kept.</param>
     internal FlightBook(int samplesPerTrack, int notes, int envSamples)
     {
-        if (CoreLog.Due("Track.FlightBook", 2d))
+        if (CoreLog.Due("Track.FlightBook", CoreLog.Brief))
         {
-            CoreLog.Every("Track.FlightBook", 2d,
+            CoreLog.Every("Track.FlightBook", CoreLog.Brief,
                 $"Track.FlightBook(samplesPerTrack={CoreLog.Shown(samplesPerTrack)}, notes={CoreLog.Shown(notes)}, " +
                 $"envSamples={CoreLog.Shown(envSamples)})");
         }
@@ -62,9 +62,9 @@ internal sealed class FlightBook
     /// <returns>Whether the key is tracked afterwards (false for a null or empty key).</returns>
     internal bool Start(string key, string mod, string label, double now)
     {
-        if (CoreLog.Due("Track.Start", 2d))
+        if (CoreLog.Due("Track.Start", CoreLog.Brief))
         {
-            CoreLog.Every("Track.Start", 2d,
+            CoreLog.Every("Track.Start", CoreLog.Brief,
                 $"Track.Start(key={CoreLog.Shown(key)}, mod={CoreLog.Shown(mod)}, label={CoreLog.Shown(label)}, " +
                 $"now={CoreLog.Shown(now)})");
         }
@@ -73,9 +73,9 @@ internal sealed class FlightBook
         {
             {
                 bool isTracked = IsTracked(key);
-                if (CoreLog.Due("Track.Start:59", 2d))
+                if (CoreLog.Due("Track.Start:59", CoreLog.Brief))
                 {
-                    CoreLog.Every("Track.Start:59", 2d,
+                    CoreLog.Every("Track.Start:59", CoreLog.Brief,
                         $"Track.Start: returns {CoreLog.Shown(isTracked)} (line 59)");
                 }
 
@@ -95,9 +95,9 @@ internal sealed class FlightBook
         t.GoneAt = -1;
         {
             bool start = IsTracked(key);
-            if (CoreLog.Due("Track.Start:72", 2d))
+            if (CoreLog.Due("Track.Start:72", CoreLog.Brief))
             {
-                CoreLog.Every("Track.Start:72", 2d, $"Track.Start: returns {CoreLog.Shown(start)} (line 72)");
+                CoreLog.Every("Track.Start:72", CoreLog.Brief, $"Track.Start: returns {CoreLog.Shown(start)} (line 72)");
             }
 
             return start;
@@ -117,18 +117,18 @@ internal sealed class FlightBook
     /// <returns>Whether the sample was stored (false for a key that is not tracked).</returns>
     internal bool Add(string key, FlightSample sample)
     {
-        if (CoreLog.Due("Track.Add", 2d))
+        if (CoreLog.Due("Track.Add", CoreLog.Brief))
         {
-            CoreLog.Every("Track.Add", 2d, $"Track.Add(key={CoreLog.Shown(key)}, sample={CoreLog.Shown(sample)})");
+            CoreLog.Every("Track.Add", CoreLog.Brief, $"Track.Add(key={CoreLog.Shown(key)}, sample={CoreLog.Shown(sample)})");
         }
 
         if (key == null || !_tracks.TryGetValue(key, out Track t))
         {
             {
                 bool isTracked = IsTracked(key);
-                if (CoreLog.Due("Track.Add:86", 2d))
+                if (CoreLog.Due("Track.Add:86", CoreLog.Brief))
                 {
-                    CoreLog.Every("Track.Add:86", 2d, $"Track.Add: returns {CoreLog.Shown(isTracked)} (line 86)");
+                    CoreLog.Every("Track.Add:86", CoreLog.Brief, $"Track.Add: returns {CoreLog.Shown(isTracked)} (line 86)");
                 }
 
                 return isTracked;
@@ -140,9 +140,9 @@ internal sealed class FlightBook
         t.GoneAt = -1;
         {
             bool add = t.Samples.Count > 0;
-            if (CoreLog.Due("Track.Add:92", 2d))
+            if (CoreLog.Due("Track.Add:92", CoreLog.Brief))
             {
-                CoreLog.Every("Track.Add:92", 2d, $"Track.Add: returns {CoreLog.Shown(add)} (line 92)");
+                CoreLog.Every("Track.Add:92", CoreLog.Brief, $"Track.Add: returns {CoreLog.Shown(add)} (line 92)");
             }
 
             return add;
@@ -156,18 +156,18 @@ internal sealed class FlightBook
     /// <returns>Whether the key is marked gone afterwards.</returns>
     internal bool MarkGone(string key, double now)
     {
-        if (CoreLog.Due("Track.MarkGone", 2d))
+        if (CoreLog.Due("Track.MarkGone", CoreLog.Brief))
         {
-            CoreLog.Every("Track.MarkGone", 2d, $"Track.MarkGone(key={CoreLog.Shown(key)}, now={CoreLog.Shown(now)})");
+            CoreLog.Every("Track.MarkGone", CoreLog.Brief, $"Track.MarkGone(key={CoreLog.Shown(key)}, now={CoreLog.Shown(now)})");
         }
 
         if (key == null || !_tracks.TryGetValue(key, out Track t))
         {
             {
                 bool isTracked = IsTracked(key);
-                if (CoreLog.Due("Track.MarkGone:102", 2d))
+                if (CoreLog.Due("Track.MarkGone:102", CoreLog.Brief))
                 {
-                    CoreLog.Every("Track.MarkGone:102", 2d,
+                    CoreLog.Every("Track.MarkGone:102", CoreLog.Brief,
                         $"Track.MarkGone: returns {CoreLog.Shown(isTracked)} (line 102)");
                 }
 
@@ -182,9 +182,9 @@ internal sealed class FlightBook
 
         {
             bool markGone = t.GoneAt >= 0;
-            if (CoreLog.Due("Track.MarkGone:110", 2d))
+            if (CoreLog.Due("Track.MarkGone:110", CoreLog.Brief))
             {
-                CoreLog.Every("Track.MarkGone:110", 2d,
+                CoreLog.Every("Track.MarkGone:110", CoreLog.Brief,
                     $"Track.MarkGone: returns {CoreLog.Shown(markGone)} (line 110)");
             }
 
@@ -196,9 +196,9 @@ internal sealed class FlightBook
     /// <returns>How many were dropped.</returns>
     internal int Prune(double now, double goneSeconds)
     {
-        if (CoreLog.Due("Track.Prune", 2d))
+        if (CoreLog.Due("Track.Prune", CoreLog.Brief))
         {
-            CoreLog.Every("Track.Prune", 2d,
+            CoreLog.Every("Track.Prune", CoreLog.Brief,
                 $"Track.Prune(now={CoreLog.Shown(now)}, goneSeconds={CoreLog.Shown(goneSeconds)})");
         }
 
@@ -211,9 +211,9 @@ internal sealed class FlightBook
 
         {
             int count = old.Count;
-            if (CoreLog.Due("Track.Prune:124", 2d))
+            if (CoreLog.Due("Track.Prune:124", CoreLog.Brief))
             {
-                CoreLog.Every("Track.Prune:124", 2d, $"Track.Prune: returns {CoreLog.Shown(count)} (line 124)");
+                CoreLog.Every("Track.Prune:124", CoreLog.Brief, $"Track.Prune: returns {CoreLog.Shown(count)} (line 124)");
             }
 
             return count;
@@ -240,9 +240,9 @@ internal sealed class FlightBook
     /// </summary>
     internal string Format(string reason, double now, double windowSeconds, DateTime wallNow, int maxTracks)
     {
-        if (CoreLog.Due("Track.Format", 2d))
+        if (CoreLog.Due("Track.Format", CoreLog.Brief))
         {
-            CoreLog.Every("Track.Format", 2d,
+            CoreLog.Every("Track.Format", CoreLog.Brief,
                 $"Track.Format(reason={CoreLog.Shown(reason)}, now={CoreLog.Shown(now)}, " +
                 $"windowSeconds={CoreLog.Shown(windowSeconds)}, wallNow={CoreLog.Shown(wallNow)}, " +
                 $"maxTracks={CoreLog.Shown(maxTracks)})");
@@ -284,9 +284,9 @@ internal sealed class FlightBook
 
         {
             string toString = sb.ToString();
-            if (CoreLog.Due("Track.Format:172", 2d))
+            if (CoreLog.Due("Track.Format:172", CoreLog.Brief))
             {
-                CoreLog.Every("Track.Format:172", 2d,
+                CoreLog.Every("Track.Format:172", CoreLog.Brief,
                     $"Track.Format: returns {CoreLog.Shown(toString)} (line 172)");
             }
 
@@ -296,9 +296,9 @@ internal sealed class FlightBook
 
     private static void AppendTrack(StringBuilder sb, string key, Track t, double from, double now, DateTime wallNow)
     {
-        if (CoreLog.Due("Track.AppendTrack", 2d))
+        if (CoreLog.Due("Track.AppendTrack", CoreLog.Brief))
         {
-            CoreLog.Every("Track.AppendTrack", 2d,
+            CoreLog.Every("Track.AppendTrack", CoreLog.Brief,
                 $"Track.AppendTrack(sb={CoreLog.Shown(sb)}, key={CoreLog.Shown(key)}, t={CoreLog.Shown(t)}, " +
                 $"from={CoreLog.Shown(from)}, now={CoreLog.Shown(now)}, wallNow={CoreLog.Shown(wallNow)})");
         }

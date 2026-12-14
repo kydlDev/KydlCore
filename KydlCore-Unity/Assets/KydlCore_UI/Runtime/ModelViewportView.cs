@@ -58,6 +58,11 @@ internal static class ModelViewportView
     /// The live viewport: owns the scene (disposed when the window goes away), the orbit and the input.
     private sealed class Viewport
     {
+        private const string LogText = "+";
+        private const string LogZoomInButton = "zoom in button";
+        private const string LogText2 = "-";
+        private const string LogZoomOutButton = "zoom out button";
+
         private readonly VisualElement _frame;
         private readonly Image _image;
         private readonly string _modelId;
@@ -104,8 +109,8 @@ internal static class ModelViewportView
             buttons.style.right = 6;
             buttons.style.bottom = 4;
             buttons.style.flexDirection = FlexDirection.Row;
-            buttons.Add(UiControls.Button("+", () => Changed(_orbit.StepZoom(1f), "zoom in button")));
-            buttons.Add(UiControls.Button("-", () => Changed(_orbit.StepZoom(-1f), "zoom out button")));
+            buttons.Add(UiControls.Button(LogText, () => Changed(_orbit.StepZoom(1f), LogZoomInButton)));
+            buttons.Add(UiControls.Button(LogText2, () => Changed(_orbit.StepZoom(-1f), LogZoomOutButton)));
             buttons.Add(UiControls.Button(reset ?? "Reset", () => Changed(_orbit.Reset(), "reset button")));
             frame.Add(buttons);
 

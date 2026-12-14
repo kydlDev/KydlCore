@@ -28,7 +28,7 @@ internal static partial class TranslationFile
     {
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.Write", 2d, $"TranslationFile.Write(table={table})");
+            ModLog.Every("TranslationFile.Write", CoreLog.Brief, $"TranslationFile.Write(table={table})");
         }
 
         var sb = new StringBuilder("{\n");
@@ -46,7 +46,7 @@ internal static partial class TranslationFile
             string append = sb.Append('}').ToString();
             if (CoreLog.On)
             {
-                ModLog.Every("TranslationFile.Write:35", 2d, $"TranslationFile.Write: returns {append} (line 35)");
+                ModLog.Every("TranslationFile.Write:35", CoreLog.Brief, $"TranslationFile.Write: returns {append} (line 35)");
             }
 
             return append;
@@ -61,7 +61,7 @@ internal static partial class TranslationFile
     {
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.Parse", 2d, $"TranslationFile.Parse(json={json})");
+            ModLog.Every("TranslationFile.Parse", CoreLog.Brief, $"TranslationFile.Parse(json={json})");
         }
 
         var table = new Dictionary<string, string>();
@@ -75,7 +75,7 @@ internal static partial class TranslationFile
 
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.Parse:end", 2d,
+            ModLog.Every("TranslationFile.Parse:end", CoreLog.Brief,
                 $"TranslationFile.Parse: returns {table.Count} text(s), problem {problem}");
         }
 
@@ -93,7 +93,7 @@ internal static partial class TranslationFile
     {
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.MoveOld", 2d, $"TranslationFile.MoveOld(config={config}, mod={mod})");
+            ModLog.Every("TranslationFile.MoveOld", CoreLog.Brief, $"TranslationFile.MoveOld(config={config}, mod={mod})");
         }
 
         string folder = Path.Combine(Path.Combine(config, mod), "translation");
@@ -117,7 +117,7 @@ internal static partial class TranslationFile
             string moveOld = folder;
             if (CoreLog.On)
             {
-                ModLog.Every("TranslationFile.MoveOld:ret", 2d,
+                ModLog.Every("TranslationFile.MoveOld:ret", CoreLog.Brief,
                     $"TranslationFile.MoveOld: returns {moveOld} (old folder {old})");
             }
 
@@ -132,7 +132,7 @@ internal static partial class TranslationFile
     {
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.Folder", 2d, $"TranslationFile.Folder(ctx={ctx})");
+            ModLog.Every("TranslationFile.Folder", CoreLog.Brief, $"TranslationFile.Folder(ctx={ctx})");
         }
 
         string config = Paths.ConfigPath;
@@ -140,7 +140,7 @@ internal static partial class TranslationFile
             string folderResult = string.IsNullOrEmpty(config) || ctx == null ? null : MoveOld(config, ctx.Name);
             if (CoreLog.On)
             {
-                ModLog.Every("TranslationFile.Folder:127", 2d,
+                ModLog.Every("TranslationFile.Folder:127", CoreLog.Brief,
                     $"TranslationFile.Folder: returns {folderResult} (line 127)");
             }
 
@@ -162,7 +162,7 @@ internal static partial class TranslationFile
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Every("TranslationFile.WriteEnglish:139", 2d,
+                    ModLog.Every("TranslationFile.WriteEnglish:139", CoreLog.Brief,
                         $"TranslationFile.WriteEnglish: returns false (line 139) - inputs (ctx={ctx})");
                 }
 
@@ -183,7 +183,7 @@ internal static partial class TranslationFile
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Every("TranslationFile.WriteEnglish:152", 2d,
+                    ModLog.Every("TranslationFile.WriteEnglish:152", CoreLog.Brief,
                         $"TranslationFile.WriteEnglish: returns true (line 152) - inputs (ctx={ctx})");
                 }
 

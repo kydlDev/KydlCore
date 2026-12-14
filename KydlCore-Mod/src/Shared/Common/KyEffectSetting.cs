@@ -12,22 +12,22 @@ namespace KydlCore.Common;
 public sealed class KyEffectSetting
 {
     /// <summary>The setting's name in the config file.</summary>
-    public string Key;
+    public string Key { get; set; }
 
     /// <summary>The value when the config file has none.</summary>
-    public float Default;
+    public float Default { get; set; }
 
     /// <summary>The lowest value the file accepts.</summary>
-    public float Min;
+    public float Min { get; set; }
 
     /// <summary>The highest value the file accepts.</summary>
-    public float Max;
+    public float Max { get; set; }
 
     /// <summary>What the setting does (shown in the settings page).</summary>
-    public string Description = "";
+    public string Description { get; set; } = "";
 
     /// <summary>Puts a value on the effect; called now and on every change.</summary>
-    public Action<float> Apply;
+    public Action<float> Apply { get; set; }
 
     /// <summary>All parts in one call.</summary>
     public KyEffectSetting(string key, float defaultValue, float min, float max, string description,

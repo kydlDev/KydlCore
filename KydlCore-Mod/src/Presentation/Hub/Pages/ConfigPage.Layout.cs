@@ -10,13 +10,19 @@ namespace KydlCore.Presentation.Hub.Pages;
 
 internal sealed partial class ConfigPage : IDisposable
 {
+    private const string LogConfigPageEnforceTextReturnsLine221 = "ConfigPage.EnforceText: returns (line 221)";
+    private const string LogConfigPageInsideInputReturnsTrueLine = "ConfigPage.InsideInput: returns true (line 240)";
+    private const string LogConfigPageInsideInputReturnsFalseLine = "ConfigPage.InsideInput: returns false (line 241)";
+    private const string LogConfigPageScaleFonts249 = "ConfigPage.ScaleFonts:249";
+    private const string LogConfigPageScaleFontsReturnsLine249 = "ConfigPage.ScaleFonts: returns (line 249)";
+
     // One line: the name on the left, the control right of it at the size of its content (a drop-down is only as wide
     // as its text); only a slider / colour editor stretches. The name does not wrap.
     private static VisualElement Row(string label, VisualElement control)
     {
-        if (CoreLog.Due("ConfigPage.Row", 2d))
+        if (CoreLog.Due("ConfigPage.Row", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.Row", 2d,
+            ModLog.Every("ConfigPage.Row", CoreLog.Brief,
                 $"ConfigPage.Row(label={CoreLog.Shown(label)}, control={CoreLog.Shown(control)})");
         }
 
@@ -74,9 +80,9 @@ internal sealed partial class ConfigPage : IDisposable
         r.Add(control);
         {
             VisualElement rowResult = r;
-            if (CoreLog.Due("ConfigPage.Row:182", 2d))
+            if (CoreLog.Due("ConfigPage.Row:182", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.Row:182", 2d,
+                ModLog.Every("ConfigPage.Row:182", CoreLog.Brief,
                     $"ConfigPage.Row: returns {CoreLog.Shown(rowResult)} (line 182)");
             }
 
@@ -89,9 +95,9 @@ internal sealed partial class ConfigPage : IDisposable
     // page scale is applied afterwards.
     private static void Compact(VisualElement control)
     {
-        if (CoreLog.Due("ConfigPage.Compact", 2d))
+        if (CoreLog.Due("ConfigPage.Compact", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.Compact", 2d, $"ConfigPage.Compact(control={CoreLog.Shown(control)})");
+            ModLog.Every("ConfigPage.Compact", CoreLog.Brief, $"ConfigPage.Compact(control={CoreLog.Shown(control)})");
         }
 
         control.Query<VisualElement>().ForEach(e =>
@@ -137,7 +143,7 @@ internal sealed partial class ConfigPage : IDisposable
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("ConfigPage.EnforceText: returns (line 221)");
+                ModLog.Verbose(LogConfigPageEnforceTextReturnsLine221);
             }
 
             return;
@@ -182,7 +188,7 @@ internal sealed partial class ConfigPage : IDisposable
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose("ConfigPage.InsideInput: returns true (line 240)");
+                    ModLog.Verbose(LogConfigPageInsideInputReturnsTrueLine);
                 }
 
                 return true;
@@ -192,7 +198,7 @@ internal sealed partial class ConfigPage : IDisposable
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("ConfigPage.InsideInput: returns false (line 241)");
+                ModLog.Verbose(LogConfigPageInsideInputReturnsFalseLine);
             }
 
             return false;
@@ -201,18 +207,18 @@ internal sealed partial class ConfigPage : IDisposable
 
     internal static void ScaleFonts(VisualElement root)
     {
-        if (CoreLog.Due("ConfigPage.ScaleFonts", 2d))
+        if (CoreLog.Due("ConfigPage.ScaleFonts", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.ScaleFonts", 2d, $"ConfigPage.ScaleFonts(root={CoreLog.Shown(root)})");
+            ModLog.Every("ConfigPage.ScaleFonts", CoreLog.Brief, $"ConfigPage.ScaleFonts(root={CoreLog.Shown(root)})");
         }
 
         root.Query<VisualElement>().ForEach(e =>
         {
             if (e.ClassListContains(ScaledClass))
             {
-                if (CoreLog.Due("ConfigPage.ScaleFonts:249", 2d))
+                if (CoreLog.Due("ConfigPage.ScaleFonts:249", CoreLog.Brief))
                 {
-                    ModLog.Every("ConfigPage.ScaleFonts:249", 2d, "ConfigPage.ScaleFonts: returns (line 249)");
+                    ModLog.Every(LogConfigPageScaleFonts249, CoreLog.Brief, LogConfigPageScaleFontsReturnsLine249);
                 }
 
                 return;

@@ -20,7 +20,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
 
     public OperationResponse(ResponseStatus status, T value, string reason)
     {
-        if (CoreLog.Due("OperationResponse.OperationResponse", 2d))
+        if (CoreLog.Due("OperationResponse.OperationResponse", CoreLog.Brief))
         {
             CoreLog.Verbose(
                 $"OperationResponse.OperationResponse (one in 2 s, D-147)(status={CoreLog.Shown(status)}, " +
@@ -37,7 +37,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
     /// Success without a reason.
     public static OperationResponse<T> Success(T value)
     {
-        if (CoreLog.Due("OperationResponse.Success(value)", 2d))
+        if (CoreLog.Due("OperationResponse.Success(value)", CoreLog.Brief))
         {
             CoreLog.Verbose($"OperationResponse.Success (one in 2 s, D-147): value={CoreLog.Shown(value)}, no reason");
         }
@@ -47,7 +47,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
 
     public static OperationResponse<T> Success(T value, string reason)
     {
-        if (CoreLog.Due("OperationResponse.Success", 2d))
+        if (CoreLog.Due("OperationResponse.Success", CoreLog.Brief))
         {
             CoreLog.Verbose(
                 $"OperationResponse.Success (one in 2 s, D-147): returns Success(value={CoreLog.Shown(value)}, " +
@@ -59,7 +59,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
 
     public static OperationResponse<T> Rejected(string reason)
     {
-        if (CoreLog.Due("OperationResponse.Rejected", 2d))
+        if (CoreLog.Due("OperationResponse.Rejected", CoreLog.Brief))
         {
             CoreLog.Verbose($"OperationResponse.Rejected (one in 2 s, D-147): returns Rejected(reason={reason})");
         }
@@ -69,7 +69,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
 
     public static OperationResponse<T> Ignored(string reason)
     {
-        if (CoreLog.Due("OperationResponse.Ignored", 2d))
+        if (CoreLog.Due("OperationResponse.Ignored", CoreLog.Brief))
         {
             CoreLog.Verbose($"OperationResponse.Ignored (one in 2 s, D-147): returns Ignored(reason={reason})");
         }
@@ -79,7 +79,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
 
     public static OperationResponse<T> Failed(string reason)
     {
-        if (CoreLog.Due("OperationResponse.Failed", 2d))
+        if (CoreLog.Due("OperationResponse.Failed", CoreLog.Brief))
         {
             CoreLog.Verbose($"OperationResponse.Failed (one in 2 s, D-147): returns Failed(reason={reason})");
         }
@@ -91,7 +91,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
     /// status and reason, default value.
     public OperationResponse<TOther> As<TOther>()
     {
-        if (CoreLog.Due("OperationResponse.As", 2d))
+        if (CoreLog.Due("OperationResponse.As", CoreLog.Brief))
         {
             CoreLog.Verbose(
                 $"OperationResponse.As (one in 2 s, D-147): returns {Status} as {typeof(TOther).Name} " +
@@ -104,7 +104,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
     public override string ToString()
     {
         // the fields themselves, never CoreLog.Shown(this): Shown calls ToString and would loop
-        if (CoreLog.Due("OperationResponse.ToString", 2d))
+        if (CoreLog.Due("OperationResponse.ToString", CoreLog.Brief))
         {
             CoreLog.Verbose($"OperationResponse.ToString (one in 2 s, D-147): status={Status}, reason={Reason}");
         }
@@ -117,7 +117,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
     public bool Equals(OperationResponse<T> other)
     {
         bool same = (Status, Value, Reason).Equals((other.Status, other.Value, other.Reason));
-        if (CoreLog.Due("OperationResponse.Equals", 2d))
+        if (CoreLog.Due("OperationResponse.Equals", CoreLog.Brief))
         {
             CoreLog.Verbose($"OperationResponse.Equals (one in 2 s, D-147): returns {same}");
         }
@@ -128,7 +128,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
     public override bool Equals(object obj)
     {
         bool same = obj is OperationResponse<T> other && Equals(other);
-        if (CoreLog.Due("OperationResponse.Equals(object)", 2d))
+        if (CoreLog.Due("OperationResponse.Equals(object)", CoreLog.Brief))
         {
             CoreLog.Verbose($"OperationResponse.Equals(object) (one in 2 s, D-147): returns {same}");
         }
@@ -139,7 +139,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
     public override int GetHashCode()
     {
         int hash = (Status, Value, Reason).GetHashCode();
-        if (CoreLog.Due("OperationResponse.GetHashCode", 2d))
+        if (CoreLog.Due("OperationResponse.GetHashCode", CoreLog.Brief))
         {
             CoreLog.Verbose($"OperationResponse.GetHashCode (one in 2 s, D-147): returns {hash}");
         }
@@ -150,7 +150,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
     public static bool operator ==(OperationResponse<T> left, OperationResponse<T> right)
     {
         bool same = left.Equals(right);
-        if (CoreLog.Due("OperationResponse.operator==", 2d))
+        if (CoreLog.Due("OperationResponse.operator==", CoreLog.Brief))
         {
             CoreLog.Verbose($"OperationResponse.operator== (one in 2 s, D-147): returns {same}");
         }
@@ -161,7 +161,7 @@ public readonly struct OperationResponse<T> : IEquatable<OperationResponse<T>>
     public static bool operator !=(OperationResponse<T> left, OperationResponse<T> right)
     {
         bool differ = !left.Equals(right);
-        if (CoreLog.Due("OperationResponse.operator!=", 2d))
+        if (CoreLog.Due("OperationResponse.operator!=", CoreLog.Brief))
         {
             CoreLog.Verbose($"OperationResponse.operator!= (one in 2 s, D-147): returns {differ}");
         }

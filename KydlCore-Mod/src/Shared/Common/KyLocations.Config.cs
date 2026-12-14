@@ -1,6 +1,7 @@
 // KyLocations.Config.cs - Binds where the world generator places the location ("Spawns", "Count", "Biome", "Prioritize", "Unique", "Mini
 
 using System.Reflection;
+using UnityEngine;
 using System.Runtime.CompilerServices;
 using BepInEx.Configuration;
 using KydlCore.ServerSync;
@@ -26,8 +27,9 @@ public static partial class KyLocations
             location.Biome = Share(config, sync, section, "Biome", location.Biome, "The biomes it is placed in.").Value;
             location.Prioritize = Share(config, sync, section, "Prioritize", location.Prioritize, "True = it wins over other locations that would take the same place.").Value;
             location.Unique = Share(config, sync, section, "Unique", location.Unique, "True = once a player found one, the others are removed.").Value;
-            location.Distance.x = Share(config, sync, section, "Minimum distance", location.Distance.x, "The least distance from the middle of the map.").Value;
-            location.Distance.y = Share(config, sync, section, "Maximum distance", location.Distance.y, "The most distance from the middle of the map.").Value;
+            float nearest = Share(config, sync, section, "Minimum distance", location.Distance.x, "The least distance from the middle of the map.").Value;
+            float farthest = Share(config, sync, section, "Maximum distance", location.Distance.y, "The most distance from the middle of the map.").Value;
+            location.Distance = new Vector2(nearest, farthest);
         }
 
         ModLog.Verbose(ctx, $"KyLocations.Bind: section '{section}' - bound={bound}, server decides={sync != null}");

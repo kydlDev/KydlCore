@@ -23,6 +23,17 @@ namespace KydlCore.Presentation.Hub.Pages;
 /// </summary>
 internal sealed partial class ConfigPage : IDisposable
 {
+    private const string LogConfigPageDisposed = "ConfigPage: disposed";
+    private const string LogConfigPageOnSettingChangedReturnsLine66 = "ConfigPage.OnSettingChanged: returns (line 66)";
+    private const string LogConfigPageOnSettingChangedReturnsLine73 = "ConfigPage.OnSettingChanged: returns (line 73)";
+    private const string LogConfigPageLockSignature = "ConfigPage.LockSignature";
+    private const string LogConfigPageLockSignature2 = "ConfigPage.LockSignature()";
+    private const string LogConfigPagePollReturnsLine99 = "ConfigPage.Poll: returns (line 99)";
+    private const string LogConfigPageASettingChangedOutside = "ConfigPage: a setting changed outside the page, redrawing";
+    private const string LogThisModHasNoSettings = "This mod has no settings.";
+    private const string LogConfigPageMayEditAdminOnly = "ConfigPage.MayEditAdminOnly";
+    private const string LogConfigPageMayEditAdminOnly2 = "ConfigPage.MayEditAdminOnly()";
+
     private const long
         PollMs = 250; // the config event can come from the file watcher thread: the page redraws on the UI thread
 
@@ -90,7 +101,7 @@ internal sealed partial class ConfigPage : IDisposable
             _poll.Pause();
         }
 
-        ModLog.Verbose("ConfigPage: disposed");
+        ModLog.Verbose(LogConfigPageDisposed);
     }
 
     private void OnSettingChanged(object sender, SettingChangedEventArgs e)
@@ -104,7 +115,7 @@ internal sealed partial class ConfigPage : IDisposable
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("ConfigPage.OnSettingChanged: returns (line 66)");
+                ModLog.Verbose(LogConfigPageOnSettingChangedReturnsLine66);
             }
 
             return;
@@ -126,7 +137,7 @@ internal sealed partial class ConfigPage : IDisposable
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose("ConfigPage.OnSettingChanged: returns (line 73)");
+                    ModLog.Verbose(LogConfigPageOnSettingChangedReturnsLine73);
                 }
 
                 return;
@@ -138,9 +149,9 @@ internal sealed partial class ConfigPage : IDisposable
 
     private string LockSignature()
     {
-        if (CoreLog.Due("ConfigPage.LockSignature", 2d))
+        if (CoreLog.Due("ConfigPage.LockSignature", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.LockSignature", 2d, "ConfigPage.LockSignature()");
+            ModLog.Every(LogConfigPageLockSignature, CoreLog.Brief, LogConfigPageLockSignature2);
         }
 
         var sb = new StringBuilder();
@@ -156,9 +167,9 @@ internal sealed partial class ConfigPage : IDisposable
 
         {
             string toString = sb.ToString();
-            if (CoreLog.Due("ConfigPage.LockSignature:92", 2d))
+            if (CoreLog.Due("ConfigPage.LockSignature:92", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.LockSignature:92", 2d,
+                ModLog.Every("ConfigPage.LockSignature:92", CoreLog.Brief,
                     $"ConfigPage.LockSignature: returns {CoreLog.Shown(toString)} (line 92)");
             }
 
@@ -178,14 +189,14 @@ internal sealed partial class ConfigPage : IDisposable
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("ConfigPage.Poll: returns (line 99)");
+                ModLog.Verbose(LogConfigPagePollReturnsLine99);
             }
 
             return;
         }
 
         _dirty = false;
-        ModLog.Verbose("ConfigPage: a setting changed outside the page, redrawing");
+        ModLog.Verbose(LogConfigPageASettingChangedOutside);
         Fill();
     }
 
@@ -219,7 +230,7 @@ internal sealed partial class ConfigPage : IDisposable
 
         if (shown.Count == 0)
         {
-            Root.Add(UiControls.Note("This mod has no settings."));
+            Root.Add(UiControls.Note(LogThisModHasNoSettings));
         }
 
         ScaleFonts(Root);
@@ -228,16 +239,16 @@ internal sealed partial class ConfigPage : IDisposable
 
     private bool InSections(string section)
     {
-        if (CoreLog.Due("ConfigPage.InSections", 2d))
+        if (CoreLog.Due("ConfigPage.InSections", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.InSections", 2d, $"ConfigPage.InSections(section={CoreLog.Shown(section)})");
+            ModLog.Every("ConfigPage.InSections", CoreLog.Brief, $"ConfigPage.InSections(section={CoreLog.Shown(section)})");
         }
 
         {
             bool inSections = _sections == null || Array.IndexOf(_sections, section) >= 0;
-            if (CoreLog.Due("ConfigPage.InSections:131", 2d))
+            if (CoreLog.Due("ConfigPage.InSections:131", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.InSections:131", 2d,
+                ModLog.Every("ConfigPage.InSections:131", CoreLog.Brief,
                     $"ConfigPage.InSections: returns {CoreLog.Shown(inSections)} (line 131)");
             }
 
@@ -247,16 +258,16 @@ internal sealed partial class ConfigPage : IDisposable
 
     private static IEnumerable<object> Tags(ConfigEntryBase entry)
     {
-        if (CoreLog.Due("ConfigPage.Tags", 2d))
+        if (CoreLog.Due("ConfigPage.Tags", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.Tags", 2d, $"ConfigPage.Tags(entry={CoreLog.Shown(entry)})");
+            ModLog.Every("ConfigPage.Tags", CoreLog.Brief, $"ConfigPage.Tags(entry={CoreLog.Shown(entry)})");
         }
 
         {
             object[] tagsResult = entry.Description == null ? null : entry.Description.Tags;
-            if (CoreLog.Due("ConfigPage.Tags:137", 2d))
+            if (CoreLog.Due("ConfigPage.Tags:137", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.Tags:137", 2d,
+                ModLog.Every("ConfigPage.Tags:137", CoreLog.Brief,
                     $"ConfigPage.Tags: returns {CoreLog.Shown(tagsResult)} (line 137)");
             }
 
@@ -313,16 +324,16 @@ internal sealed partial class ConfigPage : IDisposable
     // on the host everything is open.
     private static bool MayEditAdminOnly()
     {
-        if (CoreLog.Due("ConfigPage.MayEditAdminOnly", 2d))
+        if (CoreLog.Due("ConfigPage.MayEditAdminOnly", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.MayEditAdminOnly", 2d, "ConfigPage.MayEditAdminOnly()");
+            ModLog.Every(LogConfigPageMayEditAdminOnly, CoreLog.Brief, LogConfigPageMayEditAdminOnly2);
         }
 
         {
             bool mayEditAdminOnly = ZNet.instance == null || ZNet.instance.IsServer();
-            if (CoreLog.Due("ConfigPage.MayEditAdminOnly:259", 2d))
+            if (CoreLog.Due("ConfigPage.MayEditAdminOnly:259", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.MayEditAdminOnly:259", 2d,
+                ModLog.Every("ConfigPage.MayEditAdminOnly:259", CoreLog.Brief,
                     $"ConfigPage.MayEditAdminOnly: returns {CoreLog.Shown(mayEditAdminOnly)} (line 259)");
             }
 
@@ -332,16 +343,16 @@ internal sealed partial class ConfigPage : IDisposable
 
     private static VisualElement LockedValue(ConfigEntryBase entry)
     {
-        if (CoreLog.Due("ConfigPage.LockedValue", 2d))
+        if (CoreLog.Due("ConfigPage.LockedValue", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.LockedValue", 2d, $"ConfigPage.LockedValue(entry={CoreLog.Shown(entry)})");
+            ModLog.Every("ConfigPage.LockedValue", CoreLog.Brief, $"ConfigPage.LockedValue(entry={CoreLog.Shown(entry)})");
         }
 
         {
             Label note = UiControls.Note(entry.GetSerializedValue());
-            if (CoreLog.Due("ConfigPage.LockedValue:265", 2d))
+            if (CoreLog.Due("ConfigPage.LockedValue:265", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.LockedValue:265", 2d,
+                ModLog.Every("ConfigPage.LockedValue:265", CoreLog.Brief,
                     $"ConfigPage.LockedValue: returns {CoreLog.Shown(note)} (line 265)");
             }
 

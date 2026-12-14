@@ -11,6 +11,9 @@ namespace KydlCore.Features.Hub.Contracts;
 /// <summary>A block of rows under one heading.</summary>
 public sealed class KySection
 {
+    private const string LogKySectionKySection18 = "KySection.KySection:18";
+    private const string LogKySectionKySection = "KySection.KySection";
+
     // read-only from outside (user 2026-11-24): a mod adds rows only through Value(...), Note(...), Slider(...) and the
     // others
     private readonly List<KyRow> _rows = new();
@@ -18,7 +21,7 @@ public sealed class KySection
     /// <summary>Made by <see cref="KyPage.Section" />.</summary>
     internal KySection(string title)
     {
-        ModLog.Every("KySection.KySection:18", 2d, "KySection.KySection");
+        ModLog.Every(LogKySectionKySection18, CoreLog.Brief, LogKySectionKySection);
         Title = title ?? "";
     }
 
@@ -103,17 +106,17 @@ public sealed class KySection
     /// <summary>A line of explaining text.</summary>
     public KySection Note(string text)
     {
-        if (CoreLog.Due("KySection.Note", 2d))
+        if (CoreLog.Due("KySection.Note", CoreLog.Brief))
         {
-            ModLog.Every("KySection.Note", 2d, $"KySection.Note(text={CoreLog.Shown(text)})");
+            ModLog.Every("KySection.Note", CoreLog.Brief, $"KySection.Note(text={CoreLog.Shown(text)})");
         }
 
         _rows.Add(new KyNoteRow(text));
         {
             KySection note = this;
-            if (CoreLog.Due("KySection.Note:54", 2d))
+            if (CoreLog.Due("KySection.Note:54", CoreLog.Brief))
             {
-                ModLog.Every("KySection.Note:54", 2d,
+                ModLog.Every("KySection.Note:54", CoreLog.Brief,
                     $"KySection.Note: returns {CoreLog.Shown(note)} (line 54)");
             }
 
@@ -176,9 +179,9 @@ public sealed class KySection
     /// </summary>
     public KySection Toggle(string label, bool on, Action<bool> changed)
     {
-        if (CoreLog.Due("KySection.Toggle", 2d))
+        if (CoreLog.Due("KySection.Toggle", CoreLog.Brief))
         {
-            ModLog.Every("KySection.Toggle", 2d,
+            ModLog.Every("KySection.Toggle", CoreLog.Brief,
                 $"KySection.Toggle(label={CoreLog.Shown(label)}, on={CoreLog.Shown(on)}, " +
                 $"changed={CoreLog.Shown(changed)})");
         }
@@ -186,9 +189,9 @@ public sealed class KySection
         _rows.Add(new KyToggleRow(label, on, changed));
         {
             KySection toggle = this;
-            if (CoreLog.Due("KySection.Toggle:78", 2d))
+            if (CoreLog.Due("KySection.Toggle:78", CoreLog.Brief))
             {
-                ModLog.Every("KySection.Toggle:78", 2d,
+                ModLog.Every("KySection.Toggle:78", CoreLog.Brief,
                     $"KySection.Toggle: returns {CoreLog.Shown(toggle)} (line 78)");
             }
 
@@ -202,9 +205,9 @@ public sealed class KySection
     /// </summary>
     public KySection Slider(string label, float min, float max, float value, string format, Action<float> changed)
     {
-        if (CoreLog.Due("KySection.Slider", 2d))
+        if (CoreLog.Due("KySection.Slider", CoreLog.Brief))
         {
-            ModLog.Every("KySection.Slider", 2d,
+            ModLog.Every("KySection.Slider", CoreLog.Brief,
                 $"KySection.Slider(label={CoreLog.Shown(label)}, min={CoreLog.Shown(min)}, max={CoreLog.Shown(max)}, " +
                 $"value={CoreLog.Shown(value)}, format={CoreLog.Shown(format)}, changed={CoreLog.Shown(changed)})");
         }
@@ -212,9 +215,9 @@ public sealed class KySection
         _rows.Add(new KySliderRow(label, min, max, value, format, changed));
         {
             KySection sliderResult = this;
-            if (CoreLog.Due("KySection.Slider:86", 2d))
+            if (CoreLog.Due("KySection.Slider:86", CoreLog.Brief))
             {
-                ModLog.Every("KySection.Slider:86", 2d,
+                ModLog.Every("KySection.Slider:86", CoreLog.Brief,
                     $"KySection.Slider: returns {CoreLog.Shown(sliderResult)} (line 86)");
             }
 
@@ -267,18 +270,18 @@ public sealed class KySection
     /// <summary>A button with a label.</summary>
     public KySection Button(string label, Action clicked)
     {
-        if (CoreLog.Due("KySection.Button", 2d))
+        if (CoreLog.Due("KySection.Button", CoreLog.Brief))
         {
-            ModLog.Every("KySection.Button", 2d,
+            ModLog.Every("KySection.Button", CoreLog.Brief,
                 $"KySection.Button(label={CoreLog.Shown(label)}, clicked={CoreLog.Shown(clicked)})");
         }
 
         _rows.Add(new KyButtonRow(label, clicked));
         {
             KySection buttonResult = this;
-            if (CoreLog.Due("KySection.Button:110", 2d))
+            if (CoreLog.Due("KySection.Button:110", CoreLog.Brief))
             {
-                ModLog.Every("KySection.Button:110", 2d,
+                ModLog.Every("KySection.Button:110", CoreLog.Brief,
                     $"KySection.Button: returns {CoreLog.Shown(buttonResult)} (line 110)");
             }
 

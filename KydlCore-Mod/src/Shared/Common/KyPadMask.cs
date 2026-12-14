@@ -22,6 +22,15 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyPadMask
 {
+    private const string LogKyPadMaskRealDown93 = "KyPadMask.RealDown:93";
+    private const string LogKyPadMaskRealDown = "KyPadMask.RealDown";
+    private const string LogKyPadMaskRealHeld99 = "KyPadMask.RealHeld:99";
+    private const string LogKyPadMaskRealHeld = "KyPadMask.RealHeld";
+    private const string LogKyPadMaskRefreshSame = "KyPadMask.Refresh:same";
+    private const string LogKyPadMaskRefreshThisFrameS = "KyPadMask.Refresh: this frame's claims are known";
+    private const string LogKyPadMaskControllerLayoutChangedBindings = "KyPadMask: controller layout changed - bindings read again";
+    private const string LogKyPadMaskEvaluateClaims = "KyPadMask.EvaluateClaims";
+
     private static readonly List<Claim> Claims = new();
     private static readonly Dictionary<string, string[]> PathsByName = new(StringComparer.Ordinal);
     private static readonly HashSet<string> ActivePaths = new(StringComparer.OrdinalIgnoreCase);
@@ -81,7 +90,7 @@ public static class KyPadMask
 
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadMask.SafeButton", 5d, $"KyPadMask.SafeButton: returns '{b}' ({c.Why})");
+            ModLog.Every("KyPadMask.SafeButton", CoreLog.Normal, $"KyPadMask.SafeButton: returns '{b}' ({c.Why})");
         }
 
         return b;
@@ -93,14 +102,14 @@ public static class KyPadMask
     /// </summary>
     public static bool RealDown(string gameButton)
     {
-        ModLog.Every("KyPadMask.RealDown:93", 2d, "KyPadMask.RealDown");
+        ModLog.Every(LogKyPadMaskRealDown93, CoreLog.Brief, LogKyPadMaskRealDown);
         return Real(() => ZInput.GetButtonDown(gameButton), "RealDown", gameButton);
     }
 
     /// <summary>The real state of a game button, past the mask: held now.</summary>
     public static bool RealHeld(string gameButton)
     {
-        ModLog.Every("KyPadMask.RealHeld:99", 2d, "KyPadMask.RealHeld");
+        ModLog.Every(LogKyPadMaskRealHeld99, CoreLog.Brief, LogKyPadMaskRealHeld);
         return Real(() => ZInput.GetButton(gameButton), "RealHeld", gameButton);
     }
 
@@ -120,7 +129,7 @@ public static class KyPadMask
 
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadMask." + what + ":" + gameButton, 2d,
+            ModLog.Every("KyPadMask." + what + ":" + gameButton, CoreLog.Brief,
                 $"KyPadMask.{what}({gameButton}): returns {result}");
         }
 
@@ -142,7 +151,7 @@ public static class KyPadMask
         string text = string.Join("; ", parts);
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadMask.Describe", 2d, $"KyPadMask.Describe: returns '{text}'");
+            ModLog.Every("KyPadMask.Describe", CoreLog.Brief, $"KyPadMask.Describe: returns '{text}'");
         }
 
         return text;
@@ -158,7 +167,7 @@ public static class KyPadMask
         {
             if (CoreLog.On)
             {
-                ModLog.Every("KyPadMask.Blocks:none", 5d,
+                ModLog.Every("KyPadMask.Blocks:none", CoreLog.Normal,
                     $"KyPadMask.Blocks: {name} returns false (bypass {_bypass}, no claims {Claims.Count == 0})");
             }
 
@@ -170,7 +179,7 @@ public static class KyPadMask
         {
             if (CoreLog.On)
             {
-                ModLog.Every("KyPadMask.Blocks:off", 5d, $"KyPadMask.Blocks: {name} returns false (no claim is on)");
+                ModLog.Every("KyPadMask.Blocks:off", CoreLog.Normal, $"KyPadMask.Blocks: {name} returns false (no claim is on)");
             }
 
             return false;
@@ -182,7 +191,7 @@ public static class KyPadMask
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Every("KyPadMask.Blocks:" + name, 2d,
+                    ModLog.Every("KyPadMask.Blocks:" + name, CoreLog.Brief,
                         $"KyPadMask.Blocks: {name} ({p}) is claimed - the game reads it as not pressed");
                 }
 
@@ -192,7 +201,7 @@ public static class KyPadMask
 
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadMask.Blocks:free", 5d, $"KyPadMask.Blocks: {name} not claimed");
+            ModLog.Every("KyPadMask.Blocks:free", CoreLog.Normal, $"KyPadMask.Blocks: {name} not claimed");
         }
 
         return false;
@@ -204,7 +213,7 @@ public static class KyPadMask
         {
             if (CoreLog.On)
             {
-                ModLog.Every("KyPadMask.Refresh:same", 5d, "KyPadMask.Refresh: this frame's claims are known");
+                ModLog.Every(LogKyPadMaskRefreshSame, CoreLog.Normal, LogKyPadMaskRefreshThisFrameS);
             }
 
             return;
@@ -217,7 +226,7 @@ public static class KyPadMask
             ZInput.OnInputLayoutChanged += () =>
             {
                 PathsByName.Clear();
-                ModLog.Verbose("KyPadMask: controller layout changed - bindings read again");
+                ModLog.Verbose(LogKyPadMaskControllerLayoutChangedBindings);
             };
             _layoutHooked = true;
         }
@@ -237,7 +246,7 @@ public static class KyPadMask
     {
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadMask.EvaluateClaims", 5d, "KyPadMask.EvaluateClaims");
+            ModLog.Every(LogKyPadMaskEvaluateClaims, CoreLog.Normal, LogKyPadMaskEvaluateClaims);
         }
 
         lock (Claims)
@@ -271,7 +280,7 @@ public static class KyPadMask
             bool on = c.When();
             if (CoreLog.On)
             {
-                ModLog.Every("KyPadMask.SafeWhen:" + c.Button, 2d,
+                ModLog.Every("KyPadMask.SafeWhen:" + c.Button, CoreLog.Brief,
                     $"KyPadMask.SafeWhen: {c.Button} ({c.Why}) returns {on}");
             }
 
@@ -296,7 +305,7 @@ public static class KyPadMask
         {
             if (CoreLog.On)
             {
-                ModLog.Every("KyPadMask.PathsOf:cached", 5d,
+                ModLog.Every("KyPadMask.PathsOf:cached", CoreLog.Normal,
                     $"KyPadMask.PathsOf: {name} -> {cached.Length} path(s) (cached)");
             }
 
@@ -328,7 +337,7 @@ public static class KyPadMask
     {
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadMask.ReadBindings", 5d, $"KyPadMask.ReadBindings(name={name})");
+            ModLog.Every("KyPadMask.ReadBindings", CoreLog.Normal, $"KyPadMask.ReadBindings(name={name})");
         }
 
         _buttonsField ??= AccessTools.Field(typeof(ZInput), "m_buttons");

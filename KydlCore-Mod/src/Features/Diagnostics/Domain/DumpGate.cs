@@ -33,9 +33,9 @@ internal sealed class DumpGate
     /// <returns>Whether the dump may be written.</returns>
     internal bool Allow(string kind, double now, double gapSeconds, int maxDumps)
     {
-        if (CoreLog.Due("DumpGate.Allow", 2d))
+        if (CoreLog.Due("DumpGate.Allow", CoreLog.Brief))
         {
-            CoreLog.Every("DumpGate.Allow", 2d,
+            CoreLog.Every("DumpGate.Allow", CoreLog.Brief,
                 $"DumpGate.Allow(kind={CoreLog.Shown(kind)}, now={CoreLog.Shown(now)}, " +
                 $"gapSeconds={CoreLog.Shown(gapSeconds)}, maxDumps={CoreLog.Shown(maxDumps)})");
         }
@@ -55,9 +55,9 @@ internal sealed class DumpGate
 
         {
             bool allow = allowed;
-            if (CoreLog.Due("DumpGate.Allow:46", 2d))
+            if (CoreLog.Due("DumpGate.Allow:46", CoreLog.Brief))
             {
-                CoreLog.Every("DumpGate.Allow:46", 2d,
+                CoreLog.Every("DumpGate.Allow:46", CoreLog.Brief,
                     $"DumpGate.Allow: returns {CoreLog.Shown(allow)} (line 46)");
             }
 

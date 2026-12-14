@@ -16,13 +16,13 @@ namespace KydlCore.Common;
 public sealed class KyConversion
 {
     /// <summary>The item put in.</summary>
-    public string Input = "";
+    public string Input { get; set; } = "";
 
     /// <summary>The item that comes out.</summary>
-    public string Output = "";
+    public string Output { get; set; } = "";
 
     /// <summary>The station prefab ("" = switched off).</summary>
-    public string Station = "smelter";
+    public string Station { get; set; } = "smelter";
 
     internal Smelter AppliedTo;
     internal Smelter.ItemConversion Applied;

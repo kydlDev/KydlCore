@@ -32,6 +32,7 @@ public static partial class KyCreatures
             ConfigEntry<string> food = Share(config, sync, section, "Food items", creature.FoodItems, "The items it eats, comma separated.");
             void Take()
             {
+                ModLog.Verbose("KyCreatures.Take: creature settings applied");
                 creature.Spawns = spawns.Value;
                 creature.Biome = biome.Value;
                 creature.Maximum = maximum.Value;

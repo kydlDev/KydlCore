@@ -1,15 +1,19 @@
 // KyValueRow.cs - Label and value (made by )
 
 using KydlCore.Common;
+using KydlCore.Core;
 
 namespace KydlCore.Features.Hub.Contracts;
 
 /// <summary>Label and value (made by <see cref="KySection.Value" />).</summary>
 public sealed class KyValueRow : KyRow
 {
+    private const string LogKyValueRowKyValueRow7 = "KyValueRow.KyValueRow:7";
+    private const string LogKyValueRowKyValueRow = "KyValueRow.KyValueRow";
+
     internal KyValueRow(string label, string value, string maxValue) : base(label)
     {
-        ModLog.Every("KyValueRow.KyValueRow:7", 2d, "KyValueRow.KyValueRow");
+        ModLog.Every(LogKyValueRowKyValueRow7, CoreLog.Brief, LogKyValueRowKyValueRow);
         Value = value ?? "";
         MaxValue = maxValue ?? "";
     }

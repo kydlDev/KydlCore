@@ -1,6 +1,7 @@
 // KyCommand.cs - SHARED (KydlCore 1.2.0, D-104)
 
 using System.Collections.Generic;
+using KydlCore.Core;
 
 namespace KydlCore.Common;
 
@@ -11,6 +12,9 @@ namespace KydlCore.Common;
 /// </summary>
 public abstract class KyCommand
 {
+    private const string LogKyCommandOptions27 = "KyCommand.Options:27";
+    private const string LogKyCommandOptionsReturns = "KyCommand.Options returns";
+
     /// <summary>What the player types (lower case is used).</summary>
     public abstract string Name { get; }
 
@@ -26,7 +30,7 @@ public abstract class KyCommand
     /// <summary>Tab completion for the first argument (empty = none).</summary>
     public virtual List<string> Options()
     {
-        ModLog.Every("KyCommand.Options:27", 2d, "KyCommand.Options returns");
+        ModLog.Every(LogKyCommandOptions27, CoreLog.Brief, LogKyCommandOptionsReturns);
         return new List<string>();
     }
 }

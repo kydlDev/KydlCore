@@ -1,6 +1,7 @@
 // KyResult.cs - The answer of : accepted (with the normalised id) or rejected with the reason
 
 using KydlCore.Common;
+using KydlCore.Core;
 
 namespace KydlCore.Features.Items.Contracts;
 
@@ -9,9 +10,18 @@ namespace KydlCore.Features.Items.Contracts;
 /// </summary>
 public sealed class KyResult
 {
+    private const string LogKyResultKyResult11 = "KyResult.KyResult:11";
+    private const string LogKyResultKyResult = "KyResult.KyResult";
+    private const string LogKyResultOk23 = "KyResult.Ok:23";
+    private const string LogKyResultOkReturns = "KyResult.Ok returns";
+    private const string LogKyResultRejected28 = "KyResult.Rejected:28";
+    private const string LogKyResultRejectedReturns = "KyResult.Rejected returns";
+    private const string LogKyResultToString34 = "KyResult.ToString:34";
+    private const string LogKyResultToStringReturns = "KyResult.ToString returns";
+
     private KyResult()
     {
-        ModLog.Every("KyResult.KyResult:11", 2d, "KyResult.KyResult");
+        ModLog.Every(LogKyResultKyResult11, CoreLog.Brief, LogKyResultKyResult);
     }
 
     /// <summary>True when the contribution was taken into the registry.</summary>
@@ -25,20 +35,20 @@ public sealed class KyResult
 
     internal static KyResult Ok(string id, string reason = "")
     {
-        ModLog.Every("KyResult.Ok:23", 2d, "KyResult.Ok returns");
+        ModLog.Every(LogKyResultOk23, CoreLog.Brief, LogKyResultOkReturns);
         return new KyResult { Accepted = true, Id = id ?? "", Reason = reason ?? "" };
     }
 
     internal static KyResult Rejected(string id, string reason)
     {
-        ModLog.Every("KyResult.Rejected:28", 2d, "KyResult.Rejected returns");
+        ModLog.Every(LogKyResultRejected28, CoreLog.Brief, LogKyResultRejectedReturns);
         return new KyResult { Accepted = false, Id = id ?? "", Reason = reason ?? "" };
     }
 
     /// <summary>"accepted &lt;id&gt;" / "rejected &lt;id&gt;: &lt;reason&gt;".</summary>
     public override string ToString()
     {
-        ModLog.Every("KyResult.ToString:34", 2d, "KyResult.ToString returns");
+        ModLog.Every(LogKyResultToString34, CoreLog.Brief, LogKyResultToStringReturns);
         return (Accepted ? "accepted " : "rejected ") + Id + (string.IsNullOrEmpty(Reason) ? "" : $": {Reason}");
     }
 }
