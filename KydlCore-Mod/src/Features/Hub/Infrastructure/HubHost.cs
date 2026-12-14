@@ -286,31 +286,11 @@ internal static class HubHost
         }
     }
 
-    // The page of one part of a mod's Settings tab: the config entries of that group's sections.
-    private static VisualElement GroupPage(string mod, string part)
+    private static VisualElement BuildGroupPage(string mod, string part, PluginInfo info, ConfigGroups.Group group)
     {
-        PluginInfo info;
-        List<ConfigGroups.Group> groups;
-        if (!Chainloader.PluginInfos.TryGetValue(mod, out info) || info.Instance == null ||
-            !Groups.TryGetValue(mod, out groups))
+        if (CoreLog.On)
         {
-            if (CoreLog.On)
-            {
-                ModLog.Verbose("HubHost.GroupPage: returns null (line 149)");
-            }
-
-            return null;
-        }
-
-        ConfigGroups.Group group = groups.Find(g => g.Name == part);
-        if (group == null)
-        {
-            if (CoreLog.On)
-            {
-                ModLog.Verbose("HubHost.GroupPage: returns null (line 151)");
-            }
-
-            return null;
+            ModLog.Verbose($"HubHost.BuildGroupPage(mod={mod}, part={part})");
         }
 
         AddNewSections(info, group, part);
@@ -353,6 +333,42 @@ internal static class HubHost
             ModLog.Error($"HubHost: the '{part}' settings page of {mod} failed: {e}");
             return null;
         }
+    }
+
+    // The page of one part of a mod's Settings tab: the config entries of that group's sections.
+    private static VisualElement GroupPage(string mod, string part)
+    {
+        PluginInfo info;
+        List<ConfigGroups.Group> groups;
+        if (!Chainloader.PluginInfos.TryGetValue(mod, out info) || info.Instance == null ||
+            !Groups.TryGetValue(mod, out groups))
+        {
+            if (CoreLog.On)
+            {
+                ModLog.Verbose("HubHost.GroupPage: returns null (line 149)");
+            }
+
+            return null;
+        }
+
+        ConfigGroups.Group group = groups.Find(g => g.Name == part);
+        if (group == null)
+        {
+            if (CoreLog.On)
+            {
+                ModLog.Verbose("HubHost.GroupPage: returns null (line 151)");
+            }
+
+            return null;
+        }
+
+        VisualElement built = BuildGroupPage(mod, part, info, group);
+        if (CoreLog.On)
+        {
+            ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(built)} (built)");
+        }
+
+        return built;
     }
 
     // sections made since the hub was opened (a new player's colour row) still belong to their tab

@@ -81,25 +81,34 @@ internal static partial class ConfigControlMap
         return kind;
     }
 
+    private static readonly Dictionary<Type, ControlKind> DirectKinds = new()
+    {
+        [typeof(bool)] = ControlKind.Toggle,
+        [typeof(long)] = ControlKind.Number
+    };
+
+    private static readonly Type[] RangeTypes = { typeof(int), typeof(float), typeof(double) };
+
+    private static readonly Dictionary<string, ControlKind> NamedKinds = new()
+    {
+        [KeyCodeTypeName] = ControlKind.Key,
+        [ShortcutTypeName] = ControlKind.Shortcut,
+        [ColorTypeName] = ControlKind.Color
+    };
+
+    private static ControlKind KindOfType(Type t, bool hasRange, bool hasList)
+        => NamedKinds.TryGetValue(t.FullName ?? string.Empty, out ControlKind named) ? named
+            : DirectKinds.TryGetValue(t, out ControlKind direct) ? direct
+            : t.IsEnum ? ControlKind.Dropdown
+            : t == typeof(string) ? (hasList ? ControlKind.Dropdown : ControlKind.Text)
+            : Array.IndexOf(RangeTypes, t) >= 0 ? (hasRange ? ControlKind.Slider : ControlKind.Number)
+            : ControlKind.Unsupported;
+
     // before the enums a key is pressed, not picked from ~300 names
     private static ControlKind KindOf(Type t, bool hasRange, bool hasList)
     {
         ModLog.Every("ConfigControlMap.KindOf:90", CoreLog.Brief, "ConfigControlMap.KindOf");
-        return t switch
-        {
-            null => ControlKind.Unsupported,
-            _ when t == typeof(bool) => ControlKind.Toggle,
-            _ when t.FullName == KeyCodeTypeName => ControlKind.Key,
-            _ when t.FullName == ShortcutTypeName => ControlKind.Shortcut,
-            _ when t.IsEnum => ControlKind.Dropdown,
-            _ when t == typeof(string) => hasList ? ControlKind.Dropdown : ControlKind.Text,
-            _ when t == typeof(long) => ControlKind.Number,
-            _ when t == typeof(int) || t == typeof(float) || t == typeof(double) => hasRange
-                ? ControlKind.Slider
-                : ControlKind.Number,
-            _ when t.FullName == ColorTypeName => ControlKind.Color,
-            _ => ControlKind.Unsupported
-        };
+        return t == null ? ControlKind.Unsupported : KindOfType(t, hasRange, hasList);
     }
 
     /// <summary>True for the number types of the page: int, long, float, double.</summary>
@@ -194,6 +203,10 @@ internal static partial class ConfigControlMap
         }
     }
 
+    private static bool TryParseFinite(string s, out double d)
+        => double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out d) && !double.IsNaN(d) &&
+           !double.IsInfinity(d);
+
     /// <summary>
     ///     Reads the text a player typed as a number of `valueType` (a dot or a comma as decimal sign, spaces around
     ///     ignored). Null when it is not a finite number of that type; a whole-number type rejects a fraction and a
@@ -231,8 +244,7 @@ internal static partial class ConfigControlMap
         }
 
         double d;
-        if (!double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out d) || double.IsNaN(d) ||
-            double.IsInfinity(d))
+        if (!TryParseFinite(s, out d))
         {
             if (CoreLog.Due("ConfigControlMap.Parse:94", CoreLog.Brief))
             {

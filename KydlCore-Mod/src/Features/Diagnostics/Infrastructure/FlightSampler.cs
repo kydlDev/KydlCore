@@ -91,6 +91,46 @@ internal static class FlightSampler
         }
     }
 
+    private static void AppendHealth(StringBuilder sb, Character character)
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"FlightSampler.AppendHealth(character={CoreLog.Shown(character)})");
+        }
+
+        if (character == null)
+        {
+            return;
+        }
+
+        sb.Append("hp ").Append(character.GetHealth().ToString("0", CultureInfo.InvariantCulture)).Append('/')
+            .Append(character.GetMaxHealth().ToString("0", CultureInfo.InvariantCulture));
+        if (character.IsDead())
+        {
+            sb.Append(" DEAD");
+        }
+    }
+
+    private static void AppendTarget(StringBuilder sb, MonsterAI ai)
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"FlightSampler.AppendTarget(ai={CoreLog.Shown(ai)})");
+        }
+
+        if (ai == null)
+        {
+            return;
+        }
+
+        Character target = TargetOf(ai);
+        Sep(sb).Append("target ").Append(target != null ? target.name : "none");
+        if (ai.IsAlerted())
+        {
+            sb.Append(", alerted");
+        }
+    }
+
     /// <summary>
     ///     The generic facts of a loaded object: health, AI target, alerted, network owner, zone loaded, distance to
     ///     the player.
@@ -105,25 +145,8 @@ internal static class FlightSampler
         }
 
         var sb = new StringBuilder();
-        if (character != null)
-        {
-            sb.Append("hp ").Append(character.GetHealth().ToString("0", CultureInfo.InvariantCulture)).Append('/')
-                .Append(character.GetMaxHealth().ToString("0", CultureInfo.InvariantCulture));
-            if (character.IsDead())
-            {
-                sb.Append(" DEAD");
-            }
-        }
-
-        if (ai != null)
-        {
-            Character target = TargetOf(ai);
-            Sep(sb).Append("target ").Append(target != null ? target.name : "none");
-            if (ai.IsAlerted())
-            {
-                sb.Append(", alerted");
-            }
-        }
+        AppendHealth(sb, character);
+        AppendTarget(sb, ai);
 
         if (view != null && view.IsValid())
         {

@@ -79,6 +79,8 @@ public sealed class KyEntry
         }
     }
 
+    private static Sprite FirstOf(Sprite[] icons) => icons is { Length: > 0 } ? icons[0] : null;
+
     private Sprite LiveIcon()
     {
         if (CoreLog.On)
@@ -101,7 +103,7 @@ public sealed class KyEntry
         {
             Sprite[] icons = drop.m_itemData.m_shared.m_icons;
             {
-                Sprite liveIcon = icons != null && icons.Length > 0 ? icons[0] : null;
+                Sprite liveIcon = FirstOf(icons);
                 if (CoreLog.On)
                 {
                     ModLog.Verbose($"KyEntry.LiveIcon: returns {CoreLog.Shown(liveIcon)} (line 53)");

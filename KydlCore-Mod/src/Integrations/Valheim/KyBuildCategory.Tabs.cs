@@ -22,10 +22,30 @@ internal static partial class KyBuildCategory
     private const float LineSpacing0_8 = 0.8f;
     private const float Plus0_5 = 0.5f;
 
+    private static bool HasNoTabs(Hud hud)
+        => hud == null || hud.m_pieceCategoryTabs == null || hud.m_pieceCategoryTabs.Length == 0;
+
+    private static void AfterTabsMade(Hud hud, int made)
+    {
+        ModLog.Verbose($"KyBuildCategory.AfterTabsMade(made={made})");
+        if (made <= 0)
+        {
+            ModLog.Verbose("KyBuildCategory.AfterTabsMade: returns, no tab was made");
+            return;
+        }
+
+        if (Player.m_localPlayer != null && BuildPieces(Player.m_localPlayer) != null)
+        {
+            UpdateAvailablePieces?.Invoke(Player.m_localPlayer, null);
+        }
+
+        ModLog.Verbose($"KyBuildCategory: {made} Hud category tab(s) made (now {hud.m_pieceCategoryTabs.Length})");
+    }
+
     private static int CreateTabs()
     {
         Hud hud = Hud.instance;
-        if (hud == null || hud.m_pieceCategoryTabs == null || hud.m_pieceCategoryTabs.Length == 0)
+        if (HasNoTabs(hud))
         {
             if (CoreLog.Due("KyBuildCategory.CreateTabs:0", CoreLog.Normal))
             {
@@ -44,16 +64,8 @@ internal static partial class KyBuildCategory
             made++;
         }
 
-        if (made > 0 && Player.m_localPlayer != null && BuildPieces(Player.m_localPlayer) != null)
-        {
-            UpdateAvailablePieces?.Invoke(Player.m_localPlayer, null);
-        }
-
-        if (made > 0)
-        {
-            ModLog.Verbose($"KyBuildCategory: {made} Hud category tab(s) made (now {hud.m_pieceCategoryTabs.Length})");
-        }
-
+        AfterTabsMade(hud, made);
+        ModLog.Verbose($"KyBuildCategory.CreateTabs: returns {made}");
         return made;
     }
 

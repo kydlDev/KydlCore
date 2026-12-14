@@ -58,7 +58,7 @@ public class LoggingRulesTests
     private static readonly HashSet<string> LoggerFiles = new()
     {
         "CoreLog.cs", "ModLog.cs", "ModLog.Diagnostics.cs", "ModContext.cs", "ModContexts.cs", "UiLog.cs",
-        "UiLogSinks.cs", "ShownText.cs"
+        "UiLogSinks.cs", "ShownText.cs", "CaughtLog.cs"
     }; // ModContexts.cs: split out of ModContext.cs (2026-11-24, one public type per file)
 
     // code that receives every log line (a BepInEx ILogListener, Unity's logMessageReceived) must never log: each of
@@ -156,6 +156,87 @@ public class LoggingRulesTests
                 yield return Path.GetFileName(f) + ":" + (k + 1) + " in " + m.Name;
             }
         }
+    }
+
+    // user rule 2026-12-14: a caught exception is logged with its exact error (or rethrown), so the catch can later be
+    // narrowed. A catch must name the exception and use it; CaughtLog.cs itself is the last-resort writer.
+    [Test]
+    public void EveryCatch_LogsTheExactException()
+    {
+        var silent = new List<string>();
+        foreach (string f in Directory.GetFiles(TestPaths.Src, "*.cs", SearchOption.AllDirectories))
+        {
+            if (Path.GetFileName(f) == "CaughtLog.cs" || f.Replace('\\', '/').Contains("/Harmony/ServerSync/"))
+            {
+                continue;
+            }
+
+            string[] lines = File.ReadAllLines(f);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string head = Code(lines[i]);
+                if (!Regex.IsMatch(head, @"^\s*catch\b"))
+                {
+                    continue;
+                }
+
+                if (!head.Contains(")") && i + 1 < lines.Length)
+                {
+                    head += " " + Code(lines[i + 1]).Trim(); // the declaration wraps onto the next line
+                }
+
+                Match v = Regex.Match(head, @"catch\s*\(\s*[\w.]+\s+(\w+)\s*\)");
+                string body = CatchBody(lines, i);
+                bool throws = Regex.IsMatch(body, @"\bthrow\b");
+                bool uses = v.Success && Regex.IsMatch(body, @"\b" + v.Groups[1].Value + @"\b");
+                if (!throws && !uses)
+                {
+                    silent.Add(Path.GetFileName(f) + ":" + (i + 1));
+                }
+            }
+        }
+
+        Assert.That(silent, Is.Empty,
+            "catch blocks that do not log the exact exception (type + message): use the variable or CaughtLog.Report");
+    }
+
+    private static string CatchBody(string[] lines, int catchLine)
+    {
+        int depth = 0;
+        bool opened = false;
+        var sb = new System.Text.StringBuilder();
+        for (int k = catchLine; k < lines.Length; k++)
+        {
+            string code = Code(lines[k]);
+            if (k > catchLine || opened)
+            {
+                sb.Append(code).Append('\n');
+            }
+            else
+            {
+                sb.Append(Regex.Replace(code, @"^.*\)", string.Empty)).Append('\n');
+            }
+
+            foreach (char c in code)
+            {
+                if (c == '{')
+                {
+                    depth++;
+                    opened = true;
+                }
+                else if (c == '}')
+                {
+                    depth--;
+                }
+            }
+
+            if (opened && depth <= 0)
+            {
+                break;
+            }
+        }
+
+        return sb.ToString();
     }
 
     [Test]

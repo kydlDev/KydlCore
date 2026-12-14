@@ -31,6 +31,22 @@ internal static class KeyHintPanels
     private static readonly AccessTools.FieldRef<KeyHints, bool> HintsEnabled =
         AccessTools.FieldRefAccess<KeyHints, bool>("m_keyHintsEnabled");
 
+    // the kept copy of a game row: made once from the source, never replaced
+    private static GameObject EnsureTemplate(GameObject current, GameObject source, string name)
+    {
+        if (current != null || source == null)
+        {
+            ModLog.Every("KeyHintPanels.EnsureTemplate", CoreLog.Brief,
+                $"KeyHintPanels.EnsureTemplate({name}): returns the kept copy ({current != null})");
+            return current;
+        }
+
+        GameObject clone = Object.Instantiate(source, KyPrefabs.Holder, false);
+        clone.name = name;
+        ModLog.Verbose($"KeyHintPanels.EnsureTemplate: made {name}, returns {CoreLog.Shown(clone)}");
+        return clone;
+    }
+
     /// <summary>
     ///     KeyHints.Start: the row templates are taken from the build hints. Expected outcome: true when the keyboard
     ///     template exists.
@@ -42,18 +58,9 @@ internal static class KeyHintPanels
         UIInputHint input = hints.m_buildHints.GetComponent<UIInputHint>();
         Transform keys = input?.m_mouseKeyboardHint?.transform;
         GameObject place = keys == null ? null : keys.Find("Place")?.gameObject;
-        if (place != null && _baseKey == null)
-        {
-            _baseKey = Object.Instantiate(place, KyPrefabs.Holder, false);
-            _baseKey.name = "KydlCore_KeyHintRow";
-        }
-
+        _baseKey = EnsureTemplate(_baseKey, place, "KydlCore_KeyHintRow");
         GameObject padRow = PadTemplate(hints, input?.m_gamepadHint?.transform);
-        if (padRow != null && _basePad == null)
-        {
-            _basePad = Object.Instantiate(padRow, KyPrefabs.Holder, false);
-            _basePad.name = "KydlCore_KeyHintPadRow";
-        }
+        _basePad = EnsureTemplate(_basePad, padRow, "KydlCore_KeyHintPadRow");
 
         if (!_layoutHooked)
         {
@@ -86,6 +93,21 @@ internal static class KeyHintPanels
             $"show");
     }
 
+    private static Transform PadText(KeyHints hints, Transform pad)
+    {
+        Transform text = hints.m_buildMenuKey != null && hints.m_buildMenuKey.transform.IsChildOf(pad)
+            ? hints.m_buildMenuKey.transform
+            : null;
+        if (text == null)
+        {
+            TMP_Text first = pad.GetComponentsInChildren<TMP_Text>(true).FirstOrDefault();
+            text = first != null ? first.transform : null;
+        }
+
+        ModLog.Verbose($"KeyHintPanels.PadText: returns {CoreLog.Shown(text)}");
+        return text;
+    }
+
     // The gamepad row of the build hints that holds the game's own gamepad text (the build-menu row, else the first row
     // with a TextMeshPro text).
     private static GameObject PadTemplate(KeyHints hints, Transform pad)
@@ -96,14 +118,7 @@ internal static class KeyHintPanels
             return null;
         }
 
-        Transform text = hints.m_buildMenuKey != null && hints.m_buildMenuKey.transform.IsChildOf(pad)
-            ? hints.m_buildMenuKey.transform
-            : null;
-        if (text == null)
-        {
-            TMP_Text first = pad.GetComponentsInChildren<TMP_Text>(true).FirstOrDefault();
-            text = first != null ? first.transform : null;
-        }
+        Transform text = PadText(hints, pad);
 
         Transform row = text;
         while (row != null && row.parent != pad)
@@ -117,26 +132,8 @@ internal static class KeyHintPanels
         return row != null ? row.gameObject : null;
     }
 
-    /// <summary>
-    ///     KeyHints.UpdateHints prefix: true = let the game draw its own hints (no panel for the item in hand).
-    /// </summary>
-    internal static bool Update(KeyHints hints)
+    private static GameObject BuiltPanel(KeyHints hints, string item, KyKeyHints.Panel panel)
     {
-        string item = ItemInHand(hints);
-        KyKeyHints.Panel panel = item == null ? null : KyKeyHints.For(item);
-        if (panel == null || _baseKey == null || _owner != hints)
-        {
-            HideOthers(null);
-            if (CoreLog.Due("KeyHintPanels.Update", CoreLog.Normal))
-            {
-                ModLog.Every("KeyHintPanels.Update", CoreLog.Normal,
-                    $"KeyHintPanels.Update: item {item ?? "<none>"} - game hints (panel={panel != null}, " +
-                    $"template={_baseKey != null})");
-            }
-
-            return panel == null || _baseKey == null || _owner != hints;
-        }
-
         if (!Panels.TryGetValue(item, out GameObject shown) || shown == null || panel.Dirty)
         {
             if (shown != null)
@@ -147,6 +144,33 @@ internal static class KeyHintPanels
             shown = Build(hints, item, panel);
             Panels[item] = shown;
         }
+
+        ModLog.Every("KeyHintPanels.BuiltPanel", CoreLog.Normal, $"KeyHintPanels.BuiltPanel({item}): returns {CoreLog.Shown(shown)}");
+        return shown;
+    }
+
+    /// <summary>
+    ///     KeyHints.UpdateHints prefix: true = let the game draw its own hints (no panel for the item in hand).
+    /// </summary>
+    internal static bool Update(KeyHints hints)
+    {
+        string item = ItemInHand(hints);
+        KyKeyHints.Panel panel = item == null ? null : KyKeyHints.For(item);
+        bool gameHints = panel == null || _baseKey == null || _owner != hints;
+        if (gameHints)
+        {
+            HideOthers(null);
+            if (CoreLog.Due("KeyHintPanels.Update", CoreLog.Normal))
+            {
+                ModLog.Every("KeyHintPanels.Update", CoreLog.Normal,
+                    $"KeyHintPanels.Update: item {item ?? "<none>"} - game hints (panel={panel != null}, " +
+                    $"template={_baseKey != null})");
+            }
+
+            return gameHints;
+        }
+
+        GameObject shown = BuiltPanel(hints, item, panel);
 
         if (!shown.activeSelf)
         {
@@ -249,16 +273,9 @@ internal static class KeyHintPanels
         return name;
     }
 
-    private static GameObject Build(KeyHints hints, string item, KyKeyHints.Panel panel)
+    private static void ClearChildren(Transform[] sides)
     {
-        GameObject root = Object.Instantiate(hints.m_buildHints, hints.transform, false);
-        root.name = $"KydlCore_KeyHints_{item}";
-        UIInputHint input = root.GetComponent<UIInputHint>();
-        Transform keys = input?.m_mouseKeyboardHint?.transform;
-        Transform pad = input?.m_gamepadHint?.transform;
-        Transform padMouse = input?.m_gamepadMouseHint?.transform;
-        Transform[] sides = new[] { keys, pad, padMouse }.Where(x => x != null).ToArray();
-        int dropped = DropDeadLayouts(input, sides);
+        ModLog.Verbose($"KeyHintPanels.ClearChildren({sides.Length} side(s))");
         foreach (Transform t in sides)
         {
             foreach (Transform child in t)
@@ -266,7 +283,10 @@ internal static class KeyHintPanels
                 Object.Destroy(child.gameObject);
             }
         }
+    }
 
+    private static int FillRows(KyKeyHints.Panel panel, Transform keys, Transform pad, Transform padMouse)
+    {
         int padRows = 0;
         foreach (KyKeyHint hint in panel.Hints)
         {
@@ -285,6 +305,23 @@ internal static class KeyHintPanels
                 AddPadRow(padMouse, hint);
             }
         }
+
+        ModLog.Verbose($"KeyHintPanels.FillRows: returns {padRows}");
+        return padRows;
+    }
+
+    private static GameObject Build(KeyHints hints, string item, KyKeyHints.Panel panel)
+    {
+        GameObject root = Object.Instantiate(hints.m_buildHints, hints.transform, false);
+        root.name = $"KydlCore_KeyHints_{item}";
+        UIInputHint input = root.GetComponent<UIInputHint>();
+        Transform keys = input?.m_mouseKeyboardHint?.transform;
+        Transform pad = input?.m_gamepadHint?.transform;
+        Transform padMouse = input?.m_gamepadMouseHint?.transform;
+        Transform[] sides = new[] { keys, pad, padMouse }.Where(x => x != null).ToArray();
+        int dropped = DropDeadLayouts(input, sides);
+        ClearChildren(sides);
+        int padRows = FillRows(panel, keys, pad, padMouse);
 
         root.SetActive(false);
         panel.Dirty = false;

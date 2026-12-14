@@ -180,7 +180,24 @@ internal static partial class FlightHost
         ZNetView view = target.GetComponentInParent<ZNetView>();
         bool hasId = view != null && view.IsValid();
         ZDOID id = IdOf(view, hasId);
-        string key = Key(target, hasId, id);
+        bool registered = Register(mod, target, label, facts, (view, hasId, id), Key(target, hasId, id));
+        if (CoreLog.Due("Entry.Track:end", CoreLog.Brief))
+        {
+            ModLog.Every("Entry.Track:end", CoreLog.Brief, $"Entry.Track: returns {CoreLog.Shown(registered)} (end)");
+        }
+
+        return registered;
+    }
+
+    private static bool Register(ModContext mod, Component target, string label, Func<string> facts,
+        (ZNetView View, bool HasId, ZDOID Id) net, string key)
+    {
+        if (CoreLog.Due("FlightHost.Register", CoreLog.Brief))
+        {
+            ModLog.Every("FlightHost.Register", CoreLog.Brief,
+                $"FlightHost.Register(mod={CoreLog.Shown(mod)}, label={CoreLog.Shown(label)}, key={CoreLog.Shown(key)})");
+        }
+
         lock (Gate)
         {
             if (!Entries.TryGetValue(key, out Entry e))
@@ -207,9 +224,9 @@ internal static partial class FlightHost
             e.Target = target;
             e.Character = target.GetComponentInParent<Character>();
             e.Ai = target.GetComponentInParent<MonsterAI>();
-            e.View = view;
-            e.Id = id;
-            e.HasId = hasId;
+            e.View = net.View;
+            e.Id = net.Id;
+            e.HasId = net.HasId;
             e.Facts = facts;
             e.Mod = mod.Name;
             e.Label = LabelOf(label, target);

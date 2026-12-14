@@ -77,6 +77,29 @@ internal static class GameText
         return added;
     }
 
+    private static int AddWords(Localization localization, Dictionary<string, string> table)
+    {
+        int added = 0;
+        foreach (KeyValuePair<string, string> kv in table)
+        {
+            try
+            {
+                _addWord.Invoke(localization, new object[] { kv.Key, kv.Value ?? "" });
+                added++;
+            }
+            catch (TargetInvocationException e)
+            {
+                ModLog.Warn(
+                    $"GameText: word '{kv.Key}' not added " +
+                    $"- {e.InnerException?.GetType().FullName}: {e.InnerException?.Message}; the text shows as " +
+                    $"[{kv.Key}]");
+            }
+        }
+
+        ModLog.Verbose($"GameText.AddWords: returns {added}");
+        return added;
+    }
+
     private static int Add(Localization localization, Dictionary<string, string> table)
     {
         int added = 0;
@@ -97,21 +120,7 @@ internal static class GameText
             return added;
         }
 
-        foreach (KeyValuePair<string, string> kv in table)
-        {
-            try
-            {
-                _addWord.Invoke(localization, new object[] { kv.Key, kv.Value ?? "" });
-                added++;
-            }
-            catch (TargetInvocationException e)
-            {
-                ModLog.Warn(
-                    $"GameText: word '{kv.Key}' not added " +
-                    $"- {e.InnerException?.GetType().FullName}: {e.InnerException?.Message}; the text shows as " +
-                    $"[{kv.Key}]");
-            }
-        }
+        added = AddWords(localization, table);
 
         EvictCache(localization);
         if (CoreLog.On)

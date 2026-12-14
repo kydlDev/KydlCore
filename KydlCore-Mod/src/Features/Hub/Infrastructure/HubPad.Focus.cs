@@ -63,6 +63,16 @@ internal static partial class HubPad
             }
         }
 
+        FocusNearest(targets);
+    }
+
+    private static void FocusNearest(IList<VisualElement> targets)
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("HubPad.FocusNearest", CoreLog.Brief, $"HubPad.FocusNearest({targets.Count} targets)");
+        }
+
         var boxes = new List<PadBox>(targets.Count);
         foreach (VisualElement t in targets)
         {

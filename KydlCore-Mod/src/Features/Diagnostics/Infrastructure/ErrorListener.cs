@@ -1,6 +1,7 @@
 // ErrorListener.cs - D-176: hears every BepInEx log line (any thread) for : the lab's "Test state reset." line marks a new test, an
 
 using System;
+using KydlCore.Common;
 using BepInEx.Logging;
 using KydlCore.Features.Diagnostics.Domain;
 
@@ -38,13 +39,15 @@ internal sealed class ErrorListener : ILogListener
                 // no other case needs anything here
             }
         }
-        catch (InvalidOperationException)
+        catch (InvalidOperationException e)
         {
             // a mod context list changed while it was read: this line is not counted
+            CaughtLog.Report("ErrorListener.LogEvent", e);
         }
-        catch (Exception)
+        catch (Exception e)
         {
             // last resort: the counter must never break the game's logging
+            CaughtLog.Report("ErrorListener.LogEvent", e);
         }
     }
 

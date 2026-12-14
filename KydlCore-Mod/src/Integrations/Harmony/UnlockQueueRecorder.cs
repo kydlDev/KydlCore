@@ -75,6 +75,75 @@ internal static class UnlockQueueRecorder
         return pass;
     }
 
+    private static int QueueCount()
+    {
+        int q = -1;
+        try
+        {
+            FieldInfo f = AccessTools.Field(typeof(MessageHud), "m_unlockMsgQueue");
+            if (f != null && MessageHud.instance != null && f.GetValue(MessageHud.instance) is ICollection c)
+            {
+                q = c.Count;
+            }
+        }
+        catch (Exception e)
+        {
+            CaughtLog.Report("UnlockQueueRecorder.QueueCount", e);
+            q = -Q2;
+        }
+
+        ModLog.Every("UnlockQueueRecorder.QueueCount", CoreLog.Brief, $"UnlockQueueRecorder.QueueCount: returns {q}");
+        return q;
+    }
+
+    private static string DevcommandsSetting()
+    {
+        string sd = "n/a";
+        try
+        {
+            Type t = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("ServerDevcommands.Settings", false))
+                .FirstOrDefault(x => x != null);
+            PropertyInfo prop = t != null
+                ? AccessTools.Property(t, "DisableUnlockMessages")
+                : null;
+            if (prop != null)
+            {
+                sd = prop.GetValue(null, null).ToString();
+            }
+        }
+        catch (Exception e)
+        {
+            CaughtLog.Report("UnlockQueueRecorder.DevcommandsSetting", e);
+            sd = "error: " + e.GetType().Name;
+        }
+
+        ModLog.Every("UnlockQueueRecorder.DevcommandsSetting", CoreLog.Brief,
+            $"UnlockQueueRecorder.DevcommandsSetting: returns {sd}");
+        return sd;
+    }
+
+    private static string LabState()
+    {
+        string lab;
+        try
+        {
+            Type tr = AppDomain.CurrentDomain.GetAssemblies()
+                .Select(a => a.GetType("DrakesTestLab.Bootstrap.TestRules", false)).FirstOrDefault(x => x != null);
+            Type di = AppDomain.CurrentDomain.GetAssemblies()
+                .Select(a => a.GetType("DrakesTestLab.Bootstrap.Discovery", false)).FirstOrDefault(x => x != null);
+            lab = "hide=" + ((tr == null ? null : AccessTools.Field(tr, "HideUnlockPopups"))?.GetValue(null) ?? "?") +
+                  " quiet=" + ((di == null ? null : AccessTools.Property(di, "Quiet"))?.GetValue(null, null) ?? "?");
+        }
+        catch (Exception e)
+        {
+            CaughtLog.Report("UnlockQueueRecorder.LabState", e);
+            lab = "error: " + e.GetType().Name;
+        }
+
+        ModLog.Every("UnlockQueueRecorder.LabState", CoreLog.Brief, $"UnlockQueueRecorder.LabState: returns {lab}");
+        return lab;
+    }
+
     internal static void Postfix(string topic, string description, bool __runOriginal)
     {
         ModLog.Every("UnlockQueueRecorder.Postfix", CoreLog.Brief, "UnlockQueueRecorder.Postfix: " + description);
@@ -89,52 +158,9 @@ internal static class UnlockQueueRecorder
         }
 
         Count++;
-        int q = -1;
-        try
-        {
-            FieldInfo f = AccessTools.Field(typeof(MessageHud), "m_unlockMsgQueue");
-            if (f != null && MessageHud.instance != null && f.GetValue(MessageHud.instance) is ICollection c)
-            {
-                q = c.Count;
-            }
-        }
-        catch (Exception)
-        {
-            q = -Q2;
-        }
-
-        string sd = "n/a";
-        try
-        {
-            Type t = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("ServerDevcommands.Settings", false))
-                .FirstOrDefault(x => x != null);
-            PropertyInfo prop = t != null
-                ? AccessTools.Property(t, "DisableUnlockMessages")
-                : null;
-            if (prop != null)
-            {
-                sd = prop.GetValue(null, null).ToString();
-            }
-        }
-        catch (Exception)
-        {
-            sd = "error";
-        }
-
-        string lab;
-        try
-        {
-            Type tr = AppDomain.CurrentDomain.GetAssemblies()
-                .Select(a => a.GetType("DrakesTestLab.Bootstrap.TestRules", false)).FirstOrDefault(x => x != null);
-            Type di = AppDomain.CurrentDomain.GetAssemblies()
-                .Select(a => a.GetType("DrakesTestLab.Bootstrap.Discovery", false)).FirstOrDefault(x => x != null);
-                        lab = "hide=" + ((tr == null ? null : AccessTools.Field(tr, "HideUnlockPopups"))?.GetValue(null) ?? "?") + " quiet=" +
-                  ((di == null ? null : AccessTools.Property(di, "Quiet"))?.GetValue(null, null) ?? "?");
-        }
-        catch (Exception)
-        {
-            lab = "error";
-        }
+        int q = QueueCount();
+        string sd = DevcommandsSetting();
+        string lab = LabState();
 
         ModLog.Info("UnlockQueued #" + Count + " lab(" + lab + ") original ran=" + __runOriginal + " sdDisable=" + sd +
                     " t=" + Time.realtimeSinceStartup.ToString("F1") + " '" + topic + ": " + description +
