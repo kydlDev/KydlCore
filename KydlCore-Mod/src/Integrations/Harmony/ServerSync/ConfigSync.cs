@@ -40,16 +40,16 @@ namespace KydlCore.ServerSync;
 [PublicAPI]
 public abstract class OwnConfigEntryBase
 {
-    public object? LocalBaseValue;
+    public object? LocalBaseValue { get; set; }
 
-    public bool SynchronizedConfig = true;
+    public bool SynchronizedConfig { get; set; } = true;
     public abstract ConfigEntryBase BaseConfig { get; }
 }
 
 [PublicAPI]
 public class SyncedConfigEntry<T> : OwnConfigEntryBase
 {
-    public readonly ConfigEntry<T> SourceConfig;
+    public ConfigEntry<T> SourceConfig { get; }
 
     public SyncedConfigEntry(ConfigEntry<T> sourceConfig)
     {
@@ -79,15 +79,15 @@ public class SyncedConfigEntry<T> : OwnConfigEntryBase
 
 public abstract class CustomSyncedValueBase
 {
-    public readonly string Identifier;
-    public readonly int Priority;
-    public readonly Type Type;
+    public string Identifier { get; }
+    public int Priority { get; }
+    public Type Type { get; }
 
-    public object? LocalBaseValue;
+    public object? LocalBaseValue { get; set; }
 
     private object? boxedValue;
 
-    protected bool localIsOwner;
+    protected bool localIsOwner { get; set; }
 
     protected CustomSyncedValueBase(ConfigSync configSync, string identifier, Type type, int priority)
     {
@@ -159,7 +159,7 @@ public partial class ConfigSync
 
     private static bool lockExempt;
 
-    public readonly string Name;
+    public string Name { get; }
 
     private readonly HashSet<OwnConfigEntryBase> allConfigs = new();
     private readonly List<KeyValuePair<long, string>> cacheExpirations = new(); // avoid leaking memory
@@ -170,12 +170,12 @@ public partial class ConfigSync
     ///     ValheimDiscordRelay: send this mod's version to the other side even when ModRequired is false. Needed on
     ///     clients, so a server that enforces the version can tell a client that has the mod from one that does not.
     /// </summary>
-    public bool AnnounceVersion;
+    public bool AnnounceVersion { get; set; }
 
-    public string? CurrentVersion;
-    public string? DisplayName;
-    public string? MinimumRequiredVersion;
-    public bool ModRequired;
+    public string? CurrentVersion { get; set; }
+    public string? DisplayName { get; set; }
+    public string? MinimumRequiredVersion { get; set; }
+    public bool ModRequired { get; set; }
 
     /// <summary>
     ///     ValheimDiscordRelay: server side. When true, a client is refused unless it announced exactly CurrentVersion
@@ -183,7 +183,7 @@ public partial class ConfigSync
     ///     change what a client does when it connects to a server: ModRequired stays false, so a client still joins
     ///     servers without the mod.
     /// </summary>
-    public bool RequireExactVersion;
+    public bool RequireExactVersion { get; set; }
 
     private HashSet<CustomSyncedValueBase> allCustomValues = new();
 
@@ -499,10 +499,10 @@ public partial class ConfigSync
 
     private class PackageEntry
     {
-        public string key = null!;
-        public string section = null!;
-        public Type type = null!;
-        public object? value;
+        public string key { get; set; } = null!;
+        public string section { get; set; } = null!;
+        public Type type { get; set; } = null!;
+        public object? value { get; set; }
     }
 
     [HarmonyPatch(typeof(ConfigEntryBase), nameof(ConfigEntryBase.GetSerializedValue))]
@@ -555,7 +555,7 @@ public class VersionCheck
     private static readonly HashSet<VersionCheck> versionChecks = new();
     private static readonly Dictionary<string, string> notProcessedNames = new();
 
-    public string Name;
+    public string Name { get; set; }
 
     private string? displayName;
 
@@ -581,11 +581,11 @@ public class VersionCheck
         set => minimumRequiredVersion = value;
     }
 
-    public bool ModRequired = true;
+    public bool ModRequired { get; set; } = true;
 
     // ValheimDiscordRelay: see ConfigSync.AnnounceVersion / ConfigSync.RequireExactVersion.
-    public bool AnnounceVersion;
-    public bool RequireExactVersion;
+    public bool AnnounceVersion { get; set; }
+    public bool RequireExactVersion { get; set; }
 
     private string? ReceivedCurrentVersion;
 

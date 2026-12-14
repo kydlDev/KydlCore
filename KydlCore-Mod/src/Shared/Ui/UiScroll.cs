@@ -26,10 +26,10 @@ public sealed class UiScroll
     private const float BarWidth = 8f, WheelStep = 60f, MinThumb = 28f;
 
     /// <summary>The scrolled content: add the items that should scroll here.</summary>
-    public readonly VisualElement Content;
+    public VisualElement Content { get; }
 
     /// <summary>The scroll area's root: add this to the parent element.</summary>
-    public readonly VisualElement Root;
+    public VisualElement Root { get; }
 
     private readonly string _name;
 

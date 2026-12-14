@@ -28,8 +28,8 @@ public class KyItemsTests
     private static object Entry(string prefab, string guid = "com.kydldev.A")
     {
         object e = Activator.CreateInstance(EntryType);
-        EntryType.GetField("Prefab").SetValue(e, prefab);
-        EntryType.GetField("ModGuid").SetValue(e, guid);
+        EntryType.GetProperty("Prefab").SetValue(e, prefab, null);
+        EntryType.GetProperty("ModGuid").SetValue(e, guid, null);
         return e;
     }
 
@@ -60,7 +60,7 @@ public class KyItemsTests
     {
         return ((IEnumerable)ModelType.GetProperty("All", BindingFlags.Instance | BindingFlags.NonPublic)
                 .GetValue(model, null))
-            .Cast<object>().Select(e => (string)EntryType.GetField("Prefab").GetValue(e)).ToArray();
+            .Cast<object>().Select(e => (string)EntryType.GetProperty("Prefab").GetValue(e, null)).ToArray();
     }
 
     private static bool IsUser(string guid)
@@ -167,7 +167,7 @@ public class KyItemsTests
         Add(m, Entry("B1", "com.kydldev.B"));
         Add(m, Entry("A2"));
         string[] got = ((IEnumerable<object>)Call(m, "ByMod", "COM.kydldev.a"))
-            .Select(e => (string)EntryType.GetField("Prefab").GetValue(e)).ToArray();
+            .Select(e => (string)EntryType.GetProperty("Prefab").GetValue(e, null)).ToArray();
         Assert.That(got, Is.EqualTo(new[] { "A1", "A2" }));
     }
 

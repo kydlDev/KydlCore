@@ -14,36 +14,36 @@ namespace KydlCore.Features.Items.Contracts;
 public sealed class KyContribution
 {
     /// <summary>The shown name or its localisation token ("$item_slippers"); empty = read from the prefab.</summary>
-    public string DisplayName = "";
+    public string DisplayName { get; set; } = "";
 
     /// <summary>
     ///     "&lt;modid&gt;:&lt;item&gt;", e.g. "stevethetroll:slippers" (modid = the GUID after "com.kydldev.",
     ///     lowercase).
     /// </summary>
-    public string Id = "";
+    public string Id { get; set; } = "";
 
     /// <summary>
     ///     What it is: an item, a piece or a material (deposit / ingredient, shown on the hub's Materials tab).
     /// </summary>
-    public KyKind Kind;
+    public KyKind Kind { get; set; }
 
     /// <summary>The owning mod's GUID ("com.kydldev.SteveTheTroll").</summary>
-    public string ModGuid = "";
+    public string ModGuid { get; set; } = "";
 
     /// <summary>
     ///     Called once the contribution is accepted (with the prefab), e.g. to attach the mod's behaviour components.
     /// </summary>
-    public Action<GameObject> OnRegistered;
+    public Action<GameObject> OnRegistered { get; set; }
 
     /// <summary>The prefab (required).</summary>
-    public GameObject Prefab;
+    public GameObject Prefab { get; set; }
 
     /// <summary>How it is made (null = not craftable / the mod handles it).</summary>
-    public KyRecipe Recipe;
+    public KyRecipe Recipe { get; set; }
 
     /// <summary>True = KydlCore adds the prefab to the game (instead of the mod adding it itself).</summary>
-    public bool RegisterInGame;
+    public bool RegisterInGame { get; set; }
 
     /// <summary>Free tags (may be empty).</summary>
-    public string[] Tags = new string[0];
+    public string[] Tags { get; set; } = new string[0];
 }

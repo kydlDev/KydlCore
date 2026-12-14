@@ -41,7 +41,7 @@ public sealed class UiSlider
     private const int Dot4 = 4;
 
     /// <summary>The slider element to add to a parent.</summary>
-    public readonly VisualElement Root;
+    public VisualElement Root { get; }
 
     private readonly Action<float> _changed;
     private readonly string _format;
