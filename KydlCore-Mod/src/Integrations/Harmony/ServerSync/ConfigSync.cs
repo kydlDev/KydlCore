@@ -442,51 +442,54 @@ public partial class ConfigSync
                 }
             }
 
-            IEnumerator WatchAdminListChanges()
-            {
-                MethodInfo? listContainsId = AccessTools.DeclaredMethod(typeof(ZNet), "ListContainsId");
-                var adminList =
-                    (SyncedList)AccessTools.DeclaredField(typeof(ZNet), "m_adminList").GetValue(ZNet.instance);
-                List<string> CurrentList = new(adminList.GetList());
-                while (ZNet.instance != null)
-                {
-                    yield return new WaitForSeconds(30);
-                    if (!adminList.GetList().SequenceEqual(CurrentList))
-                    {
-                        CurrentList = new List<string>(adminList.GetList());
-
-                        void SendAdmin(List<ZNetPeer> peers, bool isAdmin)
-                        {
-                            ZPackage package = ConfigsToPackage(packageEntries: new[]
-                            {
-                                new PackageEntry
-                                    { section = "Internal", key = "lockexempt", type = typeof(bool), value = isAdmin }
-                            });
-
-                            if (configSyncs.First() is { } configSync)
-                            {
-                                ZNet.instance.StartCoroutine(configSync.sendZPackage(peers, package));
-                            }
-                        }
-
-                        List<ZNetPeer> adminPeer = ZNet.instance.GetPeers().Where(p =>
-                        {
-                            string client = p.m_rpc.GetSocket().GetHostName();
-                            return listContainsId is null
-                                ? adminList.Contains(client)
-                                : (bool)listContainsId.Invoke(ZNet.instance, new object[] { adminList, client });
-                        }).ToList();
-                        List<ZNetPeer> nonAdminPeer = ZNet.instance.GetPeers().Except(adminPeer).ToList();
-                        SendAdmin(nonAdminPeer, false);
-                        SendAdmin(adminPeer, true);
-                    }
-                }
-                // ReSharper disable once IteratorNeverReturns
-            }
-
             if (isServer)
             {
                 __instance.StartCoroutine(WatchAdminListChanges());
+            }
+        }
+
+        private static IEnumerator WatchAdminListChanges()
+        {
+            MethodInfo? listContainsId = AccessTools.DeclaredMethod(typeof(ZNet), "ListContainsId");
+            var adminList =
+                (SyncedList)AccessTools.DeclaredField(typeof(ZNet), "m_adminList").GetValue(ZNet.instance);
+            List<string> currentList = new(adminList.GetList());
+            while (ZNet.instance != null)
+            {
+                yield return new WaitForSeconds(30);
+                if (!adminList.GetList().SequenceEqual(currentList))
+                {
+                    currentList = new List<string>(adminList.GetList());
+                    SendAdminStates(adminList, listContainsId);
+                }
+            }
+        }
+
+        private static void SendAdminStates(SyncedList adminList, MethodInfo? listContainsId)
+        {
+            List<ZNetPeer> adminPeer = ZNet.instance.GetPeers().Where(p =>
+            {
+                string client = p.m_rpc.GetSocket().GetHostName();
+                return listContainsId is null
+                    ? adminList.Contains(client)
+                    : (bool)listContainsId.Invoke(ZNet.instance, new object[] { adminList, client });
+            }).ToList();
+            List<ZNetPeer> nonAdminPeer = ZNet.instance.GetPeers().Except(adminPeer).ToList();
+            SendAdmin(nonAdminPeer, false);
+            SendAdmin(adminPeer, true);
+        }
+
+        private static void SendAdmin(List<ZNetPeer> peers, bool isAdmin)
+        {
+            ZPackage package = ConfigsToPackage(packageEntries: new[]
+            {
+                new PackageEntry
+                    { section = "Internal", key = "lockexempt", type = typeof(bool), value = isAdmin }
+            });
+
+            if (configSyncs.First() is { } configSync)
+            {
+                ZNet.instance.StartCoroutine(configSync.sendZPackage(peers, package));
             }
         }
     }
@@ -771,6 +774,25 @@ public class VersionCheck
         rpc.Invoke("Error", (int)ZNet.ConnectionStatus.ErrorVersion);
     }
 
+    private static void RecordVersion(VersionCheck check, ZRpc rpc, string currentVersion,
+        string minimumRequiredVersion)
+    {
+        Debug.Log(
+            $"Received {check.DisplayName} version {currentVersion} and minimum version {minimumRequiredVersion} " +
+            $"from the {(ZNet.instance.IsServer() ? "client" : "server")}.");
+
+        check.ReceivedMinimumRequiredVersion = minimumRequiredVersion;
+        check.ReceivedCurrentVersion = currentVersion;
+        if (ZNet.instance.IsServer())
+        {
+            check.ClientVersions[rpc] = currentVersion;
+            if (check.IsClientAccepted(rpc))
+            {
+                check.ValidatedClients.Add(rpc);
+            }
+        }
+    }
+
     private static void CheckVersion(ZRpc rpc, ZPackage pkg)
     {
         CheckVersion(rpc, pkg, null);
@@ -791,22 +813,7 @@ public class VersionCheck
                 continue;
             }
 
-            Debug.Log(
-                $"Received {check.DisplayName} version {currentVersion} and minimum version {minimumRequiredVersion} " +
-                $"from the {(ZNet.instance.IsServer() ? "client" : "server")}.");
-
-            check.ReceivedMinimumRequiredVersion = minimumRequiredVersion;
-            check.ReceivedCurrentVersion = currentVersion;
-            if (ZNet.instance.IsServer())
-            {
-                check.ClientVersions[rpc] = currentVersion;
-            }
-
-            if (ZNet.instance.IsServer() && check.IsClientAccepted(rpc))
-            {
-                check.ValidatedClients.Add(rpc);
-            }
-
+            RecordVersion(check, rpc, currentVersion, minimumRequiredVersion);
             matched = true;
         }
 

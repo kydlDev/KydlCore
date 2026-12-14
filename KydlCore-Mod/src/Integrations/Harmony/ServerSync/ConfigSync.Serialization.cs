@@ -34,29 +34,37 @@ public partial class ConfigSync
 
         foreach (CustomSyncedValueBase customValue in customValueList)
         {
-            AddEntryToPackage(package,
-                new PackageEntry
-                {
-                    section = "Internal",
-                    key = customValue.Identifier,
-                    type = customValue.Type,
-                    value = customValue.BoxedValue
-                });
+            AddEntryToPackage(package, EntryOf(customValue));
         }
 
         foreach (ConfigEntryBase config in configList)
         {
-            AddEntryToPackage(package,
-                new PackageEntry
-                {
-                    section = config.Definition.Section,
-                    key = config.Definition.Key,
-                    type = configType(config),
-                    value = config.BoxedValue
-                });
+            AddEntryToPackage(package, EntryOf(config));
         }
 
         return package;
+    }
+
+    private static PackageEntry EntryOf(CustomSyncedValueBase customValue)
+    {
+        return new PackageEntry
+        {
+            section = "Internal",
+            key = customValue.Identifier,
+            type = customValue.Type,
+            value = customValue.BoxedValue
+        };
+    }
+
+    private static PackageEntry EntryOf(ConfigEntryBase config)
+    {
+        return new PackageEntry
+        {
+            section = config.Definition.Section,
+            key = config.Definition.Key,
+            type = configType(config),
+            value = config.BoxedValue
+        };
     }
 
     private static void AddEntryToPackage(ZPackage package, PackageEntry entry)
@@ -127,64 +135,19 @@ public partial class ConfigSync
     {
         if (type is { IsValueType: true, IsPrimitive: false, IsEnum: false })
         {
-            FieldInfo[] fields = InstanceFields(type);
-            int fieldCount = package.ReadInt();
-            if (fieldCount != fields.Length)
-            {
-                var error = new InvalidDeserializationTypeException();
-                error.received = $"(field count: {fieldCount})";
-                error.expected = $"(field count: {fields.Length})";
-                throw error;
-            }
-
-            object value = FormatterServices.GetUninitializedObject(type);
-            foreach (FieldInfo field in fields)
-            {
-                string typeName = package.ReadString();
-                if (typeName != GetZPackageTypeString(field.FieldType))
-                {
-                    var error = new InvalidDeserializationTypeException();
-                    error.received = typeName;
-                    error.expected = GetZPackageTypeString(field.FieldType);
-                    error.field = field.Name;
-                    throw error;
-                }
-
-                field.SetValue(value, ReadValueWithTypeFromZPackage(package, field.FieldType));
-            }
-
-            return value;
+            return ReadStruct(package, type);
         }
 
         if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Dictionary<,>))
         {
-            int entriesCount = package.ReadInt();
-            var dict = (IDictionary)Activator.CreateInstance(type);
-            Type kvType = typeof(KeyValuePair<,>).MakeGenericType(type.GenericTypeArguments);
-            FieldInfo keyField = AccessTools.Field(kvType, "key")!;
-            FieldInfo valueField = AccessTools.Field(kvType, "value")!;
-            for (int i = 0; i < entriesCount; ++i)
-            {
-                object kv = ReadValueWithTypeFromZPackage(package, kvType);
-                dict.Add(keyField.GetValue(kv), valueField.GetValue(kv));
-            }
-
-            return dict;
+            return ReadDictionary(package, type);
         }
 
         if (type != typeof(List<string>) && type.IsGenericType &&
             typeof(ICollection<>).MakeGenericType(type.GenericTypeArguments[0]) is { } collectionType &&
             collectionType.IsAssignableFrom(type))
         {
-            int entriesCount = package.ReadInt();
-            object list = Activator.CreateInstance(type);
-            MethodInfo adder = collectionType.GetMethod("Add")!;
-            for (int i = 0; i < entriesCount; ++i)
-            {
-                adder.Invoke(list, new[] { ReadValueWithTypeFromZPackage(package, type.GenericTypeArguments[0]) });
-            }
-
-            return list;
+            return ReadCollection(package, type, collectionType);
         }
 
         var param = (ParameterInfo)FormatterServices.GetUninitializedObject(typeof(ParameterInfo));
@@ -192,6 +155,68 @@ public partial class ConfigSync
         List<object> data = new();
         ZRpc.Deserialize(new[] { null, param }, package, ref data);
         return data.First();
+    }
+
+    private static object ReadStruct(ZPackage package, Type type)
+    {
+        FieldInfo[] fields = InstanceFields(type);
+        int fieldCount = package.ReadInt();
+        if (fieldCount != fields.Length)
+        {
+            throw new InvalidDeserializationTypeException
+            {
+                received = $"(field count: {fieldCount})",
+                expected = $"(field count: {fields.Length})"
+            };
+        }
+
+        object value = FormatterServices.GetUninitializedObject(type);
+        foreach (FieldInfo field in fields)
+        {
+            string typeName = package.ReadString();
+            if (typeName != GetZPackageTypeString(field.FieldType))
+            {
+                throw new InvalidDeserializationTypeException
+                {
+                    received = typeName,
+                    expected = GetZPackageTypeString(field.FieldType),
+                    field = field.Name
+                };
+            }
+
+            field.SetValue(value, ReadValueWithTypeFromZPackage(package, field.FieldType));
+        }
+
+        return value;
+    }
+
+    private static object ReadDictionary(ZPackage package, Type type)
+    {
+        int entriesCount = package.ReadInt();
+        var dict = (IDictionary)Activator.CreateInstance(type);
+        Type kvType = typeof(KeyValuePair<,>).MakeGenericType(type.GenericTypeArguments);
+        FieldInfo keyField = AccessTools.Field(kvType, "key")!;
+        FieldInfo valueField = AccessTools.Field(kvType, "value")!;
+        for (int i = 0; i < entriesCount; ++i)
+        {
+            object kv = ReadValueWithTypeFromZPackage(package, kvType);
+            dict.Add(keyField.GetValue(kv), valueField.GetValue(kv));
+        }
+
+        return dict;
+    }
+
+    private static object ReadCollection(ZPackage package, Type type, Type collectionType)
+    {
+        int entriesCount = package.ReadInt();
+        object list = Activator.CreateInstance(type);
+        MethodInfo adder = collectionType.GetMethod("Add")!;
+        for (int i = 0; i < entriesCount; ++i)
+        {
+            adder.Invoke(list, new[] { ReadValueWithTypeFromZPackage(package, type.GenericTypeArguments[0]) });
+        }
+
+        return list;
     }
 
     public class InvalidDeserializationTypeException : Exception
