@@ -1,4 +1,5 @@
-// TestSupport.cs - Where things are, found by walking up from the test assembly to the folder that holds Directory.Build.props
+// TestSupport.cs - Where things are, found by walking up from the test assembly to the folder that holds
+// Directory.Build.props
 
 using System;
 using System.IO;

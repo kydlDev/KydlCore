@@ -1,4 +1,4 @@
-// HubPad.cs - D-176 (user 2026-11-28: "the F6 key to be configured into a gamepad combo 
+// HubPad.cs - D-176 (user 2026-11-28: "the F6 key to be configured into a gamepad combo
 
 using System;
 using System.Collections.Generic;
@@ -53,6 +53,23 @@ internal static partial class HubPad
     private static string _comboText;
     private static string[] _comboHeld = new string[0];
     private static string _comboPress;
+
+    // the gamepad commands the hub understands (HubPad.Command)
+    private static readonly Dictionary<string, Action<VisualElement>> Commands = new()
+    {
+        ["up"] = _ => Move(PadDir.Up),
+        ["down"] = _ => Move(PadDir.Down),
+        ["left"] = _ => MoveOrAdjust(-1, PadDir.Left),
+        ["right"] = _ => MoveOrAdjust(1, PadDir.Right),
+        ["a"] = _ => UiPad.Submit(_focus),
+        ["b"] = Back,
+        ["lb"] = _ => StepTab(-1),
+        ["rb"] = _ => StepTab(1),
+        ["lt"] = _ => StepMod(-1),
+        ["rt"] = _ => StepMod(1),
+        ["rsup"] = scope => UiPad.Scroll(scope, _focus, -_focus120),
+        ["rsdown"] = scope => UiPad.Scroll(scope, _focus, _focus120)
+    };
 
     /// <summary>
     ///     Every frame (Plugin.Update, after the hub key): the combo, then the navigation of the front window. Returns
@@ -177,7 +194,8 @@ internal static partial class HubPad
 
         if (CoreLog.On)
         {
-            ModLog.Every("HubPad.ReleasedCommand", CoreLog.Brief, $"HubPad.ReleasedCommand({button}): returns {released}");
+            ModLog.Every("HubPad.ReleasedCommand", CoreLog.Brief,
+                $"HubPad.ReleasedCommand({button}): returns {released}");
         }
 
         return released;
@@ -234,7 +252,8 @@ internal static partial class HubPad
             bool checkCombo = fired;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.CheckCombo:93", CoreLog.Brief, $"HubPad.CheckCombo: returns {checkCombo} (line 93)");
+                ModLog.Every("HubPad.CheckCombo:93", CoreLog.Brief,
+                    $"HubPad.CheckCombo: returns {checkCombo} (line 93)");
             }
 
             return checkCombo;
@@ -266,7 +285,8 @@ internal static partial class HubPad
             bool comboPressed = all;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.ComboPressed:115", CoreLog.Brief, $"HubPad.ComboPressed: returns {comboPressed} (line 115)");
+                ModLog.Every("HubPad.ComboPressed:115", CoreLog.Brief,
+                    $"HubPad.ComboPressed: returns {comboPressed} (line 115)");
             }
 
             return comboPressed;
@@ -317,23 +337,6 @@ internal static partial class HubPad
             Move(dir);
         }
     }
-
-    // the gamepad commands the hub understands (HubPad.Command)
-    private static readonly Dictionary<string, Action<VisualElement>> Commands = new()
-    {
-        ["up"] = _ => Move(PadDir.Up),
-        ["down"] = _ => Move(PadDir.Down),
-        ["left"] = _ => MoveOrAdjust(-1, PadDir.Left),
-        ["right"] = _ => MoveOrAdjust(1, PadDir.Right),
-        ["a"] = _ => UiPad.Submit(_focus),
-        ["b"] = Back,
-        ["lb"] = _ => StepTab(-1),
-        ["rb"] = _ => StepTab(1),
-        ["lt"] = _ => StepMod(-1),
-        ["rt"] = _ => StepMod(1),
-        ["rsup"] = scope => UiPad.Scroll(scope, _focus, -_focus120),
-        ["rsdown"] = scope => UiPad.Scroll(scope, _focus, _focus120)
-    };
 
     /// <summary>
     ///     One gamepad command on the front window: up / down / left / right, a, b, lb / rb (tab), lt / rt (mod), rsup

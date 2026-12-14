@@ -1,4 +1,5 @@
-// CommandPatches.cs - The game (re)builds its console command list in Terminal.InitTerminal: the mods' KyCommands are registered aga
+// CommandPatches.cs - The game (re)builds its console command list in Terminal.InitTerminal: the mods' KyCommands are
+// registered aga
 
 using HarmonyLib;
 using KydlCore.Common;

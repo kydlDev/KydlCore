@@ -1,4 +1,5 @@
-// KyKind.cs - What a is: an inventory item, a build piece, or a material (user, 2026-11-18): an ingredient (saltpeter, gunpo
+// KyKind.cs - What a is: an inventory item, a build piece, or a material (user, 2026-11-18): an ingredient (saltpeter,
+// gunpo
 
 namespace KydlCore.Features.Items.Contracts;
 

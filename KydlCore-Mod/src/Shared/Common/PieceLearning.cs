@@ -79,7 +79,23 @@ public static class PieceLearning
         }
     }
 
-    private static Piece PieceOf(GameObject go) => go != null ? go.GetComponent<Piece>() : null;
+    private static Piece PieceOf(GameObject go)
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("PieceLearning.PieceOf", CoreLog.Brief, $"PieceLearning.PieceOf(go={CoreLog.Shown(go)})");
+        }
+
+        Piece result = go != null ? go.GetComponent<Piece>() : null;
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("PieceLearning.PieceOf:returns", CoreLog.Brief,
+                $"PieceLearning.PieceOf: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     /// Learns the piece with the game's own popup. Expected outcome: true when it was learned NOW (false: unknown
     /// prefab, already known, or the game call failed).

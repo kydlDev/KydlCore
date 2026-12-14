@@ -1,4 +1,5 @@
-// PadComboRules.cs - D-177 (user 2026-11-28: every keyboard action of a mod gets a gamepad way too, default "hold LT + LB and press
+// PadComboRules.cs - D-177 (user 2026-11-28: every keyboard action of a mod gets a gamepad way too, default "hold LT +
+// LB and press
 
 using System;
 using System.Collections.Generic;
@@ -81,7 +82,8 @@ internal static class PadComboRules
             : null;
         if (CoreLog.On)
         {
-            CoreLog.Every("PadComboRules.Key", CoreLog.Brief, $"PadComboRules.Key('{text}'): returns {CoreLog.Shown(result)}");
+            CoreLog.Every("PadComboRules.Key", CoreLog.Brief,
+                $"PadComboRules.Key('{text}'): returns {CoreLog.Shown(result)}");
         }
 
         return result;

@@ -1,4 +1,5 @@
-// KyItemRules.cs - The rules of a KY-Items contribution id (spec 5, MIGRATION_DECISIONS B13): " : ", lowercase, where is the owni
+// KyItemRules.cs - The rules of a KY-Items contribution id (spec 5, MIGRATION_DECISIONS B13): " : ", lowercase, where
+// is the owni
 
 using System;
 using System.Linq;
@@ -29,7 +30,8 @@ internal static class KyItemRules
     {
         if (CoreLog.Due("KyItemRules.IsUserGuid", CoreLog.Brief))
         {
-            CoreLog.Every("KyItemRules.IsUserGuid", CoreLog.Brief, $"KyItemRules.IsUserGuid(guid={CoreLog.Shown(guid)})");
+            CoreLog.Every("KyItemRules.IsUserGuid", CoreLog.Brief,
+                $"KyItemRules.IsUserGuid(guid={CoreLog.Shown(guid)})");
         }
 
         {
@@ -148,7 +150,41 @@ internal static class KyItemRules
         return IsLowerOrDigit(ch) || IsNameSeparator(ch);
     }
 
-    private static bool IsLowerOrDigit(char ch) => (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9');
+    private static bool IsLowerOrDigit(char ch)
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KyItemRules.IsLowerOrDigit", CoreLog.Brief,
+                $"KyItemRules.IsLowerOrDigit(ch={CoreLog.Shown(ch)})");
+        }
 
-    private static bool IsNameSeparator(char ch) => ch == '_' || ch == '-' || ch == '.';
+        bool result = (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9');
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KyItemRules.IsLowerOrDigit:returns", CoreLog.Brief,
+                $"KyItemRules.IsLowerOrDigit: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
+
+    private static bool IsNameSeparator(char ch)
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KyItemRules.IsNameSeparator", CoreLog.Brief,
+                $"KyItemRules.IsNameSeparator(ch={CoreLog.Shown(ch)})");
+        }
+
+        bool result = ch == '_' || ch == '-' || ch == '.';
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KyItemRules.IsNameSeparator:returns", CoreLog.Brief,
+                $"KyItemRules.IsNameSeparator: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 }

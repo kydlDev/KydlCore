@@ -23,14 +23,48 @@ internal readonly struct ContributionRecord : IEquatable<ContributionRecord>
 
     /// <summary>Value equality (S3898).</summary>
     bool IEquatable<ContributionRecord>.Equals(ContributionRecord other)
-        => object.Equals(Id, other.Id) && object.Equals(ModGuid, other.ModGuid) && object.Equals(Prefab, other.Prefab);
+    {
+        return Equals(Id, other.Id) && Equals(ModGuid, other.ModGuid) && Equals(Prefab, other.Prefab);
+    }
 
     /// <inheritdoc />
     public override bool Equals(object obj)
-        => obj is ContributionRecord other && ((IEquatable<ContributionRecord>)this).Equals(other);
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("ContributionRecord.Equals", CoreLog.Brief, "ContributionRecord.Equals()");
+        }
+
+        bool result = obj is ContributionRecord other && ((IEquatable<ContributionRecord>)this).Equals(other);
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("ContributionRecord.Equals:returns", CoreLog.Brief,
+                $"ContributionRecord.Equals: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     /// <inheritdoc />
-    public override int GetHashCode() => unchecked((((Id?.GetHashCode() ?? 0) * 397) ^ (ModGuid?.GetHashCode() ?? 0) * 397) ^ (Prefab?.GetHashCode() ?? 0));
+    public override int GetHashCode()
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("ContributionRecord.GetHashCode", CoreLog.Brief, "ContributionRecord.GetHashCode()");
+        }
+
+        int result = unchecked(((Id?.GetHashCode() ?? 0) * 397) ^ ((ModGuid?.GetHashCode() ?? 0) * 397) ^
+                               (Prefab?.GetHashCode() ?? 0));
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("ContributionRecord.GetHashCode:returns", CoreLog.Brief,
+                $"ContributionRecord.GetHashCode: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 }
 
 /// <summary>
@@ -57,7 +91,8 @@ internal sealed class ContributionBook
     {
         if (CoreLog.Due("ContributionBook.Add", CoreLog.Brief))
         {
-            CoreLog.Every("ContributionBook.Add", CoreLog.Brief, $"ContributionBook.Add(record={CoreLog.Shown(record)})");
+            CoreLog.Every("ContributionBook.Add", CoreLog.Brief,
+                $"ContributionBook.Add(record={CoreLog.Shown(record)})");
         }
 
         if (string.IsNullOrEmpty(record.Prefab))

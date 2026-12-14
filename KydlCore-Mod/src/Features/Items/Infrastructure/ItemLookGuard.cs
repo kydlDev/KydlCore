@@ -1,8 +1,10 @@
-// ItemLookGuard.cs - Safeguard (user, 2026-11-30: slippers shown as the bare key "[stevethetroll_slippers]", whips and crops drawn 
+// ItemLookGuard.cs - Safeguard (user, 2026-11-30: slippers shown as the bare key "[stevethetroll_slippers]", whips and
+// crops drawn
 
 using System;
 using System.Collections.Generic;
 using KydlCore.Common;
+using KydlCore.Core;
 using KydlCore.Features.Items.Contracts;
 using UnityEngine;
 
@@ -34,8 +36,24 @@ internal static class ItemLookGuard
     }
 
     private static bool IsBareKey(string shown, string token)
-        => !string.IsNullOrEmpty(token) && token.StartsWith("$", StringComparison.Ordinal) &&
-           string.Equals(shown, token.TrimStart('$'), StringComparison.OrdinalIgnoreCase);
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("ItemLookGuard.IsBareKey", CoreLog.Brief,
+                $"ItemLookGuard.IsBareKey(shown={CoreLog.Shown(shown)}, token={CoreLog.Shown(token)})");
+        }
+
+        bool result = !string.IsNullOrEmpty(token) && token.StartsWith("$", StringComparison.Ordinal) &&
+                      string.Equals(shown, token.TrimStart('$'), StringComparison.OrdinalIgnoreCase);
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("ItemLookGuard.IsBareKey:returns", CoreLog.Brief,
+                $"ItemLookGuard.IsBareKey: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     /// <summary>
     ///     True when the icon is missing, too small or named like a mod logo / banner. Expected outcome: false for a

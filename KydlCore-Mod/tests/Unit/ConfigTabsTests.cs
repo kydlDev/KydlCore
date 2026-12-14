@@ -1,4 +1,5 @@
-// ConfigTabsTests.cs - One row-2 tab per config category, for every mod (user, 2026-11-16): ConfigGroups names the tabs from a mod's 
+// ConfigTabsTests.cs - One row-2 tab per config category, for every mod (user, 2026-11-16): ConfigGroups names the tabs
+// from a mod's
 
 using System;
 using System.Collections;
@@ -134,7 +135,8 @@ public class ConfigTabsTests
 
         public Hub()
         {
-            Model.GetEvent("Changed", ModAssembly.AllMembers).GetAddMethod(true).Invoke(_o, new object[] { new EventHandler((_, _) => Changes++) });
+            Model.GetEvent("Changed", ModAssembly.AllMembers).GetAddMethod(true)
+                .Invoke(_o, new object[] { new EventHandler((_, _) => Changes++) });
         }
 
         public string SelectedTab => (string)Model.GetProperty("SelectedTab", ModAssembly.AllMembers).GetValue(_o);

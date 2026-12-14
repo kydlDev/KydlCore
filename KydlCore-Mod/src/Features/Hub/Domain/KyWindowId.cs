@@ -1,4 +1,5 @@
-// KyWindowId.cs - The id of a window in the one (DESIGN 4, PLAN T-038): a mod's own short id plus its plugin GUID, so two mods c
+// KyWindowId.cs - The id of a window in the one (DESIGN 4, PLAN T-038): a mod's own short id plus its plugin GUID, so
+// two mods c
 
 using KydlCore.Core;
 

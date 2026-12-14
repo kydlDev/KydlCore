@@ -1,4 +1,5 @@
-// ThemeColours.cs - KydlCore's own text colours (user 2026-11-16: the hub shows every page in KydlCore's colours; a colour a mod s
+// ThemeColours.cs - KydlCore's own text colours (user 2026-11-16: the hub shows every page in KydlCore's colours; a
+// colour a mod s
 
 using KydlCore.Common;
 using KydlCore.Core;

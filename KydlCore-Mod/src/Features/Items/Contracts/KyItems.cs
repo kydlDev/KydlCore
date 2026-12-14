@@ -22,13 +22,13 @@ namespace KydlCore.Features.Items.Contracts;
 /// </summary>
 public static partial class KyItems
 {
-    /// <summary>The build menu category of the user's pieces; never change the string.</summary>
-    public static string CategoryName { get; } = KyCategory.Name;
-
     private static readonly KyItemsModel Model = new();
     private static readonly ContributionBook Book = new();
     private static readonly List<KyEntry> Contributed = new(); // Contribute calls; they survive every refresh
     private static bool _hooked;
+
+    /// <summary>The build menu category of the user's pieces; never change the string.</summary>
+    public static string CategoryName { get; } = KyCategory.Name;
 
     /// <summary>The game side (Valheim). Internal: swapped only by tests / a later adapter.</summary>
     internal static IKyGameSide Game { get; set; } = new ValheimItems();
@@ -317,8 +317,7 @@ public static partial class KyItems
     }
 
     /// <summary>
-    ///     Rebuilds the list (contributions) and raises
-    ///     Changed when the set of prefabs changed.
+    ///     Rebuilds the list (contributions) and raises Changed when the set of prefabs changed.
     /// </summary>
     internal static void Refresh(string why)
     {

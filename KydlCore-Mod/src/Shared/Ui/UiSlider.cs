@@ -42,15 +42,12 @@ public sealed class UiSlider
     private const int Height8 = 8;
     private const int Dot4 = 4;
 
-    /// <summary>The slider element to add to a parent.</summary>
-    public VisualElement Root { get; }
-
     private readonly Action<float> _changed;
     private readonly string _format;
+    private bool _editing, _enabled = true;
 
     private VisualElement _hit, _fill, _handle, _marks;
     private TextField _input;
-    private bool _editing, _enabled = true;
 
     /// <summary>Same as the full constructor; marks take their default values (null).</summary>
     public UiSlider(float min, float max, float value, string format, Action<float> changed)
@@ -98,6 +95,30 @@ public sealed class UiSlider
         UiPad.Mark(Root, () => FocusInput(), d => PadBy(d),
             () => $"Slider {Text(Value)}{(_enabled ? "" : " (disabled)")}");
         Show();
+    }
+
+    /// <summary>The slider element to add to a parent.</summary>
+    public VisualElement Root { get; }
+
+    /// <summary>The current value.</summary>
+    public float Value { get; private set; }
+
+    /// <summary>The lowest value.</summary>
+    public float Min { get; private set; }
+
+    /// <summary>The highest value.</summary>
+    public float Max { get; private set; }
+
+    /// Greyed out and not draggable while false.
+    public bool Enabled
+    {
+        get => _enabled;
+        set
+        {
+            _enabled = value;
+            Root.style.opacity = value ? 1f : F0_45;
+            _input.isReadOnly = !value;
+        }
     }
 
     private void BuildTrack(IList<float> marks)
@@ -192,27 +213,6 @@ public sealed class UiSlider
         Root.Add(_input);
     }
 
-    /// <summary>The current value.</summary>
-    public float Value { get; private set; }
-
-    /// <summary>The lowest value.</summary>
-    public float Min { get; private set; }
-
-    /// <summary>The highest value.</summary>
-    public float Max { get; private set; }
-
-    /// Greyed out and not draggable while false.
-    public bool Enabled
-    {
-        get => _enabled;
-        set
-        {
-            _enabled = value;
-            Root.style.opacity = value ? 1f : F0_45;
-            _input.isReadOnly = !value;
-        }
-    }
-
     private void Press(PointerDownEvent e)
     {
         if (!_enabled)
@@ -301,7 +301,8 @@ public sealed class UiSlider
             }
 
             e.StopPropagation();
-            UiLog.Verbose($"UiSlider: mark {(fraction * PercentScale).ToString("0", CultureInfo.InvariantCulture)}% clicked");
+            UiLog.Verbose(
+                $"UiSlider: mark {(fraction * PercentScale).ToString("0", CultureInfo.InvariantCulture)}% clicked");
             Set(Mathf.Lerp(Min, Max, fraction));
         });
         _marks.Add(hit);

@@ -1,10 +1,12 @@
-// KyConversions.cs - One thing a station turns into an item: Input goes in, Output comes out, in the station Station (a Smelter pie
+// KyConversions.cs - One thing a station turns into an item: Input goes in, Output comes out, in the station Station (a
+// Smelter pie
 
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx.Configuration;
 using KydlCore.ServerSync;
+using UnityEngine;
 
 namespace KydlCore.Common;
 
@@ -15,6 +17,10 @@ namespace KydlCore.Common;
 /// </summary>
 public sealed class KyConversion
 {
+    internal Smelter.ItemConversion Applied;
+
+    internal Smelter AppliedTo;
+
     /// <summary>The item put in.</summary>
     public string Input { get; set; } = "";
 
@@ -23,21 +29,20 @@ public sealed class KyConversion
 
     /// <summary>The station prefab ("" = switched off).</summary>
     public string Station { get; set; } = "smelter";
-
-    internal Smelter AppliedTo;
-    internal Smelter.ItemConversion Applied;
 }
 
 /// <summary>
 ///     SHARED (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's ItemManager). Lets a mod add what a smelter, kiln,
-///     furnace, windmill, spinning wheel or refinery turns into its item. <see cref="Add" /> in Awake; the
-///     conversions go into the stations every time the game's prefabs are set up.
+///     furnace, windmill, spinning wheel or refinery turns into its item. <see cref="Add" /> in Awake; the conversions
+///     go into the stations every time the game's prefabs are set up.
 /// </summary>
 public static class KyConversions
 {
     private static readonly List<KyConversion> All = new();
 
-    /// <summary>Expected outcome: true when the conversion is kept (false for null or an empty input / output).</summary>
+    /// <summary>
+    ///     Expected outcome: true when the conversion is kept (false for null or an empty input / output).
+    /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool Add(KyConversion conversion)
     {
@@ -109,7 +114,8 @@ public static class KyConversions
         conversion.Input = input;
         conversion.Station = station;
         bool active = ApplyOne(conversion);
-        ModLog.Verbose($"KyConversions.Changed: '{conversion.Input} -> {conversion.Output}' in '{station}' - active={active}");
+        ModLog.Verbose(
+            $"KyConversions.Changed: '{conversion.Input} -> {conversion.Output}' in '{station}' - active={active}");
     }
 
     private static bool ApplyOne(KyConversion conversion)
@@ -123,7 +129,7 @@ public static class KyConversions
 
         ItemDrop from = ItemOf(conversion.Input);
         ItemDrop to = ItemOf(conversion.Output);
-        UnityEngine.GameObject stationPrefab =
+        GameObject stationPrefab =
             string.IsNullOrEmpty(conversion.Station) ? null : KyPrefabs.Get(conversion.Station);
         Smelter smelter = stationPrefab == null ? null : stationPrefab.GetComponent<Smelter>();
         bool active = from != null && to != null && smelter != null;
@@ -142,7 +148,7 @@ public static class KyConversions
 
     private static ItemDrop ItemOf(string prefab)
     {
-        UnityEngine.GameObject go = string.IsNullOrEmpty(prefab) ? null : KyPrefabs.Get(prefab);
+        GameObject go = string.IsNullOrEmpty(prefab) ? null : KyPrefabs.Get(prefab);
         ItemDrop drop = go == null ? null : go.GetComponent<ItemDrop>();
         ModLog.Verbose($"KyConversions.ItemOf: '{prefab}' -> {(drop == null ? "<none>" : drop.name)}");
         return drop;

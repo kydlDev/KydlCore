@@ -10,7 +10,6 @@ using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Features.Hub.Contracts;
-using KydlCore.Features.Hub.Infrastructure;
 using KydlCore.Features.Items.Contracts;
 
 namespace KydlCore.Testing.TestHooks;
@@ -27,12 +26,12 @@ internal static class F6ShotsJson
         return json;
     }
 
-    // What should be on screen: every config entry (section, key, description, current value) of every KydlDev mod
-    // and every KY-Items entry (id, display name, owner).
+    // What should be on screen: every config entry (section, key, description, current value) of every KydlDev mod and
+    // every KY-Items entry (id, display name, owner).
     internal static string ExpectedJson()
     {
         var sb = new StringBuilder("{\"config\":[");
-        var first = true;
+        bool first = true;
         foreach (PluginInfo info in Chainloader.PluginInfos.Values.Where(p => HubModelGuid(p.Metadata.GUID)))
         {
             if (info.Instance == null)
@@ -75,7 +74,7 @@ internal static class F6ShotsJson
 
     internal static string Safe(string s)
     {
-        string safe = new string((s ?? "").Select(c => char.IsLetterOrDigit(c) || c == '.' || c == '-' ? c : '_').ToArray());
+        string safe = new((s ?? "").Select(c => char.IsLetterOrDigit(c) || c == '.' || c == '-' ? c : '_').ToArray());
         ModLog.Verbose($"F6ShotsJson.Safe: returns {safe}");
         return safe;
     }

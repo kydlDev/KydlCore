@@ -59,7 +59,8 @@ public sealed class FeatureRegistry
     {
         if (CoreLog.Due("FeatureRegistry.Add", CoreLog.Brief))
         {
-            CoreLog.Every("FeatureRegistry.Add", CoreLog.Brief, $"FeatureRegistry.Add(feature={CoreLog.Shown(feature)})");
+            CoreLog.Every("FeatureRegistry.Add", CoreLog.Brief,
+                $"FeatureRegistry.Add(feature={CoreLog.Shown(feature)})");
         }
 
         if (feature == null)
@@ -122,7 +123,8 @@ public sealed class FeatureRegistry
     {
         if (CoreLog.Due("FeatureRegistry.Refresh", CoreLog.Brief))
         {
-            CoreLog.Every("FeatureRegistry.Refresh", CoreLog.Brief, $"FeatureRegistry.Refresh(features={_features.Count})");
+            CoreLog.Every("FeatureRegistry.Refresh", CoreLog.Brief,
+                $"FeatureRegistry.Refresh(features={_features.Count})");
         }
 
         int changed = 0;

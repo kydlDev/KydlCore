@@ -1,4 +1,5 @@
-// PatchTargetsTests.cs - Game-update guard (user, 2026-10-28: "more automated testing, game logic included"): every attribute Harmony p
+// PatchTargetsTests.cs - Game-update guard (user, 2026-10-28: "more automated testing, game logic included"): every
+// attribute Harmony p
 
 using System;
 using System.Collections.Generic;
@@ -328,7 +329,8 @@ public class PatchTargetsTests
         }
 
         return original.Parameters.All(o => o.Name != n)
-            ? "parameter '" + n + "' not found (has: " + string.Join(", ", original.Parameters.Select(o => o.Name)) + ")"
+            ? "parameter '" + n + "' not found (has: " + string.Join(", ", original.Parameters.Select(o => o.Name)) +
+              ")"
             : null;
     }
 

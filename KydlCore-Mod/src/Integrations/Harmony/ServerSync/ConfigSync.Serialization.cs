@@ -1,4 +1,4 @@
-// ConfigSync.Serialization.cs - the config sync  serialization
+// ConfigSync.Serialization.cs - the config sync serialization
 
 #nullable enable
 
@@ -10,8 +10,8 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
 using BepInEx.Configuration;
-using KydlCore.Core;
 using HarmonyLib;
+using KydlCore.Core;
 
 namespace KydlCore.ServerSync;
 
@@ -21,10 +21,10 @@ public partial class ConfigSync
         IEnumerable<CustomSyncedValueBase>? customValues = null, IEnumerable<PackageEntry>? packageEntries = null,
         bool partial = true)
     {
-        List<PackageEntry> extra = (packageEntries ?? Array.Empty<PackageEntry>()).ToList();
-        List<ConfigEntryBase> configList = (configs ?? Array.Empty<ConfigEntryBase>())
+        var extra = (packageEntries ?? Array.Empty<PackageEntry>()).ToList();
+        var configList = (configs ?? Array.Empty<ConfigEntryBase>())
             .Where(config => configData(config)!.SynchronizedConfig).ToList();
-        List<CustomSyncedValueBase> customValueList = (customValues ?? Array.Empty<CustomSyncedValueBase>()).ToList();
+        var customValueList = (customValues ?? Array.Empty<CustomSyncedValueBase>()).ToList();
         ZPackage package = new();
         package.Write(partial ? PARTIAL_CONFIGS : (byte)0);
         package.Write(configList.Count + customValueList.Count + extra.Count);

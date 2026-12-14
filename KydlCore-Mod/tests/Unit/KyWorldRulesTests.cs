@@ -94,7 +94,8 @@ public class KyCreatureRulesTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(KyCreatureRules.Names(" Blueberries, ,Raspberry ,"), Is.EqualTo(new[] { "Blueberries", "Raspberry" }));
+            Assert.That(KyCreatureRules.Names(" Blueberries, ,Raspberry ,"),
+                Is.EqualTo(new[] { "Blueberries", "Raspberry" }));
             Assert.That(KyCreatureRules.Names(""), Is.Empty);
             Assert.That(KyCreatureRules.Names(null), Is.Empty);
         }

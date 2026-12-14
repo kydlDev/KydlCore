@@ -1,15 +1,13 @@
-// KeyHintPanels.cs - Draws the KyKeyHints panels (D-104, D-176): the game's build-hints panel is cloned and emptied, then filled wi
+// KeyHintPanels.cs - Draws the KyKeyHints panels (D-104, D-176): the game's build-hints panel is cloned and emptied,
+// then filled wi
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
-using KydlCore.Features.Hub.Domain;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 namespace KydlCore.Integrations.Valheim;
@@ -20,7 +18,7 @@ namespace KydlCore.Integrations.Valheim;
 ///     build-hints gamepad text row, in the game's own gamepad-hint format). The game's UIInputHint on the clone shows
 ///     the keyboard or the gamepad side. Game code: tested in game (GunPowdered keyHintTexts / keyHintPad hooks).
 /// </summary>
-internal static class KeyHintPanels
+internal static partial class KeyHintPanels
 {
     private const string NoPadRowText = "NOT found (build hints have no gamepad text row)";
     private static readonly Dictionary<string, GameObject> Panels = new();
@@ -77,12 +75,44 @@ internal static class KeyHintPanels
     }
 
     private static GameObject PlaceRow(UIInputHint input)
-        => input?.m_mouseKeyboardHint?.transform.Find("Place")?.gameObject;
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyHintPanels.PlaceRow", CoreLog.Brief,
+                $"KeyHintPanels.PlaceRow(input={CoreLog.Shown(input)})");
+        }
+
+        GameObject result = input?.m_mouseKeyboardHint?.transform.Find("Place")?.gameObject;
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyHintPanels.PlaceRow:returns", CoreLog.Brief,
+                $"KeyHintPanels.PlaceRow: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     private static string StartText(GameObject padRow)
-        => "KeyHintPanels.Start: keyboard row template " +
-           (_baseKey != null ? "ready" : "NOT found (build hints have no 'Place' row)") +
-           ", gamepad row template " + (_basePad != null ? $"ready ('{padRow?.name}')" : NoPadRowText);
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyHintPanels.StartText", CoreLog.Brief,
+                $"KeyHintPanels.StartText(padRow={CoreLog.Shown(padRow)})");
+        }
+
+        string result = "KeyHintPanels.Start: keyboard row template " +
+                        (_baseKey != null ? "ready" : "NOT found (build hints have no 'Place' row)") +
+                        ", gamepad row template " + (_basePad != null ? $"ready ('{padRow?.name}')" : NoPadRowText);
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyHintPanels.StartText:returns", CoreLog.Brief,
+                $"KeyHintPanels.StartText: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     private static void OnLayoutChanged()
     {
@@ -144,7 +174,8 @@ internal static class KeyHintPanels
             Panels[item] = shown;
         }
 
-        ModLog.Every("KeyHintPanels.BuiltPanel", CoreLog.Normal, $"KeyHintPanels.BuiltPanel({item}): returns {CoreLog.Shown(shown)}");
+        ModLog.Every("KeyHintPanels.BuiltPanel", CoreLog.Normal,
+            $"KeyHintPanels.BuiltPanel({item}): returns {CoreLog.Shown(shown)}");
         return shown;
     }
 
@@ -254,10 +285,41 @@ internal static class KeyHintPanels
         return "no panel shown";
     }
 
-    private static bool CannotAim(Player p) => p == null || p.IsDead() || Game.IsPaused();
+    private static bool CannotAim(Player p)
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyHintPanels.CannotAim", CoreLog.Brief, $"KeyHintPanels.CannotAim(p={CoreLog.Shown(p)})");
+        }
+
+        bool result = p == null || p.IsDead() || Game.IsPaused();
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyHintPanels.CannotAim:returns", CoreLog.Brief,
+                $"KeyHintPanels.CannotAim: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     private static bool ChatOrInventoryOpen()
-        => (Chat.instance != null && Chat.instance.IsChatDialogWindowVisible()) || InventoryGui.IsVisible();
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyHintPanels.ChatOrInventoryOpen", CoreLog.Brief, "KeyHintPanels.ChatOrInventoryOpen()");
+        }
+
+        bool result = (Chat.instance != null && Chat.instance.IsChatDialogWindowVisible()) || InventoryGui.IsVisible();
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyHintPanels.ChatOrInventoryOpen:returns", CoreLog.Brief,
+                $"KeyHintPanels.ChatOrInventoryOpen: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     private static string ItemInHand(KeyHints hints)
     {
@@ -354,159 +416,5 @@ internal static class KeyHintPanels
             $"KeyHintPanels.DropDeadLayouts: {before} layout entr(ies), {dropped} " +
             $"dropped, {input.m_inputLayoutSettings.Count} kept");
         return dropped;
-    }
-
-    private static void AddKeyRow(Transform keys, KyKeyHint hint)
-    {
-        if (CoreLog.On)
-        {
-            ModLog.Every("KeyHintPanels.AddKeyRow", CoreLog.Brief, $"KeyHintPanels.AddKeyRow(keys={keys}, hint={hint})");
-        }
-
-        GameObject row = Object.Instantiate(_baseKey, keys, false);
-        row.name = hint.Key != null ? hint.Key.Definition.Key : hint.Button;
-        SetText(row.transform.Find("key_bkg/Key"), KeyText(hint));
-        SetText(row.transform.Find("Text"), Localized(hint.Hint));
-        row.SetActive(true);
-    }
-
-    private static bool AddPadRow(Transform pad, KyKeyHint hint)
-    {
-        if (_basePad == null)
-        {
-            ModLog.Verbose($"KeyHintPanels.AddPadRow: no gamepad row template - '{hint.Hint}' has no gamepad row");
-            return _basePad != null;
-        }
-
-        GameObject row = Object.Instantiate(_basePad, pad, false);
-        row.name = $"KydlCore_Pad_{hint.Hint}";
-        TMP_Text text = row.GetComponentInChildren<TMP_Text>(true);
-        if (text != null && Localization.instance != null)
-        {
-            Localization.instance
-                .RemoveTextFromCache(text); // the copy must not be re-localized back to the build-menu text
-        }
-
-        bool set = SetText(text != null ? text.transform : null,
-            KeyHintRules.PadRowText(Localized(hint.Hint), PadGlyph(hint)));
-        row.SetActive(true);
-        {
-            bool addPadRow = set;
-            if (CoreLog.On)
-            {
-                ModLog.Every("KeyHintPanels.AddPadRow:193", CoreLog.Brief,
-                    $"KeyHintPanels.AddPadRow: returns {addPadRow} (line 193)");
-            }
-
-            return addPadRow;
-        }
-    }
-
-    /// <summary>
-    ///     The gamepad glyph of a row (the game's sprite text of the bound gamepad key); the keyboard key when the row
-    ///     has no gamepad button.
-    /// </summary>
-    internal static string PadGlyph(KyKeyHint hint)
-    {
-        if (hint.PadCombo != null)
-        {
-            string combo = hint.PadCombo.Glyphs();
-            if (CoreLog.On)
-            {
-                ModLog.Verbose($"KeyHintPanels.PadGlyph: '{hint.Hint}' combo {hint.PadCombo.Id} -> '{combo}'");
-            }
-
-            return combo;
-        } // D-177
-
-        string binding = KeyHintRules.PadBinding(hint.Key != null ? null : hint.Button, hint.GamepadButton);
-        string glyph = binding == null || Localization.instance == null
-            ? ""
-            : Localization.instance.GetBoundKeyString(binding, true);
-        if (string.IsNullOrEmpty(glyph))
-        {
-            glyph = KeyText(hint);
-        }
-
-        if (CoreLog.On)
-        {
-            ModLog.Verbose($"KeyHintPanels.PadGlyph: '{hint.Hint}' binding {binding ?? "<none>"} -> '{glyph}'");
-        }
-
-        return glyph;
-    }
-
-    private static string Localized(string text)
-    {
-        string result = text != null && text.StartsWith("$", StringComparison.Ordinal) && Localization.instance != null
-            ? Localization.instance.Localize(text)
-            : text ?? "";
-        if (CoreLog.On)
-        {
-            ModLog.Verbose($"KeyHintPanels.Localized: '{text}' -> '{result}'");
-        }
-
-        return result;
-    }
-
-    private static string KeyText(KyKeyHint hint)
-    {
-        string text;
-        if (hint.Key != null)
-        {
-            text = hint.Key.Value.ToString();
-        }
-        else
-        {
-            text = ZInput.instance == null ? hint.Button : ZInput.instance.GetBoundKeyString(hint.Button, true);
-        }
-
-        if (string.IsNullOrEmpty(text))
-        {
-            text = hint.Button;
-        }
-
-        if (text.StartsWith("$", StringComparison.Ordinal) && Localization.instance != null)
-        {
-            text = Localization.instance.Localize(text);
-        }
-
-        if (CoreLog.On)
-        {
-            ModLog.Verbose(
-                $"KeyHintPanels.KeyText: button '{hint.Button}', key setting={hint.Key != null} -> '{text}'");
-        }
-
-        return text;
-    }
-
-    private static bool SetText(Transform t, string text)
-    {
-        if (t == null)
-        {
-            ModLog.Verbose(
-                $"KeyHintPanels.SetText: no child for '{text}' (the build-hint row changed in a game update?)");
-            return t != null;
-        }
-
-        TMP_Text tmp = t.GetComponent<TMP_Text>();
-        if (tmp != null)
-        {
-            tmp.text = text;
-        }
-
-        Text ui = tmp == null ? t.GetComponent<Text>() : null;
-        if (ui != null)
-        {
-            ui.text = text;
-        }
-
-        bool set = tmp != null || ui != null;
-        if (CoreLog.On)
-        {
-            ModLog.Verbose($"KeyHintPanels.SetText: '{t.name}' = '{text}' (set={set})");
-        }
-
-        return set;
     }
 }

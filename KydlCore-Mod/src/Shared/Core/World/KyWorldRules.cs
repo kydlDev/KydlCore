@@ -54,7 +54,8 @@ public static class KyWorldRules
     }
 
     /// <summary>
-    ///     A drop's highest amount: never below its lowest. Expected outcome: <paramref name="max" /> or <paramref name="min" />.
+    ///     A drop's highest amount: never below its lowest. Expected outcome: <paramref name="max" /> or
+    ///     <paramref name="min" />.
     /// </summary>
     public static int MaxAmount(int min, int max)
     {

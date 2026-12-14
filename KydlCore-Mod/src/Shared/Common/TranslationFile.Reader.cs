@@ -1,4 +1,5 @@
-// TranslationFile.Reader.cs - The reading and quoting side of the translation files (split from TranslationFile, class size)
+// TranslationFile.Reader.cs - The reading and quoting side of the translation files (split from TranslationFile, class
+// size)
 
 using System.Collections.Generic;
 using System.Globalization;
@@ -37,13 +38,31 @@ internal static partial class TranslationFile
         problem = more ? ReadEntries(s, ref i, table) : problem;
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.ReadObject:end", CoreLog.Brief, $"TranslationFile.ReadObject: returns {problem}");
+            ModLog.Every("TranslationFile.ReadObject:end", CoreLog.Brief,
+                $"TranslationFile.ReadObject: returns {problem}");
         }
 
         return problem;
     }
 
-    private static bool At(string s, int i, char c) => i < s.Length && s[i] == c;
+    private static bool At(string s, int i, char c)
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("TranslationFile.At", CoreLog.Brief,
+                $"TranslationFile.At(s={CoreLog.Shown(s)}, i={CoreLog.Shown(i)}, c={CoreLog.Shown(c)})");
+        }
+
+        bool result = i < s.Length && s[i] == c;
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("TranslationFile.At:returns", CoreLog.Brief,
+                $"TranslationFile.At: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     /// <summary>
     ///     The entries after the opening brace up to the closing one. Expected outcome: null when the closing brace is
@@ -79,7 +98,8 @@ internal static partial class TranslationFile
 
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.ReadEntries:end", CoreLog.Brief, $"TranslationFile.ReadEntries: returns {problem}");
+            ModLog.Every("TranslationFile.ReadEntries:end", CoreLog.Brief,
+                $"TranslationFile.ReadEntries: returns {problem}");
         }
 
         return problem;
@@ -118,7 +138,8 @@ internal static partial class TranslationFile
 
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.ReadEntry:end", CoreLog.Brief, $"TranslationFile.ReadEntry: returns {problem}");
+            ModLog.Every("TranslationFile.ReadEntry:end", CoreLog.Brief,
+                $"TranslationFile.ReadEntry: returns {problem}");
         }
 
         return problem;
@@ -132,7 +153,8 @@ internal static partial class TranslationFile
     {
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.ReadValue", CoreLog.Brief, $"TranslationFile.ReadValue(s={s}, i={i}, key={key})");
+            ModLog.Every("TranslationFile.ReadValue", CoreLog.Brief,
+                $"TranslationFile.ReadValue(s={s}, i={i}, key={key})");
         }
 
         string problem = null;
@@ -158,7 +180,8 @@ internal static partial class TranslationFile
 
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.ReadValue:end", CoreLog.Brief, $"TranslationFile.ReadValue: returns {problem}");
+            ModLog.Every("TranslationFile.ReadValue:end", CoreLog.Brief,
+                $"TranslationFile.ReadValue: returns {problem}");
         }
 
         return problem;
@@ -209,7 +232,8 @@ internal static partial class TranslationFile
             string returnedAtQuote = sb.Append('"').ToString();
             if (CoreLog.On)
             {
-                ModLog.Every("TranslationFile.Quote:end", CoreLog.Brief, $"TranslationFile.Quote: returns {returnedAtQuote}");
+                ModLog.Every("TranslationFile.Quote:end", CoreLog.Brief,
+                    $"TranslationFile.Quote: returns {returnedAtQuote}");
             }
 
             return returnedAtQuote;
@@ -292,7 +316,8 @@ internal static partial class TranslationFile
 
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.ReadChars:end", CoreLog.Brief, $"TranslationFile.ReadChars: returns {closed}");
+            ModLog.Every("TranslationFile.ReadChars:end", CoreLog.Brief,
+                $"TranslationFile.ReadChars: returns {closed}");
         }
 
         return closed;
@@ -325,7 +350,8 @@ internal static partial class TranslationFile
 
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.ReadEscape:end", CoreLog.Brief, $"TranslationFile.ReadEscape: returns {valid}");
+            ModLog.Every("TranslationFile.ReadEscape:end", CoreLog.Brief,
+                $"TranslationFile.ReadEscape: returns {valid}");
         }
 
         return valid;
@@ -356,13 +382,12 @@ internal static partial class TranslationFile
             case 'f':
                 unescaped = '\f';
                 break;
-            default:
-                break;
         }
 
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.Unescaped:end", CoreLog.Brief, $"TranslationFile.Unescaped: returns {unescaped}");
+            ModLog.Every("TranslationFile.Unescaped:end", CoreLog.Brief,
+                $"TranslationFile.Unescaped: returns {unescaped}");
         }
 
         return unescaped;
@@ -386,7 +411,8 @@ internal static partial class TranslationFile
 
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.ReadUnicode:end", CoreLog.Brief, $"TranslationFile.ReadUnicode: returns {valid}");
+            ModLog.Every("TranslationFile.ReadUnicode:end", CoreLog.Brief,
+                $"TranslationFile.ReadUnicode: returns {valid}");
         }
 
         return valid;
@@ -425,7 +451,8 @@ internal static partial class TranslationFile
 
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.SkipValue:end", CoreLog.Brief, $"TranslationFile.SkipValue: returns {skipped}");
+            ModLog.Every("TranslationFile.SkipValue:end", CoreLog.Brief,
+                $"TranslationFile.SkipValue: returns {skipped}");
         }
 
         return skipped;
@@ -435,7 +462,8 @@ internal static partial class TranslationFile
     {
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.EndsValue", CoreLog.Brief, $"TranslationFile.EndsValue(c={c}, depth={depth})");
+            ModLog.Every("TranslationFile.EndsValue", CoreLog.Brief,
+                $"TranslationFile.EndsValue(c={c}, depth={depth})");
         }
 
         bool ends = depth == 0 && (c == ',' || c == '}' || c == ']');
@@ -465,7 +493,8 @@ internal static partial class TranslationFile
 
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.DepthChange:end", CoreLog.Brief, $"TranslationFile.DepthChange: returns {change}");
+            ModLog.Every("TranslationFile.DepthChange:end", CoreLog.Brief,
+                $"TranslationFile.DepthChange: returns {change}");
         }
 
         return change;

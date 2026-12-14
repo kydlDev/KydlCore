@@ -58,6 +58,21 @@ internal static partial class ConfigControlMap
     private const string KeyCodeTypeName = "UnityEngine.KeyCode",
         ShortcutTypeName = "BepInEx.Configuration.KeyboardShortcut";
 
+    private static readonly Dictionary<Type, ControlKind> DirectKinds = new()
+    {
+        [typeof(bool)] = ControlKind.Toggle,
+        [typeof(long)] = ControlKind.Number
+    };
+
+    private static readonly Type[] RangeTypes = { typeof(int), typeof(float), typeof(double) };
+
+    private static readonly Dictionary<string, ControlKind> NamedKinds = new()
+    {
+        [KeyCodeTypeName] = ControlKind.Key,
+        [ShortcutTypeName] = ControlKind.Shortcut,
+        [ColorTypeName] = ControlKind.Color
+    };
+
     /// <summary>
     ///     The control for a value type. `hasRange` = the entry has an AcceptableValueRange, `hasList` = an
     ///     AcceptableValueList.
@@ -80,21 +95,6 @@ internal static partial class ConfigControlMap
 
         return kind;
     }
-
-    private static readonly Dictionary<Type, ControlKind> DirectKinds = new()
-    {
-        [typeof(bool)] = ControlKind.Toggle,
-        [typeof(long)] = ControlKind.Number
-    };
-
-    private static readonly Type[] RangeTypes = { typeof(int), typeof(float), typeof(double) };
-
-    private static readonly Dictionary<string, ControlKind> NamedKinds = new()
-    {
-        [KeyCodeTypeName] = ControlKind.Key,
-        [ShortcutTypeName] = ControlKind.Shortcut,
-        [ColorTypeName] = ControlKind.Color
-    };
 
     private static ControlKind KindOfType(Type t, bool hasRange, bool hasList)
     {
@@ -124,7 +124,8 @@ internal static partial class ConfigControlMap
             kind = ControlKind.Unsupported;
         }
 
-        ModLog.Every("ConfigControlMap.KindOfType", CoreLog.Brief, $"ConfigControlMap.KindOfType({t.Name}): returns {kind}");
+        ModLog.Every("ConfigControlMap.KindOfType", CoreLog.Brief,
+            $"ConfigControlMap.KindOfType({t.Name}): returns {kind}");
         return kind;
     }
 
@@ -228,8 +229,24 @@ internal static partial class ConfigControlMap
     }
 
     private static bool TryParseFinite(string s, out double d)
-        => double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out d) && !double.IsNaN(d) &&
-           !double.IsInfinity(d);
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("ConfigControlMap.TryParseFinite", CoreLog.Brief,
+                $"ConfigControlMap.TryParseFinite(s={CoreLog.Shown(s)})");
+        }
+
+        bool result = double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out d) && !double.IsNaN(d) &&
+                      !double.IsInfinity(d);
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("ConfigControlMap.TryParseFinite:returns", CoreLog.Brief,
+                $"ConfigControlMap.TryParseFinite: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     /// <summary>
     ///     Reads the text a player typed as a number of `valueType` (a dot or a comma as decimal sign, spaces around
@@ -248,7 +265,8 @@ internal static partial class ConfigControlMap
         {
             if (CoreLog.Due("ConfigControlMap.Parse:90", CoreLog.Brief))
             {
-                ModLog.Every("ConfigControlMap.Parse:90", CoreLog.Brief, "ConfigControlMap.Parse: returns null (line 90)");
+                ModLog.Every("ConfigControlMap.Parse:90", CoreLog.Brief,
+                    "ConfigControlMap.Parse: returns null (line 90)");
             }
 
             return null;
@@ -272,7 +290,8 @@ internal static partial class ConfigControlMap
         {
             if (CoreLog.Due("ConfigControlMap.Parse:94", CoreLog.Brief))
             {
-                ModLog.Every("ConfigControlMap.Parse:94", CoreLog.Brief, "ConfigControlMap.Parse: returns null (line 94)");
+                ModLog.Every("ConfigControlMap.Parse:94", CoreLog.Brief,
+                    "ConfigControlMap.Parse: returns null (line 94)");
             }
 
             return null;
@@ -375,7 +394,8 @@ internal static partial class ConfigControlMap
     {
         if (CoreLog.Due("ConfigControlMap.IsHidden", CoreLog.Brief))
         {
-            ModLog.Every("ConfigControlMap.IsHidden", CoreLog.Brief, $"ConfigControlMap.IsHidden(tags={CoreLog.Shown(tags)})");
+            ModLog.Every("ConfigControlMap.IsHidden", CoreLog.Brief,
+                $"ConfigControlMap.IsHidden(tags={CoreLog.Shown(tags)})");
         }
 
         {
@@ -420,7 +440,8 @@ internal static partial class ConfigControlMap
     {
         if (CoreLog.Due("ConfigControlMap.IsReadOnly", CoreLog.Brief))
         {
-            ModLog.Every("ConfigControlMap.IsReadOnly", CoreLog.Brief, $"ConfigControlMap.IsReadOnly(tags={CoreLog.Shown(tags)})");
+            ModLog.Every("ConfigControlMap.IsReadOnly", CoreLog.Brief,
+                $"ConfigControlMap.IsReadOnly(tags={CoreLog.Shown(tags)})");
         }
 
         {

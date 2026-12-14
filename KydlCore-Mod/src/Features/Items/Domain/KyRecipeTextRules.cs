@@ -1,4 +1,5 @@
-// KyRecipeTextRules.cs - One ingredient as the text form holds it: the item, how many one craft takes, how many more per quality level
+// KyRecipeTextRules.cs - One ingredient as the text form holds it: the item, how many one craft takes, how many more
+// per quality level
 
 using System;
 using System.Collections.Generic;
@@ -8,15 +9,17 @@ using KydlCore.Core;
 
 namespace KydlCore.Features.Items.Domain;
 
-/// <summary>One ingredient as the text form holds it: the item, how many one craft takes, how many more per quality level.</summary>
+/// <summary>
+///     One ingredient as the text form holds it: the item, how many one craft takes, how many more per quality level.
+/// </summary>
 internal readonly struct RecipeIngredient : IEquatable<RecipeIngredient>
 {
     internal RecipeIngredient(string item, int amount, int amountPerLevel)
     {
         if (CoreLog.On)
-            {
-                CoreLog.Verbose($"RecipeIngredient: {item} x{amount} (+{amountPerLevel} per level)");
-            }
+        {
+            CoreLog.Verbose($"RecipeIngredient: {item} x{amount} (+{amountPerLevel} per level)");
+        }
 
         Item = item;
         Amount = amount;
@@ -29,25 +32,61 @@ internal readonly struct RecipeIngredient : IEquatable<RecipeIngredient>
 
     /// <summary>Value equality (S3898).</summary>
     bool IEquatable<RecipeIngredient>.Equals(RecipeIngredient other)
-        => object.Equals(Item, other.Item) && Amount == other.Amount && AmountPerLevel == other.AmountPerLevel;
+    {
+        return Equals(Item, other.Item) && Amount == other.Amount && AmountPerLevel == other.AmountPerLevel;
+    }
 
     /// <inheritdoc />
     public override bool Equals(object obj)
-        => obj is RecipeIngredient other && ((IEquatable<RecipeIngredient>)this).Equals(other);
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("RecipeIngredient.Equals", CoreLog.Brief, "RecipeIngredient.Equals()");
+        }
+
+        bool result = obj is RecipeIngredient other && ((IEquatable<RecipeIngredient>)this).Equals(other);
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("RecipeIngredient.Equals:returns", CoreLog.Brief,
+                $"RecipeIngredient.Equals: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     /// <inheritdoc />
-    public override int GetHashCode() => unchecked((((Item?.GetHashCode() ?? 0) * 397) ^ Amount.GetHashCode() * 397) ^ AmountPerLevel.GetHashCode());
+    public override int GetHashCode()
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("RecipeIngredient.GetHashCode", CoreLog.Brief, "RecipeIngredient.GetHashCode()");
+        }
+
+        int result = unchecked(((Item?.GetHashCode() ?? 0) * 397) ^ (Amount.GetHashCode() * 397) ^
+                               AmountPerLevel.GetHashCode());
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("RecipeIngredient.GetHashCode:returns", CoreLog.Brief,
+                $"RecipeIngredient.GetHashCode: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 }
 
 /// <summary>
 ///     The text form of a recipe's ingredients in a config file (KydlCore 1.3.0): <c>Wood:10, Stone:5, Flint:2:1</c> -
-///     item, how many one craft takes and, optionally, how many more each quality level takes. Pure: tested in tests/Unit.
+///     item, how many one craft takes and, optionally, how many more each quality level takes. Pure: tested in
+///     tests/Unit.
 /// </summary>
 internal static class KyRecipeTextRules
 {
     /// <summary>
-    ///     Reads the text. A part that is not <c>Item:number</c> is skipped (and counted in <paramref name="skipped" />).
-    ///     Expected outcome: the ingredients in the order of the text (an empty array for empty text).
+    ///     Reads the text. A part that is not <c>Item:number</c> is skipped (and counted in
+    ///     <paramref name="skipped" />). Expected outcome: the ingredients in the order of the text (an empty array for
+    ///     empty text).
     /// </summary>
     internal static RecipeIngredient[] Parse(string text, out int skipped)
     {
@@ -89,7 +128,8 @@ internal static class KyRecipeTextRules
                 continue;
             }
 
-            builder.Append(builder.Length == 0 ? "" : ", ").Append(ingredient.Item).Append(':').Append(ingredient.Amount);
+            builder.Append(builder.Length == 0 ? "" : ", ").Append(ingredient.Item).Append(':')
+                .Append(ingredient.Amount);
             if (ingredient.AmountPerLevel != 0)
             {
                 builder.Append(':').Append(ingredient.AmountPerLevel);
@@ -112,7 +152,7 @@ internal static class KyRecipeTextRules
         ingredient = default;
         bool shaped = pieces.Length >= 2 && pieces.Length <= 3 && pieces[0].Trim().Length > 0;
         if (shaped && int.TryParse(pieces[1].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int amount)
-            && amount > 0)
+                   && amount > 0)
         {
             int perLevel = 0;
             bool levelOk = pieces.Length == 2 ||

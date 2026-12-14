@@ -1,4 +1,5 @@
-// KyEntry.cs - One of the user's prefabs in the registry (DESIGN 3 / 6): where it comes from (mod GUID and name), what it is 
+// KyEntry.cs - One of the user's prefabs in the registry (DESIGN 3 / 6): where it comes from (mod GUID and name), what
+// it is
 
 using System.Collections.Generic;
 using KydlCore.Common;
@@ -13,6 +14,8 @@ namespace KydlCore.Features.Items.Contracts;
 /// </summary>
 public sealed class KyEntry
 {
+    private Sprite _icon;
+
     /// <summary>
     ///     The namespaced KY-Items id ("stevethetroll:slippers") of an explicit contribution; "" for a prefab found the
     ///     legacy way.
@@ -49,8 +52,6 @@ public sealed class KyEntry
     /// <summary>Free tags the registering mod gave (may be empty).</summary>
     public IReadOnlyList<string> Tags { get; set; } = new string[0];
 
-    private Sprite _icon;
-
     /// <summary>
     ///     The icon, read from the prefab EVERY time it is asked: a mod may swap it after registering (DrainTarPit puts
     ///     a placeholder first and renders the real icons when a world is loaded), so a copy taken at registration
@@ -79,7 +80,23 @@ public sealed class KyEntry
         }
     }
 
-    private static Sprite FirstOf(Sprite[] icons) => icons is { Length: > 0 } ? icons[0] : null;
+    private static Sprite FirstOf(Sprite[] icons)
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyEntry.FirstOf", CoreLog.Brief, $"KyEntry.FirstOf(icons={CoreLog.Shown(icons)})");
+        }
+
+        Sprite result = icons is { Length: > 0 } ? icons[0] : null;
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyEntry.FirstOf:returns", CoreLog.Brief,
+                $"KyEntry.FirstOf: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     private Sprite LiveIcon()
     {

@@ -1,4 +1,5 @@
-// KyLocation.cs - What a mod says about a location of its own (KyLocations): the prefab (with a Location component) and where th
+// KyLocation.cs - What a mod says about a location of its own (KyLocations): the prefab (with a Location component) and
+// where th
 
 using KydlCore.Core;
 using UnityEngine;
@@ -15,6 +16,8 @@ public sealed class KyLocation
     private const float F10000 = 10000f;
     private const float Set1000 = 1000f;
     private const float F1000 = 1000f;
+
+    internal ZoneSystem.ZoneLocation Applied;
 
     /// <summary>The location prefab; it must have a <c>Location</c> component.</summary>
     public GameObject Prefab { get; set; }
@@ -75,6 +78,4 @@ public sealed class KyLocation
 
     /// <summary>True = the vegetation inside its outer radius is removed.</summary>
     public bool ClearArea { get; set; }
-
-    internal ZoneSystem.ZoneLocation Applied;
 }

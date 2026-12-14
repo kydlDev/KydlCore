@@ -7,8 +7,8 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx.Bootstrap;
-using KydlCore.Core;
 using HarmonyLib;
+using KydlCore.Core;
 
 namespace KydlCore.Common;
 
@@ -20,10 +20,10 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyCommands
 {
+    private static readonly List<KyCommand> Commands = new();
+
     /// <summary>KydlTools' BepInEx GUID: commands exist only when it is loaded (rule 33).</summary>
     public static string KydlToolsGuid { get; } = "com.kydldev.KydlTools";
-
-    private static readonly List<KyCommand> Commands = new();
 
     /// <summary>
     ///     Expected outcome: true when the command is registered (false without KydlTools, for null or for a name

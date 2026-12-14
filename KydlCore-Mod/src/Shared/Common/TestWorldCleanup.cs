@@ -1,8 +1,9 @@
-// TestWorldCleanup.cs - The start-of-test cleanup of the TestLab world (user 2026-11-20, D-142; replaces the "killall + removedrops at
+// TestWorldCleanup.cs - The start-of-test cleanup of the TestLab world (user 2026-11-20, D-142; replaces the "killall +
+// removedrops at
 
 using System;
-using System.Linq;
 using System.Collections.Generic;
+using System.Linq;
 using KydlCore.Core;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -120,7 +121,10 @@ public static class TestWorldCleanup
     {
         bool isStump = go.GetComponent<Destructible>() != null &&
                        go.name.IndexOf("_stub", StringComparison.OrdinalIgnoreCase) >= 0;
-        bool isPiece = go.GetComponent<Piece>() != null || go.GetComponent<TerrainModifier>() != null; // a TerrainModifier keeps levelling the ground for as long as it exists
+        bool isPiece =
+            go.GetComponent<Piece>() != null ||
+            go.GetComponent<TerrainModifier>() !=
+            null; // a TerrainModifier keeps levelling the ground for as long as it exists
         (bool Matches, CleanupKind Kind)[] order =
         {
             (go.GetComponent<Player>() != null, CleanupKind.Other),

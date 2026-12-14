@@ -1,4 +1,5 @@
-// TestTerrainRestore.cs - Puts the arena's ground back to the template (user 2026-11-20, D-142, "Template as loaded"): the first time a 
+// TestTerrainRestore.cs - Puts the arena's ground back to the template (user 2026-11-20, D-142, "Template as loaded"):
+// the first time a
 
 using System;
 using System.Collections.Generic;
@@ -19,6 +20,12 @@ namespace KydlCore.Common;
 /// </summary>
 public static class TestTerrainRestore
 {
+    private static readonly AccessTools.FieldRef<TerrainComp, ZNetView> NView =
+        AccessTools.FieldRefAccess<TerrainComp, ZNetView>("m_nview");
+
+    private static readonly MethodInfo SaveMethod = AccessTools.Method(typeof(TerrainComp), "Save");
+    private static readonly MethodInfo CheckLoadMethod = AccessTools.Method(typeof(TerrainComp), "CheckLoad");
+
     /// <summary>
     ///     AppDomain key of the copy (zone of the terrain compiler, <see cref="TestCleanupRules.TerrainKey" /> -> its
     ///     TCData bytes), shared by all mods of the session. Keyed by zone, not ZDOID: a relog gives every ZDO a new
@@ -26,12 +33,6 @@ public static class TestTerrainRestore
     ///     holes, floating slabs, torn terrain edges). Zones do not move, so the copy stays right across a relog.
     /// </summary>
     public static string ZoneSnapshotKey { get; } = "Kydl.TestCleanup.TerrainByZone";
-
-    private static readonly AccessTools.FieldRef<TerrainComp, ZNetView> NView =
-        AccessTools.FieldRefAccess<TerrainComp, ZNetView>("m_nview");
-
-    private static readonly MethodInfo SaveMethod = AccessTools.Method(typeof(TerrainComp), "Save");
-    private static readonly MethodInfo CheckLoadMethod = AccessTools.Method(typeof(TerrainComp), "CheckLoad");
 
     /// Copies the terrain data of every terrain compiler near `spot` that has no copy yet, then restores the ones that
     /// changed since. Returns how many were restored.
@@ -98,7 +99,9 @@ public static class TestTerrainRestore
             }
 
             Vector3 at = comp.transform.position;
-            (int X, int Z) zone = TestCleanupRules.TerrainKey(at.x, at.z); // the zone, not the ZDOID: a relog gives the compiler a new id, its zone stays
+            (int X, int Z)
+                zone = TestCleanupRules.TerrainKey(at.x,
+                    at.z); // the zone, not the ZDOID: a relog gives the compiler a new id, its zone stays
             restored = copy.TryGetValue(zone, out byte[] first)
                 ? Compare(ctx, comp, nview, zone, first)
                 : TakeCopy(ctx, comp, nview, zone, copy);

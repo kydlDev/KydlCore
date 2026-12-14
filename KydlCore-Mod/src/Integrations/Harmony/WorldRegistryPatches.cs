@@ -1,4 +1,5 @@
-// WorldRegistryPatches.cs - When the game's prefabs are set up (ZNetScene.Awake, after KyPrefabs put the mods' prefabs in), the station co
+// WorldRegistryPatches.cs - When the game's prefabs are set up (ZNetScene.Awake, after KyPrefabs put the mods' prefabs
+// in), the station co
 
 using System.Collections.Generic;
 using HarmonyLib;
@@ -32,6 +33,7 @@ internal static class TradeAddsItems
         KyTrader trader = KyWorldRules.TraderOf(__instance.gameObject.name);
         List<Trader.TradeItem> extra = KyTrade.ItemsFor(trader);
         __result.AddRange(extra);
-        ModLog.Verbose($"TradeAddsItems: trader '{__instance.gameObject.name}' ({trader}) - {extra.Count} item(s) added");
+        ModLog.Verbose(
+            $"TradeAddsItems: trader '{__instance.gameObject.name}' ({trader}) - {extra.Count} item(s) added");
     }
 }

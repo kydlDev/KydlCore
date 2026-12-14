@@ -1,4 +1,5 @@
-// KyPage.cs - T-098 (user 2026-10-31: "mods inform KydlCore about what they want displayed, and Core displays it based on it
+// KyPage.cs - T-098 (user 2026-10-31: "mods inform KydlCore about what they want displayed, and Core displays it based
+// on it
 
 using System.Collections.Generic;
 using KydlCore.Common;
@@ -19,17 +20,17 @@ public sealed class KyPage
     // read-only from outside (user 2026-11-24): a mod adds sections only through Section(...)
     private readonly List<KySection> _sections = new();
 
-    /// <summary>
-    ///     A text that changes exactly when something SHOWN changes (e.g. the values joined). Empty = rebuilt on every
-    ///     refresh.
-    /// </summary>
-    public string State { get; set; } = "";
-
     /// <summary>A new, empty page.</summary>
     public KyPage()
     {
         ModLog.Every("KyPage.KyPage:28", CoreLog.Brief, "KyPage.KyPage");
     }
+
+    /// <summary>
+    ///     A text that changes exactly when something SHOWN changes (e.g. the values joined). Empty = rebuilt on every
+    ///     refresh.
+    /// </summary>
+    public string State { get; set; } = "";
 
     /// <summary>The sections, top to bottom.</summary>
     public IReadOnlyList<KySection> Sections => _sections;

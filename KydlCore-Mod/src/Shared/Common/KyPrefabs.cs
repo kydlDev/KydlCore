@@ -238,11 +238,59 @@ public static class KyPrefabs
         return found;
     }
 
-    private static GameObject AddedPrefab(int hash) => Added.TryGetValue(hash, out GameObject own) && own != null ? own : null;
+    private static GameObject AddedPrefab(int hash)
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPrefabs.AddedPrefab", CoreLog.Brief, $"KyPrefabs.AddedPrefab(hash={CoreLog.Shown(hash)})");
+        }
 
-    private static GameObject ScenePrefab(int hash) => ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(hash) : null;
+        GameObject result = Added.TryGetValue(hash, out GameObject own) && own != null ? own : null;
 
-    private static GameObject ItemPrefab(int hash) => ObjectDB.instance != null ? ObjectDB.instance.GetItemPrefab(hash) : null;
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPrefabs.AddedPrefab:returns", CoreLog.Brief,
+                $"KyPrefabs.AddedPrefab: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
+
+    private static GameObject ScenePrefab(int hash)
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPrefabs.ScenePrefab", CoreLog.Brief, $"KyPrefabs.ScenePrefab(hash={CoreLog.Shown(hash)})");
+        }
+
+        GameObject result = ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(hash) : null;
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPrefabs.ScenePrefab:returns", CoreLog.Brief,
+                $"KyPrefabs.ScenePrefab: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
+
+    private static GameObject ItemPrefab(int hash)
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPrefabs.ItemPrefab", CoreLog.Brief, $"KyPrefabs.ItemPrefab(hash={CoreLog.Shown(hash)})");
+        }
+
+        GameObject result = ObjectDB.instance != null ? ObjectDB.instance.GetItemPrefab(hash) : null;
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPrefabs.ItemPrefab:returns", CoreLog.Brief,
+                $"KyPrefabs.ItemPrefab: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     private static GameObject Find(string name)
     {
@@ -288,7 +336,23 @@ public static class KyPrefabs
     }
 
     private static bool IsStale(Dictionary<string, Object> map, string name)
-        => map.TryGetValue(name ?? "", out Object stale) && stale == null;
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPrefabs.IsStale", CoreLog.Brief,
+                $"KyPrefabs.IsStale(map={CoreLog.Shown(map)}, name={CoreLog.Shown(name)})");
+        }
+
+        bool result = map.TryGetValue(name ?? "", out Object stale) && stale == null;
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPrefabs.IsStale:returns", CoreLog.Brief,
+                $"KyPrefabs.IsStale: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     private static Dictionary<string, Object> BuildAssetMap(Type type)
     {

@@ -77,7 +77,8 @@ public static class KyNetworkRules
 
     private static bool? ReadBool(object tag, string name)
     {
-        const BindingFlags Any = BindingFlags.Instance | BindingFlags.Public; // the tag members Configuration Manager reads
+        const BindingFlags
+            Any = BindingFlags.Instance | BindingFlags.Public; // the tag members Configuration Manager reads
         FieldInfo f = tag.GetType().GetField(name, Any);
         object v = f != null ? f.GetValue(tag) : tag.GetType().GetProperty(name, Any)?.GetValue(tag, null);
         bool? read = v is bool b ? b : null;

@@ -1,4 +1,5 @@
-// ErrorWatch.cs - D-176: counts every error / fatal log line of a KydlDev mod (any source: also "Unity Log" exceptions whose sta
+// ErrorWatch.cs - D-176: counts every error / fatal log line of a KydlDev mod (any source: also "Unity Log" exceptions
+// whose sta
 
 using System.Collections.Generic;
 using System.Linq;

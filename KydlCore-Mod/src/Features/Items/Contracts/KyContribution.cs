@@ -1,4 +1,5 @@
-// KyContribution.cs - What a mod contributes to KY-Items (spec 5, MIGRATION_DECISIONS B13): a namespaced id, the owning mod, a displ
+// KyContribution.cs - What a mod contributes to KY-Items (spec 5, MIGRATION_DECISIONS B13): a namespaced id, the owning
+// mod, a displ
 
 using System;
 using UnityEngine;

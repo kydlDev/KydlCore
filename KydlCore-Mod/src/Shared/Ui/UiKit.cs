@@ -30,23 +30,6 @@ public static partial class UiKit
     // sizes (FollowPlayer: 12 - 26; user: "a bit bigger")
     internal const int TitleSize = 34;
 
-    /// <summary>
-    ///     Text sizes in px at the 1080p reference: section titles, normal text, button text, small text and notes.
-    /// </summary>
-    public static int SectionSize { get; } = 24;
-
-    public static int FontSize { get; } = 22;
-
-    public static int ButtonSize { get; } = 21;
-
-    public static int SmallSize { get; } = 18;
-
-    /// <summary>
-    ///     Text size of the NAMES (setting and switch names). KydlCore build: a little bigger than normal text instead
-    ///     of bold (D-043); the others = FontSize.
-    /// </summary>
-    public static int NameSize { get; } = FontSize + NameExtra;
-
     // window height and top edge in % of the screen (the window is centred up and down); KydlCore build: 80% high
     // (D-048), the others 70%
     private const float WindowHeight = 80f, WindowTop = 10f;
@@ -59,11 +42,6 @@ public static partial class UiKit
     private const string TextFontName = "NotoSansSC-Regular";
 
     private const int ChipSize = 24;
-
-    /// <summary>
-    ///     Marks a colour chip: its text colour is the player's choice, the one text colour the hub does not replace.
-    /// </summary>
-    public static string ChipClass { get; } = "kydl-colour-chip";
 
     // palette (from FollowPlayer's Theme; dim text a little brighter: the user found grey notes hard to read)
     /// <summary>Window / panel background (Panel) and the lighter row and button background (PanelLight).</summary>
@@ -104,11 +82,6 @@ public static partial class UiKit
     /// </summary>
     public static readonly Color TabColor = new(219 / 255f, 33 / 255f, 33 / 255f, 1f);
 
-    /// Who owns this panel (the mod's name: GameObject name and log lines). Set it before the first window
-    /// (Plugin.Awake);
-    /// default = the DLL name.
-    public static string Owner { get; set; } = typeof(UiKit).Assembly.GetName().Name;
-
     private static UIDocument _doc;
     private static Font _bodyFont, _titleFont;
     private static FontAsset _bodyAsset, _titleAsset;
@@ -122,6 +95,33 @@ public static partial class UiKit
 
     /// <summary>The colour of a good / a bad value (enough of something / not enough).</summary>
     public static readonly Color Good = new(0.62f, 0.92f, 0.50f, 1f), Bad = new(1f, 0.50f, 0.45f, 1f);
+
+    /// <summary>
+    ///     Text sizes in px at the 1080p reference: section titles, normal text, button text, small text and notes.
+    /// </summary>
+    public static int SectionSize { get; } = 24;
+
+    public static int FontSize { get; } = 22;
+
+    public static int ButtonSize { get; } = 21;
+
+    public static int SmallSize { get; } = 18;
+
+    /// <summary>
+    ///     Text size of the NAMES (setting and switch names). KydlCore build: a little bigger than normal text instead
+    ///     of bold (D-043); the others = FontSize.
+    /// </summary>
+    public static int NameSize { get; } = FontSize + NameExtra;
+
+    /// <summary>
+    ///     Marks a colour chip: its text colour is the player's choice, the one text colour the hub does not replace.
+    /// </summary>
+    public static string ChipClass { get; } = "kydl-colour-chip";
+
+    /// Who owns this panel (the mod's name: GameObject name and log lines). Set it before the first window
+    /// (Plugin.Awake);
+    /// default = the DLL name.
+    public static string Owner { get; set; } = typeof(UiKit).Assembly.GetName().Name;
 
     /// The panel's settings (the Unity preview renders the panel into a texture through them).
     public static PanelSettings Settings { get; private set; }

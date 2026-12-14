@@ -1,4 +1,4 @@
-// KyBuildCategory.Tabs.cs - the ky build category  tabs
+// KyBuildCategory.Tabs.cs - the ky build category tabs
 
 using System;
 using System.Collections.Generic;
@@ -23,7 +23,23 @@ internal static partial class KyBuildCategory
     private const float Plus0_5 = 0.5f;
 
     private static bool HasNoTabs(Hud hud)
-        => hud == null || hud.m_pieceCategoryTabs == null || hud.m_pieceCategoryTabs.Length == 0;
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyBuildCategory.HasNoTabs", CoreLog.Brief,
+                $"KyBuildCategory.HasNoTabs(hud={CoreLog.Shown(hud)})");
+        }
+
+        bool result = hud == null || hud.m_pieceCategoryTabs == null || hud.m_pieceCategoryTabs.Length == 0;
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyBuildCategory.HasNoTabs:returns", CoreLog.Brief,
+                $"KyBuildCategory.HasNoTabs: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     private static void AfterTabsMade(Hud hud, int made)
     {

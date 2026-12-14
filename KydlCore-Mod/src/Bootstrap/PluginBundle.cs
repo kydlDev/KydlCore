@@ -1,6 +1,7 @@
 // PluginBundle.cs - loads the embedded AssetBundle (split from Plugin)
 
 using System.IO;
+using System.Reflection;
 using KydlCore.Common;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ internal static class PluginBundle
     //    new mod.
     internal static AssetBundle Load()
     {
-        var asm = typeof(PluginBundle).Assembly;
+        Assembly asm = typeof(PluginBundle).Assembly;
         foreach (string res in asm.GetManifestResourceNames())
         {
             if (res != Plugin.BundleName && !res.EndsWith($".{Plugin.BundleName}"))
@@ -36,7 +37,8 @@ internal static class PluginBundle
                     if (b != null)
                     {
                         ModLog.Verbose(
-                            $"Plugin: bundle '{Plugin.BundleName}' loaded from the DLL ({b.GetAllAssetNames().Length} " +
+                            $"Plugin: bundle '{Plugin.BundleName}' loaded from the DLL " +
+                            $"({b.GetAllAssetNames().Length} " +
                             $"asset(s))");
                         return b;
                     }
@@ -50,7 +52,8 @@ internal static class PluginBundle
         if (!File.Exists(path))
         {
             ModLog.Verbose(
-                $"Plugin: no bundle '{Plugin.BundleName}' (not embedded, not at {path}) - fine until the mod has assets");
+                $"Plugin: no bundle '{Plugin.BundleName}' (not embedded, not at {path}) - fine until the mod has " +
+                $"assets");
             return null;
         }
 

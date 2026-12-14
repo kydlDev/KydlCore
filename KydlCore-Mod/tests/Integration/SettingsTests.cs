@@ -1,4 +1,5 @@
-// SettingsTests.cs - User rule: the player config holds only what a player should change, everything else is a Tunable (dev-only, s
+// SettingsTests.cs - User rule: the player config holds only what a player should change, everything else is a Tunable
+// (dev-only, s
 
 using System;
 using System.Collections.Generic;

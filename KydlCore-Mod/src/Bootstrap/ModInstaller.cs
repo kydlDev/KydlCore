@@ -1,4 +1,4 @@
-// ModInstaller.cs - KydlCore's composition root (spec "Bootstrap"): the shared services and the features in the 
+// ModInstaller.cs - KydlCore's composition root (spec "Bootstrap"): the shared services and the features in the
 
 using KydlCore.Common;
 using KydlCore.Core;

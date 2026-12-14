@@ -1,4 +1,4 @@
-// ConfigSync.LoginBuffer.cs - the config sync  login buffer
+// ConfigSync.LoginBuffer.cs - the config sync login buffer
 
 #nullable enable
 

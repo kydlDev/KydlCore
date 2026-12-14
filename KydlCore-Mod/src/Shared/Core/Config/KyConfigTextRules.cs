@@ -5,9 +5,9 @@ using System.Text;
 namespace KydlCore.Core;
 
 /// <summary>
-///     The pure part of KyConfigText (unit-tested). A translation key of a config text is built from the mod's name, the
-///     section and the setting - letters and digits in lower case, every other run of characters one underscore - so
-///     Valheim reads it as a <c>$word</c> and a translation file can hold it.
+///     The pure part of KyConfigText (unit-tested). A translation key of a config text is built from the mod's name,
+///     the section and the setting - letters and digits in lower case, every other run of characters one underscore -
+///     so Valheim reads it as a <c>$word</c> and a translation file can hold it.
 /// </summary>
 public static class KyConfigTextRules
 {
@@ -23,9 +23,43 @@ public static class KyConfigTextRules
     /// <summary>Between the section part and the setting part of a key.</summary>
     public static string PartSeparator { get; } = "__";
 
-    private static bool IsLowerOrDigit(char c) => (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9');
+    private static bool IsLowerOrDigit(char c)
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KyConfigTextRules.IsLowerOrDigit", CoreLog.Brief,
+                $"KyConfigTextRules.IsLowerOrDigit(c={CoreLog.Shown(c)})");
+        }
 
-    private static bool IsUpper(char c) => c >= 'A' && c <= 'Z';
+        bool result = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9');
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KyConfigTextRules.IsLowerOrDigit:returns", CoreLog.Brief,
+                $"KyConfigTextRules.IsLowerOrDigit: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
+
+    private static bool IsUpper(char c)
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KyConfigTextRules.IsUpper", CoreLog.Brief,
+                $"KyConfigTextRules.IsUpper(c={CoreLog.Shown(c)})");
+        }
+
+        bool result = c >= 'A' && c <= 'Z';
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KyConfigTextRules.IsUpper:returns", CoreLog.Brief,
+                $"KyConfigTextRules.IsUpper: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     /// <summary>
     ///     A word for a translation key. Expected outcome: "Enable Mod" gives "enable_mod" (empty for null or only

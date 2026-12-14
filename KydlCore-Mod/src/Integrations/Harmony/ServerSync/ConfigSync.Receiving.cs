@@ -1,9 +1,8 @@
-// ConfigSync.Receiving.cs - the config sync  receiving
+// ConfigSync.Receiving.cs - the config sync receiving
 
 #nullable enable
 
 using System;
-using KydlCore.Common;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
@@ -11,6 +10,7 @@ using System.Linq;
 using System.Reflection;
 using BepInEx.Configuration;
 using HarmonyLib;
+using KydlCore.Common;
 using UnityEngine;
 
 namespace KydlCore.ServerSync;
@@ -18,6 +18,7 @@ namespace KydlCore.ServerSync;
 public partial class ConfigSync
 {
     private const double CacheSeconds = 60;
+
     private void RPC_FromServerConfigSync(ZRpc rpc, ZPackage package)
     {
         lockedConfigChanged += serverLockedSettingChanged;

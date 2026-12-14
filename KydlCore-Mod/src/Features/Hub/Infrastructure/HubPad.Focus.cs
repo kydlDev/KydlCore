@@ -1,4 +1,4 @@
-// HubPad.Focus.cs - the hub pad  focus
+// HubPad.Focus.cs - the hub pad focus
 
 using System.Collections.Generic;
 using KydlCore.Common;
@@ -12,7 +12,6 @@ namespace KydlCore.Features.Hub.Infrastructure;
 
 internal static partial class HubPad
 {
-
     // the focus must be a control on screen in the front window; else the one nearest to where it was (a rebuilt page),
     // else the first
     private static void Revalidate()
@@ -107,7 +106,8 @@ internal static partial class HubPad
             int nearestResult = best;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.Nearest:233", CoreLog.Brief, $"HubPad.Nearest: returns {nearestResult} (line 233)");
+                ModLog.Every("HubPad.Nearest:233", CoreLog.Brief,
+                    $"HubPad.Nearest: returns {nearestResult} (line 233)");
             }
 
             return nearestResult;

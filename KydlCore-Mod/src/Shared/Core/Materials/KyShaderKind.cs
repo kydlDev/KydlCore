@@ -3,8 +3,8 @@
 namespace KydlCore.Core;
 
 /// <summary>
-///     Which of the game's own shaders a mod prefab should use (KyMaterials.SwapShaders). Pure data (unit-tested through
-///     <see cref="KyMaterialRules.ShaderName" />).
+///     Which of the game's own shaders a mod prefab should use (KyMaterials.SwapShaders). Pure data (unit-tested
+///     through <see cref="KyMaterialRules.ShaderName" />).
 /// </summary>
 public enum KyShaderKind
 {

@@ -1,4 +1,5 @@
-// KyStatusEffects.Config.cs - Texts, icon and settings of a status effect (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's StatusEffectM
+// KyStatusEffects.Config.cs - Texts, icon and settings of a status effect (KydlCore 1.3.0, user 2026-12-14; idea:
+// AzumattDev's StatusEffectM
 
 using System.Collections.Generic;
 using System.Reflection;
@@ -25,9 +26,9 @@ public static partial class KyStatusEffects
     }
 
     /// <summary>
-    ///     Gives the effect its name and tooltip as translatable texts (the English text is the default; other languages
-    ///     come from the mod's translation files, keys <c>kyse_&lt;effect&gt;_name</c> and <c>_tooltip</c>) and its icon.
-    ///     Expected outcome: true when the effect was described.
+    ///     Gives the effect its name and tooltip as translatable texts (the English text is the default; other
+    ///     languages come from the mod's translation files, keys <c>kyse_&lt;effect&gt;_name</c> and <c>_tooltip</c>)
+    ///     and its icon. Expected outcome: true when the effect was described.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool Describe(StatusEffect effect, string englishName, string englishTooltip, Sprite icon)
@@ -36,7 +37,8 @@ public static partial class KyStatusEffects
         return DescribeCore(ModContexts.For(Assembly.GetCallingAssembly()), effect, englishName, englishTooltip, icon);
     }
 
-    private static bool DescribeCore(ModContext ctx, StatusEffect effect, string englishName, string englishTooltip, Sprite icon)
+    private static bool DescribeCore(ModContext ctx, StatusEffect effect, string englishName, string englishTooltip,
+        Sprite icon)
     {
         bool described = effect != null;
         if (described)
@@ -64,9 +66,9 @@ public static partial class KyStatusEffects
 
 
     /// <summary>
-    ///     Binds one number setting per entry of <paramref name="settings" /> in section <paramref name="section" /> and
-    ///     applies it now and on every change; with a <paramref name="sync" /> the server decides it. Expected outcome:
-    ///     the number of settings bound.
+    ///     Binds one number setting per entry of <paramref name="settings" /> in section <paramref name="section" />
+    ///     and applies it now and on every change; with a <paramref name="sync" /> the server decides it. Expected
+    ///     outcome: the number of settings bound.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static int Configure(ConfigFile config, ConfigSync sync, string section, params KyEffectSetting[] settings)
@@ -85,7 +87,8 @@ public static partial class KyStatusEffects
         }
 
         ModLog.Verbose(ctx,
-            $"KyStatusEffects.Configure: section '{section}' - {bound} setting(s) bound, server decides={sync != null}");
+            $"KyStatusEffects.Configure: section '{section}' - {bound} setting(s) bound, server " +
+            $"decides={sync != null}");
         return bound;
     }
 

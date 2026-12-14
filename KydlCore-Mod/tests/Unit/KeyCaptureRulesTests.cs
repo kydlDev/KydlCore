@@ -1,4 +1,5 @@
-// KeyCaptureRulesTests.cs - KeyCaptureRules (D-075): what a frame of key presses means for the press-to-rebind button of the Settings page
+// KeyCaptureRulesTests.cs - KeyCaptureRules (D-075): what a frame of key presses means for the press-to-rebind button
+// of the Settings page
 
 using System;
 using System.Collections.Generic;
@@ -33,7 +34,8 @@ public class KeyCaptureRulesTests
 
     private static string Text(KeyCode main, params KeyCode[] mods)
     {
-        return (string)Rules.GetMethod("ShortcutText", ModAssembly.AllMembers).Invoke(null, new object[] { main, new List<KeyCode>(mods) });
+        return (string)Rules.GetMethod("ShortcutText", ModAssembly.AllMembers)
+            .Invoke(null, new object[] { main, new List<KeyCode>(mods) });
     }
 
     private static bool IsMod(KeyCode k)
@@ -72,7 +74,8 @@ public class KeyCaptureRulesTests
     public void NullPressed_Waits()
     {
         object[] args = new object[] { null, null, false, KeyCode.None, null };
-        Assert.That(Rules.GetMethod("Decide", ModAssembly.AllMembers).Invoke(null, args).ToString(), Is.EqualTo("Waiting"));
+        Assert.That(Rules.GetMethod("Decide", ModAssembly.AllMembers).Invoke(null, args).ToString(),
+            Is.EqualTo("Waiting"));
     }
 
     [Test]
@@ -181,7 +184,8 @@ public class KeyCaptureRulesTests
         object[] args = new object[] { new List<KeyCode> { KeyCode.K }, null, true, KeyCode.None, null };
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(Rules.GetMethod("Decide", ModAssembly.AllMembers).Invoke(null, args).ToString(), Is.EqualTo("Done"));
+            Assert.That(Rules.GetMethod("Decide", ModAssembly.AllMembers).Invoke(null, args).ToString(),
+                Is.EqualTo("Done"));
             Assert.That((List<KeyCode>)args[4], Is.Empty);
         }
     }
@@ -230,7 +234,9 @@ public class KeyCaptureRulesTests
     [Test]
     public void ShortcutText_NullModifiers()
     {
-        Assert.That((string)Rules.GetMethod("ShortcutText", ModAssembly.AllMembers).Invoke(null, new object[] { KeyCode.Alpha3, null }),
+        Assert.That(
+            (string)Rules.GetMethod("ShortcutText", ModAssembly.AllMembers)
+                .Invoke(null, new object[] { KeyCode.Alpha3, null }),
             Is.EqualTo("3"));
     }
 }

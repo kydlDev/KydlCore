@@ -1,4 +1,5 @@
-// FlightNote.cs - One line of the flight recorder's timeline: a state change, a decision, a test result, a CHECK OFF, or one env
+// FlightNote.cs - One line of the flight recorder's timeline: a state change, a decision, a test result, a CHECK OFF,
+// or one env
 
 using System;
 using KydlCore.Core;
@@ -37,12 +38,20 @@ internal readonly struct FlightNote : IEquatable<FlightNote>
 
     /// <summary>Value equality (S3898).</summary>
     bool IEquatable<FlightNote>.Equals(FlightNote other)
-        => Time.CompareTo(other.Time) == 0 && object.Equals(Source, other.Source) && object.Equals(Text, other.Text);
+    {
+        return Time.CompareTo(other.Time) == 0 && Equals(Source, other.Source) && Equals(Text, other.Text);
+    }
 
     /// <inheritdoc />
     public override bool Equals(object obj)
-        => obj is FlightNote other && ((IEquatable<FlightNote>)this).Equals(other);
+    {
+        return obj is FlightNote other && ((IEquatable<FlightNote>)this).Equals(other);
+    }
 
     /// <inheritdoc />
-    public override int GetHashCode() => unchecked(((Time.GetHashCode() * 397) ^ (Source?.GetHashCode() ?? 0) * 397) ^ (Text?.GetHashCode() ?? 0));
+    public override int GetHashCode()
+    {
+        return unchecked((Time.GetHashCode() * 397) ^ ((Source?.GetHashCode() ?? 0) * 397) ^
+                         (Text?.GetHashCode() ?? 0));
+    }
 }

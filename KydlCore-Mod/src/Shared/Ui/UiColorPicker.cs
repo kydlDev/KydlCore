@@ -44,9 +44,6 @@ public sealed class UiColorPicker
         "#3498DB", "#9B59B6", "#FF33FF", "#7F8C8D"
     };
 
-    /// <summary>The colour editor element to add to a parent.</summary>
-    public VisualElement Root { get; }
-
     private readonly Action<string> _changed;
     private readonly TextField _hex;
 
@@ -135,7 +132,8 @@ public sealed class UiColorPicker
         Root.Add(UiControls.Row("Blue", _b.Root));
         if (brightness)
         {
-            _bright = new UiSlider(0, Percent, v * Percent, "0", OnBrightness, new[] { 0f, F0_25, Half, ThreeQuarters, 1f });
+            _bright = new UiSlider(0, Percent, v * Percent, "0", OnBrightness,
+                new[] { 0f, F0_25, Half, ThreeQuarters, 1f });
             Root.Add(UiControls.Row("Brightness", _bright.Root));
         }
 
@@ -147,6 +145,9 @@ public sealed class UiColorPicker
         Root.Add(hexRow);
         Show(true);
     }
+
+    /// <summary>The colour editor element to add to a parent.</summary>
+    public VisualElement Root { get; }
 
     /// <summary>The colour as "#RRGGBB".</summary>
     public string Hex => $"#{ColorUtility.ToHtmlStringRGB(_c)}";

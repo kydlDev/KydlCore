@@ -1,4 +1,5 @@
-// KyCreatures.Tame.cs - Called when the game's items are set up (CreaturePatches): taming and food of every creature go onto its prefa
+// KyCreatures.Tame.cs - Called when the game's items are set up (CreaturePatches): taming and food of every creature go
+// onto its prefa
 
 using HarmonyLib;
 using KydlCore.Core;

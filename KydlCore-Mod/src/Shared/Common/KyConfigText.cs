@@ -11,18 +11,16 @@ using KydlCore.Presentation.Hub.Pages;
 namespace KydlCore.Common;
 
 /// <summary>
-///     SHARED (KydlCore 1.2.5, user 2026-12-14). The texts of a mod's config entries in the player's language on the
-///     F6 settings page: section names, setting names, setting descriptions and the values of a drop-down. The config
-///     FILE is never changed (keys and values stay English); only what the page shows is translated. A mod calls
-///     <see cref="Register" /> once after its last Bind: the English texts are read from the real entries, put into
-///     the mod's translation table (so they are in <c>config/&lt;Mod&gt;/translation/English.json</c> and a player
+///     SHARED (KydlCore 1.2.5, user 2026-12-14). The texts of a mod's config entries in the player's language on the F6
+///     settings page: section names, setting names, setting descriptions and the values of a drop-down. The config FILE
+///     is never changed (keys and values stay English); only what the page shows is translated. A mod calls
+///     <see cref="Register" /> once after its last Bind: the English texts are read from the real entries, put into the
+///     mod's translation table (so they are in <c>config/&lt;Mod&gt;/translation/English.json</c> and a player
 ///     translates them like any other text of the mod) and the page looks them up by the keys below. A text with no
 ///     translation shows in English.
 /// </summary>
 public static class KyConfigText
 {
-
-
     /// <summary>
     ///     Reads the English texts of every shown entry of <paramref name="file" /> and registers them for the calling
     ///     mod. Call after the last Bind (and again after a later one: the tables merge). Expected outcome: the number

@@ -1,17 +1,16 @@
-// ItemLookTestHooks.cs - Hooks that look at what a PLAYER sees of a mod's items (user, 2026-11-30: slippers shown as the bare key, whip
+// ItemLookTestHooks.cs - Hooks that look at what a PLAYER sees of a mod's items (user, 2026-11-30: slippers shown as
+// the bare key, whip
 
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Text;
+using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Features.Items.Contracts;
 using KydlCore.Features.Items.Infrastructure;
 using UnityEngine;
-using Object = UnityEngine.Object;
-using HarmonyLib;
 
 namespace KydlCore.Testing.TestHooks;
 
@@ -22,11 +21,16 @@ namespace KydlCore.Testing.TestHooks;
 /// </summary>
 internal static partial class ItemLookTestHooks
 {
-    private static bool NamedLikeALogo(string lower, string tex)
-        => lower.Contains("logo") || lower.Contains("banner") || tex.Equals("icon", StringComparison.OrdinalIgnoreCase);
-
     private const int Length60 = 60;
     private const int Substring60 = 60;
+
+    private static readonly string[] Marks = { " BAD-NAME", " BAD-DESC", " BAD-ICON", " SHARED-ICON" };
+
+    private static bool NamedLikeALogo(string lower, string tex)
+    {
+        return lower.Contains("logo") || lower.Contains("banner") ||
+               tex.Equals("icon", StringComparison.OrdinalIgnoreCase);
+    }
 
     /// <summary>
     ///     For every non-material KY-Items entry of one mod: the displayed name and description (Localization.Localize
@@ -48,28 +52,6 @@ internal static partial class ItemLookTestHooks
         return
             $"entries {tally.Entries}, names bad {tally.BadName}, descriptions bad {tally.BadDesc}, icons bad " +
             $"{tally.BadIcon}, icons shared {tally.SharedIcon}";
-    }
-
-    private sealed class LookTally
-    {
-        internal int Entries { get; set; }
-
-        internal int BadName { get; set; }
-
-        internal int BadDesc { get; set; }
-
-        internal int BadIcon { get; set; }
-
-        internal int SharedIcon { get; set; }
-
-        internal void Add(bool nameBad, bool descBad, bool iconBad, bool iconShared)
-        {
-            Entries++;
-            BadName += nameBad ? 1 : 0;
-            BadDesc += descBad ? 1 : 0;
-            BadIcon += iconBad ? 1 : 0;
-            SharedIcon += iconShared ? 1 : 0;
-        }
     }
 
     // the name token and the description of an entry: from its item, else from its piece, else the entry's own token
@@ -118,17 +100,10 @@ internal static partial class ItemLookTestHooks
             $" {w:0}x{h:0}{Flag(iconBad, Mark.Icon)}{Flag(iconShared, Mark.Shared)}");
     }
 
-    private enum Mark
+    private static string Flag(bool on, Mark mark)
     {
-        Name,
-        Desc,
-        Icon,
-        Shared
+        return on ? Marks[(int)mark] : "";
     }
-
-    private static readonly string[] Marks = { " BAD-NAME", " BAD-DESC", " BAD-ICON", " SHARED-ICON" };
-
-    private static string Flag(bool on, Mark mark) => on ? Marks[(int)mark] : "";
 
     private static bool BadText(string shown, string token)
     {
@@ -154,7 +129,7 @@ internal static partial class ItemLookTestHooks
             return "no local player";
         }
 
-        HashSet<string> known = AccessTools.Field(typeof(Player), "m_knownRecipes")?.GetValue(p) as HashSet<string>;
+        var known = AccessTools.Field(typeof(Player), "m_knownRecipes")?.GetValue(p) as HashSet<string>;
         if (known == null)
         {
             return "known recipes not found";
@@ -303,5 +278,35 @@ internal static partial class ItemLookTestHooks
         }
 
         return " (" + shown + " of " + slots + " slots show a popup)";
+    }
+
+    private sealed class LookTally
+    {
+        internal int Entries { get; set; }
+
+        internal int BadName { get; set; }
+
+        internal int BadDesc { get; set; }
+
+        internal int BadIcon { get; set; }
+
+        internal int SharedIcon { get; set; }
+
+        internal void Add(bool nameBad, bool descBad, bool iconBad, bool iconShared)
+        {
+            Entries++;
+            BadName += nameBad ? 1 : 0;
+            BadDesc += descBad ? 1 : 0;
+            BadIcon += iconBad ? 1 : 0;
+            SharedIcon += iconShared ? 1 : 0;
+        }
+    }
+
+    private enum Mark
+    {
+        Name,
+        Desc,
+        Icon,
+        Shared
     }
 }

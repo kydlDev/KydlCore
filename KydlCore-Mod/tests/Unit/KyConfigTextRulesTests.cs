@@ -1,4 +1,5 @@
-// KyConfigTextRulesTests.cs - KyClock in the built mod DLL (reached by reflection, like the other public classes of Common)
+// KyConfigTextRulesTests.cs - KyClock in the built mod DLL (reached by reflection, like the other public classes of
+// Common)
 
 using System;
 using System.Reflection;
@@ -40,9 +41,12 @@ public class KyConfigTextRulesTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(KyConfigTextRules.NameKey("m", "A", "b"), Is.Not.EqualTo(KyConfigTextRules.NameKey("m", "A", "c")));
-            Assert.That(KyConfigTextRules.NameKey("m", "A", "b"), Is.Not.EqualTo(KyConfigTextRules.NameKey("m", "B", "b")));
-            Assert.That(KyConfigTextRules.NameKey("m", "A", "b"), Is.Not.EqualTo(KyConfigTextRules.DescriptionKey("m", "A", "b")));
+            Assert.That(KyConfigTextRules.NameKey("m", "A", "b"),
+                Is.Not.EqualTo(KyConfigTextRules.NameKey("m", "A", "c")));
+            Assert.That(KyConfigTextRules.NameKey("m", "A", "b"),
+                Is.Not.EqualTo(KyConfigTextRules.NameKey("m", "B", "b")));
+            Assert.That(KyConfigTextRules.NameKey("m", "A", "b"),
+                Is.Not.EqualTo(KyConfigTextRules.DescriptionKey("m", "A", "b")));
         }
     }
 }
@@ -51,6 +55,12 @@ public class KyConfigTextRulesTests
 [TestFixture]
 public class KyClockTests
 {
+    [TearDown]
+    public void BackToTheSystemClock()
+    {
+        Call("Reset");
+    }
+
     private static readonly Type ClockType = ModAssembly.Type("KydlCore.Common.KyClock");
     private static readonly DateTimeOffset Start = new(2026, 12, 14, 8, 30, 0, TimeSpan.Zero);
 
@@ -61,18 +71,13 @@ public class KyClockTests
 
     private static DateTimeOffset UtcNow()
     {
-        return (DateTimeOffset)ClockType.GetProperty("UtcNow", BindingFlags.Public | BindingFlags.Static)!.GetValue(null)!;
+        return (DateTimeOffset)ClockType.GetProperty("UtcNow", BindingFlags.Public | BindingFlags.Static)!
+            .GetValue(null)!;
     }
 
     private static DateTimeOffset Now()
     {
         return (DateTimeOffset)ClockType.GetProperty("Now", BindingFlags.Public | BindingFlags.Static)!.GetValue(null)!;
-    }
-
-    [TearDown]
-    public void BackToTheSystemClock()
-    {
-        Call("Reset");
     }
 
     [Test]

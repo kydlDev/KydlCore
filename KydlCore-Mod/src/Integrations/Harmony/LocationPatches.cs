@@ -1,11 +1,14 @@
-// LocationPatches.cs - Before the game's zone system sets its locations up, the mods' locations and vegetation go into its lists
+// LocationPatches.cs - Before the game's zone system sets its locations up, the mods' locations and vegetation go into
+// its lists
 
 using HarmonyLib;
 using KydlCore.Common;
 
 namespace KydlCore.Integrations.Harmony;
 
-/// <summary>Before the game's zone system sets its locations up, the mods' locations and vegetation go into its lists.</summary>
+/// <summary>
+///     Before the game's zone system sets its locations up, the mods' locations and vegetation go into its lists.
+/// </summary>
 [HarmonyPatch(typeof(ZoneSystem), "SetupLocations")]
 internal static class LocationsIntoZoneSystem
 {

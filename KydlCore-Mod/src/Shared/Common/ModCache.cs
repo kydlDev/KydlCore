@@ -1,4 +1,5 @@
-// ModCache.cs - Files a mod writes for itself that are not config (dumps, generated data, caches) go to BepInEx/cache/&lt;mod 
+// ModCache.cs - Files a mod writes for itself that are not config (dumps, generated data, caches) go to
+// BepInEx/cache/&lt;mod
 
 using System.IO;
 using BepInEx;
@@ -29,7 +30,8 @@ public static class ModCache
             string dirResult = dir;
             if (CoreLog.Due("ModCache.Dir:19", CoreLog.Brief))
             {
-                ModLog.Every("ModCache.Dir:19", CoreLog.Brief, $"ModCache.Dir: returns {CoreLog.Shown(dirResult)} (line 19)");
+                ModLog.Every("ModCache.Dir:19", CoreLog.Brief,
+                    $"ModCache.Dir: returns {CoreLog.Shown(dirResult)} (line 19)");
             }
 
             return dirResult;

@@ -1,4 +1,5 @@
-// IKyGameSide.cs - The game-side part of KY-Items (MIGRATION_DECISIONS B13): the registry itself knows no game code; this capabil
+// IKyGameSide.cs - The game-side part of KY-Items (MIGRATION_DECISIONS B13): the registry itself knows no game code;
+// this capabil
 
 using System;
 using System.Collections.Generic;
@@ -25,6 +26,7 @@ internal interface IKyGameSide
     /// Adds a contribution's prefab to the game. Expected outcome: Accepted when the game side took it.
     KyResult Register(KyContribution contribution, string id);
 
-    /// Puts the (changed) recipe of a registered contribution on the game's recipe / piece. Expected outcome: true when it was updated.
+    /// Puts the (changed) recipe of a registered contribution on the game's recipe / piece. Expected outcome: true when
+    /// it was updated.
     bool RefreshRecipe(KyContribution contribution, string id);
 }

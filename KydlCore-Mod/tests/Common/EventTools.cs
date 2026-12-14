@@ -1,4 +1,5 @@
-// EventTools.cs - builds an event handler of a type that is only known at run time (the built mod DLL is reached by reflection)
+// EventTools.cs - builds an event handler of a type that is only known at run time (the built mod DLL is reached by
+// reflection)
 
 using System;
 using System.Linq;
@@ -17,7 +18,8 @@ internal static class EventTools
     {
         ParameterExpression[] ps = handlerType.GetMethod("Invoke").GetParameters()
             .Select(p => Expression.Parameter(p.ParameterType)).ToArray();
-        Expression pack = Expression.NewArrayInit(typeof(object), ps.Select(p => Expression.Convert(p, typeof(object))));
+        Expression pack =
+            Expression.NewArrayInit(typeof(object), ps.Select(p => Expression.Convert(p, typeof(object))));
         return Expression.Lambda(handlerType, Expression.Invoke(Expression.Constant(body), pack), ps).Compile();
     }
 }

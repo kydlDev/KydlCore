@@ -173,7 +173,8 @@ internal static class ByUsageUpdateTags
         int added = KyBuildCategory.AddUsageTags(__instance, pieceTable);
         if (CoreLog.Due("ByUsageUpdateTags", CoreLog.Normal))
         {
-            ModLog.Every("ByUsageUpdateTags", CoreLog.Normal, $"ByUsageUpdateTags: {added} custom tag(s) for {pieceTable?.name}");
+            ModLog.Every("ByUsageUpdateTags", CoreLog.Normal,
+                $"ByUsageUpdateTags: {added} custom tag(s) for {pieceTable?.name}");
         }
     }
 }
@@ -246,7 +247,8 @@ internal static class ByUsageGetTagById
 
         if (CoreLog.Due("ByUsageGetTagById.Prefix", CoreLog.Normal))
         {
-            ModLog.Every("ByUsageGetTagById.Prefix", CoreLog.Normal, $"ByUsageGetTagById: id {id} - game runs={runGame}");
+            ModLog.Every("ByUsageGetTagById.Prefix", CoreLog.Normal,
+                $"ByUsageGetTagById: id {id} - game runs={runGame}");
         }
 
         return runGame;

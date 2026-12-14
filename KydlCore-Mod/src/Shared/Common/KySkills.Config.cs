@@ -12,17 +12,12 @@ namespace KydlCore.Common;
 
 /// <summary>
 ///     The settings of a mod skill (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's SkillManager). A mod calls
-///     <see cref="Configure" /> after <c>Add</c>: the skill gets three settings in the mod's config file, decided by the
-///     server - how fast it levels up, how strong its effect is and how much of it a death takes.
+///     <see cref="Configure" /> after <c>Add</c>: the skill gets three settings in the mod's config file, decided by
+///     the server - how fast it levels up, how strong its effect is and how much of it a death takes.
 /// </summary>
 public static partial class KySkills
 {
     private const int DefaultLossPercent = 5;
-    private sealed class SkillSettings
-    {
-        internal float Factor = 1f;
-        internal int Loss = 5;
-    }
 
     private static readonly Dictionary<Skills.SkillType, SkillSettings> Settings = new();
 
@@ -35,22 +30,27 @@ public static partial class KySkills
     public static bool Configure(ConfigFile config, ConfigSync sync, Skills.SkillType type, string section)
     {
         ModLog.Verbose("KySkills.Configure: overload without defaultLossPercent (defaults used)");
-        return ConfigureCore(ModContexts.For(Assembly.GetCallingAssembly()), config, sync, type, section, DefaultLossPercent);
+        return ConfigureCore(ModContexts.For(Assembly.GetCallingAssembly()), config, sync, type, section,
+            DefaultLossPercent);
     }
 
     /// <summary>
     ///     Binds "Skill gain factor", "Skill effect factor" and "Skill loss" in section <paramref name="section" /> of
     ///     <paramref name="config" /> and applies them now and on every change; with a <paramref name="sync" /> the
-    ///     server decides them. Expected outcome: true when the skill is one of the mod's skills and the settings are bound.
+    ///     server decides them. Expected outcome: true when the skill is one of the mod's skills and the settings are
+    ///     bound.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static bool Configure(ConfigFile config, ConfigSync sync, Skills.SkillType type, string section, int defaultLossPercent)
+    public static bool Configure(ConfigFile config, ConfigSync sync, Skills.SkillType type, string section,
+        int defaultLossPercent)
     {
         ModLog.Verbose("KySkills.Configure: capturing the calling mod");
-        return ConfigureCore(ModContexts.For(Assembly.GetCallingAssembly()), config, sync, type, section, defaultLossPercent);
+        return ConfigureCore(ModContexts.For(Assembly.GetCallingAssembly()), config, sync, type, section,
+            defaultLossPercent);
     }
 
-    private static bool ConfigureCore(ModContext ctx, ConfigFile config, ConfigSync sync, Skills.SkillType type, string section, int defaultLossPercent)
+    private static bool ConfigureCore(ModContext ctx, ConfigFile config, ConfigSync sync, Skills.SkillType type,
+        string section, int defaultLossPercent)
     {
         bool known = config != null && Defs.ContainsKey(type) && !string.IsNullOrEmpty(section);
         if (known)
@@ -116,7 +116,9 @@ public static partial class KySkills
         return taken;
     }
 
-    /// <summary>Puts the skills taken by <see cref="BeginDeathLoss" /> back. Expected outcome: the number restored.</summary>
+    /// <summary>
+    ///     Puts the skills taken by <see cref="BeginDeathLoss" /> back. Expected outcome: the number restored.
+    /// </summary>
     internal static int EndDeathLoss(Skills skills, Dictionary<Skills.SkillType, Skills.Skill> taken)
     {
         int restored = 0;
@@ -141,5 +143,11 @@ public static partial class KySkills
         KyNetwork.Share(sync, entry);
         ModLog.Verbose($"KySkills.Bind: [{section}] {key} = {entry.Value}");
         return entry;
+    }
+
+    private sealed class SkillSettings
+    {
+        internal float Factor = 1f;
+        internal int Loss = 5;
     }
 }

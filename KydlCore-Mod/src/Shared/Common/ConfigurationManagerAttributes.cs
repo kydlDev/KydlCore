@@ -2,6 +2,7 @@
 
 using System;
 using BepInEx.Configuration;
+using KydlCore.Core;
 
 namespace KydlCore.Common;
 
@@ -70,7 +71,8 @@ public struct ConfigurationManagerAttributes : IEquatable<ConfigurationManagerAt
 
     /// <summary>Value equality (S3898).</summary>
     bool IEquatable<ConfigurationManagerAttributes>.Equals(ConfigurationManagerAttributes other)
-        => (
+    {
+        return (
             Browsable, Category, CustomDrawer, DefaultValue,
             Description, DispName, HideDefaultButton, HideSettingName,
             IsAdminOnly, IsAdvanced, ObjToStr, Order,
@@ -79,16 +81,50 @@ public struct ConfigurationManagerAttributes : IEquatable<ConfigurationManagerAt
             other.Description, other.DispName, other.HideDefaultButton, other.HideSettingName,
             other.IsAdminOnly, other.IsAdvanced, other.ObjToStr, other.Order,
             other.ReadOnly, other.ShowRangeAsPercent, other.StrToObj));
+    }
 
     /// <inheritdoc />
     public override bool Equals(object obj)
-        => obj is ConfigurationManagerAttributes other && ((IEquatable<ConfigurationManagerAttributes>)this).Equals(other);
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("ConfigurationManagerAttributes.Equals", CoreLog.Brief,
+                "ConfigurationManagerAttributes.Equals()");
+        }
+
+        bool result = obj is ConfigurationManagerAttributes other &&
+                      ((IEquatable<ConfigurationManagerAttributes>)this).Equals(other);
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("ConfigurationManagerAttributes.Equals:returns", CoreLog.Brief,
+                $"ConfigurationManagerAttributes.Equals: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     /// <inheritdoc />
     public override int GetHashCode()
-        => (
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("ConfigurationManagerAttributes.GetHashCode", CoreLog.Brief,
+                "ConfigurationManagerAttributes.GetHashCode()");
+        }
+
+        int result = (
             Browsable, Category, CustomDrawer, DefaultValue,
             Description, DispName, HideDefaultButton, HideSettingName,
             IsAdminOnly, IsAdvanced, ObjToStr, Order,
             ReadOnly, ShowRangeAsPercent, StrToObj).GetHashCode();
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("ConfigurationManagerAttributes.GetHashCode:returns", CoreLog.Brief,
+                $"ConfigurationManagerAttributes.GetHashCode: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 }

@@ -1,4 +1,5 @@
-// KyItemsModel.cs - The pure part of the KY-Items registry (PLAN T-040, DESIGN 6): the list of entries with one entry per prefab n
+// KyItemsModel.cs - The pure part of the KY-Items registry (PLAN T-040, DESIGN 6): the list of entries with one entry
+// per prefab n
 
 using System;
 using System.Collections.Generic;
@@ -122,7 +123,8 @@ internal sealed class KyItemsModel
     {
         if (CoreLog.Due("KyItemsModel.ReplaceWith", CoreLog.Brief))
         {
-            ModLog.Every("KyItemsModel.ReplaceWith", CoreLog.Brief, $"KyItemsModel.ReplaceWith(next={CoreLog.Shown(next)})");
+            ModLog.Every("KyItemsModel.ReplaceWith", CoreLog.Brief,
+                $"KyItemsModel.ReplaceWith(next={CoreLog.Shown(next)})");
         }
 
         bool changed =

@@ -3,20 +3,17 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
 using BepInEx;
-using BepInEx.Bootstrap;
-using BepInEx.Configuration;
 using KydlCore.Bootstrap;
 using KydlCore.Common;
 using KydlCore.Features.Hub.Contracts;
 using KydlCore.Features.Hub.Infrastructure;
-using KydlCore.Features.Items.Contracts;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Object = UnityEngine.Object;
 
 namespace KydlCore.Testing.TestHooks;
 
@@ -41,7 +38,8 @@ internal static class F6ShotsTestHooks
 
     /// <summary>
     ///     Starts the job: one picture per scroll step of every tab of the KydlDev mod `mod` (empty = every mod) into
-    ///     `outDir` (empty = BepInEx\f6shots\&lt;mod&gt;). Expected outcome: "started" (poll kc.f6ShotsStatus until "done ...").
+    ///     `outDir` (empty = BepInEx\f6shots\&lt;mod&gt;). Expected outcome: "started" (poll kc.f6ShotsStatus until
+    ///     "done ...").
     /// </summary>
     [TestHook("kc.f6ShotsStart")]
     private static string Start(string outDir, string mod)
@@ -67,7 +65,9 @@ internal static class F6ShotsTestHooks
         return result;
     }
 
-    /// <summary>Expected outcome: "idle", "running N" (pictures so far) or "done N pictures, M pages" / "failed: ...".</summary>
+    /// <summary>
+    ///     Expected outcome: "idle", "running N" (pictures so far) or "done N pictures, M pages" / "failed: ...".
+    /// </summary>
     [TestHook("kc.f6ShotsStatus")]
     private static string Status()
     {
@@ -100,18 +100,6 @@ internal static class F6ShotsTestHooks
             ? $"done {run.Pictures} pictures, {run.Pages} pages"
             : "failed: " + run.Failure.Message;
         ModLog.Verbose($"F6ShotsTestHooks.RunAll: {_status}");
-    }
-
-    // what one run of the shots has collected so far
-    private sealed class ShotRun
-    {
-        internal StringBuilder Manifest { get; } = new("{\"pages\":[");
-
-        internal int Pictures { get; set; }
-
-        internal int Pages { get; set; }
-
-        internal Exception Failure { get; set; }
     }
 
     private static IEnumerator ShootMod(ShotRun run, string mod)
@@ -157,16 +145,18 @@ internal static class F6ShotsTestHooks
     private static IEnumerator ShootPage(string mod, string tab, List<string> shots, List<string> texts)
     {
         HubHost.Open(mod, tab);
-        for (var i = 0; i < LayoutFrames; i++)
+        for (int i = 0; i < LayoutFrames; i++)
         {
             yield return null;
         }
 
         VisualElement root = HubHost.ViewRoot;
         ScrollView scroll = BiggestScroll(root);
-        float max = scroll == null ? 0f : Mathf.Max(0f, scroll.contentContainer.layout.height - scroll.contentViewport.layout.height);
+        float max = scroll == null
+            ? 0f
+            : Mathf.Max(0f, scroll.contentContainer.layout.height - scroll.contentViewport.layout.height);
         float stride = scroll == null ? 1f : Mathf.Max(1f, scroll.contentViewport.layout.height - Overlap);
-        for (var n = 0; n < MaxSteps; n++)
+        for (int n = 0; n < MaxSteps; n++)
         {
             float offset = Mathf.Min(max, n * stride);
             if (scroll != null)
@@ -222,7 +212,8 @@ internal static class F6ShotsTestHooks
         }
     }
 
-    // The hub window as pixels: the element's panel rectangle scaled to the screen, y flipped (screen pixels start at the bottom).
+    // The hub window as pixels: the element's panel rectangle scaled to the screen, y flipped (screen pixels start at
+    // the bottom).
     private static void Save(VisualElement root, string path)
     {
         Texture2D screen = ScreenCapture.CaptureScreenshotAsTexture();
@@ -238,12 +229,12 @@ internal static class F6ShotsTestHooks
             var crop = new Texture2D(w, h, TextureFormat.RGB24, false);
             crop.SetPixels(screen.GetPixels(x, y, w, h));
             crop.Apply();
-            File.WriteAllBytes(path, ImageConversion.EncodeToPNG(Shrunk(crop)));
-            UnityEngine.Object.Destroy(crop);
+            File.WriteAllBytes(path, Shrunk(crop).EncodeToPNG());
+            Object.Destroy(crop);
         }
         finally
         {
-            UnityEngine.Object.Destroy(screen);
+            Object.Destroy(screen);
         }
 
         ModLog.Verbose($"F6ShotsTestHooks.Save: wrote {path}");
@@ -259,9 +250,9 @@ internal static class F6ShotsTestHooks
 
         float f = (float)MaxWidth / src.width;
         var dst = new Texture2D(MaxWidth, Mathf.Max(1, Mathf.RoundToInt(src.height * f)), TextureFormat.RGB24, false);
-        for (var y = 0; y < dst.height; y++)
+        for (int y = 0; y < dst.height; y++)
         {
-            for (var x = 0; x < dst.width; x++)
+            for (int x = 0; x < dst.width; x++)
             {
                 dst.SetPixel(x, y, src.GetPixel(Mathf.RoundToInt(x / f), Mathf.RoundToInt(y / f)));
             }
@@ -270,5 +261,17 @@ internal static class F6ShotsTestHooks
         dst.Apply();
         ModLog.Verbose($"F6ShotsTestHooks.Shrunk: {src.width}x{src.height} -> {dst.width}x{dst.height}");
         return dst;
+    }
+
+    // what one run of the shots has collected so far
+    private sealed class ShotRun
+    {
+        internal StringBuilder Manifest { get; } = new("{\"pages\":[");
+
+        internal int Pictures { get; set; }
+
+        internal int Pages { get; set; }
+
+        internal Exception Failure { get; set; }
     }
 }

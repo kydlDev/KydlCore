@@ -5,9 +5,9 @@ using System;
 namespace KydlCore.Core;
 
 /// <summary>
-///     KydlCore 1.3.0. The data of an event that carries one value, for <c>EventHandler&lt;KyValueEventArgs&lt;T&gt;&gt;</c>
-///     (Sonar S3906 wants every event to use the standard handler shape). Expected outcome: <see cref="Value" /> is the
-///     value the event was raised with.
+///     KydlCore 1.3.0. The data of an event that carries one value, for
+///     <c>EventHandler&lt;KyValueEventArgs&lt;T&gt;&gt;</c> (Sonar S3906 wants every event to use the standard handler
+///     shape). Expected outcome: <see cref="Value" /> is the value the event was raised with.
 /// </summary>
 public sealed class KyValueEventArgs<T> : EventArgs
 {

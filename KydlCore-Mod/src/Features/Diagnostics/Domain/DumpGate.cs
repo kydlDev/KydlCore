@@ -1,4 +1,5 @@
-// DumpGate.cs - Decides whether a flight recorder dump may be written now: at most one dump per kind within its gap (a CHECK O
+// DumpGate.cs - Decides whether a flight recorder dump may be written now: at most one dump per kind within its gap (a
+// CHECK O
 
 using System;
 using System.Collections.Generic;

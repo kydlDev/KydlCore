@@ -1,4 +1,5 @@
-// ExpectedWarning.cs - Test support (KydlCore T-EXPECTWARN, GunPowdered T-023): a scope in which a warning that a test provokes ON PU
+// ExpectedWarning.cs - Test support (KydlCore T-EXPECTWARN, GunPowdered T-023): a scope in which a warning that a test
+// provokes ON PU
 
 using System;
 using System.Collections.Generic;

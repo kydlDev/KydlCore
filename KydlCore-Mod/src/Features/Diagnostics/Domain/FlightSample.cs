@@ -1,4 +1,5 @@
-// FlightSample.cs - One sample of one tracked object: when (seconds on the recorder's clock), where (metres), how fast it moved si
+// FlightSample.cs - One sample of one tracked object: when (seconds on the recorder's clock), where (metres), how fast
+// it moved si
 
 using System;
 using KydlCore.Core;
@@ -50,15 +51,22 @@ internal readonly struct FlightSample : IEquatable<FlightSample>
 
     /// <summary>Value equality (S3898).</summary>
     bool IEquatable<FlightSample>.Equals(FlightSample other)
-        => Time.CompareTo(other.Time) == 0 && X.CompareTo(other.X) == 0 && Y.CompareTo(other.Y) == 0 && Z.CompareTo(other.Z) == 0
-           && Speed.CompareTo(other.Speed) == 0 && object.Equals(Facts, other.Facts);
+    {
+        return Time.CompareTo(other.Time) == 0 && X.CompareTo(other.X) == 0 && Y.CompareTo(other.Y) == 0 &&
+               Z.CompareTo(other.Z) == 0
+               && Speed.CompareTo(other.Speed) == 0 && Equals(Facts, other.Facts);
+    }
 
     /// <inheritdoc />
     public override bool Equals(object obj)
-        => obj is FlightSample other && ((IEquatable<FlightSample>)this).Equals(other);
+    {
+        return obj is FlightSample other && ((IEquatable<FlightSample>)this).Equals(other);
+    }
 
     /// <inheritdoc />
     public override int GetHashCode()
-        => unchecked((((((Time.GetHashCode() * 397) ^ X.GetHashCode() * 397) ^ Y.GetHashCode() * 397)
-           ^ Z.GetHashCode() * 397) ^ Speed.GetHashCode() * 397) ^ (Facts?.GetHashCode() ?? 0));
+    {
+        return unchecked((Time.GetHashCode() * 397) ^ (X.GetHashCode() * 397) ^ (Y.GetHashCode() * 397)
+                         ^ (Z.GetHashCode() * 397) ^ (Speed.GetHashCode() * 397) ^ (Facts?.GetHashCode() ?? 0));
+    }
 }

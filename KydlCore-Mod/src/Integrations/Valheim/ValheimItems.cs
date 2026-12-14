@@ -95,6 +95,41 @@ internal sealed class ValheimItems : IKyGameSide
         return KyResult.Ok(id);
     }
 
+    public bool RefreshRecipe(KyContribution contribution, string id)
+    {
+        bool updated = false;
+        if (contribution != null && contribution.Recipe != null && contribution.Prefab != null)
+        {
+            if (contribution.Kind == KyKind.Piece)
+            {
+                Piece piece = contribution.Prefab.GetComponent<Piece>();
+                if (piece != null)
+                {
+                    piece.m_craftingStation = Station(contribution.Recipe.CraftingStation);
+                    piece.m_resources = Requirements(contribution.Recipe, id);
+                    updated = true;
+                }
+            }
+            else if (ObjectDB.instance != null)
+            {
+                string name = $"Recipe_{contribution.Prefab.name}";
+                Recipe recipe = ObjectDB.instance.m_recipes.Find(r => r != null && r.name == name);
+                if (recipe != null)
+                {
+                    FillRecipe(recipe, contribution, id);
+                    updated = true;
+                }
+            }
+            else
+            {
+                // no other case needs anything here
+            }
+        }
+
+        ModLog.Verbose($"ValheimItems.RefreshRecipe: {id} - updated={updated}");
+        return updated;
+    }
+
     /// <summary>
     ///     ObjectDB woke up (world) or copied the menu one: every contribution goes in, then the registry reads the
     ///     game again. Expected outcome: the number of contributions put in.
@@ -192,41 +227,6 @@ internal sealed class ValheimItems : IKyGameSide
         recipe.m_resources = Requirements(c.Recipe, id);
         ModLog.Verbose($"ValheimItems.FillRecipe: {id} '{recipe.name}' - amount {recipe.m_amount}, level " +
                        $"{recipe.m_minStationLevel}, {recipe.m_resources.Length} requirement(s)");
-    }
-
-    public bool RefreshRecipe(KyContribution contribution, string id)
-    {
-        bool updated = false;
-        if (contribution != null && contribution.Recipe != null && contribution.Prefab != null)
-        {
-            if (contribution.Kind == KyKind.Piece)
-            {
-                Piece piece = contribution.Prefab.GetComponent<Piece>();
-                if (piece != null)
-                {
-                    piece.m_craftingStation = Station(contribution.Recipe.CraftingStation);
-                    piece.m_resources = Requirements(contribution.Recipe, id);
-                    updated = true;
-                }
-            }
-            else if (ObjectDB.instance != null)
-            {
-                string name = $"Recipe_{contribution.Prefab.name}";
-                Recipe recipe = ObjectDB.instance.m_recipes.Find(r => r != null && r.name == name);
-                if (recipe != null)
-                {
-                    FillRecipe(recipe, contribution, id);
-                    updated = true;
-                }
-            }
-            else
-            {
-                // no other case needs anything here
-            }
-        }
-
-        ModLog.Verbose($"ValheimItems.RefreshRecipe: {id} - updated={updated}");
-        return updated;
     }
 
     private static bool AddPiece(KyContribution c, string id)

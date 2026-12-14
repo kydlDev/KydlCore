@@ -1,4 +1,5 @@
-// ConfigPage.Layout.cs - KydlCore's text rules for a page a MOD built itself (user 2026-11-16: "KydlCore displays information at the fo
+// ConfigPage.Layout.cs - KydlCore's text rules for a page a MOD built itself (user 2026-11-16: "KydlCore displays
+// information at the fo
 
 using System;
 using KydlCore.Common;
@@ -144,8 +145,8 @@ internal sealed partial class ConfigPage : IDisposable
         }
 
         // text colours (user 2026-11-16: the colours of setting names and options are KydlCore's, never a mod's): a
-        // text colour that is not one of KydlCore's own is replaced - the value colour inside an input box, the
-        // name colour everywhere else
+        // text colour that is not one of KydlCore's own is replaced - the value colour inside an input box, the name
+        // colour everywhere else
         StyleColor colour = e.style.color;
         bool text = e is TextElement || e is TextField;
         bool foreign = text && colour.keyword == StyleKeyword.Undefined && !e.ClassListContains(UiKit.ChipClass) &&
@@ -155,7 +156,8 @@ internal sealed partial class ConfigPage : IDisposable
             e.style.color = InsideInput(e) ? UiKit.ValueColor : UiKit.NameColor;
         }
 
-        ModLog.Every("ConfigPage.EnforceElement", CoreLog.Brief, $"ConfigPage.EnforceElement: {e.name} recoloured {foreign}");
+        ModLog.Every("ConfigPage.EnforceElement", CoreLog.Brief,
+            $"ConfigPage.EnforceElement: {e.name} recoloured {foreign}");
     }
 
     /// <summary>
@@ -182,10 +184,7 @@ internal sealed partial class ConfigPage : IDisposable
         }
 
         ScaleFonts(root);
-        root.Query<VisualElement>().ForEach(e =>
-        {
-            EnforceElement(e);
-        });
+        root.Query<VisualElement>().ForEach(e => { EnforceElement(e); });
     }
 
     private static bool InsideInput(VisualElement e)
@@ -231,7 +230,8 @@ internal sealed partial class ConfigPage : IDisposable
             {
                 if (CoreLog.Due("ConfigPage.ScaleFonts:249", CoreLog.Brief))
                 {
-                    ModLog.Every("ConfigPage.ScaleFonts:249", CoreLog.Brief, "ConfigPage.ScaleFonts: returns (line 249)");
+                    ModLog.Every("ConfigPage.ScaleFonts:249", CoreLog.Brief,
+                        "ConfigPage.ScaleFonts: returns (line 249)");
                 }
 
                 return;

@@ -1,4 +1,5 @@
-// DumpGateTests.cs - When a flight recorder dump may be written: one per kind within its gap, a fixed number per game start
+// DumpGateTests.cs - When a flight recorder dump may be written: one per kind within its gap, a fixed number per game
+// start
 
 using KydlCore.Features.Diagnostics.Domain;
 

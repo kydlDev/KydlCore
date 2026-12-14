@@ -29,9 +29,9 @@ public sealed class KyTradeItem
 }
 
 /// <summary>
-///     SHARED (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's ItemManager). Lets a mod put its items into the
-///     shop of Haldor, Hildir or the Bog Witch. <see cref="Add" /> in Awake; the trader's list gets the items every time
-///     it is built (TradePatches), so a changed setting counts at once.
+///     SHARED (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's ItemManager). Lets a mod put its items into the shop
+///     of Haldor, Hildir or the Bog Witch. <see cref="Add" /> in Awake; the trader's list gets the items every time it
+///     is built (TradePatches), so a changed setting counts at once.
 /// </summary>
 public static class KyTrade
 {
@@ -72,6 +72,7 @@ public static class KyTrade
                 new ConfigDescription("How many one purchase gives.", new AcceptableValueRange<int>(1, 999))));
             ConfigEntry<string> key = KyNetwork.Share(sync, config.Bind(section, "Trader required key",
                 item.RequiredGlobalKey, "The world key that has to be set first (empty = always)."));
+
             void Take()
             {
                 ModLog.Verbose("KyTrade.Take: trade settings applied");
@@ -101,7 +102,8 @@ public static class KyTrade
         var result = new List<Trader.TradeItem>();
         foreach (KyTradeItem item in All)
         {
-            ItemDrop drop = (item.Traders & trader) == 0 || trader == KyTrader.None ? null
+            ItemDrop drop = (item.Traders & trader) == 0 || trader == KyTrader.None
+                ? null
                 : KyPrefabs.Get(item.Item)?.GetComponent<ItemDrop>();
             bool open = drop != null && (string.IsNullOrEmpty(item.RequiredGlobalKey) ||
                                          (ZoneSystem.instance != null &&

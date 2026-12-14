@@ -1,4 +1,5 @@
-// KyPadMaskPatch.cs - D-177: every named game button read goes through ZInput.TryGetButtonState; a claimed control reads as not pres
+// KyPadMaskPatch.cs - D-177: every named game button read goes through ZInput.TryGetButtonState; a claimed control
+// reads as not pres
 
 using HarmonyLib;
 using KydlCore.Core;

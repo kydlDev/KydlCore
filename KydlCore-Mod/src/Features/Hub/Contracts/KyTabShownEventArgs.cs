@@ -6,8 +6,8 @@ using KydlCore.Core;
 namespace KydlCore.Common;
 
 /// <summary>
-///     KydlCore 1.3.0. The data of <see cref="KyHub.TabShown" />. Expected outcome: the GUID of the mod and the id of the
-///     tab that was shown.
+///     KydlCore 1.3.0. The data of <see cref="KyHub.TabShown" />. Expected outcome: the GUID of the mod and the id of
+///     the tab that was shown.
 /// </summary>
 public sealed class KyTabShownEventArgs : EventArgs
 {

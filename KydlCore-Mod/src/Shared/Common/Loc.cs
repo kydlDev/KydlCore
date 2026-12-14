@@ -135,9 +135,9 @@ public static class Loc
     }
 
     /// <summary>
-    ///     The text of a key registered by a mod (KyConfigText: the F6 page), in the game's language. A mod that did not
-    ///     register the key, or a language without it, shows the <paramref name="english" /> text. Expected outcome: never
-    ///     null, never a "[key]".
+    ///     The text of a key registered by a mod (KyConfigText: the F6 page), in the game's language. A mod that did
+    ///     not register the key, or a language without it, shows the <paramref name="english" /> text. Expected
+    ///     outcome: never null, never a "[key]".
     /// </summary>
     internal static string TextFor(ModContext ctx, string key, string english)
     {

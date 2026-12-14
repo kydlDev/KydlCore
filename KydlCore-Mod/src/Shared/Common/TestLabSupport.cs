@@ -5,8 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using KydlCore.Core;
 using HarmonyLib;
+using KydlCore.Core;
 
 namespace KydlCore.Common;
 
@@ -74,11 +74,13 @@ public static class TestLabSupport
     {
         ModContext ctx = ModContexts.For(tests);
         var verdicts = new List<(string Name, string Verdict)>();
-        foreach (MethodInfo m in AccessTools.GetDeclaredMethods(tests).Where(x => x.IsStatic && IsSelfTest(x, includeStartup)))
+        foreach (MethodInfo m in AccessTools.GetDeclaredMethods(tests)
+                     .Where(x => x.IsStatic && IsSelfTest(x, includeStartup)))
         {
             string r = RunOne(m);
             verdicts.Add((m.Name, r));
-            ModLog.Info(ctx, $"TestLab self-test {m.Name} -> {(r.Length > SelfTestShown ? r.Substring(0, SelfTestShown) : r)}");
+            ModLog.Info(ctx,
+                $"TestLab self-test {m.Name} -> {(r.Length > SelfTestShown ? r.Substring(0, SelfTestShown) : r)}");
         }
 
         string result = Summary(tests.Name, verdicts);
@@ -92,8 +94,9 @@ public static class TestLabSupport
         int skip = verdicts.Count(v => v.Verdict.StartsWith("SKIP", StringComparison.Ordinal));
         int fail = verdicts.Count - pass - skip;
         var bad = new StringBuilder();
-        foreach ((string name, string r) in verdicts.Where(v => !v.Verdict.StartsWith("PASS", StringComparison.Ordinal) &&
-                                                               !v.Verdict.StartsWith("SKIP", StringComparison.Ordinal)))
+        foreach ((string name, string r) in verdicts.Where(v =>
+                     !v.Verdict.StartsWith("PASS", StringComparison.Ordinal) &&
+                     !v.Verdict.StartsWith("SKIP", StringComparison.Ordinal)))
         {
             if (bad.Length < Length600)
             {

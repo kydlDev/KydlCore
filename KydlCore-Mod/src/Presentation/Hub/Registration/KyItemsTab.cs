@@ -1,4 +1,5 @@
-// KyItemsTab.cs - KydlCore's own tabs in the KY hub (PLAN T-041, DESIGN 6, open question U1): "Settings" (its own config, the sa
+// KyItemsTab.cs - KydlCore's own tabs in the KY hub (PLAN T-041, DESIGN 6, open question U1): "Settings" (its own
+// config, the sa
 
 using System;
 using System.Linq;
@@ -163,7 +164,8 @@ internal static class KyItemsTab
         {
             if (CoreLog.Due("KyItemsTab.ToggleView:92", CoreLog.Brief))
             {
-                ModLog.Every("KyItemsTab.ToggleView:92", CoreLog.Brief, "KyItemsTab.ToggleView: returns false (line 92)");
+                ModLog.Every("KyItemsTab.ToggleView:92", CoreLog.Brief,
+                    "KyItemsTab.ToggleView: returns false (line 92)");
             }
 
             return false;
