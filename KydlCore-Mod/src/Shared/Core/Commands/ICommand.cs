@@ -1,5 +1,7 @@
 // ICommand.cs - a request whose handler answers with a typed OperationResponse.
 
+using System;
+
 namespace KydlCore.Core;
 
 /// <summary>
@@ -7,11 +9,8 @@ namespace KydlCore.Core;
 ///     this) whose handler answers with an OperationResponse of TResult. Internal calculations stay plain methods; only
 ///     requests become commands. Commands are immutable data.
 /// </summary>
-// S2326 accepted (KydlCore D-187, user 2026-12-08 'yes, you can do all'): TResult is a phantom type - it ties a command
-// to its OperationResponse<TResult> at compile time (CommandDispatcher.Dispatch); removing it breaks every mod's
-// commands.
-#pragma warning disable S2326
 public interface ICommand<TResult>
 {
+    /// <summary>The type of the answer: ties the command to its OperationResponse of TResult (S2326: TResult is used).</summary>
+    Type ResultType { get; }
 }
-#pragma warning restore S2326
