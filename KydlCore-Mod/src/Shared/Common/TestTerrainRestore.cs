@@ -52,55 +52,7 @@ public static class TestTerrainRestore
         int restored = 0;
         foreach (TerrainComp comp in Object.FindObjectsByType<TerrainComp>(FindObjectsSortMode.None))
         {
-            ZNetView nview = NView(comp);
-            if (nview == null || !nview.IsValid())
-            {
-                continue;
-            }
-
-            Vector3 d = comp.transform.position - spot;
-            d.y = 0f;
-            if (d.magnitude > TestCleanupRules.RangeMetres + TestCleanupRules.ZoneMetres)
-            {
-                continue;
-            }
-
-            if (!nview.IsOwner())
-            {
-                nview.ClaimOwnership();
-            }
-
-            Vector3 at = comp.transform.position;
-            (int X, int Z)
-                zone = TestCleanupRules.TerrainKey(at.x,
-                    at.z); // the zone, not the ZDOID: a relog gives the compiler a new id, its zone stays
-            if (!copy.TryGetValue(zone, out byte[] first))
-            {
-                SaveMethod?.Invoke(comp,
-                    new object[] { false }); // an untouched compiler has no data yet: Save writes the pristine state
-                copy[zone] = nview.GetZDO().GetByteArray(ZDOVars.s_TCData);
-                ModLog.Verbose(ctx,
-                    $"TestTerrainRestore: copy taken - zone={zone.X},{zone.Z}, at={at.ToString("F0")}, " +
-                    $"bytes={(copy[zone] == null ? 0 : copy[zone].Length)}, zdo={nview.GetZDO().m_uid}");
-                continue;
-            }
-
-            byte[] nowBytes = nview.GetZDO().GetByteArray(ZDOVars.s_TCData);
-            ModLog.Verbose(ctx,
-                $"TestTerrainRestore: compare - zone={zone.X},{zone.Z}, at={at.ToString("F0")}, " +
-                $"copy={(first == null ? -1 : first.Length)} bytes, " +
-                $"now={(nowBytes == null ? -1 : nowBytes.Length)} bytes, " +
-                $"revision={nview.GetZDO().DataRevision}, zdo={nview.GetZDO().m_uid}");
-            if (first == null || !TestCleanupRules.TerrainChanged(first, nowBytes))
-            {
-                continue;
-            }
-
-            nview.GetZDO().Set(ZDOVars.s_TCData, first);
-            CheckLoadMethod?.Invoke(comp, null);
-            ModLog.Info(ctx,
-                $"TestTerrainRestore: put back - zone={zone.X},{zone.Z}, at={at.ToString("F0")}, bytes={first.Length}");
-            restored++;
+            restored += Visit(ctx, comp, spot, copy) ? 1 : 0;
         }
 
         if (restored > 0)
@@ -115,14 +67,78 @@ public static class TestTerrainRestore
                 $"colliders synced");
         }
 
+        if (CoreLog.On)
         {
-            int run = restored;
-            if (CoreLog.On)
+            ModLog.Verbose(ctx, $"TestTerrainRestore.Run: returns {CoreLog.Shown(restored)}");
+        }
+
+        return restored;
+    }
+
+    private static bool InRange(TerrainComp comp, Vector3 spot)
+    {
+        Vector3 d = comp.transform.position - spot;
+        d.y = 0f;
+        bool near = d.magnitude <= TestCleanupRules.RangeMetres + TestCleanupRules.ZoneMetres;
+        ModLog.Verbose($"TestTerrainRestore.InRange: returns {near}");
+        return near;
+    }
+
+    // one compiler: take its copy the first time, put the copy back when its data changed since. True when it was put
+    // back.
+    private static bool Visit(ModContext ctx, TerrainComp comp, Vector3 spot, Dictionary<(int X, int Z), byte[]> copy)
+    {
+        ZNetView nview = NView(comp);
+        bool restored = false;
+        if (nview != null && nview.IsValid() && InRange(comp, spot))
+        {
+            if (!nview.IsOwner())
             {
-                ModLog.Verbose(ctx, $"TestTerrainRestore.Run: returns {CoreLog.Shown(run)} (line 62)");
+                nview.ClaimOwnership();
             }
 
-            return run;
+            Vector3 at = comp.transform.position;
+            (int X, int Z) zone = TestCleanupRules.TerrainKey(at.x, at.z); // the zone, not the ZDOID: a relog gives the compiler a new id, its zone stays
+            restored = copy.TryGetValue(zone, out byte[] first)
+                ? Compare(ctx, comp, nview, zone, first)
+                : TakeCopy(ctx, comp, nview, zone, copy);
         }
+
+        ModLog.Verbose(ctx, $"TestTerrainRestore.Visit: returns {restored}");
+        return restored;
+    }
+
+    private static bool TakeCopy(ModContext ctx, TerrainComp comp, ZNetView nview, (int X, int Z) zone,
+        Dictionary<(int X, int Z), byte[]> copy)
+    {
+        SaveMethod?.Invoke(comp,
+            new object[] { false }); // an untouched compiler has no data yet: Save writes the pristine state
+        copy[zone] = nview.GetZDO().GetByteArray(ZDOVars.s_TCData);
+        ModLog.Verbose(ctx,
+            $"TestTerrainRestore: copy taken - zone={zone.X},{zone.Z}, at={comp.transform.position.ToString("F0")}, " +
+            $"bytes={(copy[zone] == null ? 0 : copy[zone].Length)}, zdo={nview.GetZDO().m_uid}");
+        return false;
+    }
+
+    private static bool Compare(ModContext ctx, TerrainComp comp, ZNetView nview, (int X, int Z) zone, byte[] first)
+    {
+        Vector3 at = comp.transform.position;
+        byte[] nowBytes = nview.GetZDO().GetByteArray(ZDOVars.s_TCData);
+        ModLog.Verbose(ctx,
+            $"TestTerrainRestore: compare - zone={zone.X},{zone.Z}, at={at.ToString("F0")}, " +
+            $"copy={(first == null ? -1 : first.Length)} bytes, " +
+            $"now={(nowBytes == null ? -1 : nowBytes.Length)} bytes, " +
+            $"revision={nview.GetZDO().DataRevision}, zdo={nview.GetZDO().m_uid}");
+        bool changed = first != null && TestCleanupRules.TerrainChanged(first, nowBytes);
+        if (changed)
+        {
+            nview.GetZDO().Set(ZDOVars.s_TCData, first);
+            CheckLoadMethod?.Invoke(comp, null);
+            ModLog.Info(ctx,
+                $"TestTerrainRestore: put back - zone={zone.X},{zone.Z}, at={at.ToString("F0")}, bytes={first.Length}");
+        }
+
+        ModLog.Verbose(ctx, $"TestTerrainRestore.Compare: returns {changed}");
+        return changed;
     }
 }
