@@ -155,48 +155,42 @@ public static class KyPadMask
     internal static bool Blocks(ZInput input, string name)
     {
         bool idle = _bypass || _evaluating || Claims.Count == 0;
-        if (idle || input == null || name == null)
+        bool blocked = false;
+        string why = "none claimed";
+        if (!idle && input != null && name != null)
         {
-            if (CoreLog.On)
-            {
-                ModLog.Every("KyPadMask.Blocks:none", CoreLog.Normal,
-                    $"KyPadMask.Blocks: {name} returns false (bypass {_bypass}, no claims {Claims.Count == 0})");
-            }
-
-            return false;
+            Refresh(input);
+            string hit = ActivePaths.Count == 0 ? null : ClaimedPath(input, name);
+            blocked = hit != null;
+            why = hit == null ? "not claimed" : $"{hit} is claimed - the game reads it as not pressed";
         }
 
-        Refresh(input);
-        if (ActivePaths.Count == 0)
+        if (CoreLog.On)
         {
-            if (CoreLog.On)
-            {
-                ModLog.Every("KyPadMask.Blocks:off", CoreLog.Normal, $"KyPadMask.Blocks: {name} returns false (no claim is on)");
-            }
-
-            return false;
+            ModLog.Every("KyPadMask.Blocks:" + blocked, CoreLog.Normal,
+                $"KyPadMask.Blocks: {name} returns {blocked} ({why}; bypass {_bypass})");
         }
 
+        return blocked;
+    }
+
+    private static string ClaimedPath(ZInput input, string name)
+    {
+        string hit = null;
         foreach (string p in PathsOf(input, name))
         {
-            if (ActivePaths.Contains(p))
+            if (hit == null && ActivePaths.Contains(p))
             {
-                if (CoreLog.On)
-                {
-                    ModLog.Every("KyPadMask.Blocks:" + name, CoreLog.Brief,
-                        $"KyPadMask.Blocks: {name} ({p}) is claimed - the game reads it as not pressed");
-                }
-
-                return true;
+                hit = p;
             }
         }
 
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadMask.Blocks:free", CoreLog.Normal, $"KyPadMask.Blocks: {name} not claimed");
+            ModLog.Every("KyPadMask.ClaimedPath", CoreLog.Normal, $"KyPadMask.ClaimedPath({name}): returns {hit ?? "none"}");
         }
 
-        return false;
+        return hit;
     }
 
     private static void Refresh(ZInput input)

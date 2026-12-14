@@ -55,39 +55,33 @@ internal static class ErrorRules
             CoreLog.Verbose($"ErrorRules.NamesType(text={text}, mod={mod})");
         }
 
-        bool found = false;
-        if (string.IsNullOrEmpty(text) || string.IsNullOrEmpty(mod))
+        bool found = !string.IsNullOrEmpty(text) && !string.IsNullOrEmpty(mod) && FindsToken(text, mod + ".");
+        if (CoreLog.On)
         {
-            bool namesType = found;
-            if (CoreLog.On)
-            {
-                CoreLog.Verbose($"ErrorRules.NamesType: returns {namesType} (line 30)");
-            }
-
-            return namesType;
+            CoreLog.Verbose($"ErrorRules.NamesType: returns {found}");
         }
 
-        string token = mod + ".";
+        return found;
+    }
+
+    private static bool FindsToken(string text, string token)
+    {
+        bool found = false;
         int at = text.IndexOf(token, StringComparison.Ordinal);
         while (at >= 0 && !found)
         {
             char before = at == 0 ? ' ' : text[at - 1];
             int next = at + token.Length;
-            bool start = !IsNameChar(before);
-            bool type = next < text.Length && IsTypeStart(text[next]);
-            found = start && type;
+            found = !IsNameChar(before) && next < text.Length && IsTypeStart(text[next]);
             at = text.IndexOf(token, at + 1, StringComparison.Ordinal);
         }
 
+        if (CoreLog.On)
         {
-            bool namesTypeResult = found;
-            if (CoreLog.On)
-            {
-                CoreLog.Verbose($"ErrorRules.NamesType: returns {namesTypeResult} (line 42)");
-            }
-
-            return namesTypeResult;
+            CoreLog.Verbose($"ErrorRules.FindsToken: returns {found}");
         }
+
+        return found;
     }
 
     /// <summary>

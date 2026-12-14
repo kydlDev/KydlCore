@@ -40,68 +40,47 @@ internal static class TriggerRules
         test = null;
         failed = false;
         why = null;
-        if (source != LabSource || string.IsNullOrEmpty(text))
+        Match m = MatchLabLine(source, text);
+        if (m != null && m.Success)
         {
+            test = m.Groups["test"].Value;
+            failed = m.Groups["result"].Value == "Failed";
+            why = m.Groups["why"].Success ? m.Groups["why"].Value : "";
+        }
+
+        bool tryLabResult = test != null;
+        if (CoreLog.IsOn())
+        {
+            CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(tryLabResult)}");
+        }
+
+        return tryLabResult;
+    }
+
+    private static Match MatchLabLine(string source, string text)
+    {
+        Match m = null;
+        if (source == LabSource && !string.IsNullOrEmpty(text))
+        {
+            try
             {
-                bool tryLabResult = test != null;
+                m = LabResult.Match(text.Trim());
+            }
+            catch (RegexMatchTimeoutException e)
+            {
                 if (CoreLog.IsOn())
                 {
-                    CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(tryLabResult)} (line 34)");
+                    CoreLog.Verbose($"TriggerRules.MatchLabLine: the lab line timed out: {e.GetType().FullName}: {e.Message}");
                 }
-
-                return tryLabResult;
             }
         }
 
-        Match m;
-        try
+        if (CoreLog.IsOn())
         {
-            m = LabResult.Match(text.Trim());
-        }
-        catch (RegexMatchTimeoutException e)
-        {
-            if (CoreLog.IsOn())
-            {
-                CoreLog.Verbose($"TriggerRules.TryLabResult: the lab line timed out: {e.GetType().FullName}: {e.Message}");
-            }
-
-            {
-                bool tryLabResultResult = test != null;
-                if (CoreLog.IsOn())
-                {
-                    CoreLog.Verbose(
-                        $"TriggerRules.TryLabResult: returns {CoreLog.Shown(tryLabResultResult)} (line 44)");
-                }
-
-                return tryLabResultResult;
-            }
+            CoreLog.Verbose($"TriggerRules.MatchLabLine: returns {(m == null ? "no match" : m.Success.ToString())}");
         }
 
-        if (!m.Success)
-        {
-            {
-                bool tryLabResultValue = test != null;
-                if (CoreLog.IsOn())
-                {
-                    CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(tryLabResultValue)} (line 49)");
-                }
-
-                return tryLabResultValue;
-            }
-        }
-
-        test = m.Groups["test"].Value;
-        failed = m.Groups["result"].Value == "Failed";
-        why = m.Groups["why"].Success ? m.Groups["why"].Value : "";
-        {
-            bool tryLabResult2 = test != null;
-            if (CoreLog.IsOn())
-            {
-                CoreLog.Verbose($"TriggerRules.TryLabResult: returns {CoreLog.Shown(tryLabResult2)} (line 55)");
-            }
-
-            return tryLabResult2;
-        }
+        return m;
     }
 
     /// <summary>Is this the lab's line after every test ("Test state reset.")?</summary>

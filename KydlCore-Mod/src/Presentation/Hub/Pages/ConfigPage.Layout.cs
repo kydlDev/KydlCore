@@ -131,6 +131,33 @@ internal sealed partial class ConfigPage : IDisposable
         control.Query<Button>().ForEach(b => UiKit.Pad(b, 1, B5));
     }
 
+    private static void EnforceElement(VisualElement e)
+    {
+        if (e.style.unityFontDefinition.keyword == StyleKeyword.Undefined)
+        {
+            e.style.unityFontDefinition = StyleKeyword.Null;
+        }
+
+        if (e.style.unityFont.keyword == StyleKeyword.Undefined)
+        {
+            e.style.unityFont = StyleKeyword.Null;
+        }
+
+        // text colours (user 2026-11-16: the colours of setting names and options are KydlCore's, never a mod's): a
+        // text colour that is not one of KydlCore's own is replaced - the value colour inside an input box, the
+        // name colour everywhere else
+        StyleColor colour = e.style.color;
+        bool text = e is TextElement || e is TextField;
+        bool foreign = text && colour.keyword == StyleKeyword.Undefined && !e.ClassListContains(UiKit.ChipClass) &&
+                       !ThemeColours.IsOwn(colour.value);
+        if (foreign)
+        {
+            e.style.color = InsideInput(e) ? UiKit.ValueColor : UiKit.NameColor;
+        }
+
+        ModLog.Every("ConfigPage.EnforceElement", CoreLog.Brief, $"ConfigPage.EnforceElement: {e.name} recoloured {foreign}");
+    }
+
     /// <summary>
     ///     KydlCore's text rules for a page a MOD built itself (user 2026-11-16: "KydlCore displays information at the
     ///     font sizes / font families set in it at all times, it always overrides"): every text is scaled like
@@ -157,26 +184,7 @@ internal sealed partial class ConfigPage : IDisposable
         ScaleFonts(root);
         root.Query<VisualElement>().ForEach(e =>
         {
-            if (e.style.unityFontDefinition.keyword == StyleKeyword.Undefined)
-            {
-                e.style.unityFontDefinition = StyleKeyword.Null;
-            }
-
-            if (e.style.unityFont.keyword == StyleKeyword.Undefined)
-            {
-                e.style.unityFont = StyleKeyword.Null;
-            }
-
-            // text colours (user 2026-11-16: the colours of setting names and options are KydlCore's, never a mod's): a
-            // text colour that is not one of KydlCore's own is replaced - the value colour inside an input box, the
-            // name colour everywhere else
-            StyleColor colour = e.style.color;
-            bool text = e is TextElement || e is TextField;
-            if (text && colour.keyword == StyleKeyword.Undefined && !e.ClassListContains(UiKit.ChipClass) &&
-                !ThemeColours.IsOwn(colour.value))
-            {
-                e.style.color = InsideInput(e) ? UiKit.ValueColor : UiKit.NameColor;
-            }
+            EnforceElement(e);
         });
     }
 

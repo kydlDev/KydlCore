@@ -56,9 +56,7 @@ internal static class KeyHintPanels
         _owner = hints;
         Panels.Clear();
         UIInputHint input = hints.m_buildHints.GetComponent<UIInputHint>();
-        Transform keys = input?.m_mouseKeyboardHint?.transform;
-        GameObject place = keys == null ? null : keys.Find("Place")?.gameObject;
-        _baseKey = EnsureTemplate(_baseKey, place, "KydlCore_KeyHintRow");
+        _baseKey = EnsureTemplate(_baseKey, PlaceRow(input), "KydlCore_KeyHintRow");
         GameObject padRow = PadTemplate(hints, input?.m_gamepadHint?.transform);
         _basePad = EnsureTemplate(_basePad, padRow, "KydlCore_KeyHintPadRow");
 
@@ -68,22 +66,23 @@ internal static class KeyHintPanels
             _layoutHooked = true;
         }
 
-        ModLog.Verbose(
-            $"KeyHintPanels.Start: keyboard row " +
-            $"template {(_baseKey != null ? "ready" : "NOT found (build hints have no 'Place' row)")}, "
-            + $"gamepad row " +
-            $"template" +
-            $" {(_basePad != null ? $"ready ('{padRow?.name}')" : NoPadRowText)}");
+        ModLog.Verbose(StartText(padRow));
+        bool start = _baseKey != null;
+        if (CoreLog.On)
         {
-            bool start = _baseKey != null;
-            if (CoreLog.On)
-            {
-                ModLog.Every("KeyHintPanels.Start:51", CoreLog.Brief, $"KeyHintPanels.Start: returns {start} (line 51)");
-            }
-
-            return start;
+            ModLog.Every("KeyHintPanels.Start:51", CoreLog.Brief, $"KeyHintPanels.Start: returns {start}");
         }
+
+        return start;
     }
+
+    private static GameObject PlaceRow(UIInputHint input)
+        => input?.m_mouseKeyboardHint?.transform.Find("Place")?.gameObject;
+
+    private static string StartText(GameObject padRow)
+        => "KeyHintPanels.Start: keyboard row template " +
+           (_baseKey != null ? "ready" : "NOT found (build hints have no 'Place' row)") +
+           ", gamepad row template " + (_basePad != null ? $"ready ('{padRow?.name}')" : NoPadRowText);
 
     private static void OnLayoutChanged()
     {
