@@ -23,27 +23,6 @@ namespace KydlCore.Features.Hub.Domain;
 /// </summary>
 internal sealed class WindowStack
 {
-    private const string LogWindowStackIsOpen41 = "WindowStack.IsOpen:41";
-    private const string LogWindowStackIsOpenReturns = "WindowStack.IsOpen returns";
-    private const string LogWindowStackIds47 = "WindowStack.Ids:47";
-    private const string LogWindowStackIdsReturns = "WindowStack.Ids returns";
-    private const string LogWindowStackOpen49 = "WindowStack.Open:49";
-    private const string LogWindowStackOpenReturnsFalseLine = "WindowStack.Open: returns false (line 49)";
-    private const string LogWindowStackOpen54 = "WindowStack.Open:54";
-    private const string LogWindowStackOpenReturnsTrueLine = "WindowStack.Open: returns true (line 54)";
-    private const string LogWindowStackBringToFront61 = "WindowStack.BringToFront:61";
-    private const string LogWindowStackBringToFrontReturnsFalseLine = "WindowStack.BringToFront: returns false (line 61)";
-    private const string LogWindowStackBringToFront63 = "WindowStack.BringToFront:63";
-    private const string LogWindowStackBringToFrontReturnsTrueLine = "WindowStack.BringToFront: returns true (line 63)";
-    private const string LogWindowStackClose70 = "WindowStack.Close:70";
-    private const string LogWindowStackCloseReturnsFalseLine = "WindowStack.Close: returns false (line 70)";
-    private const string LogWindowStackClose74 = "WindowStack.Close:74";
-    private const string LogWindowStackCloseReturnsTrueLine = "WindowStack.Close: returns true (line 74)";
-    private const string LogWindowStackCloseTop = "WindowStack.CloseTop()";
-    private const string LogWindowStackCloseTopReturnsNullLine = "WindowStack.CloseTop: returns null (line 81)";
-    private const string LogWindowStackValid187 = "WindowStack.Valid:187";
-    private const string LogWindowStackValidReturns = "WindowStack.Valid returns";
-
     private readonly List<string> _ids = new(); // bottom ... top
 
     /// <summary>Number of open windows.</summary>
@@ -61,14 +40,14 @@ internal sealed class WindowStack
     /// <summary>Is a window with this id open? (null / "" are never open.)</summary>
     public bool IsOpen(string id)
     {
-        CoreLog.Every(LogWindowStackIsOpen41, CoreLog.Brief, LogWindowStackIsOpenReturns);
+        CoreLog.Every("WindowStack.IsOpen:41", CoreLog.Brief, "WindowStack.IsOpen returns");
         return Valid(id) && _ids.Contains(id);
     }
 
     /// <summary>The open ids from the back to the front (a copy: changing it changes nothing).</summary>
     public string[] Ids()
     {
-        CoreLog.Every(LogWindowStackIds47, CoreLog.Brief, LogWindowStackIdsReturns);
+        CoreLog.Every("WindowStack.Ids:47", CoreLog.Brief, "WindowStack.Ids returns");
         return _ids.ToArray();
     }
 
@@ -87,7 +66,7 @@ internal sealed class WindowStack
         {
             if (CoreLog.Due("WindowStack.Open:49", CoreLog.Brief))
             {
-                CoreLog.Every(LogWindowStackOpen49, CoreLog.Brief, LogWindowStackOpenReturnsFalseLine);
+                CoreLog.Every("WindowStack.Open:49", CoreLog.Brief, "WindowStack.Open: returns false (line 49)");
             }
 
             return false;
@@ -100,7 +79,7 @@ internal sealed class WindowStack
         {
             if (CoreLog.Due("WindowStack.Open:54", CoreLog.Brief))
             {
-                CoreLog.Every(LogWindowStackOpen54, CoreLog.Brief, LogWindowStackOpenReturnsTrueLine);
+                CoreLog.Every("WindowStack.Open:54", CoreLog.Brief, "WindowStack.Open: returns true (line 54)");
             }
 
             return true;
@@ -121,7 +100,7 @@ internal sealed class WindowStack
         {
             if (CoreLog.Due("WindowStack.BringToFront:61", CoreLog.Brief))
             {
-                CoreLog.Every(LogWindowStackBringToFront61, CoreLog.Brief, LogWindowStackBringToFrontReturnsFalseLine);
+                CoreLog.Every("WindowStack.BringToFront:61", CoreLog.Brief, "WindowStack.BringToFront: returns false (line 61)");
             }
 
             return false;
@@ -136,7 +115,7 @@ internal sealed class WindowStack
         {
             if (CoreLog.Due("WindowStack.BringToFront:63", CoreLog.Brief))
             {
-                CoreLog.Every(LogWindowStackBringToFront63, CoreLog.Brief, LogWindowStackBringToFrontReturnsTrueLine);
+                CoreLog.Every("WindowStack.BringToFront:63", CoreLog.Brief, "WindowStack.BringToFront: returns true (line 63)");
             }
 
             return true;
@@ -155,7 +134,7 @@ internal sealed class WindowStack
         {
             if (CoreLog.Due("WindowStack.Close:70", CoreLog.Brief))
             {
-                CoreLog.Every(LogWindowStackClose70, CoreLog.Brief, LogWindowStackCloseReturnsFalseLine);
+                CoreLog.Every("WindowStack.Close:70", CoreLog.Brief, "WindowStack.Close: returns false (line 70)");
             }
 
             return false;
@@ -167,7 +146,7 @@ internal sealed class WindowStack
         {
             if (CoreLog.Due("WindowStack.Close:74", CoreLog.Brief))
             {
-                CoreLog.Every(LogWindowStackClose74, CoreLog.Brief, LogWindowStackCloseReturnsTrueLine);
+                CoreLog.Every("WindowStack.Close:74", CoreLog.Brief, "WindowStack.Close: returns true (line 74)");
             }
 
             return true;
@@ -181,14 +160,14 @@ internal sealed class WindowStack
     {
         if (CoreLog.IsOn())
         {
-            CoreLog.Verbose(LogWindowStackCloseTop);
+            CoreLog.Verbose("WindowStack.CloseTop()");
         }
 
         if (_ids.Count == 0)
         {
             if (CoreLog.IsOn())
             {
-                CoreLog.Verbose(LogWindowStackCloseTopReturnsNullLine);
+                CoreLog.Verbose("WindowStack.CloseTop: returns null (line 81)");
             }
 
             return null;
@@ -209,7 +188,7 @@ internal sealed class WindowStack
 
     private static bool Valid(string id)
     {
-        CoreLog.Every(LogWindowStackValid187, CoreLog.Brief, LogWindowStackValidReturns);
+        CoreLog.Every("WindowStack.Valid:187", CoreLog.Brief, "WindowStack.Valid returns");
         return !string.IsNullOrEmpty(id);
     }
 

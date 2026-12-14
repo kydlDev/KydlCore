@@ -23,17 +23,6 @@ namespace KydlCore.Presentation.Hub.Pages;
 /// </summary>
 internal sealed partial class ConfigPage : IDisposable
 {
-    private const string LogConfigPageDisposed = "ConfigPage: disposed";
-    private const string LogConfigPageOnSettingChangedReturnsLine66 = "ConfigPage.OnSettingChanged: returns (line 66)";
-    private const string LogConfigPageOnSettingChangedReturnsLine73 = "ConfigPage.OnSettingChanged: returns (line 73)";
-    private const string LogConfigPageLockSignature = "ConfigPage.LockSignature";
-    private const string LogConfigPageLockSignature2 = "ConfigPage.LockSignature()";
-    private const string LogConfigPagePollReturnsLine99 = "ConfigPage.Poll: returns (line 99)";
-    private const string LogConfigPageASettingChangedOutside = "ConfigPage: a setting changed outside the page, redrawing";
-    private const string LogThisModHasNoSettings = "This mod has no settings.";
-    private const string LogConfigPageMayEditAdminOnly = "ConfigPage.MayEditAdminOnly";
-    private const string LogConfigPageMayEditAdminOnly2 = "ConfigPage.MayEditAdminOnly()";
-
     private const long
         PollMs = 250; // the config event can come from the file watcher thread: the page redraws on the UI thread
 
@@ -101,7 +90,7 @@ internal sealed partial class ConfigPage : IDisposable
             _poll.Pause();
         }
 
-        ModLog.Verbose(LogConfigPageDisposed);
+        ModLog.Verbose("ConfigPage: disposed");
     }
 
     private void OnSettingChanged(object sender, SettingChangedEventArgs e)
@@ -115,7 +104,7 @@ internal sealed partial class ConfigPage : IDisposable
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose(LogConfigPageOnSettingChangedReturnsLine66);
+                ModLog.Verbose("ConfigPage.OnSettingChanged: returns (line 66)");
             }
 
             return;
@@ -137,7 +126,7 @@ internal sealed partial class ConfigPage : IDisposable
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose(LogConfigPageOnSettingChangedReturnsLine73);
+                    ModLog.Verbose("ConfigPage.OnSettingChanged: returns (line 73)");
                 }
 
                 return;
@@ -151,7 +140,7 @@ internal sealed partial class ConfigPage : IDisposable
     {
         if (CoreLog.Due("ConfigPage.LockSignature", CoreLog.Brief))
         {
-            ModLog.Every(LogConfigPageLockSignature, CoreLog.Brief, LogConfigPageLockSignature2);
+            ModLog.Every("ConfigPage.LockSignature", CoreLog.Brief, "ConfigPage.LockSignature()");
         }
 
         var sb = new StringBuilder();
@@ -189,14 +178,14 @@ internal sealed partial class ConfigPage : IDisposable
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose(LogConfigPagePollReturnsLine99);
+                ModLog.Verbose("ConfigPage.Poll: returns (line 99)");
             }
 
             return;
         }
 
         _dirty = false;
-        ModLog.Verbose(LogConfigPageASettingChangedOutside);
+        ModLog.Verbose("ConfigPage: a setting changed outside the page, redrawing");
         Fill();
     }
 
@@ -230,7 +219,7 @@ internal sealed partial class ConfigPage : IDisposable
 
         if (shown.Count == 0)
         {
-            Root.Add(UiControls.Note(LogThisModHasNoSettings));
+            Root.Add(UiControls.Note("This mod has no settings."));
         }
 
         ScaleFonts(Root);
@@ -326,7 +315,7 @@ internal sealed partial class ConfigPage : IDisposable
     {
         if (CoreLog.Due("ConfigPage.MayEditAdminOnly", CoreLog.Brief))
         {
-            ModLog.Every(LogConfigPageMayEditAdminOnly, CoreLog.Brief, LogConfigPageMayEditAdminOnly2);
+            ModLog.Every("ConfigPage.MayEditAdminOnly", CoreLog.Brief, "ConfigPage.MayEditAdminOnly()");
         }
 
         {

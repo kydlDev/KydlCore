@@ -5,14 +5,12 @@ namespace KydlCore.Core;
 /// <summary>A clock tests move by hand.</summary>
 public sealed class ManualClock : IClock
 {
-    private const string LogManualClockManualClockStart0s = "ManualClock.ManualClock(): start=0s";
-
     /// A clock that starts at 0 s.
     public ManualClock() : this(0f)
     {
         if (CoreLog.On)
         {
-            CoreLog.Verbose(LogManualClockManualClockStart0s);
+            CoreLog.Verbose("ManualClock.ManualClock(): start=0s");
         }
     }
 

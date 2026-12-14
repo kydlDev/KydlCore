@@ -25,6 +25,12 @@ namespace KydlCore.Common;
 /// </summary>
 public static partial class ModLog
 {
+    // The embedded TimeProvider library must be known to the runtime before the first line is written (Line).
+    static ModLog()
+    {
+        EmbeddedAssemblies.Register();
+    }
+
     // ---- look of a log line: edit here and nowhere else ------------------------------------------------------------
     private const string TimeFormat = "yyyy-MM-dd HH:mm:ss.fff";
     private const string LineFormat = "{0} - {1}"; // {0} = date & time, {1} = the message
@@ -92,84 +98,84 @@ public static partial class ModLog
         return ctx.Source;
     }
 
-    private static string Line(string message)
+    private static string Line(string entry)
     {
         return string.Format(CultureInfo.InvariantCulture, LineFormat,
-            DateTime.Now.ToString(TimeFormat, CultureInfo.InvariantCulture), message ?? "(null)");
+            TimeProvider.System.GetLocalNow().ToString(TimeFormat, CultureInfo.InvariantCulture), entry ?? "(null)");
     }
 
     // The public entry points resolve the calling mod with Assembly.GetCallingAssembly() (NoInlining keeps that the
     // mod, not KydlCore). Code inside KydlCore that works on behalf of a mod passes the mod's context to the overloads
     // below instead.
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static void Info(string message)
+    public static void Info(string entry)
     {
-        Write(ModContexts.For(Assembly.GetCallingAssembly()), LogLevel.Info, message);
+        Write(ModContexts.For(Assembly.GetCallingAssembly()), LogLevel.Info, entry);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static void Warn(string message)
+    public static void Warn(string entry)
     {
-        Write(ModContexts.For(Assembly.GetCallingAssembly()), LogLevel.Warning, message);
+        Write(ModContexts.For(Assembly.GetCallingAssembly()), LogLevel.Warning, entry);
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static void Error(string message)
+    public static void Error(string entry)
     {
-        Write(ModContexts.For(Assembly.GetCallingAssembly()), LogLevel.Error, message);
+        Write(ModContexts.For(Assembly.GetCallingAssembly()), LogLevel.Error, entry);
     }
 
     /// Info that is only written while the mod's debug switch is on.
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static void Verbose(string message)
+    public static void Verbose(string entry)
     {
         ModContext c = ModContexts.For(Assembly.GetCallingAssembly());
         if (IsDebugOn(c))
         {
-            Info(c, message);
+            Info(c, entry);
         }
     }
 
     /// Warning that is only written while the mod's debug switch is on.
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static void VerboseWarn(string message)
+    public static void VerboseWarn(string entry)
     {
         ModContext c = ModContexts.For(Assembly.GetCallingAssembly());
         if (IsDebugOn(c))
         {
-            Warn(c, message);
+            Warn(c, entry);
         }
     }
 
     // On behalf of a mod (its context is known).
-    internal static void Info(ModContext c, string message)
+    internal static void Info(ModContext c, string entry)
     {
-        Write(c, LogLevel.Info, message);
+        Write(c, LogLevel.Info, entry);
     }
 
-    internal static void Warn(ModContext c, string message)
+    internal static void Warn(ModContext c, string entry)
     {
-        Write(c, LogLevel.Warning, message);
+        Write(c, LogLevel.Warning, entry);
     }
 
-    internal static void Error(ModContext c, string message)
+    internal static void Error(ModContext c, string entry)
     {
-        Write(c, LogLevel.Error, message);
+        Write(c, LogLevel.Error, entry);
     }
 
-    internal static void Verbose(ModContext c, string message)
+    internal static void Verbose(ModContext c, string entry)
     {
         if (IsDebugOn(c))
         {
-            Info(c, message);
+            Info(c, entry);
         }
     }
 
-    internal static void VerboseWarn(ModContext c, string message)
+    internal static void VerboseWarn(ModContext c, string entry)
     {
         if (IsDebugOn(c))
         {
-            Warn(c, message);
+            Warn(c, entry);
         }
     }
 
@@ -313,7 +319,7 @@ public static partial class ModLog
     }
 
     /// Expected outcome: true exactly when the same level + text was written within the window (then it is skipped).
-    internal static bool IsRepeat(ModContext c, LogLevel level, string message)
+    internal static bool IsRepeat(ModContext c, LogLevel level, string entry)
     {
         Dictionary<string, double> LastWritten = c.LastWritten;
         if (level == LogLevel.Error)
@@ -323,7 +329,7 @@ public static partial class ModLog
 
         // Stryker disable once String : the separator only matters if a level number could run into the text; the
         // levels used (4, 16) can't
-        string key = $"{(int)level}|{message ?? ""}";
+        string key = $"{(int)level}|{entry ?? ""}";
         double now = Clock.Elapsed.TotalSeconds, last;
         lock (c.RepeatLock)
         {
@@ -363,24 +369,24 @@ public static partial class ModLog
 
     // The single line that actually writes. A failure while logging is swallowed: logging must never take the game
     // down.
-    private static void Write(ModContext c, LogLevel level, string message)
+    private static void Write(ModContext c, LogLevel level, string entry)
     {
         try
         {
-            if (level == LogLevel.Warning && ExpectedWarning.Absorb(message))
+            if (level == LogLevel.Warning && ExpectedWarning.Absorb(entry))
             {
                 level = LogLevel.Info;
-                message = ExpectedPrefix + message;
+                entry = ExpectedPrefix + entry;
             }
 
-            if (IsRepeat(c, level, message))
+            if (IsRepeat(c, level, entry))
             {
                 return;
             }
 
             // synchronous on purpose: BepInEx's UnityLogListener calls Unity's native log, which must not run off the
             // game thread (a background writer froze a relog, GunPowdered a16full2, 2026-11-21)
-            Source(c).Log(level, Line(message));
+            Source(c).Log(level, Line(entry));
         }
         catch (ObjectDisposedException)
         {

@@ -55,14 +55,6 @@ internal enum ControlKind
         "null-checked and logged")]
 internal static partial class ConfigControlMap
 {
-    private const string LogConfigControlMapKindOf90 = "ConfigControlMap.KindOf:90";
-    private const string LogConfigControlMapKindOf = "ConfigControlMap.KindOf";
-    private const string LogConfigControlMapParse90 = "ConfigControlMap.Parse:90";
-    private const string LogConfigControlMapParseReturnsNullLine = "ConfigControlMap.Parse: returns null (line 90)";
-    private const string LogConfigControlMapParse94 = "ConfigControlMap.Parse:94";
-    private const string LogConfigControlMapParseReturnsNullLine2 = "ConfigControlMap.Parse: returns null (line 94)";
-    private const string LogConfigControlMapParseWholeReturnsNullLine = "ConfigControlMap.ParseWhole: returns null (line 169)";
-
     private const string BrowsableName = "Browsable",
         AdminOnlyName = "IsAdminOnly",
         ReadOnlyName = "ReadOnly",
@@ -97,7 +89,7 @@ internal static partial class ConfigControlMap
     // before the enums a key is pressed, not picked from ~300 names
     private static ControlKind KindOf(Type t, bool hasRange, bool hasList)
     {
-        ModLog.Every(LogConfigControlMapKindOf90, CoreLog.Brief, LogConfigControlMapKindOf);
+        ModLog.Every("ConfigControlMap.KindOf:90", CoreLog.Brief, "ConfigControlMap.KindOf");
         return t switch
         {
             null => ControlKind.Unsupported,
@@ -224,7 +216,7 @@ internal static partial class ConfigControlMap
         {
             if (CoreLog.Due("ConfigControlMap.Parse:90", CoreLog.Brief))
             {
-                ModLog.Every(LogConfigControlMapParse90, CoreLog.Brief, LogConfigControlMapParseReturnsNullLine);
+                ModLog.Every("ConfigControlMap.Parse:90", CoreLog.Brief, "ConfigControlMap.Parse: returns null (line 90)");
             }
 
             return null;
@@ -249,7 +241,7 @@ internal static partial class ConfigControlMap
         {
             if (CoreLog.Due("ConfigControlMap.Parse:94", CoreLog.Brief))
             {
-                ModLog.Every(LogConfigControlMapParse94, CoreLog.Brief, LogConfigControlMapParseReturnsNullLine2);
+                ModLog.Every("ConfigControlMap.Parse:94", CoreLog.Brief, "ConfigControlMap.Parse: returns null (line 94)");
             }
 
             return null;
@@ -446,7 +438,7 @@ internal static partial class ConfigControlMap
             if (CoreLog.Due("ConfigControlMap.ParseWhole:169", CoreLog.Brief))
             {
                 ModLog.Every("ConfigControlMap.ParseWhole:169", CoreLog.Brief,
-                    LogConfigControlMapParseWholeReturnsNullLine);
+                    "ConfigControlMap.ParseWhole: returns null (line 169)");
             }
 
             return null;

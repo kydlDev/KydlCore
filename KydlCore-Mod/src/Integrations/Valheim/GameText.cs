@@ -21,8 +21,6 @@ namespace KydlCore.Integrations.Valheim;
         "null-checked and logged")]
 internal static class GameText
 {
-    private const string LogGameTextLocalizationAddWordStringString = "GameText: Localization.AddWord(string, string) not found - mod texts show as [key]";
-
     private const BindingFlags Inst = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
     private static MethodInfo _addWord;
     private static FieldInfo _cache;
@@ -100,7 +98,7 @@ internal static class GameText
         _cache ??= typeof(Localization).GetField("m_cache", Inst);
         if (_addWord == null)
         {
-            ModLog.Warn(LogGameTextLocalizationAddWordStringString);
+            ModLog.Warn("GameText: Localization.AddWord(string, string) not found - mod texts show as [key]");
             return added;
         }
 

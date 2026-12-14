@@ -10,11 +10,6 @@ namespace KydlCore.Presentation.Hub.Pages;
 
 internal static partial class ConfigControlMap
 {
-    private const string LogConfigControlMapFlag139 = "ConfigControlMap.Flag:139";
-    private const string LogConfigControlMapFlagReturnsNullLine = "ConfigControlMap.Flag: returns null (line 139)";
-    private const string LogConfigControlMapFlag145 = "ConfigControlMap.Flag:145";
-    private const string LogConfigControlMapFlagReturnsNullLine2 = "ConfigControlMap.Flag: returns null (line 145)";
-
     /// <summary>
     ///     The first tag member called `name` (public or not, field or property) of type bool / bool?; null when no tag
     ///     has one or it is null.
@@ -31,7 +26,7 @@ internal static partial class ConfigControlMap
         {
             if (CoreLog.Due("ConfigControlMap.Flag:139", CoreLog.Brief))
             {
-                ModLog.Every(LogConfigControlMapFlag139, CoreLog.Brief, LogConfigControlMapFlagReturnsNullLine);
+                ModLog.Every("ConfigControlMap.Flag:139", CoreLog.Brief, "ConfigControlMap.Flag: returns null (line 139)");
             }
 
             return null;
@@ -56,7 +51,7 @@ internal static partial class ConfigControlMap
         {
             if (CoreLog.Due("ConfigControlMap.Flag:145", CoreLog.Brief))
             {
-                ModLog.Every(LogConfigControlMapFlag145, CoreLog.Brief, LogConfigControlMapFlagReturnsNullLine2);
+                ModLog.Every("ConfigControlMap.Flag:145", CoreLog.Brief, "ConfigControlMap.Flag: returns null (line 145)");
             }
 
             return null;

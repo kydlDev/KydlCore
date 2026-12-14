@@ -16,13 +16,6 @@ namespace KydlCore.Features.Items.Domain;
 /// </summary>
 internal static class KyItemRules
 {
-    private const string LogKyItemRulesModId49 = "KyItemRules.ModId:49";
-    private const string LogKyItemRulesModIdReturns = "KyItemRules.ModId returns";
-    private const string LogKyItemRulesShapeIsBad134 = "KyItemRules.ShapeIsBad:134";
-    private const string LogKyItemRulesShapeIsBadReturns = "KyItemRules.ShapeIsBad returns";
-    private const string LogKyItemRulesGoodChar139 = "KyItemRules.GoodChar:139";
-    private const string LogKyItemRulesGoodCharReturns = "KyItemRules.GoodChar returns";
-
     internal const string GuidPrefix = "com.kydldev.";
 
     internal const string NoId = "no id",
@@ -55,7 +48,7 @@ internal static class KyItemRules
     /// The id namespace of a mod: its GUID after the prefix, lowercase ("" for a GUID that is not the user's).
     internal static string ModId(string guid)
     {
-        CoreLog.Every(LogKyItemRulesModId49, CoreLog.Brief, LogKyItemRulesModIdReturns);
+        CoreLog.Every("KyItemRules.ModId:49", CoreLog.Brief, "KyItemRules.ModId returns");
         return IsUserGuid(guid) ? guid.Substring(GuidPrefix.Length).ToLowerInvariant() : "";
     }
 
@@ -141,13 +134,13 @@ internal static class KyItemRules
 
     private static bool ShapeIsBad(string lower, int colon)
     {
-        CoreLog.Every(LogKyItemRulesShapeIsBad134, CoreLog.Brief, LogKyItemRulesShapeIsBadReturns);
+        CoreLog.Every("KyItemRules.ShapeIsBad:134", CoreLog.Brief, "KyItemRules.ShapeIsBad returns");
         return colon <= 0 || colon == lower.Length - 1 || lower.IndexOf(':', colon + 1) >= 0;
     }
 
     private static bool GoodChar(char ch)
     {
-        CoreLog.Every(LogKyItemRulesGoodChar139, CoreLog.Brief, LogKyItemRulesGoodCharReturns);
+        CoreLog.Every("KyItemRules.GoodChar:139", CoreLog.Brief, "KyItemRules.GoodChar returns");
         return (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_' || ch == '-' || ch == '.';
     }
 }

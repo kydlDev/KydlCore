@@ -1,6 +1,7 @@
 // FlightFiles.cs - Where the flight recorder's dumps go: BepInEx\cache\KydlCore\flight\&lt;yyyyMMdd-HHmmss-fff&gt;_&lt;reason&gt;
 
 using System;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -18,9 +19,6 @@ namespace KydlCore.Features.Diagnostics.Infrastructure;
 /// </summary>
 internal static class FlightFiles
 {
-    private const string LogFlightFilesDir = "FlightFiles.Dir";
-    private const string LogFlightFilesDir2 = "FlightFiles.Dir()";
-
     private const string CacheOwner = "KydlCore";
     private const string Folder = "flight";
 
@@ -29,7 +27,7 @@ internal static class FlightFiles
     {
         if (CoreLog.Due("FlightFiles.Dir", CoreLog.Brief))
         {
-            ModLog.Every(LogFlightFilesDir, CoreLog.Brief, LogFlightFilesDir2);
+            ModLog.Every("FlightFiles.Dir", CoreLog.Brief, "FlightFiles.Dir()");
         }
 
         string dir = Path.Combine(ModCache.Dir(CacheOwner), Folder);
@@ -51,7 +49,7 @@ internal static class FlightFiles
     internal static string Write(string reason, string text)
     {
         string path = Path.Combine(Dir(),
-            $"{DateTime.Now.ToString("yyyyMMdd-HHmmss-fff")}_{TriggerRules.Slug(reason)}.txt");
+            $"{KyClock.Now.ToString("yyyyMMdd-HHmmss-fff", CultureInfo.InvariantCulture)}_{TriggerRules.Slug(reason)}.txt");
         try
         {
             File.WriteAllText(path, text, new UTF8Encoding(false));
@@ -90,7 +88,7 @@ internal static class FlightFiles
         try
         {
             var files = new DirectoryInfo(Dir()).GetFiles("*.txt").OrderByDescending(f => f.LastWriteTime).ToList();
-            DateTime cutoff = DateTime.Now.AddDays(-Math.Max(1, keepDays));
+            DateTime cutoff = KyClock.Now.DateTime.AddDays(-Math.Max(1, keepDays));
             for (int i = 0; i < files.Count; i++)
             {
                 if (i < keepMax && files[i].LastWriteTime >= cutoff)

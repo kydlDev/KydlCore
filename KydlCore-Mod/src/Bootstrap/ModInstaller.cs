@@ -15,13 +15,11 @@ namespace KydlCore.Bootstrap;
 /// </summary>
 internal sealed class ModInstaller
 {
-    private const string LogModInstallerModInstaller = "ModInstaller.ModInstaller()";
-
     internal ModInstaller()
     {
         if (CoreLog.On)
         {
-            ModLog.Verbose(LogModInstallerModInstaller);
+            ModLog.Verbose("ModInstaller.ModInstaller()");
         }
 
         Deps = new DependencyRegistry();

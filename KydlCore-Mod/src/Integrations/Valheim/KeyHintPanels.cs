@@ -22,12 +22,6 @@ namespace KydlCore.Integrations.Valheim;
 /// </summary>
 internal static class KeyHintPanels
 {
-    private const string LogKeyHintPanelsPadTemplateTheBuildHints = "KeyHintPanels.PadTemplate: the build hints have no gamepad side - returns null";
-    private const string LogKeyHintPanelsHideOthers = "KeyHintPanels.HideOthers";
-    private const string LogKeyHintPanelsSide212 = "KeyHintPanels.Side:212";
-    private const string LogKeyHintPanelsSide = "KeyHintPanels.Side";
-    private const string LogKeyHintPanelsDropDeadLayoutsNoUIInputHintLayout = "KeyHintPanels.DropDeadLayouts: no UIInputHint layout list - returns 0";
-
     private const string NoPadRowText = "NOT found (build hints have no gamepad text row)";
     private static readonly Dictionary<string, GameObject> Panels = new();
     private static GameObject _baseKey, _basePad;
@@ -98,7 +92,7 @@ internal static class KeyHintPanels
     {
         if (pad == null)
         {
-            ModLog.Verbose(LogKeyHintPanelsPadTemplateTheBuildHints);
+            ModLog.Verbose("KeyHintPanels.PadTemplate: the build hints have no gamepad side - returns null");
             return null;
         }
 
@@ -173,7 +167,7 @@ internal static class KeyHintPanels
     {
         if (CoreLog.Due("KeyHintPanels.HideOthers", CoreLog.Normal))
         {
-            ModLog.Every(LogKeyHintPanelsHideOthers, CoreLog.Normal, LogKeyHintPanelsHideOthers);
+            ModLog.Every("KeyHintPanels.HideOthers", CoreLog.Normal, "KeyHintPanels.HideOthers");
         }
 
         foreach (GameObject go in Panels.Values)
@@ -218,7 +212,7 @@ internal static class KeyHintPanels
 
             string Side(GameObject side)
             {
-                ModLog.Every(LogKeyHintPanelsSide212, CoreLog.Brief, LogKeyHintPanelsSide);
+                ModLog.Every("KeyHintPanels.Side:212", CoreLog.Brief, "KeyHintPanels.Side");
                 return side == null
                     ? "<none>"
                     : string.Join(" | ", side.GetComponentsInChildren<TMP_Text>(true).Select(t => t.text));
@@ -308,7 +302,7 @@ internal static class KeyHintPanels
     {
         if (input == null || input.m_inputLayoutSettings == null)
         {
-            ModLog.Verbose(LogKeyHintPanelsDropDeadLayoutsNoUIInputHintLayout);
+            ModLog.Verbose("KeyHintPanels.DropDeadLayouts: no UIInputHint layout list - returns 0");
             return 0;
         }
 

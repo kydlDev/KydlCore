@@ -8,9 +8,6 @@ namespace KydlCore.Features.Hub.Domain;
 /// <summary>T-098: the game-free decision of the page host (unit-tested).</summary>
 internal static class PageRules
 {
-    private const string LogPageRulesNeedsRebuildReturnsTrueLine = "PageRules.NeedsRebuild: returns true (line 11)";
-    private const string LogPageRulesNeedsRebuildReturnsTrueLine2 = "PageRules.NeedsRebuild: returns true (line 12)";
-
     /// <summary>
     ///     Whether the content on screen must be replaced: nothing shown yet, an empty State (always rebuild), or a
     ///     different State.
@@ -26,7 +23,7 @@ internal static class PageRules
         {
             if (CoreLog.IsOn())
             {
-                CoreLog.Verbose(LogPageRulesNeedsRebuildReturnsTrueLine);
+                CoreLog.Verbose("PageRules.NeedsRebuild: returns true (line 11)");
             }
 
             return true;
@@ -36,7 +33,7 @@ internal static class PageRules
         {
             if (CoreLog.IsOn())
             {
-                CoreLog.Verbose(LogPageRulesNeedsRebuildReturnsTrueLine2);
+                CoreLog.Verbose("PageRules.NeedsRebuild: returns true (line 12)");
             }
 
             return true;

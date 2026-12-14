@@ -30,8 +30,6 @@ namespace KydlCore.Testing.TestHooks;
         "the scenario")]
 internal static partial class ItemLookTestHooks
 {
-    private const string LogWhyNotAnItem = "Why: not an item";
-
     private const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public |
                                      BindingFlags.NonPublic;
 
@@ -288,7 +286,7 @@ internal static partial class ItemLookTestHooks
     {
         if (drop == null || ObjectDB.instance == null)
         {
-            ModLog.Info(LogWhyNotAnItem);
+            ModLog.Info("Why: not an item");
             return "";
         }
 

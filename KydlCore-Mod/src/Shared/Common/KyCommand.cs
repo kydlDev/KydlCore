@@ -12,9 +12,6 @@ namespace KydlCore.Common;
 /// </summary>
 public abstract class KyCommand
 {
-    private const string LogKyCommandOptions27 = "KyCommand.Options:27";
-    private const string LogKyCommandOptionsReturns = "KyCommand.Options returns";
-
     /// <summary>What the player types (lower case is used).</summary>
     public abstract string Name { get; }
 
@@ -30,7 +27,7 @@ public abstract class KyCommand
     /// <summary>Tab completion for the first argument (empty = none).</summary>
     public virtual List<string> Options()
     {
-        ModLog.Every(LogKyCommandOptions27, CoreLog.Brief, LogKyCommandOptionsReturns);
+        ModLog.Every("KyCommand.Options:27", CoreLog.Brief, "KyCommand.Options returns");
         return new List<string>();
     }
 }

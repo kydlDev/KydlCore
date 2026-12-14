@@ -12,20 +12,11 @@ namespace KydlCore.Features.Hub.Contracts;
 /// </summary>
 public sealed class KyCell
 {
-    private const string LogKyCellKyCell16 = "KyCell.KyCell:16";
-    private const string LogKyCellKyCell = "KyCell.KyCell";
-    private const string LogKyCellLabel54 = "KyCell.Label:54";
-    private const string LogKyCellLabelReturns = "KyCell.Label returns";
-    private const string LogKyCellRich60 = "KyCell.Rich:60";
-    private const string LogKyCellRichReturns = "KyCell.Rich returns";
-    private const string LogKyCellButton66 = "KyCell.Button:66";
-    private const string LogKyCellButtonReturns = "KyCell.Button returns";
-
     internal Kinds Kind;
 
     private KyCell()
     {
-        ModLog.Every(LogKyCellKyCell16, CoreLog.Brief, LogKyCellKyCell);
+        ModLog.Every("KyCell.KyCell:16", CoreLog.Brief, "KyCell.KyCell");
         Text = "";
         ConfirmText = "";
         YesText = "";
@@ -63,21 +54,21 @@ public sealed class KyCell
     /// <summary>A text cell.</summary>
     public static KyCell Label(string text)
     {
-        ModLog.Every(LogKyCellLabel54, CoreLog.Brief, LogKyCellLabelReturns);
+        ModLog.Every("KyCell.Label:54", CoreLog.Brief, "KyCell.Label returns");
         return new KyCell { Kind = Kinds.Text, Text = text ?? "" };
     }
 
     /// <summary>A text cell that shows rich-text tags (a player-styled name).</summary>
     public static KyCell Rich(string text)
     {
-        ModLog.Every(LogKyCellRich60, CoreLog.Brief, LogKyCellRichReturns);
+        ModLog.Every("KyCell.Rich:60", CoreLog.Brief, "KyCell.Rich returns");
         return new KyCell { Kind = Kinds.Text, Text = text ?? "", IsRich = true };
     }
 
     /// <summary>A button cell.</summary>
     public static KyCell Button(string label, Action clicked)
     {
-        ModLog.Every(LogKyCellButton66, CoreLog.Brief, LogKyCellButtonReturns);
+        ModLog.Every("KyCell.Button:66", CoreLog.Brief, "KyCell.Button returns");
         return new KyCell { Kind = Kinds.Button, Text = label ?? "", Clicked = clicked };
     }
 

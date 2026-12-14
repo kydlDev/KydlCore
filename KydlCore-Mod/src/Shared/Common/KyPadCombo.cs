@@ -24,9 +24,6 @@ namespace KydlCore.Common;
 /// </summary>
 public sealed class KyPadCombo
 {
-    private const string LogKyPadComboKyPadCombo36 = "KyPadCombo.KyPadCombo:36";
-    private const string LogKyPadComboKyPadCombo = "KyPadCombo.KyPadCombo";
-
     private static readonly List<KyPadCombo> All = new();
 
     private readonly ModContext _ctx;
@@ -39,7 +36,7 @@ public sealed class KyPadCombo
 
     private KyPadCombo(ModContext ctx, ConfigEntry<string> setting, string id)
     {
-        ModLog.Every(LogKyPadComboKyPadCombo36, CoreLog.Brief, LogKyPadComboKyPadCombo);
+        ModLog.Every("KyPadCombo.KyPadCombo:36", CoreLog.Brief, "KyPadCombo.KyPadCombo");
         _ctx = ctx;
         Setting = setting;
         Id = id;

@@ -13,12 +13,9 @@ namespace KydlCore.Common;
 [AttributeUsage(AttributeTargets.Method)]
 public sealed class TestHookAttribute : Attribute
 {
-    private const string LogTestHookAttributeTestHookAttribute14 = "TestHookAttribute.TestHookAttribute:14";
-    private const string LogTestHookAttributeTestHookAttribute = "TestHookAttribute.TestHookAttribute";
-
     public TestHookAttribute(string name)
     {
-        ModLog.Every(LogTestHookAttributeTestHookAttribute14, CoreLog.Brief, LogTestHookAttributeTestHookAttribute);
+        ModLog.Every("TestHookAttribute.TestHookAttribute:14", CoreLog.Brief, "TestHookAttribute.TestHookAttribute");
         Name = name;
     }
 

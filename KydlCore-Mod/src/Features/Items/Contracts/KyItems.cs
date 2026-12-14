@@ -26,14 +26,6 @@ namespace KydlCore.Features.Items.Contracts;
         "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 public static partial class KyItems
 {
-    private const string LogKyItemsFind62 = "KyItems.Find:62";
-    private const string LogKyItemsFindReturns = "KyItems.Find returns";
-    private const string LogKyItemsFindByIdReturnsNullLine = "KyItems.FindById: returns null (line 50)";
-    private const string LogKyItemsByMod89 = "KyItems.ByMod:89";
-    private const string LogKyItemsByModReturns = "KyItems.ByMod returns";
-    private const string LogKyItemsIsUserGuid97 = "KyItems.IsUserGuid:97";
-    private const string LogKyItemsIsUserGuidReturns = "KyItems.IsUserGuid returns";
-
     /// <summary>The build menu category of the user's pieces; never change the string.</summary>
     public const string CategoryName = KyCategory.Name;
 
@@ -69,7 +61,7 @@ public static partial class KyItems
     /// <summary>The entry of a prefab name (case ignored), or null.</summary>
     public static KyEntry Find(string prefab)
     {
-        ModLog.Every(LogKyItemsFind62, CoreLog.Brief, LogKyItemsFindReturns);
+        ModLog.Every("KyItems.Find:62", CoreLog.Brief, "KyItems.Find returns");
         return Model.Find(prefab);
     }
 
@@ -85,7 +77,7 @@ public static partial class KyItems
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose(LogKyItemsFindByIdReturnsNullLine);
+                ModLog.Verbose("KyItems.FindById: returns null (line 50)");
             }
 
             return null;
@@ -97,7 +89,7 @@ public static partial class KyItems
     /// <summary>The entries one mod registered (its GUID, case ignored).</summary>
     public static IEnumerable<KyEntry> ByMod(string modGuid)
     {
-        ModLog.Every(LogKyItemsByMod89, CoreLog.Brief, LogKyItemsByModReturns);
+        ModLog.Every("KyItems.ByMod:89", CoreLog.Brief, "KyItems.ByMod returns");
         return Model.ByMod(modGuid);
     }
 
@@ -106,7 +98,7 @@ public static partial class KyItems
     /// </summary>
     public static bool IsUserGuid(string guid)
     {
-        ModLog.Every(LogKyItemsIsUserGuid97, CoreLog.Brief, LogKyItemsIsUserGuidReturns);
+        ModLog.Every("KyItems.IsUserGuid:97", CoreLog.Brief, "KyItems.IsUserGuid returns");
         return KyItemRules.IsUserGuid(guid);
     }
 

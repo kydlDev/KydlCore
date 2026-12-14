@@ -22,15 +22,6 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyPadMask
 {
-    private const string LogKyPadMaskRealDown93 = "KyPadMask.RealDown:93";
-    private const string LogKyPadMaskRealDown = "KyPadMask.RealDown";
-    private const string LogKyPadMaskRealHeld99 = "KyPadMask.RealHeld:99";
-    private const string LogKyPadMaskRealHeld = "KyPadMask.RealHeld";
-    private const string LogKyPadMaskRefreshSame = "KyPadMask.Refresh:same";
-    private const string LogKyPadMaskRefreshThisFrameS = "KyPadMask.Refresh: this frame's claims are known";
-    private const string LogKyPadMaskControllerLayoutChangedBindings = "KyPadMask: controller layout changed - bindings read again";
-    private const string LogKyPadMaskEvaluateClaims = "KyPadMask.EvaluateClaims";
-
     private static readonly List<Claim> Claims = new();
     private static readonly Dictionary<string, string[]> PathsByName = new(StringComparer.Ordinal);
     private static readonly HashSet<string> ActivePaths = new(StringComparer.OrdinalIgnoreCase);
@@ -102,14 +93,14 @@ public static class KyPadMask
     /// </summary>
     public static bool RealDown(string gameButton)
     {
-        ModLog.Every(LogKyPadMaskRealDown93, CoreLog.Brief, LogKyPadMaskRealDown);
+        ModLog.Every("KyPadMask.RealDown:93", CoreLog.Brief, "KyPadMask.RealDown");
         return Real(() => ZInput.GetButtonDown(gameButton), "RealDown", gameButton);
     }
 
     /// <summary>The real state of a game button, past the mask: held now.</summary>
     public static bool RealHeld(string gameButton)
     {
-        ModLog.Every(LogKyPadMaskRealHeld99, CoreLog.Brief, LogKyPadMaskRealHeld);
+        ModLog.Every("KyPadMask.RealHeld:99", CoreLog.Brief, "KyPadMask.RealHeld");
         return Real(() => ZInput.GetButton(gameButton), "RealHeld", gameButton);
     }
 
@@ -213,7 +204,7 @@ public static class KyPadMask
         {
             if (CoreLog.On)
             {
-                ModLog.Every(LogKyPadMaskRefreshSame, CoreLog.Normal, LogKyPadMaskRefreshThisFrameS);
+                ModLog.Every("KyPadMask.Refresh:same", CoreLog.Normal, "KyPadMask.Refresh: this frame's claims are known");
             }
 
             return;
@@ -226,7 +217,7 @@ public static class KyPadMask
             ZInput.OnInputLayoutChanged += () =>
             {
                 PathsByName.Clear();
-                ModLog.Verbose(LogKyPadMaskControllerLayoutChangedBindings);
+                ModLog.Verbose("KyPadMask: controller layout changed - bindings read again");
             };
             _layoutHooked = true;
         }
@@ -246,7 +237,7 @@ public static class KyPadMask
     {
         if (CoreLog.On)
         {
-            ModLog.Every(LogKyPadMaskEvaluateClaims, CoreLog.Normal, LogKyPadMaskEvaluateClaims);
+            ModLog.Every("KyPadMask.EvaluateClaims", CoreLog.Normal, "KyPadMask.EvaluateClaims");
         }
 
         lock (Claims)

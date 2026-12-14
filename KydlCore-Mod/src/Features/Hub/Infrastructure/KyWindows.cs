@@ -20,19 +20,6 @@ namespace KydlCore.Features.Hub.Infrastructure;
 /// </summary>
 internal static class KyWindows
 {
-    private const string LogKyWindowsEnsureWired29 = "KyWindows.EnsureWired:29";
-    private const string LogKyWindowsEnsureWiredReturnsLine29 = "KyWindows.EnsureWired: returns (line 29)";
-    private const string LogKyWindowsRemove65 = "KyWindows.Remove:65";
-    private const string LogKyWindowsRemoveReturnsFalseLine = "KyWindows.Remove: returns false (line 65)";
-    private const string LogKyWindowsFront80 = "KyWindows.Front:80";
-    private const string LogKyWindowsFrontReturnsFalseLine = "KyWindows.Front: returns false (line 80)";
-    private const string LogKyWindowsTick = "KyWindows.Tick";
-    private const string LogKyWindowsTick2 = "KyWindows.Tick()";
-    private const string LogKyWindowsTick89 = "KyWindows.Tick:89";
-    private const string LogKyWindowsTickReturnsFalseLine = "KyWindows.Tick: returns false (line 89)";
-    private const string LogKyWindowsTick90 = "KyWindows.Tick:90";
-    private const string LogKyWindowsTickReturnsFalseLine2 = "KyWindows.Tick: returns false (line 90)";
-
     private const string LockName = "KydlCore.Windows";
 
     internal static readonly WindowStack Stack = new();
@@ -49,7 +36,7 @@ internal static class KyWindows
         {
             if (CoreLog.Due("KyWindows.EnsureWired:29", CoreLog.Brief))
             {
-                ModLog.Every(LogKyWindowsEnsureWired29, CoreLog.Brief, LogKyWindowsEnsureWiredReturnsLine29);
+                ModLog.Every("KyWindows.EnsureWired:29", CoreLog.Brief, "KyWindows.EnsureWired: returns (line 29)");
             }
 
             return;
@@ -114,7 +101,7 @@ internal static class KyWindows
         {
             if (CoreLog.Due("KyWindows.Remove:65", CoreLog.Brief))
             {
-                ModLog.Every(LogKyWindowsRemove65, CoreLog.Brief, LogKyWindowsRemoveReturnsFalseLine);
+                ModLog.Every("KyWindows.Remove:65", CoreLog.Brief, "KyWindows.Remove: returns false (line 65)");
             }
 
             return false;
@@ -159,7 +146,7 @@ internal static class KyWindows
         {
             if (CoreLog.Due("KyWindows.Front:80", CoreLog.Brief))
             {
-                ModLog.Every(LogKyWindowsFront80, CoreLog.Brief, LogKyWindowsFrontReturnsFalseLine);
+                ModLog.Every("KyWindows.Front:80", CoreLog.Brief, "KyWindows.Front: returns false (line 80)");
             }
 
             return false;
@@ -183,14 +170,14 @@ internal static class KyWindows
     {
         if (CoreLog.Due("KyWindows.Tick", CoreLog.Brief))
         {
-            ModLog.Every(LogKyWindowsTick, CoreLog.Brief, LogKyWindowsTick2);
+            ModLog.Every("KyWindows.Tick", CoreLog.Brief, "KyWindows.Tick()");
         }
 
         if (KeyCapture.Blocks)
         {
             if (CoreLog.Due("KyWindows.Tick:89", CoreLog.Brief))
             {
-                ModLog.Every(LogKyWindowsTick89, CoreLog.Brief, LogKyWindowsTickReturnsFalseLine);
+                ModLog.Every("KyWindows.Tick:89", CoreLog.Brief, "KyWindows.Tick: returns false (line 89)");
             }
 
             return false;
@@ -200,7 +187,7 @@ internal static class KyWindows
         {
             if (CoreLog.Due("KyWindows.Tick:90", CoreLog.Brief))
             {
-                ModLog.Every(LogKyWindowsTick90, CoreLog.Brief, LogKyWindowsTickReturnsFalseLine2);
+                ModLog.Every("KyWindows.Tick:90", CoreLog.Brief, "KyWindows.Tick: returns false (line 90)");
             }
 
             return false;

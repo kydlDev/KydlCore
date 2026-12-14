@@ -11,9 +11,6 @@ namespace KydlCore.Features.Hub.Domain;
 /// </summary>
 internal static class KyWindowId
 {
-    private const string LogKyWindowIdMake16 = "KyWindowId.Make:16";
-    private const string LogKyWindowIdMakeReturnsNullLine = "KyWindowId.Make: returns null (line 16)";
-
     internal const string Hub = "hub";
 
     /// "guid:id", or null when the GUID or the id is null / empty / blank (the caller refuses the window and says why).
@@ -29,7 +26,7 @@ internal static class KyWindowId
         {
             if (CoreLog.Due("KyWindowId.Make:16", CoreLog.Brief))
             {
-                CoreLog.Every(LogKyWindowIdMake16, CoreLog.Brief, LogKyWindowIdMakeReturnsNullLine);
+                CoreLog.Every("KyWindowId.Make:16", CoreLog.Brief, "KyWindowId.Make: returns null (line 16)");
             }
 
             return null;

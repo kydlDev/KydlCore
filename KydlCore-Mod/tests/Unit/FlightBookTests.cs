@@ -13,7 +13,7 @@ namespace KydlCore.Tests.Unit;
 [TestFixture]
 public class FlightBookTests
 {
-    private static readonly DateTime Wall = new(2026, 11, 5, 11, 32, 21, 500);
+    private static readonly DateTime Wall = new DateTimeOffset(2026, 11, 5, 11, 32, 21, 500, TimeSpan.Zero).DateTime;
 
     private static FlightBook Book(int samples = 10)
     {

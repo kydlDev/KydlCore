@@ -19,14 +19,6 @@ namespace KydlCore.Presentation.Hub.Pages;
 /// </summary>
 internal static partial class KyPageView
 {
-    private const string LogKyPageViewHost45 = "KyPageView.Host:45";
-    private const string LogKyPageViewHostReturns = "KyPageView.Host returns";
-    private const string LogKyPageViewHostReturnsLine35 = "KyPageView.Host: returns (line 35)";
-    private const string LogKyPageViewUpdateTextsReturnsLine91 = "KyPageView.UpdateTexts: returns (line 91)";
-    private const string LogKyPageViewUpdateTextsReturnsLine95 = "KyPageView.UpdateTexts: returns (line 95)";
-    private const string LogKyPageViewChoiceLine664 = "KyPageView.ChoiceLine:664";
-    private const string LogKyPageViewChoiceLineReturns = "KyPageView.ChoiceLine returns";
-
     private const float LabelWidth = 210f, ValueWidth = 140f;
 
     /// <summary>A host element showing what `build` returns, refreshed every `refreshMs`.</summary>
@@ -52,7 +44,7 @@ internal static partial class KyPageView
 
             if (page == null)
             {
-                ModLog.Every(LogKyPageViewHost45, CoreLog.Brief, LogKyPageViewHostReturns);
+                ModLog.Every("KyPageView.Host:45", CoreLog.Brief, "KyPageView.Host returns");
                 return;
             }
 
@@ -62,7 +54,7 @@ internal static partial class KyPageView
                 {
                     if (CoreLog.On)
                     {
-                        ModLog.Verbose(LogKyPageViewHostReturnsLine35);
+                        ModLog.Verbose("KyPageView.Host: returns (line 35)");
                     }
 
                     return;
@@ -274,7 +266,7 @@ internal static partial class KyPageView
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose(LogKyPageViewUpdateTextsReturnsLine91);
+                ModLog.Verbose("KyPageView.UpdateTexts: returns (line 91)");
             }
 
             return;
@@ -287,7 +279,7 @@ internal static partial class KyPageView
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose(LogKyPageViewUpdateTextsReturnsLine95);
+                    ModLog.Verbose("KyPageView.UpdateTexts: returns (line 95)");
                 }
 
                 return;
@@ -437,7 +429,7 @@ internal static partial class KyPageView
         Button drop = UiControls.Dropdown(ids, selected, id =>
         {
             string t;
-            ModLog.Every(LogKyPageViewChoiceLine664, CoreLog.Brief, LogKyPageViewChoiceLineReturns);
+            ModLog.Every("KyPageView.ChoiceLine:664", CoreLog.Brief, "KyPageView.ChoiceLine returns");
             return text.TryGetValue(id, out t) ? t : id;
         }, id =>
         {

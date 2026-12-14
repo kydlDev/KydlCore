@@ -28,9 +28,6 @@ namespace KydlCore.Common;
         "null-checked and logged")]
 public static class ConfigTools
 {
-    private const string LogConfigToolsNoSavedConfigLines = "ConfigTools: no saved config lines, comma check not needed";
-    private const string LogConfigToolsOrphanedEntriesNotFoundIn = "ConfigTools: OrphanedEntries not found in this BepInEx, old entries stay in the file";
-
     private static readonly Regex Section = new(@"^\s*\[(?<s>[^\]]+)\]\s*$");
     private static readonly Regex CommaNumber = new(@"^\s*(?<k>[^=#]+?)\s*=\s*(?<v>-?\d+,\d+)\s*$");
 
@@ -78,7 +75,7 @@ public static class ConfigTools
         int fixedCount = 0;
         if (c == null || lines == null)
         {
-            ModLog.Verbose(ctx, LogConfigToolsNoSavedConfigLines);
+            ModLog.Verbose(ctx, "ConfigTools: no saved config lines, comma check not needed");
             return fixedCount;
         }
 
@@ -150,7 +147,7 @@ public static class ConfigTools
             else
             {
                 ModLog.Verbose(ctx,
-                    LogConfigToolsOrphanedEntriesNotFoundIn);
+                    "ConfigTools: OrphanedEntries not found in this BepInEx, old entries stay in the file");
             }
 
             c.Save();

@@ -28,13 +28,6 @@ namespace KydlCore.Features.Diagnostics.Infrastructure;
 /// </summary>
 internal static partial class FlightHost
 {
-    private const string LogEntryWarnFullOnce220 = "Entry.WarnFullOnce:220";
-    private const string LogEntryWarnFullOnceReturnsLine220 = "Entry.WarnFullOnce: returns (line 220)";
-    private const string LogEntryTick = "Entry.Tick";
-    private const string LogEntryTick2 = "Entry.Tick()";
-    private const string LogEntryTick235 = "Entry.Tick:235";
-    private const string LogEntryTickReturnsLine235 = "Entry.Tick: returns (line 235)";
-
     private const int MaxTracked = 200;
     private const int NotesKept = 800;
     private const int MaxTracksInDump = 40;
@@ -327,7 +320,7 @@ internal static partial class FlightHost
             {
                 if (CoreLog.Due("Entry.WarnFullOnce:220", CoreLog.Brief))
                 {
-                    ModLog.Every(LogEntryWarnFullOnce220, CoreLog.Brief, LogEntryWarnFullOnceReturnsLine220);
+                    ModLog.Every("Entry.WarnFullOnce:220", CoreLog.Brief, "Entry.WarnFullOnce: returns (line 220)");
                 }
 
                 return;
@@ -352,7 +345,7 @@ internal static partial class FlightHost
     {
         if (CoreLog.Due("Entry.Tick", CoreLog.Brief))
         {
-            ModLog.Every(LogEntryTick, CoreLog.Brief, LogEntryTick2);
+            ModLog.Every("Entry.Tick", CoreLog.Brief, "Entry.Tick()");
         }
 
         if (!_started)
@@ -360,7 +353,7 @@ internal static partial class FlightHost
             {
                 if (CoreLog.Due("Entry.Tick:235", CoreLog.Brief))
                 {
-                    ModLog.Every(LogEntryTick235, CoreLog.Brief, LogEntryTickReturnsLine235);
+                    ModLog.Every("Entry.Tick:235", CoreLog.Brief, "Entry.Tick: returns (line 235)");
                 }
 
                 return;

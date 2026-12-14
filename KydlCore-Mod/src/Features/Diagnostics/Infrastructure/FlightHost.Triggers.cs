@@ -16,20 +16,6 @@ namespace KydlCore.Features.Diagnostics.Infrastructure;
 /// </summary>
 internal static partial class FlightHost
 {
-    private const string LogFlightHostLabResultReturnsLine22 = "FlightHost.LabResult: returns (line 22)";
-    private const string LogFlightHostLabReset = "FlightHost.LabReset()";
-    private const string LogFlightHostLabResetReturnsLine36 = "FlightHost.LabReset: returns (line 36)";
-    private const string LogFlightHostModErrorReturnsLine51 = "FlightHost.ModError: returns (line 51)";
-    private const string LogFlightHostOnCheckOffReturnsLine62 = "FlightHost.OnCheckOff: returns (line 62)";
-    private const string LogFlightHostDumpNowReturnsNullLine = "FlightHost.DumpNow: returns null (line 86)";
-    private const string LogFlightHostDumpNowReturnsNullLine2 = "FlightHost.DumpNow: returns null (line 93)";
-    private const string LogFlightHostDrainDumps111 = "FlightHost.DrainDumps:111";
-    private const string LogFlightHostDrainDumpsReturnsLine111 = "FlightHost.DrainDumps: returns (line 111)";
-    private const string LogFlightHostWriteDump128 = "FlightHost.WriteDump:128";
-    private const string LogFlightHostWriteDumpReturnsNullLine = "FlightHost.WriteDump: returns null (line 128)";
-    private const string LogFlightHostWarnSoon150 = "FlightHost.WarnSoon:150";
-    private const string LogFlightHostWarnSoonReturnsLine150 = "FlightHost.WarnSoon: returns (line 150)";
-
     // ---- triggers (any thread: queue only)
     // ----------------------------------------------------------------------------------------
 
@@ -49,7 +35,7 @@ internal static partial class FlightHost
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose(LogFlightHostLabResultReturnsLine22);
+                    ModLog.Verbose("FlightHost.LabResult: returns (line 22)");
                 }
 
                 return;
@@ -74,7 +60,7 @@ internal static partial class FlightHost
     {
         if (CoreLog.On)
         {
-            ModLog.Verbose(LogFlightHostLabReset);
+            ModLog.Verbose("FlightHost.LabReset()");
         }
 
         lock (Gate)
@@ -83,7 +69,7 @@ internal static partial class FlightHost
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose(LogFlightHostLabResetReturnsLine36);
+                    ModLog.Verbose("FlightHost.LabReset: returns (line 36)");
                 }
 
                 return;
@@ -114,7 +100,7 @@ internal static partial class FlightHost
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose(LogFlightHostModErrorReturnsLine51);
+                    ModLog.Verbose("FlightHost.ModError: returns (line 51)");
                 }
 
                 return;
@@ -139,7 +125,7 @@ internal static partial class FlightHost
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose(LogFlightHostOnCheckOffReturnsLine62);
+                    ModLog.Verbose("FlightHost.OnCheckOff: returns (line 62)");
                 }
 
                 return;
@@ -189,7 +175,7 @@ internal static partial class FlightHost
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose(LogFlightHostDumpNowReturnsNullLine);
+                    ModLog.Verbose("FlightHost.DumpNow: returns null (line 86)");
                 }
 
                 return null;
@@ -207,7 +193,7 @@ internal static partial class FlightHost
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose(LogFlightHostDumpNowReturnsNullLine2);
+                    ModLog.Verbose("FlightHost.DumpNow: returns null (line 93)");
                 }
 
                 return null;
@@ -245,7 +231,7 @@ internal static partial class FlightHost
                 {
                     if (CoreLog.Due("FlightHost.DrainDumps:111", CoreLog.Brief))
                     {
-                        ModLog.Every(LogFlightHostDrainDumps111, CoreLog.Brief, LogFlightHostDrainDumpsReturnsLine111);
+                        ModLog.Every("FlightHost.DrainDumps:111", CoreLog.Brief, "FlightHost.DrainDumps: returns (line 111)");
                     }
 
                     return;
@@ -272,14 +258,14 @@ internal static partial class FlightHost
                 {
                     if (CoreLog.Due("FlightHost.WriteDump:128", CoreLog.Brief))
                     {
-                        ModLog.Every(LogFlightHostWriteDump128, CoreLog.Brief, LogFlightHostWriteDumpReturnsNullLine);
+                        ModLog.Every("FlightHost.WriteDump:128", CoreLog.Brief, "FlightHost.WriteDump: returns null (line 128)");
                     }
 
                     return null;
                 }
             }
 
-            text = _book.Format(reason, now, Window(), DateTime.Now, MaxTracksInDump);
+            text = _book.Format(reason, now, Window(), KyClock.Now.DateTime, MaxTracksInDump);
         }
 
         string path = FlightFiles.Write(reason, text);
@@ -318,7 +304,7 @@ internal static partial class FlightHost
         {
             if (CoreLog.Due("FlightHost.WarnSoon:150", CoreLog.Brief))
             {
-                ModLog.Every(LogFlightHostWarnSoon150, CoreLog.Brief, LogFlightHostWarnSoonReturnsLine150);
+                ModLog.Every("FlightHost.WarnSoon:150", CoreLog.Brief, "FlightHost.WarnSoon: returns (line 150)");
             }
 
             return;

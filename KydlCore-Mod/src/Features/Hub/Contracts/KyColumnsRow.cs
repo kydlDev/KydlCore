@@ -8,12 +8,9 @@ namespace KydlCore.Features.Hub.Contracts;
 /// <summary>The header of the value columns (made by <see cref="KySection.Columns" />).</summary>
 public sealed class KyColumnsRow : KyRow
 {
-    private const string LogKyColumnsRowKyColumnsRow7 = "KyColumnsRow.KyColumnsRow:7";
-    private const string LogKyColumnsRowKyColumnsRow = "KyColumnsRow.KyColumnsRow";
-
     internal KyColumnsRow(string value, string maxValue) : base("")
     {
-        ModLog.Every(LogKyColumnsRowKyColumnsRow7, CoreLog.Brief, LogKyColumnsRowKyColumnsRow);
+        ModLog.Every("KyColumnsRow.KyColumnsRow:7", CoreLog.Brief, "KyColumnsRow.KyColumnsRow");
         Value = value ?? "";
         MaxValue = maxValue ?? "";
     }

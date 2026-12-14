@@ -15,9 +15,6 @@ namespace KydlCore.Features.Items.Domain;
 /// </summary>
 internal static class BuildCategoryRules
 {
-    private const string LogBuildCategoryRulesCount132 = "BuildCategoryRules.Count:132";
-    private const string LogBuildCategoryRulesCountReturns = "BuildCategoryRules.Count returns";
-
     /// <summary>
     ///     The number for a new category: one above the highest listed number (not "All"); "All" itself is jumped over.
     /// </summary>
@@ -134,7 +131,7 @@ internal static class BuildCategoryRules
 
     private static int Count(IReadOnlyList<int> list)
     {
-        CoreLog.Every(LogBuildCategoryRulesCount132, CoreLog.Brief, LogBuildCategoryRulesCountReturns);
+        CoreLog.Every("BuildCategoryRules.Count:132", CoreLog.Brief, "BuildCategoryRules.Count returns");
         return list == null ? 0 : list.Count;
     }
 }

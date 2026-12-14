@@ -20,14 +20,9 @@ internal enum PadDir
 /// </summary>
 internal readonly struct PadBox
 {
-    private const string LogPadRulesPadBox22 = "PadRules.PadBox:22";
-    private const string LogPadRulesPadBox = "PadRules.PadBox";
-    private const string LogPadRulesToString38 = "PadRules.ToString:38";
-    private const string LogPadRulesToStringReturns = "PadRules.ToString returns";
-
     internal PadBox(float x, float y, float w, float h)
     {
-        CoreLog.Every(LogPadRulesPadBox22, CoreLog.Brief, LogPadRulesPadBox);
+        CoreLog.Every("PadRules.PadBox:22", CoreLog.Brief, "PadRules.PadBox");
         X = x;
         Y = y;
         W = w;
@@ -43,7 +38,7 @@ internal readonly struct PadBox
 
     public override string ToString()
     {
-        CoreLog.Every(LogPadRulesToString38, CoreLog.Brief, LogPadRulesToStringReturns);
+        CoreLog.Every("PadRules.ToString:38", CoreLog.Brief, "PadRules.ToString returns");
         return $"({X:0},{Y:0} {W:0}x{H:0})";
     }
 }

@@ -28,14 +28,6 @@ internal enum CaptureStep
 /// </summary>
 internal static class KeyCaptureRules
 {
-    private const string LogKeyCaptureRulesPickMainNone = "KeyCaptureRules.PickMain:none";
-    private const string LogKeyCaptureRulesPickMainReturnsNone = "KeyCaptureRules.PickMain: returns None";
-    private const string LogKeyCaptureRulesAddHeldModifiers146 = "KeyCaptureRules.AddHeldModifiers:146";
-    private const string LogKeyCaptureRulesAddHeldModifiersReturns = "KeyCaptureRules.AddHeldModifiers returns";
-    private const string LogKeyCaptureRulesKeyName63 = "KeyCaptureRules.KeyName:63";
-    private const string LogKeyCaptureRulesKeyNameReturnsNoneLine = "KeyCaptureRules.KeyName: returns \"(none)\" (line 63)";
-    private const string LogKeyCaptureRulesShortcutTextReturnsNoneLine = "KeyCaptureRules.ShortcutText: returns \"(none)\" (line 72)";
-
     /// <summary>Shift, Control and Alt (left or right) are the modifiers of a shortcut.</summary>
     public static bool IsModifier(KeyCode key)
     {
@@ -138,7 +130,7 @@ internal static class KeyCaptureRules
 
         if (CoreLog.Due("KeyCaptureRules.PickMain:none", CoreLog.Brief))
         {
-            ModLog.Every(LogKeyCaptureRulesPickMainNone, CoreLog.Brief, LogKeyCaptureRulesPickMainReturnsNone);
+            ModLog.Every("KeyCaptureRules.PickMain:none", CoreLog.Brief, "KeyCaptureRules.PickMain: returns None");
         }
 
         return KeyCode.None;
@@ -153,7 +145,7 @@ internal static class KeyCaptureRules
 
         if (!withModifiers || held == null)
         {
-            ModLog.Every(LogKeyCaptureRulesAddHeldModifiers146, CoreLog.Brief, LogKeyCaptureRulesAddHeldModifiersReturns);
+            ModLog.Every("KeyCaptureRules.AddHeldModifiers:146", CoreLog.Brief, "KeyCaptureRules.AddHeldModifiers returns");
             return;
         }
 
@@ -180,7 +172,7 @@ internal static class KeyCaptureRules
         {
             if (CoreLog.Due("KeyCaptureRules.KeyName:63", CoreLog.Brief))
             {
-                ModLog.Every(LogKeyCaptureRulesKeyName63, CoreLog.Brief, LogKeyCaptureRulesKeyNameReturnsNoneLine);
+                ModLog.Every("KeyCaptureRules.KeyName:63", CoreLog.Brief, "KeyCaptureRules.KeyName: returns \"(none)\" (line 63)");
             }
 
             return "(none)";
@@ -226,7 +218,7 @@ internal static class KeyCaptureRules
             if (CoreLog.Due("KeyCaptureRules.ShortcutText:72", CoreLog.Brief))
             {
                 ModLog.Every("KeyCaptureRules.ShortcutText:72", CoreLog.Brief,
-                    LogKeyCaptureRulesShortcutTextReturnsNoneLine);
+                    "KeyCaptureRules.ShortcutText: returns \"(none)\" (line 72)");
             }
 
             return "(none)";

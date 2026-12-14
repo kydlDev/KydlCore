@@ -14,9 +14,6 @@ namespace KydlCore.Presentation.Hub.Pages;
 /// </summary>
 internal static class ThemeColours
 {
-    private const string LogThemeColoursIsOwnReturnsTrueLine = "ThemeColours.IsOwn: returns true (line 26)";
-    private const string LogThemeColoursIsOwnReturnsFalseLine = "ThemeColours.IsOwn: returns false (line 27)";
-
     private const float Tolerance = 0.004f; // one step of an 8-bit colour channel
 
     private static readonly Color[] Own =
@@ -43,7 +40,7 @@ internal static class ThemeColours
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose(LogThemeColoursIsOwnReturnsTrueLine);
+                    ModLog.Verbose("ThemeColours.IsOwn: returns true (line 26)");
                 }
 
                 return true;
@@ -53,7 +50,7 @@ internal static class ThemeColours
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose(LogThemeColoursIsOwnReturnsFalseLine);
+                ModLog.Verbose("ThemeColours.IsOwn: returns false (line 27)");
             }
 
             return false;
