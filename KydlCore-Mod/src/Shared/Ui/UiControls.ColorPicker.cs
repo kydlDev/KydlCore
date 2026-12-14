@@ -72,6 +72,13 @@ public static partial class UiControls
             changed?.Invoke(h);
         }
 
+        void SetChannel(int channel, float v)
+        {
+            UiLog.Verbose($"UiControls.SetChannel({channel})");
+            c[channel] = v / DivideBy255;
+            Apply(false);
+        }
+
         void RebuildSliders()
         {
             if (UiLog.On)
@@ -80,9 +87,11 @@ public static partial class UiControls
             }
 
             sliders.Clear();
-            sliders.Add(ChannelRow("Red", c.r, v => { c.r = v / DivideBy255; Apply(false); }));
-            sliders.Add(ChannelRow("Green", c.g, v => { c.g = v / DivideBy255; Apply(false); }));
-            sliders.Add(ChannelRow("Blue", c.b, v => { c.b = v / DivideBy255; Apply(false); }));
+            for (int i = 0; i < Channels.Length; i++)
+            {
+                int channel = i;
+                sliders.Add(ChannelRow(Channels[channel], c[channel], v => SetChannel(channel, v)));
+            }
         }
 
         foreach (string p in Palette)
@@ -132,6 +141,8 @@ public static partial class UiControls
             return (colorPicker, set);
         }
     }
+
+    private static readonly string[] Channels = { "Red", "Green", "Blue" };
 
     private static VisualElement ChannelRow(string name, float value, Action<float> changed)
     {
