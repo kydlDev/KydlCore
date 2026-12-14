@@ -273,7 +273,7 @@ public partial class ConfigSync
     {
         if (lockedConfig != null)
         {
-            throw new Exception("Cannot initialize locking ConfigEntry twice");
+            throw new InvalidOperationException("Cannot initialize locking ConfigEntry twice");
         }
 
         lockedConfig = AddConfigEntry(lockingConfig);
@@ -287,7 +287,7 @@ public partial class ConfigSync
         if (allCustomValues.Select(v => v.Identifier).Concat(new[] { "serverversion" })
             .Contains(customValue.Identifier))
         {
-            throw new Exception(
+            throw new InvalidOperationException(
                 "Cannot have multiple settings with the same name or with a reserved name (serverversion)");
         }
 
@@ -448,7 +448,7 @@ public partial class ConfigSync
                 var adminList =
                     (SyncedList)AccessTools.DeclaredField(typeof(ZNet), "m_adminList").GetValue(ZNet.instance);
                 List<string> CurrentList = new(adminList.GetList());
-                while (true)
+                while (ZNet.instance != null)
                 {
                     yield return new WaitForSeconds(30);
                     if (!adminList.GetList().SequenceEqual(CurrentList))
@@ -508,7 +508,7 @@ public partial class ConfigSync
     }
 
     [HarmonyPatch(typeof(ZNet), "Shutdown")]
-    private class ResetConfigsOnShutdown
+    private static class ResetConfigsOnShutdown
     {
         [HarmonyPostfix]
         private static void Postfix()
@@ -627,7 +627,7 @@ public class VersionCheck
     private readonly Dictionary<ZRpc, string> ClientVersions = new();
 
     // Optional backing field to use ConfigSync values (will override other fields).
-    private ConfigSync? ConfigSync;
+    private readonly ConfigSync? ConfigSync;
 
     private static void PatchServerSync()
     {

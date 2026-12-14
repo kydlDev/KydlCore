@@ -38,76 +38,27 @@ public partial class ConfigSync
     {
         try
         {
-            if (isServer && IsLocked && SnatchCurrentlyHandlingRPC.currentRpc?.GetSocket()?.GetHostName() is { } client)
+            if (isServer && IsLocked && SnatchCurrentlyHandlingRPC.currentRpc?.GetSocket()?.GetHostName() is { } client
+                && !IsLockExempt(client))
             {
-                MethodInfo? listContainsId = AccessTools.DeclaredMethod(typeof(ZNet), "ListContainsId");
-                var adminList =
-                    (SyncedList)AccessTools.DeclaredField(typeof(ZNet), "m_adminList").GetValue(ZNet.instance);
-                bool exempt = listContainsId is null
-                    ? adminList.Contains(client)
-                    : (bool)listContainsId.Invoke(ZNet.instance, new object[] { adminList, client });
-                if (!exempt)
-                {
-                    return false;
-                }
+                return false;
             }
 
-            cacheExpirations.RemoveAll(kv =>
-            {
-                if (kv.Key < KyClock.Now.Ticks)
-                {
-                    configValueCache.Remove(kv.Value);
-                    return true;
-                }
-
-                return false;
-            });
+            DropExpiredFragments();
 
             byte packageFlags = package.ReadByte();
 
-            if ((packageFlags & FRAGMENTED_CONFIG) != 0)
+            if ((packageFlags & FRAGMENTED_CONFIG) != 0 &&
+                !TryJoinFragments(sender, ref package, ref packageFlags))
             {
-                long uniqueIdentifier = package.ReadLong();
-                string cacheKey = sender.ToString() + uniqueIdentifier;
-                if (!configValueCache.TryGetValue(cacheKey, out SortedDictionary<int, byte[]> dataFragments))
-                {
-                    dataFragments = new SortedDictionary<int, byte[]>();
-                    configValueCache[cacheKey] = dataFragments;
-                    cacheExpirations.Add(new KeyValuePair<long, string>(KyClock.Now.AddSeconds(CacheSeconds).Ticks,
-                        cacheKey));
-                }
-
-                int fragment = package.ReadInt();
-                int fragments = package.ReadInt();
-
-                dataFragments.Add(fragment, package.ReadByteArray());
-
-                if (dataFragments.Count < fragments)
-                {
-                    return false;
-                }
-
-                configValueCache.Remove(cacheKey);
-
-                package = new ZPackage(dataFragments.Values.SelectMany(a => a).ToArray());
-                packageFlags = package.ReadByte();
+                return false;
             }
 
             SetProcessingServerUpdate(true);
 
             if ((packageFlags & COMPRESSED_CONFIG) != 0)
             {
-                byte[] data = package.ReadByteArray();
-
-                MemoryStream input = new(data);
-                MemoryStream output = new();
-                using (DeflateStream deflateStream = new(input, CompressionMode.Decompress))
-                {
-                    deflateStream.CopyTo(output);
-                }
-
-                package = new ZPackage(output.ToArray());
-                packageFlags = package.ReadByte();
+                package = Inflate(package, out packageFlags);
             }
 
             if ((packageFlags & PARTIAL_CONFIGS) == 0)
@@ -115,58 +66,129 @@ public partial class ConfigSync
                 resetConfigsFromServer();
             }
 
-            ParsedConfigs configs = ReadConfigsFromPackage(package);
-
-            ConfigFile? configFile = null;
-            bool originalSaveOnConfigSet = false;
-            foreach (KeyValuePair<OwnConfigEntryBase, object?> configKv in configs.configValues)
-            {
-                if (!isServer && configKv.Key.LocalBaseValue == null)
-                {
-                    configKv.Key.LocalBaseValue = configKv.Key.BaseConfig.BoxedValue;
-                }
-
-                if (configFile is null)
-                {
-                    configFile = configKv.Key.BaseConfig.ConfigFile;
-                    originalSaveOnConfigSet = configFile.SaveOnConfigSet;
-                    configFile.SaveOnConfigSet = false;
-                }
-
-                configKv.Key.BaseConfig.BoxedValue = configKv.Value;
-            }
-
-            if (configFile is not null)
-            {
-                configFile.SaveOnConfigSet = originalSaveOnConfigSet;
-                configFile.Save();
-            }
-
-            foreach (KeyValuePair<CustomSyncedValueBase, object?> configKv in configs.customValues)
-            {
-                if (!isServer)
-                {
-                    configKv.Key.LocalBaseValue ??= configKv.Key.BoxedValue;
-                }
-
-                configKv.Key.BoxedValue = configKv.Value;
-            }
-
-            Debug.Log(
-                $"Received {configs.configValues.Count} configs and {configs.customValues.Count} custom values " +
-                $"from {(isServer || clientUpdate ? $"client {sender}" : "the server")} for " +
-                $"mod {DisplayName ?? Name}");
-
-            if (!isServer)
-            {
-                serverLockedSettingChanged(this, EventArgs.Empty); // Re-evaluate for intial locking
-            }
-
+            ApplyConfigs(ReadConfigsFromPackage(package), sender, clientUpdate);
             return true;
         }
         finally
         {
             SetProcessingServerUpdate(false);
+        }
+    }
+
+    private static bool IsLockExempt(string client)
+    {
+        MethodInfo? listContainsId = AccessTools.DeclaredMethod(typeof(ZNet), "ListContainsId");
+        var adminList =
+            (SyncedList)AccessTools.DeclaredField(typeof(ZNet), "m_adminList").GetValue(ZNet.instance);
+        return listContainsId is null
+            ? adminList.Contains(client)
+            : (bool)listContainsId.Invoke(ZNet.instance, new object[] { adminList, client });
+    }
+
+    private void DropExpiredFragments()
+    {
+        cacheExpirations.RemoveAll(kv =>
+        {
+            if (kv.Key < KyClock.Now.Ticks)
+            {
+                configValueCache.Remove(kv.Value);
+                return true;
+            }
+
+            return false;
+        });
+    }
+
+    private bool TryJoinFragments(long sender, ref ZPackage package, ref byte packageFlags)
+    {
+        long uniqueIdentifier = package.ReadLong();
+        string cacheKey = sender.ToString() + uniqueIdentifier;
+        if (!configValueCache.TryGetValue(cacheKey, out SortedDictionary<int, byte[]> dataFragments))
+        {
+            dataFragments = new SortedDictionary<int, byte[]>();
+            configValueCache[cacheKey] = dataFragments;
+            cacheExpirations.Add(new KeyValuePair<long, string>(KyClock.Now.AddSeconds(CacheSeconds).Ticks,
+                cacheKey));
+        }
+
+        int fragment = package.ReadInt();
+        int fragments = package.ReadInt();
+
+        dataFragments.Add(fragment, package.ReadByteArray());
+
+        if (dataFragments.Count < fragments)
+        {
+            return false;
+        }
+
+        configValueCache.Remove(cacheKey);
+
+        package = new ZPackage(dataFragments.Values.SelectMany(a => a).ToArray());
+        packageFlags = package.ReadByte();
+        return true;
+    }
+
+    private static ZPackage Inflate(ZPackage package, out byte packageFlags)
+    {
+        byte[] data = package.ReadByteArray();
+
+        MemoryStream input = new(data);
+        MemoryStream output = new();
+        using (DeflateStream deflateStream = new(input, CompressionMode.Decompress))
+        {
+            deflateStream.CopyTo(output);
+        }
+
+        ZPackage inflated = new(output.ToArray());
+        packageFlags = inflated.ReadByte();
+        return inflated;
+    }
+
+    private void ApplyConfigs(ParsedConfigs configs, long sender, bool clientUpdate)
+    {
+        ConfigFile? configFile = null;
+        bool originalSaveOnConfigSet = false;
+        foreach (KeyValuePair<OwnConfigEntryBase, object?> configKv in configs.configValues)
+        {
+            if (!isServer && configKv.Key.LocalBaseValue == null)
+            {
+                configKv.Key.LocalBaseValue = configKv.Key.BaseConfig.BoxedValue;
+            }
+
+            if (configFile is null)
+            {
+                configFile = configKv.Key.BaseConfig.ConfigFile;
+                originalSaveOnConfigSet = configFile.SaveOnConfigSet;
+                configFile.SaveOnConfigSet = false;
+            }
+
+            configKv.Key.BaseConfig.BoxedValue = configKv.Value;
+        }
+
+        if (configFile is not null)
+        {
+            configFile.SaveOnConfigSet = originalSaveOnConfigSet;
+            configFile.Save();
+        }
+
+        foreach (KeyValuePair<CustomSyncedValueBase, object?> configKv in configs.customValues)
+        {
+            if (!isServer)
+            {
+                configKv.Key.LocalBaseValue ??= configKv.Key.BoxedValue;
+            }
+
+            configKv.Key.BoxedValue = configKv.Value;
+        }
+
+        Debug.Log(
+            $"Received {configs.configValues.Count} configs and {configs.customValues.Count} custom values " +
+            $"from {(isServer || clientUpdate ? $"client {sender}" : "the server")} for " +
+            $"mod {DisplayName ?? Name}");
+
+        if (!isServer)
+        {
+            serverLockedSettingChanged(this, EventArgs.Empty); // Re-evaluate for intial locking
         }
     }
 
@@ -186,92 +208,114 @@ public partial class ConfigSync
             string typeName = package.ReadString();
 
             var type = Type.GetType(typeName);
-            if (typeName == "" || type != null)
-            {
-                object? value;
-                try
-                {
-                    value = typeName == "" ? null : ReadValueWithTypeFromZPackage(package, type!);
-                }
-                catch (InvalidDeserializationTypeException e)
-                {
-                    Debug.LogWarning(
-                        $"Got unexpected struct internal type {e.received} for field {e.field} struct {typeName} " +
-                        $"for {configName} in section {groupName} for mod {DisplayName ?? Name}, " +
-                        $"expecting {e.expected}");
-                    continue;
-                }
-
-                if (groupName == "Internal")
-                {
-                    if (configName == "serverversion")
-                    {
-                        if (value?.ToString() != CurrentVersion)
-                        {
-                            Debug.LogWarning(
-                                $"Received server version is not equal: server version " +
-                                $"= {value?.ToString() ?? "null"}; local version = {CurrentVersion ?? "unknown"}");
-                        }
-                    }
-                    else if (configName == "lockexempt")
-                    {
-                        if (value is bool exempt)
-                        {
-                            SetLockExempt(exempt);
-                        }
-                    }
-                    else if (customValueMap.TryGetValue(configName, out CustomSyncedValueBase config))
-                    {
-                        if ((typeName == "" &&
-                             (!config.Type.IsValueType || Nullable.GetUnderlyingType(config.Type) != null)) ||
-                            GetZPackageTypeString(config.Type) == typeName)
-                        {
-                            configs.customValues[config] = value;
-                        }
-                        else
-                        {
-                            Debug.LogWarning(
-                                $"Got unexpected type {typeName} for internal value {configName} for " +
-                                $"mod {DisplayName ?? Name}, expecting {config.Type.AssemblyQualifiedName}");
-                        }
-                    }
-                    else
-                    {
-                        // no other case needs anything here
-                    }
-                }
-                else if (configMap.TryGetValue(groupName + "_" + configName, out OwnConfigEntryBase config))
-                {
-                    Type expectedType = configType(config.BaseConfig);
-                    if ((typeName == "" &&
-                         (!expectedType.IsValueType || Nullable.GetUnderlyingType(expectedType) != null)) ||
-                        GetZPackageTypeString(expectedType) == typeName)
-                    {
-                        configs.configValues[config] = value;
-                    }
-                    else
-                    {
-                        Debug.LogWarning(
-                            $"Got unexpected type {typeName} for {configName} in section {groupName} for " +
-                            $"mod {DisplayName ?? Name}, expecting {expectedType.AssemblyQualifiedName}");
-                    }
-                }
-                else
-                {
-                    Debug.LogWarning(
-                        $"Received unknown config entry {configName} in section {groupName} for " +
-                        $"mod {DisplayName ?? Name}. This may happen if client and server versions of the mod do " +
-                        $"not match.");
-                }
-            }
-            else
+            if (typeName != "" && type == null)
             {
                 Debug.LogWarning($"Got invalid type {typeName}, abort reading of received configs");
                 return new ParsedConfigs();
             }
+
+            if (!TryReadValue(package, type, typeName, groupName, configName, out object? value))
+            {
+                continue;
+            }
+
+            if (groupName == "Internal")
+            {
+                StoreInternal(configs, customValueMap, configName, typeName, value);
+            }
+            else if (configMap.TryGetValue(groupName + "_" + configName, out OwnConfigEntryBase config))
+            {
+                StoreConfig(configs, config, groupName, configName, typeName, value);
+            }
+            else
+            {
+                Debug.LogWarning(
+                    $"Received unknown config entry {configName} in section {groupName} for " +
+                    $"mod {DisplayName ?? Name}. This may happen if client and server versions of the mod do " +
+                    $"not match.");
+            }
         }
 
         return configs;
+    }
+
+    private bool TryReadValue(ZPackage package, Type? type, string typeName, string groupName, string configName,
+        out object? value)
+    {
+        try
+        {
+            value = typeName == "" ? null : ReadValueWithTypeFromZPackage(package, type!);
+            return true;
+        }
+        catch (InvalidDeserializationTypeException e)
+        {
+            Debug.LogWarning(
+                $"Got unexpected struct internal type {e.received} for field {e.field} struct {typeName} " +
+                $"for {configName} in section {groupName} for mod {DisplayName ?? Name}, " +
+                $"expecting {e.expected}");
+            value = null;
+            return false;
+        }
+    }
+
+    private static bool TypeMatches(Type expected, string typeName)
+    {
+        return (typeName == "" && (!expected.IsValueType || Nullable.GetUnderlyingType(expected) != null)) ||
+               GetZPackageTypeString(expected) == typeName;
+    }
+
+    private void StoreInternal(ParsedConfigs configs, Dictionary<string, CustomSyncedValueBase> customValueMap,
+        string configName, string typeName, object? value)
+    {
+        if (configName == "serverversion")
+        {
+            if (value?.ToString() != CurrentVersion)
+            {
+                Debug.LogWarning(
+                    $"Received server version is not equal: server version " +
+                    $"= {value?.ToString() ?? "null"}; local version = {CurrentVersion ?? "unknown"}");
+            }
+        }
+        else if (configName == "lockexempt")
+        {
+            if (value is bool exempt)
+            {
+                SetLockExempt(exempt);
+            }
+        }
+        else if (customValueMap.TryGetValue(configName, out CustomSyncedValueBase config))
+        {
+            if (TypeMatches(config.Type, typeName))
+            {
+                configs.customValues[config] = value;
+            }
+            else
+            {
+                Debug.LogWarning(
+                    $"Got unexpected type {typeName} for internal value {configName} for " +
+                    $"mod {DisplayName ?? Name}, expecting {config.Type.AssemblyQualifiedName}");
+            }
+        }
+        else
+        {
+            // no other case needs anything here
+        }
+    }
+
+    private void StoreConfig(ParsedConfigs configs, OwnConfigEntryBase config, string groupName, string configName,
+        string typeName, object? value)
+    {
+        Type expectedType = configType(config.BaseConfig);
+        if (TypeMatches(expectedType, typeName))
+        {
+            configs.configValues[config] = value;
+        }
+        else
+        {
+            Debug.LogWarning(
+                $"Got unexpected type {typeName} for {configName} in section {groupName} for " +
+                $"mod {DisplayName ?? Name}, expecting {expectedType.AssemblyQualifiedName}");
+        }
     }
 
     private class ParsedConfigs

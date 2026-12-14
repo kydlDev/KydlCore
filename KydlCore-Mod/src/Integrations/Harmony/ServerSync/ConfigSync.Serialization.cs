@@ -194,7 +194,7 @@ public partial class ConfigSync
         return data.First();
     }
 
-    private class InvalidDeserializationTypeException : Exception
+    public class InvalidDeserializationTypeException : Exception
     {
         public string expected = null!;
         public string field = "";
