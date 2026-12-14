@@ -15,7 +15,7 @@ namespace KydlCore.Tests.Unit;
 ///     capturing listener is added.
 /// </summary>
 [TestFixture]
-public class ModLogTests
+public class ModLogTests : IDisposable
 {
     [SetUp]
     public void SetUp()
@@ -37,6 +37,12 @@ public class ModLogTests
         _source.Dispose();
         _listener.Dispose();
         ModAssembly.Call(ContextsType, "ResetAllForTests");
+    }
+
+    public void Dispose()
+    {
+        _source?.Dispose();
+        _listener?.Dispose();
     }
 
     private const string LogType = "KydlCore.Common.ModLog";

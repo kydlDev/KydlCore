@@ -242,7 +242,7 @@ internal static partial class KyPageView
             yield return h;
         }
 
-        foreach (IList<KyCell> r in t.Cells)
+        foreach (KyCell[] r in t.Cells)
         {
             foreach (KyCell c in r)
             {

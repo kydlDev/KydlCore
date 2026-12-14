@@ -40,7 +40,7 @@ public sealed class CommandDispatcher
 
     /// Registers (or replaces) the handler of TCommand. Expected outcome: a handler is registered for TCommand.
     public bool Register<TCommand, TResult>(ICommandHandler<TCommand, TResult> handler)
-        where TCommand : ICommand<TResult>
+        where TCommand : Command<TResult>
     {
         if (CoreLog.On)
         {
@@ -52,7 +52,7 @@ public sealed class CommandDispatcher
             throw new ArgumentNullException(nameof(handler));
         }
 
-        Func<ICommand<TResult>, OperationResponse<TResult>> route = c => handler.Handle((TCommand)c);
+        Func<Command<TResult>, OperationResponse<TResult>> route = c => handler.Handle((TCommand)c);
         bool replaced = _handlers.ContainsKey(typeof(TCommand));
         _handlers[typeof(TCommand)] = route;
         Trace(
@@ -83,7 +83,7 @@ public sealed class CommandDispatcher
 
     /// Handles the command. Expected outcome: the handler's response; Failed for a null command, a command type without
     /// a handler, or a handler that threw.
-    public OperationResponse<TResult> Dispatch<TResult>(ICommand<TResult> command)
+    public OperationResponse<TResult> Dispatch<TResult>(Command<TResult> command)
     {
         if (CoreLog.On)
         {
@@ -103,11 +103,11 @@ public sealed class CommandDispatcher
 
     /// Finds the handler of the command's type and runs it. Expected outcome: the handler's response; Failed when no
     /// handler of this result type is registered.
-    private OperationResponse<TResult> Route<TResult>(ICommand<TResult> command)
+    private OperationResponse<TResult> Route<TResult>(Command<TResult> command)
     {
         Type type = command.GetType();
         _handlers.TryGetValue(type, out object entry);
-        var route = entry as Func<ICommand<TResult>, OperationResponse<TResult>>;
+        var route = entry as Func<Command<TResult>, OperationResponse<TResult>>;
         OperationResponse<TResult> response;
         if (entry == null)
         {
@@ -136,7 +136,7 @@ public sealed class CommandDispatcher
     /// Runs one handler. Expected outcome: the handler's response; Failed when it threw (the reason names the
     /// exception).
     private OperationResponse<TResult> Run<TResult>(Type type,
-        Func<ICommand<TResult>, OperationResponse<TResult>> route, ICommand<TResult> command)
+        Func<Command<TResult>, OperationResponse<TResult>> route, Command<TResult> command)
     {
         OperationResponse<TResult> response;
         try

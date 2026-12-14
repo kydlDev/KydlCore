@@ -1,5 +1,6 @@
 // FlightNote.cs - One line of the flight recorder's timeline: a state change, a decision, a test result, a CHECK OFF, or one env
 
+using System;
 using KydlCore.Core;
 
 namespace KydlCore.Features.Diagnostics.Domain;
@@ -8,7 +9,7 @@ namespace KydlCore.Features.Diagnostics.Domain;
 ///     One line of the flight recorder's timeline: a state change, a decision, a test result, a CHECK OFF, or one
 ///     environment sample (frame rate, simulation area, quality). Pure data.
 /// </summary>
-internal readonly struct FlightNote
+internal readonly struct FlightNote : IEquatable<FlightNote>
 {
     /// <summary>Creates a note.</summary>
     internal FlightNote(double time, string source, string text)
@@ -33,4 +34,15 @@ internal readonly struct FlightNote
 
     /// <summary>The text; never null.</summary>
     internal string Text { get; }
+
+    /// <summary>Value equality (S3898).</summary>
+    bool IEquatable<FlightNote>.Equals(FlightNote other)
+        => Time == other.Time && object.Equals(Source, other.Source) && object.Equals(Text, other.Text);
+
+    /// <inheritdoc />
+    public override bool Equals(object obj)
+        => obj is FlightNote other && ((IEquatable<FlightNote>)this).Equals(other);
+
+    /// <inheritdoc />
+    public override int GetHashCode() => unchecked(((Time.GetHashCode() * 397) ^ (Source?.GetHashCode() ?? 0) * 397) ^ (Text?.GetHashCode() ?? 0));
 }

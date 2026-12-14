@@ -97,7 +97,7 @@ public static class KySkillRules
     /// </summary>
     public static float LevelAfterLoss(float level, int lossPercent)
     {
-        int loss = lossPercent < 0 ? 0 : lossPercent > 100 ? 100 : lossPercent;
+        int loss = Math.Max(0, Math.Min(100, lossPercent));
         float after = level - level * loss / 100f;
         after = after < 0f ? 0f : after;
         if (CoreLog.On)

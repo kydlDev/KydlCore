@@ -117,8 +117,8 @@ public static class KyRecipeConfig
 
     private static string NameOf(KyContribution contribution)
     {
-        string name = !string.IsNullOrEmpty(contribution.DisplayName) ? contribution.DisplayName
-            : contribution.Prefab != null ? contribution.Prefab.name : contribution.Id;
+        string fallback = contribution.Prefab != null ? contribution.Prefab.name : contribution.Id;
+        string name = !string.IsNullOrEmpty(contribution.DisplayName) ? contribution.DisplayName : fallback;
         ModLog.Verbose($"KyRecipeConfig.NameOf: '{contribution.Id}' -> '{name}'");
         return name;
     }

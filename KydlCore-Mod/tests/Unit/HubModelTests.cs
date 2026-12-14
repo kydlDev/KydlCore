@@ -657,7 +657,7 @@ public class HubModelTests
         Props.Check(Prop.ForAll(Gen.ListOf(commands).Select(l => l.ToArray()).ToArbitrary(), cmds =>
         {
             var h = new Hub();
-            var model = new Dictionary<string, HashSet<string>>(); // mod guid -> registered tab ids (the plain model)
+            var model = new TabModel(); // mod guid -> registered tab ids (the plain model)
             var present = new HashSet<string>();
             foreach (int c in cmds)
             {
@@ -727,7 +727,11 @@ public class HubModelTests
         }));
     }
 
-    private static bool Invariants(Hub h, HashSet<string> present, Dictionary<string, HashSet<string>> model,
+    private sealed class TabModel : Dictionary<string, HashSet<string>>
+    {
+    }
+
+    private static bool Invariants(Hub h, HashSet<string> present, TabModel model,
         string[] allMods)
     {
         string[] row1 = h.ModGuids();

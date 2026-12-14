@@ -1,4 +1,4 @@
-// ICommand.cs - a request whose handler answers with a typed OperationResponse.
+// Command.cs - a request whose handler answers with a typed OperationResponse.
 
 using System;
 
@@ -9,8 +9,8 @@ namespace KydlCore.Core;
 ///     this) whose handler answers with an OperationResponse of TResult. Internal calculations stay plain methods; only
 ///     requests become commands. Commands are immutable data.
 /// </summary>
-public interface ICommand<TResult>
+public abstract class Command<TResult>
 {
-    /// <summary>The type of the answer: ties the command to its OperationResponse of TResult (S2326: TResult is used).</summary>
-    Type ResultType { get; }
+    /// <summary>The type of the answer: ties the command to its OperationResponse of TResult.</summary>
+    public Type ResultType => typeof(TResult);
 }

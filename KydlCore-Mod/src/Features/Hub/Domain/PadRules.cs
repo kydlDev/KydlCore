@@ -18,7 +18,7 @@ internal enum PadDir
 /// <summary>
 ///     The screen rectangle of one control the gamepad can focus (x, y = top left, in panel pixels; y grows downwards).
 /// </summary>
-internal readonly struct PadBox
+internal readonly struct PadBox : IEquatable<PadBox>
 {
     private const float DivideBy2 = 2f;
 
@@ -43,6 +43,17 @@ internal readonly struct PadBox
         CoreLog.Every("PadRules.ToString:38", CoreLog.Brief, "PadRules.ToString returns");
         return $"({X:0},{Y:0} {W:0}x{H:0})";
     }
+
+    /// <summary>Value equality (S3898).</summary>
+    bool IEquatable<PadBox>.Equals(PadBox other)
+        => X == other.X && Y == other.Y && W == other.W && H == other.H;
+
+    /// <inheritdoc />
+    public override bool Equals(object obj)
+        => obj is PadBox other && ((IEquatable<PadBox>)this).Equals(other);
+
+    /// <inheritdoc />
+    public override int GetHashCode() => unchecked((((X.GetHashCode() * 397) ^ Y.GetHashCode() * 397) ^ W.GetHashCode() * 397) ^ H.GetHashCode());
 }
 
 /// <summary>

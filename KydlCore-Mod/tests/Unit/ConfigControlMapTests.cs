@@ -288,8 +288,22 @@ public class ConfigControlMapTests
         .DefineDynamicModule("FakeUnity")
         .DefineType("UnityEngine.Color", TypeAttributes.Public | TypeAttributes.Sealed, typeof(ValueType)).CreateType();
 
-    private struct Color
+    private struct Color : IEquatable<Color>
     {
+        bool IEquatable<Color>.Equals(Color other)
+        {
+            return true;
+        }
+
+        public override bool Equals(object obj)
+        {
+            return obj is Color;
+        }
+
+        public override int GetHashCode()
+        {
+            return 1;
+        }
     }
 
     [Test]

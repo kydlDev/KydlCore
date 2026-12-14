@@ -18,7 +18,7 @@ namespace KydlCore.Tests.Unit;
 ///     ModLog's check / note events and throttles.
 /// </summary>
 [TestFixture]
-public class MutationGapTests
+public class MutationGapTests : IDisposable
 {
     [SetUp]
     public void SetUp()
@@ -47,6 +47,12 @@ public class MutationGapTests
         _source.Dispose();
         _listener.Dispose();
         ModAssembly.Call("KydlCore.Common.ModContexts", "ResetAllForTests");
+    }
+
+    public void Dispose()
+    {
+        _source?.Dispose();
+        _listener?.Dispose();
     }
 
     // ---- ContributionBook

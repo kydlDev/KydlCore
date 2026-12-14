@@ -53,16 +53,16 @@ internal static partial class FlightHost
             }
         }
 
-        Store(now, env, samples, gone);
+        Store(now, env, samples.ToArray(), gone.ToArray());
     }
 
-    private static void Store(double now, string env, List<KeyValuePair<string, FlightSample>> samples,
-        List<KeyValuePair<string, string>> gone)
+    private static void Store(double now, string env, KeyValuePair<string, FlightSample>[] samples,
+        KeyValuePair<string, string>[] gone)
     {
         if (CoreLog.Due("Entry.Store", CoreLog.Brief))
         {
             ModLog.Every("Entry.Store", CoreLog.Brief,
-                $"Entry.Store(now={CoreLog.Shown(now)}, samples={samples.Count}, gone={gone.Count})");
+                $"Entry.Store(now={CoreLog.Shown(now)}, samples={samples.Length}, gone={gone.Length})");
         }
 
         lock (Gate)

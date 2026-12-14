@@ -293,7 +293,7 @@ public sealed class KyPadCombo
                 new KeyValuePair<string, string>(c.Id, c.Setting != null ? c.Setting.Value : null)));
         }
 
-        List<string> clashes = PadComboRules.Clashes(pairs);
+        List<string> clashes = PadComboRules.Clashes(pairs.ToArray());
         foreach (string line in clashes)
         {
             ModLog.Warn($"KyPadCombo: gamepad combo clash - {line}; change one of them in the config");
