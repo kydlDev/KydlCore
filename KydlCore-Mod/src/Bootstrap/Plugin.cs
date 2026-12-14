@@ -85,7 +85,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
 
     private static void WireBundle()
     {
-        Bundle = LoadBundle();
+        Bundle = PluginBundle.Load();
         ModLog.Verbose($"Plugin.WireBundle: bundle {(Bundle != null ? "loaded" : "none")}");
     }
 
@@ -142,16 +142,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
             ModLog.Every("Plugin.Update", CoreLog.Brief, "Plugin.Update()");
         }
 
-        FlightHost.Tick(); // the flight recorder: one sample per interval, queued dumps written
-        if (_cfgWatcher != null)
-        {
-            _cfgWatcher.Tick();
-        }
-
-        KeyCapture.Tick(); // first: a key chosen for a setting is not also the hub key or Escape
-        HubHost.Tick();
-        KyWindows.Tick(); // Escape closes the front window: the hub or a KyUi window
-        HubPad.Tick(); // D-176: the gamepad combo opens the hub; the gamepad drives the front window
+        PluginTicks.Run(_cfgWatcher);
     }
 
     /// <summary>Stops the config watcher (S2931). Expected outcome: the watcher is gone.</summary>
@@ -178,63 +169,5 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         KyWindows.CloseAll("plugin destroyed");
         ErrorWatch.Uninstall();
         ModLog.Verbose("Plugin: destroyed");
-    }
-
-    // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory: LoadFromStream breaks
-    // once the stream
-    //    is disposed), 2) the file next to the DLL (the Gale test profile gets both). No bundle at all is normal for a
-    //    new mod.
-    private static AssetBundle LoadBundle()
-    {
-        var asm = typeof(Plugin).Assembly;
-        foreach (string res in asm.GetManifestResourceNames())
-        {
-            if (res != BundleName && !res.EndsWith($".{BundleName}"))
-            {
-                continue;
-            }
-
-            using (Stream stream = asm.GetManifestResourceStream(res))
-            {
-                using (var ms = new MemoryStream())
-                {
-                    if (stream != null)
-                    {
-                        stream.CopyTo(ms);
-                    }
-
-                    var b = AssetBundle.LoadFromMemory(ms.ToArray());
-                    if (b != null)
-                    {
-                        ModLog.Verbose(
-                            $"Plugin: bundle '{BundleName}' loaded from the DLL ({b.GetAllAssetNames().Length} " +
-                            $"asset(s))");
-                        return b;
-                    }
-
-                    ModLog.Warn($"Plugin: the embedded bundle '{res}' could not be loaded");
-                }
-            }
-        }
-
-        string path = Path.Combine(Path.GetDirectoryName(asm.Location) ?? "", BundleName);
-        if (!File.Exists(path))
-        {
-            ModLog.Verbose(
-                $"Plugin: no bundle '{BundleName}' (not embedded, not at {path}) - fine until the mod has assets");
-            return null;
-        }
-
-        var fromFile = AssetBundle.LoadFromFile(path);
-        if (fromFile == null)
-        {
-            ModLog.Warn($"Plugin: bundle file {path} could not be loaded");
-        }
-        else
-        {
-            ModLog.Verbose($"Plugin: bundle loaded from {path}");
-        }
-
-        return fromFile;
     }
 }
