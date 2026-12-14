@@ -3,9 +3,23 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using KydlCore.Core;
-using KydlCore.Features.Items.Contracts;
 
 namespace KydlCore.Features.Items.Domain;
+
+/// <summary>One ingredient as the text form holds it: the item, how many one craft takes, how many more per quality level.</summary>
+internal readonly struct RecipeIngredient
+{
+    internal RecipeIngredient(string item, int amount, int amountPerLevel)
+    {
+        Item = item;
+        Amount = amount;
+        AmountPerLevel = amountPerLevel;
+    }
+
+    internal string Item { get; }
+    internal int Amount { get; }
+    internal int AmountPerLevel { get; }
+}
 
 /// <summary>
 ///     The text form of a recipe's ingredients in a config file (KydlCore 1.3.0): <c>Wood:10, Stone:5, Flint:2:1</c> -
@@ -17,9 +31,9 @@ internal static class KyRecipeTextRules
     ///     Reads the text. A part that is not <c>Item:number</c> is skipped (and counted in <paramref name="skipped" />).
     ///     Expected outcome: the ingredients in the order of the text (an empty array for empty text).
     /// </summary>
-    internal static KyResource[] Parse(string text, out int skipped)
+    internal static RecipeIngredient[] Parse(string text, out int skipped)
     {
-        var list = new List<KyResource>();
+        var list = new List<RecipeIngredient>();
         skipped = 0;
         foreach (string part in (text ?? "").Split(','))
         {
@@ -28,14 +42,13 @@ internal static class KyRecipeTextRules
                 continue;
             }
 
-            KyResource resource = ParsePart(part);
-            if (resource == null)
+            if (TryParsePart(part, out RecipeIngredient ingredient))
             {
-                skipped++;
+                list.Add(ingredient);
             }
             else
             {
-                list.Add(resource);
+                skipped++;
             }
         }
 
@@ -48,36 +61,37 @@ internal static class KyRecipeTextRules
     }
 
     /// <summary>Expected outcome: the text of the ingredients, readable again by <see cref="Parse" />.</summary>
-    internal static string Format(KyResource[] resources)
+    internal static string Format(IEnumerable<RecipeIngredient> ingredients)
     {
         var builder = new StringBuilder();
-        foreach (KyResource resource in resources ?? new KyResource[0])
+        foreach (RecipeIngredient ingredient in ingredients ?? new RecipeIngredient[0])
         {
-            if (resource == null || string.IsNullOrEmpty(resource.Item))
+            if (string.IsNullOrEmpty(ingredient.Item))
             {
                 continue;
             }
 
-            builder.Append(builder.Length == 0 ? "" : ", ").Append(resource.Item).Append(':').Append(resource.Amount);
-            if (resource.AmountPerLevel != 0)
+            builder.Append(builder.Length == 0 ? "" : ", ").Append(ingredient.Item).Append(':').Append(ingredient.Amount);
+            if (ingredient.AmountPerLevel != 0)
             {
-                builder.Append(':').Append(resource.AmountPerLevel);
+                builder.Append(':').Append(ingredient.AmountPerLevel);
             }
         }
 
         string text = builder.ToString();
         if (CoreLog.On)
         {
-            CoreLog.Verbose($"KyRecipeTextRules.Format: {(resources == null ? 0 : resources.Length)} ingredient(s) -> '{text}'");
+            CoreLog.Verbose($"KyRecipeTextRules.Format: -> '{text}'");
         }
 
         return text;
     }
 
-    private static KyResource ParsePart(string part)
+    private static bool TryParsePart(string part, out RecipeIngredient ingredient)
     {
         string[] pieces = part.Split(':');
-        KyResource resource = null;
+        bool ok = false;
+        ingredient = default;
         bool shaped = pieces.Length >= 2 && pieces.Length <= 3 && pieces[0].Trim().Length > 0;
         if (shaped && int.TryParse(pieces[1].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int amount)
             && amount > 0)
@@ -88,15 +102,16 @@ internal static class KyRecipeTextRules
                                out perLevel);
             if (levelOk)
             {
-                resource = new KyResource(pieces[0].Trim(), amount) { AmountPerLevel = perLevel };
+                ingredient = new RecipeIngredient(pieces[0].Trim(), amount, perLevel);
+                ok = true;
             }
         }
 
         if (CoreLog.On)
         {
-            CoreLog.Verbose($"KyRecipeTextRules.ParsePart: '{part}' -> {(resource == null ? "<skipped>" : resource.Item)}");
+            CoreLog.Verbose($"KyRecipeTextRules.TryParsePart: '{part}' -> {(ok ? ingredient.Item : "<skipped>")}");
         }
 
-        return resource;
+        return ok;
     }
 }
