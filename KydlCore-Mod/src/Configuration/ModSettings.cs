@@ -1,6 +1,5 @@
 // ModSettings.cs - All settings in one place (user rule, every mod): * PLAYER CONFIG (BepInEx entries below, bound once from Plug
 
-using System.Diagnostics.CodeAnalysis;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Features.Hub.Domain;
@@ -16,9 +15,6 @@ namespace KydlCore.Configuration;
 ///     KydlTools mod (F7) finds every static Tunable here by itself and lets the user change it in game - nothing to
 ///     register. When the user settles a value in game, it becomes the new fixed value / default here.
 /// </summary>
-[SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
-    Justification =
-        "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 internal static class ModSettings
 {
     // [General] NO EnableAll (MIGRATION_DECISIONS B12, user 2026-11-03): KydlCore and everything it does by default can

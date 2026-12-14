@@ -28,7 +28,7 @@ public sealed class OperationPipeline<TInput, TOutput>
 
         if (decide == null)
         {
-            throw new ArgumentNullException("decide");
+            throw new ArgumentNullException(nameof(decide));
         }
 
         _name = name ?? "pipeline";
@@ -56,7 +56,7 @@ public sealed class OperationPipeline<TInput, TOutput>
 
         if (check == null)
         {
-            throw new ArgumentNullException("check");
+            throw new ArgumentNullException(nameof(check));
         }
 
         _names.Add(name ?? $"check {_checks.Count + 1}");

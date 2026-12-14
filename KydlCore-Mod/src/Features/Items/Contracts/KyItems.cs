@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using KydlCore.Common;
 using KydlCore.Core;
@@ -21,9 +20,6 @@ namespace KydlCore.Features.Items.Contracts;
 ///     src/Integrations/Valheim. LEGACY sources stay until every mod is ported: the KY-Items build category and
 ///     <see cref="Register" />. One entry per prefab name (the first source wins: Contribute, Register, then legacy).
 /// </summary>
-[SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
-    Justification =
-        "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 public static partial class KyItems
 {
     /// <summary>The build menu category of the user's pieces; never change the string.</summary>
@@ -411,10 +407,6 @@ public static partial class KyItems
         return KyResult.Rejected(id, reason);
     }
 
-    [SuppressMessage("Major Code Smell", "S1696:NullReferenceException should not be caught",
-        Justification =
-            "The value comes from a game or config object that can go away while it is read; one null check cannot " +
-            "cover the whole chain, and the failure is logged")]
     private static KyEntry Make(GameObject go, string guid, string modName, KyKind kind, string[] tags, string source)
     {
         string token = go.name;

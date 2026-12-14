@@ -61,7 +61,7 @@ public class KyNetworkRulesTests
         public bool IsAdminOnly { get; set; }
     }
 
-    private sealed class OtherTag
+    internal sealed class OtherTag
     {
         public bool? Browsable = false;
     }

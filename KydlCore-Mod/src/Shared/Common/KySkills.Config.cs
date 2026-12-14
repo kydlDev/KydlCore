@@ -19,8 +19,8 @@ public static partial class KySkills
 {
     private sealed class SkillSettings
     {
-        internal float EffectFactor = 1f;
-        internal int LossPercent = 5;
+        internal float Factor = 1f;
+        internal int Loss = 5;
     }
 
     private static readonly Dictionary<Skills.SkillType, SkillSettings> Settings = new();
@@ -54,7 +54,7 @@ public static partial class KySkills
         bool known = config != null && Defs.ContainsKey(type) && !string.IsNullOrEmpty(section);
         if (known)
         {
-            var settings = new SkillSettings { LossPercent = defaultLossPercent };
+            var settings = new SkillSettings { Loss = defaultLossPercent };
             Settings[type] = settings;
             Skills.SkillDef def = Defs[type];
             ConfigEntry<float> gain = Bind(config, sync, section, "Skill gain factor", def.m_increseStep,
@@ -65,11 +65,11 @@ public static partial class KySkills
                 new ConfigDescription("How many percent of the skill level a death takes.",
                     new AcceptableValueRange<int>(0, 100))));
             def.m_increseStep = gain.Value;
-            settings.EffectFactor = effect.Value;
-            settings.LossPercent = loss.Value;
+            settings.Factor = effect.Value;
+            settings.Loss = loss.Value;
             gain.SettingChanged += (_, _) => def.m_increseStep = gain.Value;
-            effect.SettingChanged += (_, _) => settings.EffectFactor = effect.Value;
-            loss.SettingChanged += (_, _) => settings.LossPercent = loss.Value;
+            effect.SettingChanged += (_, _) => settings.Factor = effect.Value;
+            loss.SettingChanged += (_, _) => settings.Loss = loss.Value;
         }
 
         ModLog.Verbose(ctx,
@@ -84,7 +84,7 @@ public static partial class KySkills
     /// </summary>
     public static float EffectFactor(Skills.SkillType type)
     {
-        float factor = Settings.TryGetValue(type, out SkillSettings settings) ? settings.EffectFactor : 1f;
+        float factor = Settings.TryGetValue(type, out SkillSettings settings) ? settings.Factor : 1f;
         if (CoreLog.Due("KySkills.EffectFactor", CoreLog.Normal))
         {
             ModLog.Every("KySkills.EffectFactor", CoreLog.Normal, $"KySkills.EffectFactor: {(int)type} -> {factor}");
@@ -104,7 +104,7 @@ public static partial class KySkills
         {
             if (SkillData(skills).TryGetValue(pair.Key, out Skills.Skill skill))
             {
-                skill.m_level = KySkillRules.LevelAfterLoss(skill.m_level, pair.Value.LossPercent);
+                skill.m_level = KySkillRules.LevelAfterLoss(skill.m_level, pair.Value.Loss);
                 skill.m_accumulator = 0f;
                 taken[pair.Key] = skill;
                 SkillData(skills).Remove(pair.Key);

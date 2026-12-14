@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
@@ -22,10 +21,6 @@ namespace KydlCore.Common;
 ///     * Watcher: BepInEx does not watch the .cfg file; edits on disk are reloaded live (SettingChanged fires for every
 ///     changed entry). Rule (user): config descriptions never mention older versions, old names or old values.
 /// </summary>
-[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
-    Justification =
-        "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is " +
-        "null-checked and logged")]
 public static class ConfigTools
 {
     private static readonly Regex Section = new(@"^\s*\[(?<s>[^\]]+)\]\s*$");
@@ -33,9 +28,6 @@ public static class ConfigTools
 
     /// The config file's lines as they were before binding (null when there is no file yet). Call BEFORE the first
     /// Bind.
-    [SuppressMessage("Major Code Smell", "S1168:Empty arrays and collections should be returned instead of null",
-        Justification =
-            "null means no such list or the file could not be read; callers tell that apart from an empty list")]
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static string[] Capture(ConfigFile c)
     {

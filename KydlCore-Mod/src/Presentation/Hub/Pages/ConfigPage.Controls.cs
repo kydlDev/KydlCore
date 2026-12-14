@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using BepInEx.Configuration;
@@ -378,9 +377,6 @@ internal sealed partial class ConfigPage
         }
     }
 
-    [SuppressMessage("Major Code Smell", "S1168:Empty arrays and collections should be returned instead of null",
-        Justification =
-            "null means no such list or the file could not be read; callers tell that apart from an empty list")]
     private static IList<string> ListOf(ConfigEntryBase entry)
     {
         if (CoreLog.Due("ConfigPage.ListOf", CoreLog.Brief))

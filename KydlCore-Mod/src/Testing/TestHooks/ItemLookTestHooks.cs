@@ -3,7 +3,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -20,14 +19,6 @@ namespace KydlCore.Testing.TestHooks;
 ///     shown with the mod logo): the name the game displays for every item / piece a mod contributes, its description
 ///     and its icon, and the real crafting menu at a workbench.
 /// </summary>
-[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
-    Justification =
-        "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is " +
-        "null-checked and logged")]
-[SuppressMessage("Major Code Smell", "S3776:Cognitive Complexity of methods should not be too high",
-    Justification =
-        "Test-only hook: one lab scenario read top to bottom, called only by the TestLab; splitting it would scatter " +
-        "the scenario")]
 internal static partial class ItemLookTestHooks
 {
     private const int Length60 = 60;
@@ -385,9 +376,6 @@ internal static partial class ItemLookTestHooks
         return " (" + shown + " of " + slots + " slots show a popup)";
     }
 
-    [SuppressMessage("Major Code Smell", "S1168:Empty arrays and collections should be returned instead of null",
-        Justification =
-            "null means no such list or the file could not be read; callers tell that apart from an empty list")]
     private static IList Recipes(InventoryGui gui)
     {
         FieldInfo field = typeof(InventoryGui).GetField("m_availableRecipes", Any);

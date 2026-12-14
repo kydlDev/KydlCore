@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using KydlCore.Core;
@@ -16,9 +15,6 @@ namespace KydlCore.Common;
 ///     (<see cref="ModContext" />). Keep the tables in the mod's Unity UI folder (UiText.cs) when the Unity preview
 ///     shows them too.
 /// </summary>
-[SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
-    Justification =
-        "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 public static class Loc
 {
     /// <summary>

@@ -1,7 +1,6 @@
 // UiLog.cs - The shared UI code (KydlCore.Ui) logs through these hooks: in Unity they write to the console, in the game the
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 
 namespace KydlCore.Ui;
@@ -14,9 +13,6 @@ namespace KydlCore.Ui;
 ///     remembers it for its callbacks (<see cref="Wrap" />), so a sink can tag the line with the mod and use that mod's
 ///     own debug switch. Null = no mod (the kit itself, KydlCore's own pages, Unity).
 /// </summary>
-[SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
-    Justification =
-        "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 public static class UiLog
 {
     // Stryker disable once all : the default sink only writes to the Unity console (Unity itself, not reachable from

@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Threading;
 using KydlCore.Common;
@@ -341,10 +340,6 @@ internal static partial class FlightHost
     // -----------------------------------------------------------------------------------------------------
 
     /// <summary>Every frame from Plugin.Update: counts the frame, samples when due, writes queued dumps.</summary>
-    [SuppressMessage("Major Code Smell", "S1696:NullReferenceException should not be caught",
-        Justification =
-            "The value comes from a game or config object that can go away while it is read; one null check cannot " +
-            "cover the whole chain, and the failure is logged")]
     internal static void Tick()
     {
         if (CoreLog.Due("Entry.Tick", CoreLog.Brief))

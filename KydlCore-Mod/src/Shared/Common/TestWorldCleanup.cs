@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using KydlCore.Core;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -19,10 +18,6 @@ namespace KydlCore.Common;
 ///     TestCleanupRules (unit-tested); this class only reads the game and removes. Game code (compiled into every mod;
 ///     only test hooks call it).
 /// </summary>
-[SuppressMessage("Major Code Smell", "S3776:Cognitive Complexity of methods should not be too high",
-    Justification =
-        "Test-only hook: one lab scenario read top to bottom, called only by the TestLab; splitting it would scatter " +
-        "the scenario")]
 public static class TestWorldCleanup
 {
     /// AppDomain key of the template snapshot (the ZDOIDs of every object that existed when the first test started).

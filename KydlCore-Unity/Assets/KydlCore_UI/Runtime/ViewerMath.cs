@@ -1,7 +1,6 @@
 // ViewerMath.cs - Pure float math of the 3D viewer: how far the camera stands so the model fits, zoom / pitch limits, where the 
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 
 namespace KydlCore.Ui;
 
@@ -142,10 +141,6 @@ internal static class ViewerMath
     /// The camera's right and up axes (unit vectors in world space) for a yaw / pitch, as Orbit places the camera: the
     /// camera looks at the model, so right stays level and up tilts with the pitch. Yaw 0, pitch 0 = right (1, 0, 0),
     /// up (0, 1, 0).
-    [SuppressMessage("Major Code Smell", "S107:Methods should not have too many parameters",
-        Justification =
-            "Two angles in, the six components of two unit vectors out; a vector struct would allocate in the " +
-            "per-frame camera path")]
     internal static void CameraAxes(float yawDeg, float pitchDeg, out float rx, out float ry, out float rz,
         out float ux, out float uy, out float uz)
     {

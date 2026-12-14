@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using KydlCore.Common;
 using KydlCore.Core;
@@ -15,10 +14,6 @@ namespace KydlCore.Integrations.Valheim;
 ///     reflection once. The game clears its table on every SetupLanguage (startup, language change), so the patch on
 ///     SetupLanguage adds every table again (English only, rule 15).
 /// </summary>
-[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
-    Justification =
-        "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is " +
-        "null-checked and logged")]
 internal static class GameText
 {
     private const BindingFlags Inst = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;

@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using BepInEx;
 using BepInEx.Bootstrap;
 using KydlCore.Bootstrap;
@@ -26,8 +25,6 @@ namespace KydlCore.Testing;
 ///     exception counts as FAIL. Results land in the session report. Keep them cheap and read-only: they also run in
 ///     players' games when GameProbe is installed there (it never is for players).
 /// </summary>
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Kydl.GameProbe finds and calls the in-game tests by reflection")]
 internal static class InGameTests
 {
     private const int Closed2 = 2;

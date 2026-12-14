@@ -1,6 +1,5 @@
 // Plugin.cs - KydlCore: Shared runtime for all KydlDev mods: one UI root and theme, the KY hub window (F6; the one menu of e
 
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Reflection;
 using BepInEx;
@@ -27,9 +26,6 @@ namespace KydlCore.Bootstrap;
 ///     every KydlDev mod) and the KY-Items category and registry. Entry point. Order in Awake matters: log first, then
 ///     the config (player settings), then text, then everything that uses them.
 /// </summary>
-[SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
-    Justification =
-        "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 [BepInPlugin(ModGuid, ModName, ModVersion)]
 public class Plugin : BaseUnityPlugin
 {
@@ -58,9 +54,6 @@ public class Plugin : BaseUnityPlugin
     private ConfigReloader _cfgWatcher;
     private ModInstaller _installer;
 
-    [SuppressMessage("Major Code Smell", "S2696:Instance members should not write to static fields",
-        Justification =
-            "The plugin instance is created once by BepInEx; Awake is the one place that wires the shared statics")]
     private void Awake()
     {
         Instance = this;

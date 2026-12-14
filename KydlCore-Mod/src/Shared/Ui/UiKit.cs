@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
@@ -22,9 +21,6 @@ namespace KydlCore.Ui;
 ///     scrollbar. Every font falls back to the game's NotoEmoji font (emoji in any font). All looks are inline styles:
 ///     a game build has no USS importer / default theme. The panel scales with the screen height (1080p ref).
 /// </summary>
-[SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
-    Justification =
-        "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 public static partial class UiKit
 {
     private const int SortingOrder500 = 500;
