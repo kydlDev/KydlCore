@@ -227,7 +227,7 @@ internal sealed partial class ConfigPage
         Button button = null;
         button = UiControls.Button(shown(), () =>
         {
-            button.text = "Press a key...  (Esc cancels)";
+            button.text = Loc.T("kydlcore_key_press");
             KeyCapture.Begin(shortcut, (main, mods) =>
             {
                 Write(entry, shortcut ? new KeyboardShortcut(main, mods.ToArray()) : main);

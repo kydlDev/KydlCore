@@ -178,13 +178,13 @@ public static partial class ModLog
         }
     }
 
-    /// Test support: while the returned scope is open, a warning whose text contains `text` is written as Info
+    /// Test support: while the returned scope is open, a warning whose text contains `fragment` is written as Info
     /// "expected warning (test): ..." and counted (ExpectedWarning.Count), so a test that provokes a warning on purpose
     /// leaves the console clean and can still assert it happened. Expected outcome: the scope is active; dispose it
     /// (using) at the end of the test.
-    public static ExpectedWarning ExpectWarning(string text)
+    public static ExpectedWarning ExpectWarning(string fragment)
     {
-        return ExpectedWarning.Open(text);
+        return ExpectedWarning.Open(fragment);
     }
 
     // ---- expected-value checks (user, 2026-10-24: "something not aligned with the expected result should be a warning

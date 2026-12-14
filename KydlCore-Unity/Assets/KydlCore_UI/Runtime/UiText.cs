@@ -23,7 +23,12 @@ internal static class UiText
         { "kydlcore_hub_title", "KydlCore Control Panel" },
         { "kydlcore_hub_page_of", "Page: {0} / {1}" },
         { "kydlcore_hub_empty", "No KydlDev mod is loaded." },
-        { "kydlcore_hub_page_empty", "This tab has nothing to show yet." }
+        { "kydlcore_hub_page_empty", "This tab has nothing to show yet." },
+        { "kydlcore_hub_no_settings", "This mod has no settings." },
+        { "kydlcore_key_press", "Press a key...  (Esc cancels)" },
+        { "kydlcore_close_x", "X" },
+        { "kydlcore_zoom_in", "+" },
+        { "kydlcore_zoom_out", "-" }
     };
 
 

@@ -68,10 +68,8 @@ internal static class ModelViewportView
         private const int W16 = 16;
         private const float F8 = 8f;
 
-        private const string LogText = "+";
-        private const string LogZoomInButton = "zoom in button";
-        private const string LogText2 = "-";
-        private const string LogZoomOutButton = "zoom out button";
+                private const string LogZoomInButton = "zoom in button";
+                private const string LogZoomOutButton = "zoom out button";
 
         private readonly VisualElement _frame;
         private readonly Image _image;
@@ -119,8 +117,8 @@ internal static class ModelViewportView
             buttons.style.right = Top6;
             buttons.style.bottom = Bottom4;
             buttons.style.flexDirection = FlexDirection.Row;
-            buttons.Add(UiControls.Button(LogText, () => Changed(_orbit.StepZoom(1f), LogZoomInButton)));
-            buttons.Add(UiControls.Button(LogText2, () => Changed(_orbit.StepZoom(-1f), LogZoomOutButton)));
+            buttons.Add(UiControls.Button(UiText.English("kydlcore_zoom_in"), () => Changed(_orbit.StepZoom(1f), LogZoomInButton)));
+            buttons.Add(UiControls.Button(UiText.English("kydlcore_zoom_out"), () => Changed(_orbit.StepZoom(-1f), LogZoomOutButton)));
             buttons.Add(UiControls.Button(reset ?? "Reset", () => Changed(_orbit.Reset(), "reset button")));
             frame.Add(buttons);
 

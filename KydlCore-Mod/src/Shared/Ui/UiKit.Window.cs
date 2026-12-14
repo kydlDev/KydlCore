@@ -60,7 +60,7 @@ public static partial class UiKit
         Label t = Label(title, TitleSize, TabColor, true); // the mod name as written (PascalCase), red (D-048)
         t.style.letterSpacing = LetterSpacing2;
         head.Add(t);
-        head.Add(UiControls.Button("X", onClose));
+        head.Add(UiControls.Button(UiText.English("kydlcore_close_x"), onClose));
         w.Add(head);
         Drag(head, w);
 
