@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.0
+
+### New
+- The texts of a mod's config entries (name, description, section) can be translated: a mod calls `KyConfigText.Register(Config)` once and the F6 hub page and the F1 configuration manager show the translated texts from the mod's translation file.
+- For mod authors: new shared helpers so a mod needs less own code: `KyMaterials`, `KyConversions`, `KyDrops`, `KyTrade`, `KyCreatures`, `KyLocations`, `KyVegetation`, recipe, skill and status-effect config (`KyRecipeConfig`, skill and status-effect settings) and `KyClock`, a clock a test can set (built on the `TimeProvider` package, embedded in KydlCore.dll).
+- Every caught exception is written to the log with its exact error (type and message), so a failure can be found from the log alone.
+
+### Changed
+- For mod authors: public fields of the shared types are properties, public events use `EventHandler<T>`, public constants are properties where possible, optional parameters are overloads, `ICommand<T>` is the `Command<T>` base class and some `out` parameters are tuple returns. Every KydlDev mod is rebuilt against 1.3.0.
+- The old KY-Items sources (`KyItems.Register` and the build category scan) are gone: every mod contributes with `KyItems.Contribute`.
+- The shared code was cleaned and split into smaller classes with no change for players.
+
+### Testing
+- Unit tests: 751 passed.
+- Integration tests: 49 passed.
+- Mutation tests (Stryker): 93.5%, every testable file at 80% or more.
+- Visual tests: 0 (no icon changed).
+
 ## 1.2.4
 
 ### Changed

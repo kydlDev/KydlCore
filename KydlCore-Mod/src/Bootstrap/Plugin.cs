@@ -41,7 +41,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
     internal const string ModName = "KydlCore";
 
     /// <summary>The version; equal to manifest.json and the newest CHANGELOG heading.</summary>
-    internal const string ModVersion = "1.2.4";
+    internal const string ModVersion = "1.3.0";
 
     /// <summary>The name of the embedded AssetBundle.</summary>
     internal const string BundleName = "kydlcore";
