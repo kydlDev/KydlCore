@@ -238,6 +238,12 @@ public static class KyPrefabs
         return found;
     }
 
+    private static GameObject AddedPrefab(int hash) => Added.TryGetValue(hash, out GameObject own) && own != null ? own : null;
+
+    private static GameObject ScenePrefab(int hash) => ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(hash) : null;
+
+    private static GameObject ItemPrefab(int hash) => ObjectDB.instance != null ? ObjectDB.instance.GetItemPrefab(hash) : null;
+
     private static GameObject Find(string name)
     {
         if (string.IsNullOrEmpty(name))
@@ -247,7 +253,8 @@ public static class KyPrefabs
         }
 
         int hash = name.GetStableHashCode();
-        if (Added.TryGetValue(hash, out GameObject own) && own != null)
+        GameObject own = AddedPrefab(hash);
+        if (own != null)
         {
             if (CoreLog.On)
             {
@@ -257,7 +264,7 @@ public static class KyPrefabs
             return own;
         }
 
-        GameObject scene = ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(hash) : null;
+        GameObject scene = ScenePrefab(hash);
         if (scene != null)
         {
             if (CoreLog.On)
@@ -268,7 +275,7 @@ public static class KyPrefabs
             return scene;
         }
 
-        GameObject item = ObjectDB.instance != null ? ObjectDB.instance.GetItemPrefab(hash) : null;
+        GameObject item = ItemPrefab(hash);
         GameObject found = item != null ? item : AssetOf(typeof(GameObject), name) as GameObject;
         if (CoreLog.On)
         {
@@ -280,22 +287,30 @@ public static class KyPrefabs
         return found;
     }
 
+    private static bool IsStale(Dictionary<string, Object> map, string name)
+        => map.TryGetValue(name ?? "", out Object stale) && stale == null;
+
+    private static Dictionary<string, Object> BuildAssetMap(Type type)
+    {
+        var map = new Dictionary<string, Object>();
+        foreach (Object o in Resources.FindObjectsOfTypeAll(type))
+        {
+            if (o != null && !map.ContainsKey(o.name))
+            {
+                map[o.name] = o;
+            }
+        }
+
+        ModLog.Verbose($"KyPrefabs: asset cache of {type.Name} built - {map.Count} name(s)");
+        return map;
+    }
+
     private static Object AssetOf(Type type, string name)
     {
-        if (!AssetCache.TryGetValue(type, out Dictionary<string, Object> map) ||
-            (map.TryGetValue(name ?? "", out Object stale) && stale == null))
+        if (!AssetCache.TryGetValue(type, out Dictionary<string, Object> map) || IsStale(map, name))
         {
-            map = new Dictionary<string, Object>();
-            foreach (Object o in Resources.FindObjectsOfTypeAll(type))
-            {
-                if (o != null && !map.ContainsKey(o.name))
-                {
-                    map[o.name] = o;
-                }
-            }
-
+            map = BuildAssetMap(type);
             AssetCache[type] = map;
-            ModLog.Verbose($"KyPrefabs: asset cache of {type.Name} built - {map.Count} name(s)");
         }
 
         map.TryGetValue(name ?? "", out Object hit);

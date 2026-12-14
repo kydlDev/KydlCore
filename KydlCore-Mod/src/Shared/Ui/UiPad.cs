@@ -342,6 +342,22 @@ public static class UiPad
                p.resolvedStyle.opacity < Opacity0_05;
     }
 
+    private static void EnsureRing(VisualElement root)
+    {
+        UiLog.Verbose($"UiPad.EnsureRing: ring {(_ring == null ? "missing" : "present")}");
+        if (_ring != null && _ring.parent == root)
+        {
+            UiLog.Verbose("UiPad.EnsureRing: returns, the ring is in place");
+            return;
+        }
+
+        _ring = new VisualElement { name = "kydl-pad-ring", pickingMode = PickingMode.Ignore };
+        _ring.style.position = Position.Absolute;
+        UiKit.Borders(_ring, _ring2, UiKit.Gold);
+        UiKit.Radius(_ring, _ring5);
+        root.Add(_ring);
+    }
+
     /// <summary>
     ///     Draws the gold focus ring around <paramref name="target" /> (null hides it). Returns whether the ring is
     ///     shown.
@@ -365,14 +381,7 @@ public static class UiPad
             return ringResult;
         }
 
-        if (_ring == null || _ring.parent != root)
-        {
-            _ring = new VisualElement { name = "kydl-pad-ring", pickingMode = PickingMode.Ignore };
-            _ring.style.position = Position.Absolute;
-            UiKit.Borders(_ring, _ring2, UiKit.Gold);
-            UiKit.Radius(_ring, _ring5);
-            root.Add(_ring);
-        }
+        EnsureRing(root);
 
         bool show = target != null && Shown(target);
         _ring.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;

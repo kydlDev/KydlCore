@@ -105,6 +105,21 @@ internal sealed class ModelViewerRig : IModelScene
 
     public Texture Texture => _texture;
 
+    private static (Quaternion Rotation, string Axis) LayAcross(Vector3 local)
+    {
+        if (local.y >= local.x && local.y >= local.z)
+        {
+            return (Quaternion.Euler(0f, 0f, -F90), "Y");
+        }
+
+        if (local.z >= local.x && local.z >= local.y)
+        {
+            return (Quaternion.Euler(0f, F90, 0f), "Z");
+        }
+
+        return (Quaternion.identity, "X");
+    }
+
     public bool Show(string modelId)
     {
         if (_root == null)
@@ -160,22 +175,7 @@ internal sealed class ModelViewerRig : IModelScene
         Vector3 local = raw.size;
         // the longest side across the view (world X): Y-long models turn -90 deg around Z (top to the right), Z-long
         // ones 90 deg around Y
-        Quaternion lay = Quaternion.identity;
-        string axis = "X";
-        if (local.y >= local.x && local.y >= local.z)
-        {
-            lay = Quaternion.Euler(0f, 0f, -F90);
-            axis = "Y";
-        }
-        else if (local.z >= local.x && local.z >= local.y)
-        {
-            lay = Quaternion.Euler(0f, F90, 0f);
-            axis = "Z";
-        }
-        else
-        {
-            // no other case needs anything here
-        }
+        (Quaternion lay, string axis) = LayAcross(local);
 
         _model.transform.localRotation = lay;
         Bounds laid = WorldBounds(_model);

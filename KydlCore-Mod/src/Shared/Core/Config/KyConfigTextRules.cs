@@ -23,6 +23,10 @@ public static class KyConfigTextRules
     /// <summary>Between the section part and the setting part of a key.</summary>
     public static string PartSeparator { get; } = "__";
 
+    private static bool IsLowerOrDigit(char c) => (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9');
+
+    private static bool IsUpper(char c) => c >= 'A' && c <= 'Z';
+
     /// <summary>
     ///     A word for a translation key. Expected outcome: "Enable Mod" gives "enable_mod" (empty for null or only
     ///     punctuation).
@@ -32,11 +36,11 @@ public static class KyConfigTextRules
         var sb = new StringBuilder();
         foreach (char c in text ?? "")
         {
-            if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))
+            if (IsLowerOrDigit(c))
             {
                 sb.Append(c);
             }
-            else if (c >= 'A' && c <= 'Z')
+            else if (IsUpper(c))
             {
                 sb.Append((char)(c + ('a' - 'A')));
             }

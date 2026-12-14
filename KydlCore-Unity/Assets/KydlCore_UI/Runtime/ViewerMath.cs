@@ -25,6 +25,12 @@ internal static class ViewerMath
     /// model toward the camera never puts its tip behind the camera).
     internal const float MinDistanceRadii = 1.5f;
 
+    // v when it is a real number above `low`, else the fallback (NaN and infinity are never "above")
+    private static float Over(float v, float low, float fallback) => v > low && !float.IsInfinity(v) ? v : fallback;
+
+    // v when it is a real number of at least `low`, else the fallback
+    private static float AtLeast(float v, float low, float fallback) => v >= low && !float.IsInfinity(v) ? v : fallback;
+
     /// Camera distance from the model's centre at zoom 1 for a box of half width `halfWidth` (across the view), half
     /// height `halfHeight` (up the view) and bounding-sphere `radius`, with a vertical field of view and the viewport's
     /// aspect (width /
@@ -39,23 +45,11 @@ internal static class ViewerMath
             verticalFovDeg = VerticalFovDeg30;
         }
 
-        if (!(aspect > Aspect0_01) || float.IsInfinity(aspect))
-        {
-            aspect = 1f;
-        }
-
-        if (!(margin >= 0f) || float.IsInfinity(margin))
-        {
-            margin = 0f;
-        }
-
-        if (!(radius > 0f) || float.IsInfinity(radius))
-        {
-            radius = Radius0_5;
-        }
-
-        halfWidth = halfWidth > 0f && !float.IsInfinity(halfWidth) ? halfWidth : radius;
-        halfHeight = halfHeight > 0f && !float.IsInfinity(halfHeight) ? halfHeight : radius;
+        aspect = Over(aspect, Aspect0_01, 1f);
+        margin = AtLeast(margin, 0f, 0f);
+        radius = Over(radius, 0f, Radius0_5);
+        halfWidth = Over(halfWidth, 0f, radius);
+        halfHeight = Over(halfHeight, 0f, radius);
         double tanV = Math.Tan(verticalFovDeg * 0.5 * Rad);
         double tanH = tanV * aspect;
         double grow = 1.0 + margin;

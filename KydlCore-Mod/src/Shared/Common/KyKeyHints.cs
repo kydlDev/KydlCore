@@ -17,6 +17,23 @@ public static class KyKeyHints
 {
     private static readonly Dictionary<string, Panel> Panels = new();
 
+    private static void WatchSettings(Panel panel, KyKeyHint[] rows)
+    {
+        ModLog.Verbose($"KyKeyHints.WatchSettings({rows.Length} row(s))");
+        foreach (KyKeyHint h in rows)
+        {
+            if (h.Key != null)
+            {
+                h.Key.SettingChanged += (_, _) => panel.Dirty = true; // a new key shows at once (rule 17)
+            }
+
+            if (h.PadCombo?.Setting != null)
+            {
+                h.PadCombo.Setting.SettingChanged += (_, _) => panel.Dirty = true; // D-177
+            }
+        }
+    }
+
     /// <summary>
     ///     Shows <paramref name="hints" /> while <paramref name="itemPrefab" /> is held. Expected outcome: true when
     ///     the panel is kept (false for no item / no rows, or an item that has one already).
@@ -35,21 +52,7 @@ public static class KyKeyHints
         }
 
         var panel = new Panel { Hints = rows, Dirty = true };
-        foreach (KyKeyHint h in rows)
-        {
-            if (h.Key != null)
-            {
-                h.Key.SettingChanged += (_, _) => panel.Dirty = true; // a new key shows at once (rule 17)
-            }
-        }
-
-        foreach (KyKeyHint h in rows)
-        {
-            if (h.PadCombo?.Setting != null)
-            {
-                h.PadCombo.Setting.SettingChanged += (_, _) => panel.Dirty = true; // D-177
-            }
-        }
+        WatchSettings(panel, rows);
 
         Panels[itemPrefab] = panel;
         ModLog.Verbose(ctx, $"KyKeyHints: panel for '{itemPrefab}' kept - {rows.Length} row(s), panels {Panels.Count}");

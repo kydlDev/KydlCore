@@ -79,6 +79,8 @@ public static class PieceLearning
         }
     }
 
+    private static Piece PieceOf(GameObject go) => go != null ? go.GetComponent<Piece>() : null;
+
     /// Learns the piece with the game's own popup. Expected outcome: true when it was learned NOW (false: unknown
     /// prefab, already known, or the game call failed).
     public static bool Learn(Player p, string piecePrefab)
@@ -96,7 +98,7 @@ public static class PieceLearning
         }
 
         GameObject go = ZNetScene.instance.GetPrefab(piecePrefab);
-        Piece piece = go != null ? go.GetComponent<Piece>() : null;
+        Piece piece = PieceOf(go);
         if (piece == null || KnowsPiece(p, piece))
         {
             {
