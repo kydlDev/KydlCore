@@ -1,3 +1,5 @@
+// KyUi.cs - Windows OUTSIDE the hub (DESIGN 3, D-019, PLAN T-038): a window tied to something in the world, like ChestDeco
+
 using System;
 using KydlCore.Common;
 using KydlCore.Core;

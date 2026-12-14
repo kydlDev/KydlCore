@@ -1,3 +1,5 @@
+// ErrorListener.cs - D-176: hears every BepInEx log line (any thread) for : the lab's "Test state reset." line marks a new test, an
+
 using System;
 using BepInEx.Logging;
 using KydlCore.Features.Diagnostics.Domain;

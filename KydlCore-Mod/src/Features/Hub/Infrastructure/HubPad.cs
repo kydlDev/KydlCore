@@ -1,3 +1,5 @@
+// HubPad.cs - D-176 (user 2026-11-28: "the F6 key to be configured into a gamepad combo 
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Common;

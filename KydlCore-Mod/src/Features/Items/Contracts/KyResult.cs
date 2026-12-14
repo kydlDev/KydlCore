@@ -1,3 +1,5 @@
+// KyResult.cs - The answer of : accepted (with the normalised id) or rejected with the reason
+
 using KydlCore.Common;
 
 namespace KydlCore.Features.Items.Contracts;

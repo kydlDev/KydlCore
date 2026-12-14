@@ -1,3 +1,5 @@
+// KyCreatures.Config.cs - Binds the spawn and taming numbers of in section (the server decides them) and puts a change into the game at 
+
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx.Configuration;

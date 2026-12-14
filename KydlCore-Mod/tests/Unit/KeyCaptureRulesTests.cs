@@ -1,3 +1,5 @@
+// KeyCaptureRulesTests.cs - KeyCaptureRules (D-075): what a frame of key presses means for the press-to-rebind button of the Settings page
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;

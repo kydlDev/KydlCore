@@ -1,3 +1,5 @@
+// TranslationFile.Reader.cs - The reading and quoting side of the translation files (split from TranslationFile, class size)
+
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;

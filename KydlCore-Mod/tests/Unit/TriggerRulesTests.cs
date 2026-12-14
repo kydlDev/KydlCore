@@ -1,3 +1,5 @@
+// TriggerRulesTests.cs - The log lines that start a flight recorder dump
+
 using KydlCore.Features.Diagnostics.Domain;
 
 namespace KydlCore.Tests.Unit;

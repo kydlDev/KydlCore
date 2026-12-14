@@ -1,3 +1,5 @@
+// Plugin.cs - KydlCore: Shared runtime for all KydlDev mods: one UI root and theme, the KY hub window (F6; the one menu of e
+
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Reflection;

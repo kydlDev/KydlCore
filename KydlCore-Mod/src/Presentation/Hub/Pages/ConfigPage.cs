@@ -1,3 +1,5 @@
+// ConfigPage.cs - The page of the auto "Settings" tab (PLAN T-033, D-023): one control for EVERY config entry of a mod, grouped 
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

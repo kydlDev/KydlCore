@@ -1,3 +1,5 @@
+// HubPad.Focus.cs - the hub pad  focus
+
 using System.Collections.Generic;
 using KydlCore.Common;
 using KydlCore.Core;

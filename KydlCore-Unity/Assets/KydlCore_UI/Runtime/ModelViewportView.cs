@@ -1,3 +1,5 @@
+// ModelViewportView.cs - A fixed-size viewport with one model in 3D (IModelScene renders it into a texture; from WhipItUp's WeaponViewp
+
 using System;
 using System.Globalization;
 using UnityEngine;

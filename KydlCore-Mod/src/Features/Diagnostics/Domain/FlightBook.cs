@@ -1,3 +1,5 @@
+// FlightBook.cs - The flight recorder's memory (user, 2026-11-06: "track everything"): the last N samples of every tracked objec
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;

@@ -1,3 +1,5 @@
+// UiControls.cs - T-023 / T-58: the controls of the mod's menus in the FollowPlayer look (UiKit): flat buttons (primary = gold),
+
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;

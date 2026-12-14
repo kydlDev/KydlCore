@@ -1,3 +1,5 @@
+// KyNetwork.cs - SHARED (KydlCore 1.2.0, D-104)
+
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;

@@ -1,3 +1,5 @@
+// TriggerRules.cs - Reads the log lines that start a flight recorder dump
+
 using System;
 using System.Text;
 using System.Text.RegularExpressions;

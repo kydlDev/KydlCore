@@ -1,3 +1,5 @@
+// KyRpc.cs - SHARED (KydlCore 1.2.2, D-183)
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;

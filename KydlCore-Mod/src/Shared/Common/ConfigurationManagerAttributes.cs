@@ -1,3 +1,5 @@
+// ConfigurationManagerAttributes.cs - SHARED (KydlCore 1.2.0, D-104)
+
 using System;
 using BepInEx.Configuration;
 

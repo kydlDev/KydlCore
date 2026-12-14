@@ -1,3 +1,5 @@
+// KyToggleRow.cs - A switch (made by )
+
 using System;
 using KydlCore.Common;
 

@@ -1,3 +1,5 @@
+// FlightNote.cs - One line of the flight recorder's timeline: a state change, a decision, a test result, a CHECK OFF, or one env
+
 using KydlCore.Core;
 
 namespace KydlCore.Features.Diagnostics.Domain;

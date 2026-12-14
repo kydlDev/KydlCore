@@ -1,3 +1,5 @@
+// KyResource.cs - One resource of a recipe
+
 using KydlCore.Common;
 
 namespace KydlCore.Features.Items.Contracts;

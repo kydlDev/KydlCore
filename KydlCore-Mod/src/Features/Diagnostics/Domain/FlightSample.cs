@@ -1,3 +1,5 @@
+// FlightSample.cs - One sample of one tracked object: when (seconds on the recorder's clock), where (metres), how fast it moved si
+
 using KydlCore.Core;
 
 namespace KydlCore.Features.Diagnostics.Domain;

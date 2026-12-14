@@ -1,4 +1,4 @@
-// KyRecipeTextRules (KydlCore 1.3.0): the ingredients of a recipe as text in a config file.
+// KyRecipeTextRulesTests.cs - the ky recipe text rules tests
 
 using KydlCore.Features.Items.Domain;
 

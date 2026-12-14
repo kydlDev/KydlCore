@@ -1,4 +1,5 @@
-// KyNetworkRules (D-104): the pure part of KydlCore's network check - which level needs the mod on every player, which
+// KyNetworkRulesTests.cs - the ky network rules tests
+
 // tag means admin-only.
 
 using System.Collections.Generic;

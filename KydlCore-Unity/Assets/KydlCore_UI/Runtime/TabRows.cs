@@ -1,3 +1,5 @@
+// TabRows.cs - One wrapping row of hub tabs (PLAN T-035, D-027): the tabs wrap onto lines; up to 2 lines are shown
+
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;

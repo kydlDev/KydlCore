@@ -1,3 +1,5 @@
+// CreaturePatches.cs - The game's spawn system starts: the spawn rules of the mods' creatures go into its list
+
 using HarmonyLib;
 using KydlCore.Common;
 

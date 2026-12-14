@@ -1,3 +1,5 @@
+// KyLocation.cs - What a mod says about a location of its own (KyLocations): the prefab (with a Location component) and where th
+
 using KydlCore.Core;
 using UnityEngine;
 

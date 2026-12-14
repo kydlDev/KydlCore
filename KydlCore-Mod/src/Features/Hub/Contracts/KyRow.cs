@@ -1,3 +1,5 @@
+// KyRow.cs - One row of a 
+
 using KydlCore.Common;
 
 namespace KydlCore.Features.Hub.Contracts;

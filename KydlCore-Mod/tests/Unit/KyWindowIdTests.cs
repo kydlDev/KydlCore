@@ -1,3 +1,5 @@
+// KyWindowIdTests.cs - KyWindowId (PLAN T-038): "guid:id" keys of the one window stack, reached through the built DLL
+
 using FsCheck;
 
 namespace KydlCore.Tests.Unit;

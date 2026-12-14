@@ -1,3 +1,5 @@
+// MainMenuView.cs - WHAT the mod's menu shows (UI Toolkit, shared KydlCore.Ui look)
+
 using System;
 using UnityEngine.UIElements;
 

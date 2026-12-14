@@ -1,3 +1,5 @@
+// BuildCategoryPatches.cs - The game patches behind KyBuildCategory (custom Hammer categories, D-106)
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;

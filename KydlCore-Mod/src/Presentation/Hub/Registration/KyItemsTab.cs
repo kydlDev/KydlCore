@@ -1,3 +1,5 @@
+// KyItemsTab.cs - KydlCore's own tabs in the KY hub (PLAN T-041, DESIGN 6, open question U1): "Settings" (its own config, the sa
+
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;

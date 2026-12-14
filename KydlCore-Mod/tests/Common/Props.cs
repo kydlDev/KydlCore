@@ -1,3 +1,5 @@
+// Props.cs - Property-based tests (Claude\testing\TEST_QUALITY.md)
+
 using System;
 using FsCheck;
 using FsConfig = FsCheck.Configuration;

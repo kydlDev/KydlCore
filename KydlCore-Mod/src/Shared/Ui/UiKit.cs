@@ -1,3 +1,5 @@
+// UiKit.cs - SHARED UI KIT of all the user's mods (KydlCore.Ui in the shared workspace)
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;

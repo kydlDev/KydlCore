@@ -1,3 +1,5 @@
+// UiInputLock.cs - SHARED (user: "don't move the character when interacting with the UI menu")
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;

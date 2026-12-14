@@ -1,3 +1,5 @@
+// KeyHintPanels.cs - Draws the KyKeyHints panels (D-104, D-176): the game's build-hints panel is cloned and emptied, then filled wi
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

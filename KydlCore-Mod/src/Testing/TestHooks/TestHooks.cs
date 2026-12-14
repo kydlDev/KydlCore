@@ -1,3 +1,5 @@
+// TestHooks.cs - KydlCore D-084: hooks for DrakesTestLab (KydlCore-Mod/tests/TestLab/suites/KydlCore)
+
 using System;
 using System.IO;
 using System.Linq;

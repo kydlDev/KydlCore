@@ -1,4 +1,5 @@
-// KyWorldRules, KyCreatureRules, KyLocationRules (KydlCore 1.3.0): the pure parts of KyTrade, KyDrops, KyCreatures and
+// KyWorldRulesTests.cs - the ky world rules tests
+
 // KyLocations.
 
 using KydlCore.Core;

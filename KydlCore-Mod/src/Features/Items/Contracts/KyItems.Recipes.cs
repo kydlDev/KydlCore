@@ -1,3 +1,5 @@
+// KyItems.Recipes.cs - The recipe of a contribution changed (KyRecipeConfig): the game's recipe is updated
+
 using KydlCore.Common;
 
 namespace KydlCore.Features.Items.Contracts;

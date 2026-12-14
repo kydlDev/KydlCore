@@ -1,3 +1,5 @@
+// GameClock.cs - Game-side clock for pure code: Unity's Time.time (seconds since the game started)
+
 using KydlCore.Core;
 using UnityEngine;
 

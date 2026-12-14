@@ -1,3 +1,5 @@
+// FlightRing.cs - A fixed-size ring that keeps only the newest items (the flight recorder keeps the last N samples of every trac
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Core;

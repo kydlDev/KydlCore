@@ -1,3 +1,5 @@
+// KeyHintRules.cs - D-176: the game-free decisions of the KyKeyHints panels (unit tested): which game button's GAMEPAD binding a r
+
 using System;
 using KydlCore.Core;
 

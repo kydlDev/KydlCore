@@ -1,3 +1,5 @@
+// KyRecipeTextRules.cs - One ingredient as the text form holds it: the item, how many one craft takes, how many more per quality level
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;

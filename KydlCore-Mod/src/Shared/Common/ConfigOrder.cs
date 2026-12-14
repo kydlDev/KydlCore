@@ -1,3 +1,5 @@
+// ConfigOrder.cs - SHARED (KydlCore 1.2.0, D-105: was a copy in 15 mods)
+
 using BepInEx.Configuration;
 
 namespace KydlCore.Common;

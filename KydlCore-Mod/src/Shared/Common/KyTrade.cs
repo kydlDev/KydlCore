@@ -1,3 +1,5 @@
+// KyTrade.cs - One item a trader sells: the item, which traders, the price, the stack and an optional world key
+
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;

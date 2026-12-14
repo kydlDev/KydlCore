@@ -1,3 +1,5 @@
+// ConfigTabsTests.cs - One row-2 tab per config category, for every mod (user, 2026-11-16): ConfigGroups names the tabs from a mod's 
+
 using System;
 using System.Collections;
 using System.Collections.Generic;

@@ -1,3 +1,5 @@
+// KyLocations.Config.cs - Binds where the world generator places the location ("Spawns", "Count", "Biome", "Prioritize", "Unique", "Mini
+
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx.Configuration;

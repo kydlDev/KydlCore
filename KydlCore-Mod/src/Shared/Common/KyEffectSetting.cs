@@ -1,3 +1,5 @@
+// KyEffectSetting.cs - One number of a status effect that the server decides (KyStatusEffects.Configure): its name in the config file
+
 using System;
 
 namespace KydlCore.Common;

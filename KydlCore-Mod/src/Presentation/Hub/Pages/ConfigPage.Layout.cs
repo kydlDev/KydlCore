@@ -1,3 +1,5 @@
+// ConfigPage.Layout.cs - KydlCore's text rules for a page a MOD built itself (user 2026-11-16: "KydlCore displays information at the fo
+
 using System;
 using KydlCore.Common;
 using KydlCore.Core;

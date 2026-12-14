@@ -1,3 +1,5 @@
+// KyCreature.cs - What a mod says about one creature of its own (KyCreatures): where and when it spawns and whether it can be ta
+
 using KydlCore.Core;
 
 namespace KydlCore.Common;

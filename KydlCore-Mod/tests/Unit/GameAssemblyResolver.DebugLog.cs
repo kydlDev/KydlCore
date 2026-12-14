@@ -1,3 +1,5 @@
+// GameAssemblyResolver.DebugLog.cs - KydlCore's own debug log (CoreLog) is off outside the game, so every guarded log line of the code under test w
+
 using System;
 using System.IO;
 using System.Reflection;

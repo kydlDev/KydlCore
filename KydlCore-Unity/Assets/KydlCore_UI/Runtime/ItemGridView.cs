@@ -1,3 +1,5 @@
+// ItemGridView.cs - One card of an : a big icon, the name under it and a smaller line (the prefab name) under that
+
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;

@@ -1,3 +1,5 @@
+// KyConfigText.cs - SHARED (KydlCore 1.2.5, user 2026-12-14)
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;

@@ -1,3 +1,5 @@
+// KyTableRow.cs - A table (made by )
+
 using System.Collections.Generic;
 using KydlCore.Common;
 using KydlCore.Core;

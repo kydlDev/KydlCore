@@ -1,3 +1,5 @@
+// SkillPatches.cs - The game checks a skill number with Enum.IsDefined: a mod skill (KySkills) is valid too, so saved levels load 
+
 using System;
 using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;

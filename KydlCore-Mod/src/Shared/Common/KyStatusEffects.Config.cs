@@ -1,3 +1,5 @@
+// KyStatusEffects.Config.cs - Texts, icon and settings of a status effect (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's StatusEffectM
+
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;

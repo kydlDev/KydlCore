@@ -1,3 +1,5 @@
+// KeyCapture.cs - The GAME side of the press-to-rebind button (D-075): while a capture is on, it reads the keyboard every frame 
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Common;

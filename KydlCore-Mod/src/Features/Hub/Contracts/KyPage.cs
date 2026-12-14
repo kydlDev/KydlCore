@@ -1,3 +1,5 @@
+// KyPage.cs - T-098 (user 2026-10-31: "mods inform KydlCore about what they want displayed, and Core displays it based on it
+
 using System.Collections.Generic;
 using KydlCore.Common;
 using KydlCore.Core;

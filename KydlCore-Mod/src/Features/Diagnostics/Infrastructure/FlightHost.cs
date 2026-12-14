@@ -1,3 +1,5 @@
+// FlightHost.cs - KydlCore's flight recorder (user, 2026-11-06): always on, in memory, near-zero cost
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

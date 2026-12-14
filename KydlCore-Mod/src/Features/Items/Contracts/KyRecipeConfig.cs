@@ -1,3 +1,5 @@
+// KyRecipeConfig.cs - Makes the recipe of a contribution a setting (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's ItemManager 
+
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;

@@ -1,3 +1,5 @@
+// KyPageView.Table.cs - the ky page view  table
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Common;

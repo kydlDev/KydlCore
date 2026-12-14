@@ -1,3 +1,5 @@
+// KyColumnsRow.cs - The header of the value columns (made by )
+
 using KydlCore.Common;
 
 namespace KydlCore.Features.Hub.Contracts;

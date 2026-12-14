@@ -1,3 +1,5 @@
+// MaterialPatches.cs - When the game's ZoneSystem starts, every material and shader of the game is loaded: KyMaterials swaps the plac
+
 using HarmonyLib;
 using KydlCore.Common;
 

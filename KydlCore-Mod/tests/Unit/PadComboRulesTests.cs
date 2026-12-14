@@ -1,3 +1,5 @@
+// PadComboRulesTests.cs - D-177: the gamepad combo of a mod action (KyPadCombo) - reading the setting ("None" and single buttons are no 
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;

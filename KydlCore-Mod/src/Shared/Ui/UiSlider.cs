@@ -1,3 +1,5 @@
+// UiSlider.cs - SHARED (added 2026-10-26 for ChestDecor)
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;

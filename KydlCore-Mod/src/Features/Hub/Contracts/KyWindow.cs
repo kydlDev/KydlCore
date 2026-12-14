@@ -1,3 +1,5 @@
+// KyWindow.cs - A window opened with 
+
 using System;
 using KydlCore.Common;
 using KydlCore.Core;

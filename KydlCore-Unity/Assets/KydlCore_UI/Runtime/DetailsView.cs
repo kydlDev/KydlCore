@@ -1,3 +1,5 @@
+// DetailsView.cs - Detail blocks (DetailGroup / DetailRow) in the shared look (from WhipItUp's WeaponDetailsView, shared through 
+
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;

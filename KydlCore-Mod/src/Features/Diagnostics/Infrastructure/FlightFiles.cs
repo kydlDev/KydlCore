@@ -1,3 +1,5 @@
+// FlightFiles.cs - Where the flight recorder's dumps go: BepInEx\cache\KydlCore\flight\&lt;yyyyMMdd-HHmmss-fff&gt;_&lt;reason&gt;
+
 using System;
 using System.IO;
 using System.Linq;

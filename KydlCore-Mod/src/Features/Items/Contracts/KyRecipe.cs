@@ -1,3 +1,5 @@
+// KyRecipe.cs - Recipe information of a contribution
+
 namespace KydlCore.Features.Items.Contracts;
 
 /// <summary>Recipe information of a contribution.</summary>

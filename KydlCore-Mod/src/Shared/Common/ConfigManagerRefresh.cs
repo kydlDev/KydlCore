@@ -1,3 +1,5 @@
+// ConfigManagerRefresh.cs - SHARED: makes the F1 configuration manager (BepInEx ConfigurationManager, the Valheim build, shudnal's) list a
+
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.CompilerServices;

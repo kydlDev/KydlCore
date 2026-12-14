@@ -1,3 +1,5 @@
+// KyItemRules.cs - The rules of a KY-Items contribution id (spec 5, MIGRATION_DECISIONS B13): " : ", lowercase, where is the owni
+
 using System;
 using System.Linq;
 using KydlCore.Core;

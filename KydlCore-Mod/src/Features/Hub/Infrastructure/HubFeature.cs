@@ -1,3 +1,5 @@
+// HubFeature.cs - The KY hub (F6) and KydlCore's own tabs (Settings, KY-Items)
+
 using KydlCore.Common;
 using KydlCore.Core;
 using KydlCore.Features.Hub.Contracts;

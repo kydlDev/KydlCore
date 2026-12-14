@@ -1,3 +1,5 @@
+// KyConversions.cs - One thing a station turns into an item: Input goes in, Output comes out, in the station Station (a Smelter pie
+
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;

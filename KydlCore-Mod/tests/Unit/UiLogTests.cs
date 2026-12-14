@@ -1,3 +1,5 @@
+// UiLogTests.cs - KydlCore.Ui.UiLog (D-071): which mod a line of the shared UI code belongs to
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

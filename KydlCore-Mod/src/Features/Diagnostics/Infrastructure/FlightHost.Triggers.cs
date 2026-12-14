@@ -1,3 +1,5 @@
+// FlightHost.Triggers.cs - The flight recorder's triggers (any thread: they only queue) and its dumps (main thread)
+
 using System;
 using System.Collections.Generic;
 using System.Globalization;

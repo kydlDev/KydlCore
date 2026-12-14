@@ -1,3 +1,5 @@
+// KyKeyHint.cs - One line of a panel: a key and what it does (KydlCore 1.2.0, D-104)
+
 using BepInEx.Configuration;
 using UnityEngine;
 

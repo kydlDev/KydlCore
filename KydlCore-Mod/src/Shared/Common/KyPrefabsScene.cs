@@ -1,3 +1,5 @@
+// KyPrefabsScene.cs - ZNetScene.m_namedPrefabs is private (assembly_valheim, decompiled 2026-11-26): read once by reflection for KyP
+
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;

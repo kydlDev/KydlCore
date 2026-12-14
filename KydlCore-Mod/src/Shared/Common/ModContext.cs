@@ -1,3 +1,5 @@
+// ModContext.cs - The identity and the per-mod state of ONE mod that uses the shared helpers (ModLog, Loc, Tunable, TestArena ..
+
 using System;
 using System.Collections.Generic;
 using BepInEx.Logging;

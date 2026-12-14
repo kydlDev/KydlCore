@@ -1,3 +1,5 @@
+// ModLogTests.cs - The shared ModLog (KydlCore.Common, compiled into the mod): line format, session marker, debug switch and the 
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;

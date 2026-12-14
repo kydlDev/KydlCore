@@ -1,3 +1,5 @@
+// UiLogRouteTests.cs - The rules for the UI log lines of a mod (D-071): whose debug switch decides, and the "[Mod] text" tag
+
 using FsCheck;
 
 namespace KydlCore.Tests.Unit;
