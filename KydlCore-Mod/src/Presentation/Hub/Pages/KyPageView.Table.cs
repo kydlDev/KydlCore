@@ -34,7 +34,7 @@ internal static partial class KyPageView
             VisualElement head = Line();
             for (int i = 0; i < table.Headers.Count; i++)
             {
-                head.Add(Track(Cell(table.Headers[i], ColWidth(i), UiKit.TextDim), live));
+                head.Add(Track(KyPageRows.Cell(table.Headers[i], ColWidth(i), UiKit.TextDim), live));
             }
 
             host.Add(head);
@@ -148,7 +148,7 @@ internal static partial class KyPageView
             ModLog.Verbose($"KyPageView.TextCell(c={CoreLog.Shown(c)}, column={column})");
         }
 
-        Label label = Cell(c.Text, ColWidth(column), UiKit.Text);
+        Label label = KyPageRows.Cell(c.Text, ColWidth(column), UiKit.Text);
         if (c.IsRich)
         {
             label.enableRichText = true;
@@ -234,7 +234,7 @@ internal static partial class KyPageView
                 : (Action)(() =>
                 {
                     box.Clear();
-                    box.Add(Cell(c.ConfirmText, -1f, UiKit.Text));
+                    box.Add(KyPageRows.Cell(c.ConfirmText, -1f, UiKit.Text));
                     box.Add(Sized(UiControls.Button(c.YesText, act, true)));
                     box.Add(Sized(UiControls.Button(c.NoText, normal)));
                     ConfigPage.ScaleFonts(box);

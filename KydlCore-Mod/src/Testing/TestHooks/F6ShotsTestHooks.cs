@@ -94,7 +94,7 @@ internal static class F6ShotsTestHooks
 
         run.Manifest.Append("]}");
         File.WriteAllText(Path.Combine(_outDir, "manifest.json"), run.Manifest.ToString(), new UTF8Encoding(false));
-        File.WriteAllText(Path.Combine(_outDir, "expected.json"), ExpectedJson(), new UTF8Encoding(false));
+        File.WriteAllText(Path.Combine(_outDir, "expected.json"), F6ShotsJson.ExpectedJson(), new UTF8Encoding(false));
         HubHost.Close("F6 shots");
         _status = run.Failure == null
             ? $"done {run.Pictures} pictures, {run.Pages} pages"
@@ -135,7 +135,7 @@ internal static class F6ShotsTestHooks
 
             run.Pictures += shots.Count;
             run.Pages++;
-            run.Manifest.Append(run.Pages > 1 ? "," : "").Append(PageJson(mod, tab, shots, texts));
+            run.Manifest.Append(run.Pages > 1 ? "," : "").Append(F6ShotsJson.PageJson(mod, tab, shots, texts));
             _status = "running " + run.Pictures;
         }
     }
@@ -177,7 +177,7 @@ internal static class F6ShotsTestHooks
             yield return null;
             yield return new WaitForEndOfFrame();
             CollectTexts(root, texts);
-            string file = $"{Safe(mod)}__{Safe(tab)}__{n:00}.png";
+            string file = $"{F6ShotsJson.Safe(mod)}__{F6ShotsJson.Safe(tab)}__{n:00}.png";
             Save(root, Path.Combine(_outDir, file));
             shots.Add(file);
             if (offset >= max)
@@ -270,91 +270,5 @@ internal static class F6ShotsTestHooks
         dst.Apply();
         ModLog.Verbose($"F6ShotsTestHooks.Shrunk: {src.width}x{src.height} -> {dst.width}x{dst.height}");
         return dst;
-    }
-
-    private static string PageJson(string mod, string tab, List<string> shots, List<string> texts)
-    {
-        string json = "{\"mod\":" + Q(mod) + ",\"tab\":" + Q(tab) + ",\"title\":" + Q(KyHub.Model.TabTitle(mod, tab)) +
-                      ",\"shots\":[" + string.Join(",", shots.Select(Q).ToArray()) + "],\"texts\":[" +
-                      string.Join(",", texts.Select(Q).ToArray()) + "]}";
-        ModLog.Verbose($"F6ShotsTestHooks.PageJson: returns {json.Length} chars");
-        return json;
-    }
-
-    // What should be on screen: every config entry (section, key, description, current value) of every KydlDev mod
-    // and every KY-Items entry (id, display name, owner).
-    private static string ExpectedJson()
-    {
-        var sb = new StringBuilder("{\"config\":[");
-        var first = true;
-        foreach (PluginInfo info in Chainloader.PluginInfos.Values.Where(p => HubModelGuid(p.Metadata.GUID)))
-        {
-            if (info.Instance == null)
-            {
-                continue;
-            }
-
-            foreach (ConfigDefinition def in info.Instance.Config.Keys)
-            {
-                ConfigEntryBase entry = info.Instance.Config[def];
-                sb.Append(first ? "" : ",").Append("{\"mod\":").Append(Q(info.Metadata.GUID))
-                    .Append(",\"section\":").Append(Q(def.Section)).Append(",\"key\":").Append(Q(def.Key))
-                    .Append(",\"description\":").Append(Q(entry.Description.Description))
-                    .Append(",\"value\":").Append(Q(entry.GetSerializedValue())).Append('}');
-                first = false;
-            }
-        }
-
-        sb.Append("],\"items\":[");
-        first = true;
-        foreach (KyEntry e in KyItems.All)
-        {
-            sb.Append(first ? "" : ",").Append("{\"mod\":").Append(Q(e.ModGuid)).Append(",\"id\":").Append(Q(e.Id))
-                .Append(",\"name\":").Append(Q(e.DisplayName)).Append(",\"kind\":").Append(Q(e.Kind.ToString()))
-                .Append('}');
-            first = false;
-        }
-
-        sb.Append("]}");
-        ModLog.Verbose($"F6ShotsTestHooks.ExpectedJson: returns {sb.Length} chars");
-        return sb.ToString();
-    }
-
-    private static bool HubModelGuid(string guid)
-    {
-        bool hub = guid != null && guid.StartsWith("com.kydldev.", StringComparison.Ordinal);
-        ModLog.Verbose($"F6ShotsTestHooks.HubModelGuid({guid}): returns {hub}");
-        return hub;
-    }
-
-    private static string Safe(string s)
-    {
-        string safe = new string((s ?? "").Select(c => char.IsLetterOrDigit(c) || c == '.' || c == '-' ? c : '_').ToArray());
-        ModLog.Verbose($"F6ShotsTestHooks.Safe: returns {safe}");
-        return safe;
-    }
-
-    private static string Q(string s)
-    {
-        var sb = new StringBuilder("\"");
-        foreach (char c in s ?? "")
-        {
-            if (c == '"' || c == '\\')
-            {
-                sb.Append('\\').Append(c);
-            }
-            else if (c < ' ')
-            {
-                sb.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
-            }
-            else
-            {
-                sb.Append(c);
-            }
-        }
-
-        string quoted = sb.Append('"').ToString();
-        ModLog.Verbose($"F6ShotsTestHooks.Q: returns {quoted.Length} chars");
-        return quoted;
     }
 }

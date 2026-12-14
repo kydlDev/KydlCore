@@ -19,11 +19,6 @@ namespace KydlCore.Presentation.Hub.Pages;
 /// </summary>
 internal static partial class KyPageView
 {
-    private const int MarginTop2 = 2;
-    private const int MarginBottom2 = 2;
-
-    private const float LabelWidth = 210f, ValueWidth = 140f;
-
     /// <summary>A host element showing what `build` returns, refreshed every `refreshMs`.</summary>
     internal static VisualElement Host(Func<KyPage> build, int refreshMs)
     {
@@ -147,25 +142,25 @@ internal static partial class KyPageView
                 })));
                 break;
             case KyListRow li:
-                AddList(host, li);
+                KyPageRows.AddList(host, li);
                 break;
             case KyHostedRow h:
                 AddHosted(host, h);
                 break;
             case KyColumnsRow k:
-                host.Add(ColumnsLine(k));
+                host.Add(KyPageRows.ColumnsLine(k));
                 break;
             case KyTableRow t:
                 AddTable(host, t, rebuild, live);
                 break;
             case KyValueRow v:
-                host.Add(ValueLine(v));
+                host.Add(KyPageRows.ValueLine(v));
                 break;
             case KyNoteRow n:
                 host.Add(UiControls.Note(n.Label));
                 break;
             case KyChoiceRow c:
-                host.Add(ChoiceLine(c, rebuild));
+                host.Add(KyPageRows.ChoiceLine(c, rebuild));
                 break;
             case KyButtonRow b:
                 host.Add(UiControls.Button(b.Label, () =>
@@ -297,164 +292,6 @@ internal static partial class KyPageView
             }
 
             i++;
-        }
-    }
-
-    private static void AddList(VisualElement host, KyListRow list)
-    {
-        if (CoreLog.Due("KyPageView.AddList", CoreLog.Brief))
-        {
-            ModLog.Every("KyPageView.AddList", CoreLog.Brief,
-                $"KyPageView.AddList(host={CoreLog.Shown(host)}, list={CoreLog.Shown(list)})");
-        }
-
-        if (list.Label.Length > 0)
-        {
-            host.Add(Cell(list.Label, -1f, UiKit.TextDim));
-        }
-
-        foreach (string item in list.Items)
-        {
-            host.Add(Cell($"\u2022 {item}", -1f, UiKit.Text));
-        }
-    }
-
-    private static VisualElement ColumnsLine(KyColumnsRow row)
-    {
-        if (CoreLog.Due("KyPageView.ColumnsLine", CoreLog.Brief))
-        {
-            ModLog.Every("KyPageView.ColumnsLine", CoreLog.Brief, $"KyPageView.ColumnsLine(row={CoreLog.Shown(row)})");
-        }
-
-        var r = new VisualElement();
-        r.style.flexDirection = FlexDirection.Row;
-        r.style.alignItems = Align.FlexStart;
-        r.style.flexShrink = 0;
-        r.style.marginTop = MarginTop2;
-        r.style.marginBottom = MarginBottom2;
-        r.Add(Cell(string.Empty, LabelWidth, UiKit.TextDim));
-        r.Add(Cell(row.Value, ValueWidth, UiKit.TextDim));
-        r.Add(Cell(row.MaxValue, ValueWidth, UiKit.TextDim));
-        {
-            VisualElement columnsLine = r;
-            if (CoreLog.Due("KyPageView.ColumnsLine:188", CoreLog.Brief))
-            {
-                ModLog.Every("KyPageView.ColumnsLine:188", CoreLog.Brief,
-                    $"KyPageView.ColumnsLine: returns {CoreLog.Shown(columnsLine)} (line 188)");
-            }
-
-            return columnsLine;
-        }
-    }
-
-    private static VisualElement ValueLine(KyValueRow row)
-    {
-        if (CoreLog.Due("KyPageView.ValueLine", CoreLog.Brief))
-        {
-            ModLog.Every("KyPageView.ValueLine", CoreLog.Brief, $"KyPageView.ValueLine(row={CoreLog.Shown(row)})");
-        }
-
-        var r = new VisualElement();
-        r.style.flexDirection = FlexDirection.Row;
-        r.style.alignItems = Align.FlexStart;
-        r.style.flexShrink = 0;
-        r.style.marginTop = MarginTop2;
-        r.style.marginBottom = MarginBottom2;
-        bool max = row.MaxValue.Length > 0;
-        r.Add(Cell(row.Label, LabelWidth, UiKit.TextDim));
-        r.Add(Cell(row.Value, max ? ValueWidth : -1f, UiKit.Text));
-        if (max)
-        {
-            r.Add(Cell(row.MaxValue, ValueWidth, UiKit.Gold));
-        }
-
-        {
-            VisualElement valueLine = r;
-            if (CoreLog.Due("KyPageView.ValueLine:201", CoreLog.Brief))
-            {
-                ModLog.Every("KyPageView.ValueLine:201", CoreLog.Brief,
-                    $"KyPageView.ValueLine: returns {CoreLog.Shown(valueLine)} (line 201)");
-            }
-
-            return valueLine;
-        }
-    }
-
-    private static Label Cell(string text, float width, Color color)
-    {
-        if (CoreLog.Due("KyPageView.Cell", CoreLog.Brief))
-        {
-            ModLog.Every("KyPageView.Cell", CoreLog.Brief,
-                $"KyPageView.Cell(text={CoreLog.Shown(text)}, width={CoreLog.Shown(width)}, " +
-                $"color={CoreLog.Shown(color)})");
-        }
-
-        Label l = UiKit.Label(text, UiKit.FontSize, color);
-        l.style.whiteSpace = WhiteSpace.Normal;
-        if (width >= 0f)
-        {
-            l.style.width = width;
-            l.style.flexShrink = 0;
-        }
-        else
-        {
-            l.style.flexGrow = 1;
-            l.style.flexShrink = 1;
-        }
-
-        {
-            Label cell = l;
-            if (CoreLog.Due("KyPageView.Cell:211", CoreLog.Brief))
-            {
-                ModLog.Every("KyPageView.Cell:211", CoreLog.Brief,
-                    $"KyPageView.Cell: returns {CoreLog.Shown(cell)} (line 211)");
-            }
-
-            return cell;
-        }
-    }
-
-    private static VisualElement ChoiceLine(KyChoiceRow row, Action rebuild)
-    {
-        if (CoreLog.Due("KyPageView.ChoiceLine", CoreLog.Brief))
-        {
-            ModLog.Every("KyPageView.ChoiceLine", CoreLog.Brief,
-                $"KyPageView.ChoiceLine(row={CoreLog.Shown(row)}, rebuild={CoreLog.Shown(rebuild)})");
-        }
-
-        var ids = new List<string>();
-        var text = new Dictionary<string, string>();
-        foreach (KyChoice ch in row.Choices)
-        {
-            ids.Add(ch.Id);
-            text[ch.Id] = ch.Text;
-        }
-
-        string firstId = ids.Count > 0 ? ids[0] : "";
-        string selected = ids.Contains(row.Selected) ? row.Selected : firstId;
-        Button drop = UiControls.Dropdown(ids, selected, id =>
-        {
-            string t;
-            ModLog.Every("KyPageView.ChoiceLine:664", CoreLog.Brief, "KyPageView.ChoiceLine returns");
-            return text.TryGetValue(id, out t) ? t : id;
-        }, id =>
-        {
-            if (row.Chosen != null)
-            {
-                row.Chosen(id);
-            }
-
-            rebuild();
-        });
-        {
-            VisualElement choiceLine = UiControls.Row(row.Label, drop);
-            if (CoreLog.Due("KyPageView.ChoiceLine:222", CoreLog.Brief))
-            {
-                ModLog.Every("KyPageView.ChoiceLine:222", CoreLog.Brief,
-                    $"KyPageView.ChoiceLine: returns {CoreLog.Shown(choiceLine)} (line 222)");
-            }
-
-            return choiceLine;
         }
     }
 }
