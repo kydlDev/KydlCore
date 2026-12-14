@@ -173,7 +173,7 @@ internal static class PadRules
         };
         if (ahead < Ahead)
         {
-            float maxValue = float.MaxValue;
+            const float maxValue = float.MaxValue;
             if (CoreLog.On)
             {
                 CoreLog.Every("PadRules.Score:88", CoreLog.Brief, $"PadRules.Score: returns {maxValue} (line 88)");

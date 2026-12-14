@@ -19,7 +19,7 @@ public static partial class UiKit
             case TextRole.Section:
             case TextRole.SectionMuted:
             {
-                int sectionSize = SectionSize;
+                const int sectionSize = SectionSize;
                 if (UiLog.On)
                 {
                     UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(sectionSize)} (line 224)");
@@ -29,7 +29,7 @@ public static partial class UiKit
             }
             case TextRole.Name:
             {
-                int nameSize = NameSize;
+                const int nameSize = NameSize;
                 if (UiLog.On)
                 {
                     UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(nameSize)} (line 225)");
@@ -39,7 +39,7 @@ public static partial class UiKit
             }
             case TextRole.Button:
             {
-                int buttonSize = ButtonSize;
+                const int buttonSize = ButtonSize;
                 if (UiLog.On)
                 {
                     UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(buttonSize)} (line 226)");
@@ -50,7 +50,7 @@ public static partial class UiKit
             case TextRole.Small:
             case TextRole.SmallNote:
             {
-                int smallSize = SmallSize;
+                const int smallSize = SmallSize;
                 if (UiLog.On)
                 {
                     UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(smallSize)} (line 227)");
@@ -60,7 +60,7 @@ public static partial class UiKit
             }
             case TextRole.Chip:
             {
-                int chipSize = ChipSize;
+                const int chipSize = ChipSize;
                 if (UiLog.On)
                 {
                     UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(chipSize)} (line 228)");
@@ -70,7 +70,7 @@ public static partial class UiKit
             }
             default:
             {
-                int fontSize = FontSize;
+                const int fontSize = FontSize;
                 if (UiLog.On)
                 {
                     UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(fontSize)} (line 229)");

@@ -316,8 +316,12 @@ internal static partial class HubPad
         Revalidate();
         switch (cmd)
         {
-            case "up": Move(PadDir.Up); break;
-            case "down": Move(PadDir.Down); break;
+            case "up":
+                Move(PadDir.Up);
+                break;
+            case "down":
+                Move(PadDir.Down);
+                break;
             case "left":
                 if (!UiPad.CanAdjust(_focus) || !UiPad.Adjust(_focus, -1))
                 {
@@ -332,14 +336,30 @@ internal static partial class HubPad
                 }
 
                 break;
-            case "a": UiPad.Submit(_focus); break;
-            case "b": Back(scope); break;
-            case "lb": StepTab(-1); break;
-            case "rb": StepTab(1); break;
-            case "lt": StepMod(-1); break;
-            case "rt": StepMod(1); break;
-            case "rsup": UiPad.Scroll(scope, _focus, -_focus120); break;
-            case "rsdown": UiPad.Scroll(scope, _focus, _focus120); break;
+            case "a":
+                UiPad.Submit(_focus);
+                break;
+            case "b":
+                Back(scope);
+                break;
+            case "lb":
+                StepTab(-1);
+                break;
+            case "rb":
+                StepTab(1);
+                break;
+            case "lt":
+                StepMod(-1);
+                break;
+            case "rt":
+                StepMod(1);
+                break;
+            case "rsup":
+                UiPad.Scroll(scope, _focus, -_focus120);
+                break;
+            case "rsdown":
+                UiPad.Scroll(scope, _focus, _focus120);
+                break;
             default:
                 ModLog.Warn(
                     $"HubPad.Command: unknown command '{cmd}' (up, down, left, right, a, b, lb, rb, lt, rt, rsup, " +

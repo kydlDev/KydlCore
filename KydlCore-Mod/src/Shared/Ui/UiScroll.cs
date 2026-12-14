@@ -162,6 +162,10 @@ public sealed class UiScroll
         {
             ScrollBy(e.yMin - view.yMin - margin);
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         if (UiLog.On)
         {

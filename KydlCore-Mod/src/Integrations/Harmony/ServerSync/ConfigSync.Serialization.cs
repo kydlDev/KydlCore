@@ -100,6 +100,10 @@ public partial class ConfigSync
 
             return;
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         ZRpc.Serialize(new[] { value }, ref package);
     }

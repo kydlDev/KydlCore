@@ -114,6 +114,10 @@ public static class UiPad
             f.Focus();
             ran = f.focusController != null;
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         UiLog.Verbose($"UiPad: A on {Describe(element)} - {(ran ? "done" : "nothing to do")}");
         return ran;

@@ -61,7 +61,7 @@ internal static class KeyCaptureRules
         modifiers = new List<KeyCode>();
         if (pressed == null)
         {
-            CaptureStep waitingResult = CaptureStep.Waiting;
+            const CaptureStep waitingResult = CaptureStep.Waiting;
             if (CoreLog.Due("KeyCaptureRules.Decide:44", CoreLog.Brief))
             {
                 ModLog.Every("KeyCaptureRules.Decide:44", CoreLog.Brief,
@@ -73,7 +73,7 @@ internal static class KeyCaptureRules
 
         if (pressed.Contains(KeyCode.Escape))
         {
-            CaptureStep cancelled = CaptureStep.Cancelled;
+            const CaptureStep cancelled = CaptureStep.Cancelled;
             if (CoreLog.Due("KeyCaptureRules.Decide:45", CoreLog.Brief))
             {
                 ModLog.Every("KeyCaptureRules.Decide:45", CoreLog.Brief,

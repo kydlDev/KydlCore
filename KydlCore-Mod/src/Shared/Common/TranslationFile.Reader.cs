@@ -148,6 +148,10 @@ internal static partial class TranslationFile
         {
             problem = "the value of \"" + key + "\" is not valid";
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         if (CoreLog.On)
         {
@@ -169,11 +173,21 @@ internal static partial class TranslationFile
         {
             switch (c)
             {
-                case '"': sb.Append("\\\""); break;
-                case '\\': sb.Append("\\\\"); break;
-                case '\n': sb.Append("\\n"); break;
-                case '\r': sb.Append("\\r"); break;
-                case '\t': sb.Append("\\t"); break;
+                case '"':
+                    sb.Append("\\\"");
+                    break;
+                case '\\':
+                    sb.Append("\\\\");
+                    break;
+                case '\n':
+                    sb.Append("\\n");
+                    break;
+                case '\r':
+                    sb.Append("\\r");
+                    break;
+                case '\t':
+                    sb.Append("\\t");
+                    break;
                 default:
                     if (c < 0x20)
                     {
@@ -324,11 +338,21 @@ internal static partial class TranslationFile
         char unescaped = e;
         switch (e)
         {
-            case 'n': unescaped = '\n'; break;
-            case 'r': unescaped = '\r'; break;
-            case 't': unescaped = '\t'; break;
-            case 'b': unescaped = '\b'; break;
-            case 'f': unescaped = '\f'; break;
+            case 'n':
+                unescaped = '\n';
+                break;
+            case 'r':
+                unescaped = '\r';
+                break;
+            case 't':
+                unescaped = '\t';
+                break;
+            case 'b':
+                unescaped = '\b';
+                break;
+            case 'f':
+                unescaped = '\f';
+                break;
         }
 
         if (CoreLog.On)

@@ -198,7 +198,10 @@ internal sealed class TabRows
             return;
         }
 
-        float w = 12f, h = 8f, cx = r.width * 0.5f, cy = r.height * 0.5f;
+        const float w = 12f;
+        const float h = 8f;
+        float cx = r.width * 0.5f;
+        float cy = r.height * 0.5f;
         Painter2D p = ctx.painter2D;
         p.fillColor = UiKit.Gold;
         p.BeginPath();

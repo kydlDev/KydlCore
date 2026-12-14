@@ -137,7 +137,7 @@ internal static class UnlockQueueRecorder
                 .Select(a => a.GetType("DrakesTestLab.Bootstrap.TestRules", false)).FirstOrDefault(x => x != null);
             Type di = AppDomain.CurrentDomain.GetAssemblies()
                 .Select(a => a.GetType("DrakesTestLab.Bootstrap.Discovery", false)).FirstOrDefault(x => x != null);
-            BindingFlags all = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+            const BindingFlags all = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
             lab = "hide=" + (tr?.GetField("HideUnlockPopups", all)?.GetValue(null) ?? "?") + " quiet=" +
                   (di?.GetProperty("Quiet", all)?.GetValue(null, null) ?? "?");
         }

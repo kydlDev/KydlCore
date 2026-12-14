@@ -122,6 +122,10 @@ internal static class KyItemRules
             {
                 why = BadChars;
             }
+            else
+            {
+                // no other case needs anything here
+            }
         }
 
         if (CoreLog.IsOn())

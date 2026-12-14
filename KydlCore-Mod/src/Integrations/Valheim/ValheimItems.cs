@@ -219,6 +219,10 @@ internal sealed class ValheimItems : IKyGameSide
                     updated = true;
                 }
             }
+            else
+            {
+                // no other case needs anything here
+            }
         }
 
         ModLog.Verbose($"ValheimItems.RefreshRecipe: {id} - updated={updated}");
@@ -266,6 +270,10 @@ internal sealed class ValheimItems : IKyGameSide
         else if (CoreLog.On)
         {
             ModLog.Verbose($"ValheimItems.Station: '{name}' -> {(station == null ? "<none>" : station.m_name)}");
+        }
+        else
+        {
+            // no other case needs anything here
         }
 
         return station;

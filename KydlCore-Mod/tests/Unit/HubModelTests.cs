@@ -709,8 +709,12 @@ public class HubModelTests
                         }
 
                         break;
-                    case 5: h.SelectTab(tab); break;
-                    default: h.Select(mod, tab); break;
+                    case 5:
+                        h.SelectTab(tab);
+                        break;
+                    default:
+                        h.Select(mod, tab);
+                        break;
                 }
 
                 if (!Invariants(h, present, model, mods))

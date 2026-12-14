@@ -33,6 +33,10 @@ internal sealed class ErrorListener : ILogListener
             {
                 ErrorWatch.Seen(source, eventArgs.Level.ToString(), text);
             }
+            else
+            {
+                // no other case needs anything here
+            }
         }
         catch (InvalidOperationException)
         {

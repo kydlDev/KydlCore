@@ -63,6 +63,10 @@ internal sealed partial class ConfigPage : IDisposable
         {
             control.style.minWidth = MinWidth60;
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         if (!stretch)
         {

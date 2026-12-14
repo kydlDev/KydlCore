@@ -106,6 +106,10 @@ public static class Loc
         {
             s = key;
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         s ??= key;
 

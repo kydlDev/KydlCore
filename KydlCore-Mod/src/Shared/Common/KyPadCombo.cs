@@ -135,6 +135,10 @@ public sealed class KyPadCombo
         {
             ModLog.Every("KyPadCombo.Down:" + Id, CoreLog.Brief, $"KyPadCombo.Down: {Id} returns false ({Shown} not pressed)");
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         return _down;
     }
