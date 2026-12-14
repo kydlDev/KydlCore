@@ -24,7 +24,7 @@ internal static class LabFixtureHooks
     [TestHook("kc.labModAdd")]
     private static string LabModAdd()
     {
-        KyHub.SetModTitle(LabGuid, LabTitle);
+        KyHub.Model.AddMod(LabGuid, LabTitle);
         foreach (string tab in LabTabs)
         {
             string text = $"{LabTitle} {tab}";
@@ -43,6 +43,7 @@ internal static class LabFixtureHooks
             KyHub.RemoveTab(LabGuid, tab);
         }
 
+        KyHub.Model.RemoveMod(LabGuid);
         return LabTabs.Count(t => KyHub.HasTab(LabGuid, t));
     }
 
