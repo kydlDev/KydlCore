@@ -15,7 +15,7 @@ namespace KydlCore.Tests.Unit;
 ///     capturing listener is added.
 /// </summary>
 [TestFixture]
-public class ModLogTests : IDisposable
+public sealed class ModLogTests : IDisposable
 {
     [SetUp]
     public void SetUp()

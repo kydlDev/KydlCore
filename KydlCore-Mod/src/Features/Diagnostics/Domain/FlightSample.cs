@@ -50,12 +50,15 @@ internal readonly struct FlightSample : IEquatable<FlightSample>
 
     /// <summary>Value equality (S3898).</summary>
     bool IEquatable<FlightSample>.Equals(FlightSample other)
-        => Time == other.Time && X == other.X && Y == other.Y && Z == other.Z && Speed == other.Speed && object.Equals(Facts, other.Facts);
+        => Time.Equals(other.Time) && X.Equals(other.X) && Y.Equals(other.Y) && Z.Equals(other.Z)
+           && Speed.Equals(other.Speed) && object.Equals(Facts, other.Facts);
 
     /// <inheritdoc />
     public override bool Equals(object obj)
         => obj is FlightSample other && ((IEquatable<FlightSample>)this).Equals(other);
 
     /// <inheritdoc />
-    public override int GetHashCode() => unchecked((((((Time.GetHashCode() * 397) ^ X.GetHashCode() * 397) ^ Y.GetHashCode() * 397) ^ Z.GetHashCode() * 397) ^ Speed.GetHashCode() * 397) ^ (Facts?.GetHashCode() ?? 0));
+    public override int GetHashCode()
+        => unchecked((((((Time.GetHashCode() * 397) ^ X.GetHashCode() * 397) ^ Y.GetHashCode() * 397)
+           ^ Z.GetHashCode() * 397) ^ Speed.GetHashCode() * 397) ^ (Facts?.GetHashCode() ?? 0));
 }

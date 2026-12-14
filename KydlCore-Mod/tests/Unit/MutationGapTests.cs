@@ -18,7 +18,7 @@ namespace KydlCore.Tests.Unit;
 ///     ModLog's check / note events and throttles.
 /// </summary>
 [TestFixture]
-public class MutationGapTests : IDisposable
+public sealed class MutationGapTests : IDisposable
 {
     [SetUp]
     public void SetUp()

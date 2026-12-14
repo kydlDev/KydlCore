@@ -29,7 +29,7 @@ namespace KydlCore.Bootstrap;
 ///     the config (player settings), then text, then everything that uses them.
 /// </summary>
 [BepInPlugin(ModGuid, ModName, ModVersion)]
-public class Plugin : BaseUnityPlugin, IDisposable
+public sealed class Plugin : BaseUnityPlugin, IDisposable
 {
     // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG
     // heading (tests check it).

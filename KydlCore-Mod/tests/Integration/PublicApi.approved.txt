@@ -1,4 +1,4 @@
-class KydlCore.Bootstrap.Plugin
+sealed class KydlCore.Bootstrap.Plugin
   method System.Void KydlCore.Bootstrap.Plugin::.ctor()
   method System.Void KydlCore.Bootstrap.Plugin::Dispose()
 static class KydlCore.Common.ConfigManagerRefresh

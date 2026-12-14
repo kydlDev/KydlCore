@@ -46,7 +46,7 @@ internal readonly struct PadBox : IEquatable<PadBox>
 
     /// <summary>Value equality (S3898).</summary>
     bool IEquatable<PadBox>.Equals(PadBox other)
-        => X == other.X && Y == other.Y && W == other.W && H == other.H;
+        => X.Equals(other.X) && Y.Equals(other.Y) && W.Equals(other.W) && H.Equals(other.H);
 
     /// <inheritdoc />
     public override bool Equals(object obj)
