@@ -18,6 +18,14 @@ namespace KydlCore.Features.Items.Contracts;
 /// </summary>
 public static class KyRecipeConfig
 {
+    /// <summary>Same as the full overload; section take their default values ("").</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool Bind(ConfigFile config, ConfigSync sync, KyContribution contribution)
+    {
+        ModLog.Verbose("KyRecipeConfig.Bind: overload without section (defaults used)");
+        return BindCore(ModContexts.For(Assembly.GetCallingAssembly()), config, sync, contribution, "");
+    }
+
     /// <summary>
     ///     Binds "Crafting station", "Station level", "Amount" and "Resources" in section <paramref name="section" />
     ///     (empty = the contribution's display name or prefab name) and puts the values on its recipe. Resources are
@@ -25,9 +33,14 @@ public static class KyRecipeConfig
     ///     true when the contribution has a recipe that is now driven by the config file.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static bool Bind(ConfigFile config, ConfigSync sync, KyContribution contribution, string section = "")
+    public static bool Bind(ConfigFile config, ConfigSync sync, KyContribution contribution, string section)
     {
-        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        ModLog.Verbose("KyRecipeConfig.Bind: capturing the calling mod");
+        return BindCore(ModContexts.For(Assembly.GetCallingAssembly()), config, sync, contribution, section);
+    }
+
+    private static bool BindCore(ModContext ctx, ConfigFile config, ConfigSync sync, KyContribution contribution, string section)
+    {
         bool bound = config != null && contribution != null && contribution.Recipe != null;
         if (bound)
         {
@@ -61,6 +74,7 @@ public static class KyRecipeConfig
             $"decides={sync != null}");
         return bound;
     }
+
 
     private static void ApplyTo(KyRecipe recipe, string station, int level, int amount, string resources)
     {

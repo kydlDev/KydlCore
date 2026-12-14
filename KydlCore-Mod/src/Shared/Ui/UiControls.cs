@@ -63,9 +63,16 @@ public static partial class UiControls
         "#3498DB", "#9B59B6", "#FF33FF", "#7F8C8D"
     };
 
+    /// <summary>Same as the full overload; primary take their default values (false).</summary>
+    public static Button Button(string text, Action onClick)
+    {
+        UiLog.Verbose("UiControls.Button: overload without primary (defaults used)");
+        return Button(text, onClick, false);
+    }
+
     /// A gold (primary) or dark push button; logs every press. The KydlCore build also dims it while it is pressed and
     /// draws a thin red border while the pointer is over it (D-048).
-    public static Button Button(string text, Action onClick, bool primary = false)
+    public static Button Button(string text, Action onClick, bool primary)
     {
         Action click = UiLog.Wrap(() =>
         {

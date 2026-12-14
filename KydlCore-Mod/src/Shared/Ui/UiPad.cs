@@ -31,12 +31,28 @@ public static class UiPad
     private static readonly ConditionalWeakTable<VisualElement, Actions> Table = new();
     private static VisualElement _ring;
 
+    /// <summary>Same as the full overload; adjust, describe take their default values (null, null).</summary>
+    public static T Mark<T>(T element, Action submit)
+        where T : VisualElement
+    {
+        UiLog.Verbose("UiPad.Mark: overload without adjust, describe (defaults used)");
+        return Mark(element, submit, null, null);
+    }
+
+    /// <summary>Same as the full overload; describe take their default values (null).</summary>
+    public static T Mark<T>(T element, Action submit, Action<int> adjust)
+        where T : VisualElement
+    {
+        UiLog.Verbose("UiPad.Mark: overload without describe (defaults used)");
+        return Mark(element, submit, adjust, null);
+    }
+
     /// <summary>
     ///     Makes <paramref name="element" /> focusable by the gamepad: A runs <paramref name="submit" />, left / right
     ///     run <paramref name="adjust" /> with -1 / +1 (null = left / right move the focus),
     ///     <paramref name="describe" /> says what it is for logs and tests. Returns the element.
     /// </summary>
-    public static T Mark<T>(T element, Action submit, Action<int> adjust = null, Func<string> describe = null)
+    public static T Mark<T>(T element, Action submit, Action<int> adjust, Func<string> describe)
         where T : VisualElement
     {
         if (UiLog.On)

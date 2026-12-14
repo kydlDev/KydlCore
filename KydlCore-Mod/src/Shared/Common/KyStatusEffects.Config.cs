@@ -16,15 +16,28 @@ namespace KydlCore.Common;
 /// </summary>
 public static partial class KyStatusEffects
 {
+    /// <summary>Same as the full overload; icon take their default values (null).</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool Describe(StatusEffect effect, string englishName, string englishTooltip)
+    {
+        ModLog.Verbose("KyStatusEffects.Describe: overload without icon (defaults used)");
+        return DescribeCore(ModContexts.For(Assembly.GetCallingAssembly()), effect, englishName, englishTooltip, null);
+    }
+
     /// <summary>
     ///     Gives the effect its name and tooltip as translatable texts (the English text is the default; other languages
     ///     come from the mod's translation files, keys <c>kyse_&lt;effect&gt;_name</c> and <c>_tooltip</c>) and its icon.
     ///     Expected outcome: true when the effect was described.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static bool Describe(StatusEffect effect, string englishName, string englishTooltip, Sprite icon = null)
+    public static bool Describe(StatusEffect effect, string englishName, string englishTooltip, Sprite icon)
     {
-        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        ModLog.Verbose("KyStatusEffects.Describe: capturing the calling mod");
+        return DescribeCore(ModContexts.For(Assembly.GetCallingAssembly()), effect, englishName, englishTooltip, icon);
+    }
+
+    private static bool DescribeCore(ModContext ctx, StatusEffect effect, string englishName, string englishTooltip, Sprite icon)
+    {
         bool described = effect != null;
         if (described)
         {
@@ -48,6 +61,7 @@ public static partial class KyStatusEffects
             $"icon={icon != null}");
         return described;
     }
+
 
     /// <summary>
     ///     Binds one number setting per entry of <paramref name="settings" /> in section <paramref name="section" /> and

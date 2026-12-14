@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
@@ -21,7 +22,8 @@ public class KyHubTests
     private static readonly Type Hub = ModAssembly.Type("KydlCore.Features.Hub.Contracts.KyHub");
     private static readonly Type TabType = ModAssembly.Type("KydlCore.Features.Hub.Contracts.KyTab");
     private static readonly Type ModelType = ModAssembly.Type("KydlCore.Ui.HubModel");
-    private static readonly MethodInfo AddTabM = Hub.GetMethod("AddTab");
+    private static readonly MethodInfo AddTabM =
+        Hub.GetMethods().Single(m => m.Name == "AddTab" && m.GetParameters().Length == 5);
     private static readonly Type BuildType = AddTabM.GetParameters()[3].ParameterType; // Func<VisualElement>
 
     private static string Guid(string name)
@@ -47,7 +49,8 @@ public class KyHubTests
     {
         try
         {
-            return Hub.GetMethod(name).Invoke(null, args);
+            return Hub.GetMethods().Single(m => m.Name == name && m.GetParameters().Length == args.Length)
+                .Invoke(null, args);
         }
         catch (TargetInvocationException e)
         {

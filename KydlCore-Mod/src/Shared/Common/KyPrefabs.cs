@@ -141,14 +141,27 @@ public static class KyPrefabs
         return clone;
     }
 
+    /// <summary>Same as the full overload; addZNetView take their default values (true).</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static GameObject CreateEmpty(string name)
+    {
+        ModLog.Verbose("KyPrefabs.CreateEmpty: overload without addZNetView (defaults used)");
+        return CreateEmptyCore(ModContexts.For(Assembly.GetCallingAssembly()), name, true);
+    }
+
     /// <summary>
     ///     A new, empty prefab under the holder (with a ZNetView unless <paramref name="addZNetView" /> is false).
     ///     Expected outcome: the new object.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static GameObject CreateEmpty(string name, bool addZNetView = true)
+    public static GameObject CreateEmpty(string name, bool addZNetView)
     {
-        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        ModLog.Verbose("KyPrefabs.CreateEmpty: capturing the calling mod");
+        return CreateEmptyCore(ModContexts.For(Assembly.GetCallingAssembly()), name, addZNetView);
+    }
+
+    private static GameObject CreateEmptyCore(ModContext ctx, string name, bool addZNetView)
+    {
         var go = new GameObject(name);
         go.transform.SetParent(Holder, false);
         if (addZNetView)
@@ -159,6 +172,7 @@ public static class KyPrefabs
         ModLog.Verbose(ctx, $"KyPrefabs: empty prefab '{name}' made (netview={addZNetView})");
         return go;
     }
+
 
     /// <summary>
     ///     Puts the prefab into the game's network scene (now when ZNetScene exists, and again every time it wakes up).

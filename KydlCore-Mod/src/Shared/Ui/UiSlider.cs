@@ -50,11 +50,18 @@ public sealed class UiSlider
     private readonly TextField _input;
     private bool _editing, _enabled = true;
 
+    /// <summary>Same as the full constructor; marks take their default values (null).</summary>
+    public UiSlider(float min, float max, float value, string format, Action<float> changed)
+        : this(min, max, value, format, changed, null)
+    {
+        UiLog.Verbose("UiSlider: overload without marks (defaults used)");
+    }
+
     /// <summary>
     ///     A slider from `min` to `max` at `value`; `format` is the number format of the typed box; `changed` gets
     ///     every change made by the user; `marks` = dots under the track at fractions 0..1.
     /// </summary>
-    public UiSlider(float min, float max, float value, string format, Action<float> changed, IList<float> marks = null)
+    public UiSlider(float min, float max, float value, string format, Action<float> changed, IList<float> marks)
     {
         if (UiLog.On)
         {

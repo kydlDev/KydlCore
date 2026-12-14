@@ -22,8 +22,15 @@ public sealed class Tunable<T>
     private readonly ModContext _ctx; // the mod that declared this setting: its debug lines carry that mod's name
     private T _value;
 
+    /// <summary>Same as the full constructor; description is empty.</summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public Tunable(string section, string name, T value, string description = "")
+    public Tunable(string section, string name, T value)
+        : this(ModContexts.For(Assembly.GetCallingAssembly()), section, name, value, string.Empty)
+    {
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public Tunable(string section, string name, T value, string description)
         : this(ModContexts.For(Assembly.GetCallingAssembly()), section, name, value, description)
     {
     }
@@ -42,8 +49,20 @@ public sealed class Tunable<T>
     /// With an allowed range [min, max] (added 2026-10-22 for WhipItUp; additive: the 4-argument constructor is
     /// unchanged).
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public Tunable(string section, string name, T value, T min, T max, string description = "") : this(
-        ModContexts.For(Assembly.GetCallingAssembly()), section, name, value, description)
+    public Tunable(string section, string name, T value, T min, T max)
+        : this(ModContexts.For(Assembly.GetCallingAssembly()), section, name, value, min, max, string.Empty)
+    {
+    }
+
+    /// <summary>With an allowed range [min, max] and a description.</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public Tunable(string section, string name, T value, T min, T max, string description)
+        : this(ModContexts.For(Assembly.GetCallingAssembly()), section, name, value, min, max, description)
+    {
+    }
+
+    private Tunable(ModContext ctx, string section, string name, T value, T min, T max, string description)
+        : this(ctx, section, name, value, description)
     {
         if (CoreLog.IsOn())
         {

@@ -43,7 +43,7 @@ public class KyUiTests
     {
         return ModAssembly.Type("KydlCore.Features.Hub.Contracts.KyUi")
             .GetMethods(BindingFlags.Public | BindingFlags.Static)
-            .Single(m => m.Name == "Open" && m.GetParameters()[2].ParameterType.IsGenericType);
+            .Single(m => m.Name == "Open" && m.GetParameters().Length == 4 && m.GetParameters()[2].ParameterType.IsGenericType);
     }
 
     /// A Func&lt;VisualElement&gt; that calls `step` and returns null.

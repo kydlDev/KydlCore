@@ -43,15 +43,28 @@ public static class KyMaterials
     /// <summary>True once the swap ran (after the game's ZoneSystem started).</summary>
     public static bool Applied => _applied;
 
+    /// <summary>Same as the full overload; jotunnMock take their default values (false).</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool SwapMaterials(GameObject prefab)
+    {
+        ModLog.Verbose("KyMaterials.SwapMaterials: overload without jotunnMock (defaults used)");
+        return SwapMaterialsCore(ModContexts.For(Assembly.GetCallingAssembly()), prefab, false);
+    }
+
     /// <summary>
     ///     Every material of <paramref name="prefab" /> whose name starts with <c>_REPLACE_</c> (or <c>JVLmock_</c> when
     ///     <paramref name="jotunnMock" />) becomes the game's material of the name after the prefix. Expected outcome:
     ///     true when the prefab is registered (or swapped at once).
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static bool SwapMaterials(GameObject prefab, bool jotunnMock = false)
+    public static bool SwapMaterials(GameObject prefab, bool jotunnMock)
     {
-        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        ModLog.Verbose("KyMaterials.SwapMaterials: capturing the calling mod");
+        return SwapMaterialsCore(ModContexts.For(Assembly.GetCallingAssembly()), prefab, jotunnMock);
+    }
+
+    private static bool SwapMaterialsCore(ModContext ctx, GameObject prefab, bool jotunnMock)
+    {
         bool taken = prefab != null;
         if (taken)
         {
@@ -68,6 +81,7 @@ public static class KyMaterials
             $"registered={taken}, swapped at once={taken && _applied}");
         return taken;
     }
+
 
     /// <summary>
     ///     Every material of <paramref name="prefab" /> uses the game's shader of <paramref name="kind" />. Expected

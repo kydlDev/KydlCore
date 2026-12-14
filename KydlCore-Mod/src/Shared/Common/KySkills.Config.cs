@@ -29,16 +29,28 @@ public static partial class KySkills
     private static readonly AccessTools.FieldRef<Skills, Dictionary<Skills.SkillType, Skills.Skill>> SkillData =
         AccessTools.FieldRefAccess<Skills, Dictionary<Skills.SkillType, Skills.Skill>>("m_skillData");
 
+    /// <summary>Same as the full overload; defaultLossPercent take their default values (5).</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool Configure(ConfigFile config, ConfigSync sync, Skills.SkillType type, string section)
+    {
+        ModLog.Verbose("KySkills.Configure: overload without defaultLossPercent (defaults used)");
+        return ConfigureCore(ModContexts.For(Assembly.GetCallingAssembly()), config, sync, type, section, 5);
+    }
+
     /// <summary>
     ///     Binds "Skill gain factor", "Skill effect factor" and "Skill loss" in section <paramref name="section" /> of
     ///     <paramref name="config" /> and applies them now and on every change; with a <paramref name="sync" /> the
     ///     server decides them. Expected outcome: true when the skill is one of the mod's skills and the settings are bound.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static bool Configure(ConfigFile config, ConfigSync sync, Skills.SkillType type, string section,
-        int defaultLossPercent = 5)
+    public static bool Configure(ConfigFile config, ConfigSync sync, Skills.SkillType type, string section, int defaultLossPercent)
     {
-        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        ModLog.Verbose("KySkills.Configure: capturing the calling mod");
+        return ConfigureCore(ModContexts.For(Assembly.GetCallingAssembly()), config, sync, type, section, defaultLossPercent);
+    }
+
+    private static bool ConfigureCore(ModContext ctx, ConfigFile config, ConfigSync sync, Skills.SkillType type, string section, int defaultLossPercent)
+    {
         bool known = config != null && Defs.ContainsKey(type) && !string.IsNullOrEmpty(section);
         if (known)
         {
@@ -64,6 +76,7 @@ public static partial class KySkills
             $"KySkills.Configure: {(int)type} section '{section}' - bound={known}, server decides={sync != null}");
         return known;
     }
+
 
     /// <summary>
     ///     The strength of a skill's effect set by <see cref="Configure" /> (1 when it has no settings). Expected

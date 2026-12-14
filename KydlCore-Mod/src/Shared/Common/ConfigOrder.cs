@@ -18,16 +18,30 @@ public static class ConfigOrder
     /// <summary>The Order value of the last entry of a category.</summary>
     public static int LastOrder { get; } = -1000;
 
+    /// <summary>Same as the full overload; range take their default values (null).</summary>
+    public static ConfigDescription First(string description)
+    {
+        ModLog.Verbose("ConfigOrder.First: overload without range (defaults used)");
+        return First(description, null);
+    }
+
     /// <summary>A description shown at the top of its category (optional value range).</summary>
-    public static ConfigDescription First(string description, AcceptableValueBase range = null)
+    public static ConfigDescription First(string description, AcceptableValueBase range)
     {
         var d = new ConfigDescription(description, range, new ConfigurationManagerAttributes { Order = FirstOrder });
         ModLog.Verbose($"ConfigOrder.First: order {FirstOrder}, range={range != null}");
         return d;
     }
 
+    /// <summary>Same as the full overload; range take their default values (null).</summary>
+    public static ConfigDescription Last(string description)
+    {
+        ModLog.Verbose("ConfigOrder.Last: overload without range (defaults used)");
+        return Last(description, null);
+    }
+
     /// <summary>A description shown at the bottom of its category (optional value range).</summary>
-    public static ConfigDescription Last(string description, AcceptableValueBase range = null)
+    public static ConfigDescription Last(string description, AcceptableValueBase range)
     {
         var d = new ConfigDescription(description, range, new ConfigurationManagerAttributes { Order = LastOrder });
         ModLog.Verbose($"ConfigOrder.Last: order {LastOrder}, range={range != null}");

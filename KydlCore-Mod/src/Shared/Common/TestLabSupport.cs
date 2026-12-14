@@ -23,13 +23,20 @@ public static class TestLabSupport
     private const int Length160 = 160;
     private const int Substring160 = 160;
 
+    /// <summary>Same as the full overload; includeStartup take their default values (true).</summary>
+    public static string RunInGameTests(Type tests)
+    {
+        ModLog.Verbose("TestLabSupport.RunInGameTests: overload without includeStartup (defaults used)");
+        return RunInGameTests(tests, true);
+    }
+
     /// <summary>
     ///     Runs every static, parameterless, string-returning `Startup_*` / `World_*` method of the mod's InGameTests
     ///     class (the ones Kydl.GameProbe runs) and sums the verdicts. Expected outcome: "PASS: n passed, m skipped" or
     ///     "FAIL: k of n failed - Name: detail; ..." (a suite asserts `notContains: "FAIL"`). Each verdict is also
     ///     written to the log.
     /// </summary>
-    public static string RunInGameTests(Type tests, bool includeStartup = true)
+    public static string RunInGameTests(Type tests, bool includeStartup)
     {
         if (tests == null)
         {

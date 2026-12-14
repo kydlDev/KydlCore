@@ -26,6 +26,13 @@ public static class KyUi
     /// <summary>True while any Core window (the hub included) is open: the game takes no input then.</summary>
     public static bool AnyOpen => KyWindows.Stack.AnyOpen;
 
+    /// <summary>Same as the full overload; onClosed take their default values (null).</summary>
+    public static KyWindow Open(string modGuid, string id, VisualElement window)
+    {
+        ModLog.Verbose("KyUi.Open: overload without onClosed (defaults used)");
+        return Open(modGuid, id, window, null);
+    }
+
     /// <summary>
     ///     Puts `window` on the UI root, in front, and holds the input lock. A window with the same GUID and id that is
     ///     open already is closed first (its `onClosed` runs). `onClosed` runs once when the window closes by any way
@@ -34,7 +41,7 @@ public static class KyUi
     ///     the window element is already removed then. Returns null (and logs why) for a blank GUID or id, a null
     ///     window or when the UI is not available yet.
     /// </summary>
-    public static KyWindow Open(string modGuid, string id, VisualElement window, Action onClosed = null)
+    public static KyWindow Open(string modGuid, string id, VisualElement window, Action onClosed)
     {
         if (CoreLog.Due("KyUi.Open", CoreLog.Brief))
         {
@@ -54,12 +61,19 @@ public static class KyUi
         }
     }
 
+    /// <summary>Same as the full overload; onClosed take their default values (null).</summary>
+    public static KyWindow Open(string modGuid, string id, Func<VisualElement> build)
+    {
+        ModLog.Verbose("KyUi.Open: overload without onClosed (defaults used)");
+        return Open(modGuid, id, build, null);
+    }
+
     /// <summary>
     ///     The same, but Core runs `build` itself, as the mod (D-086): the shared kit's log lines of every control in
     ///     the window (buttons, switches, sliders, drop-downs) then carry the mod's tag and follow the mod's [DebugLog]
     ///     Enable, like a hub tab. Prefer this overload. A null or throwing `build` is logged and gives null.
     /// </summary>
-    public static KyWindow Open(string modGuid, string id, Func<VisualElement> build, Action onClosed = null)
+    public static KyWindow Open(string modGuid, string id, Func<VisualElement> build, Action onClosed)
     {
         if (build == null)
         {

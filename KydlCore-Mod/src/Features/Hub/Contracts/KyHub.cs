@@ -43,12 +43,19 @@ public static class KyHub
     /// </summary>
     public static event EventHandler<KyTabShownEventArgs> TabShown;
 
+    /// <summary>Same as the full overload; order take their default values (0).</summary>
+    public static KyTab AddTab(string modGuid, string id, string title, Func<VisualElement> build)
+    {
+        ModLog.Verbose("KyHub.AddTab: overload without order (defaults used)");
+        return AddTab(modGuid, id, title, build, 0);
+    }
+
     /// <summary>
     ///     Adds a row-2 tab of a mod, or updates the title / page builder / order when the id is already there. `build`
     ///     makes the page content (called every time the tab is shown). Returns null for a blank GUID or id or a null
     ///     `build` (a warning is logged).
     /// </summary>
-    public static KyTab AddTab(string modGuid, string id, string title, Func<VisualElement> build, int order = 0)
+    public static KyTab AddTab(string modGuid, string id, string title, Func<VisualElement> build, int order)
     {
         if (string.IsNullOrEmpty(modGuid) || string.IsNullOrEmpty(id) || build == null)
         {
@@ -74,14 +81,27 @@ public static class KyHub
         return tab;
     }
 
+    /// <summary>Same as the full overload; order, refreshSeconds take their default values (0, 2).</summary>
+    public static KyTab AddPage(string modGuid, string id, string title, Func<KyPage> build)
+    {
+        ModLog.Verbose("KyHub.AddPage: overload without order, refreshSeconds (defaults used)");
+        return AddPage(modGuid, id, title, build, 0, 2);
+    }
+
+    /// <summary>Same as the full overload; refreshSeconds take their default values (2).</summary>
+    public static KyTab AddPage(string modGuid, string id, string title, Func<KyPage> build, int order)
+    {
+        ModLog.Verbose("KyHub.AddPage: overload without refreshSeconds (defaults used)");
+        return AddPage(modGuid, id, title, build, order, 2);
+    }
+
     /// <summary>
     ///     T-098: adds a row-2 tab whose page is DESCRIBED, not built: `build` returns a <see cref="KyPage" />
     ///     (sections of rows) and KydlCore draws it with its theme and its text size - the mod sets no font, colour or
     ///     size. `build` is called when the tab is shown and again every `refreshSeconds`; the content is replaced only
     ///     when the page's State changed. Returns null for a blank GUID or id or a null `build`.
     /// </summary>
-    public static KyTab AddPage(string modGuid, string id, string title, Func<KyPage> build, int order = 0,
-        int refreshSeconds = 2)
+    public static KyTab AddPage(string modGuid, string id, string title, Func<KyPage> build, int order, int refreshSeconds)
     {
         if (build == null)
         {
@@ -92,6 +112,13 @@ public static class KyHub
         return AddTab(modGuid, id, title, () => KyPageView.Host(build, refreshSeconds * Times1000), order);
     }
 
+    /// <summary>Same as the full overload; replaces take their default values (null).</summary>
+    public static bool SetGroupPanel(string modGuid, string group, Func<VisualElement> build)
+    {
+        ModLog.Verbose("KyHub.SetGroupPanel: overload without replaces (defaults used)");
+        return SetGroupPanel(modGuid, group, build, null);
+    }
+
     /// <summary>
     ///     Puts a panel of the mod's own at the END of one settings tab of the F6 hub (the tab is named like the config
     ///     category: "Staff of Protection" for the sections "Staff of Protection - Appearance", "Staff of Protection -
@@ -100,8 +127,7 @@ public static class KyHub
     ///     file still hold them); null = none. A second call for the same tab replaces the first. Returns false for a
     ///     blank GUID or tab name or a null `build` (a warning is logged).
     /// </summary>
-    public static bool SetGroupPanel(string modGuid, string group, Func<VisualElement> build,
-        Func<string, bool> replaces = null)
+    public static bool SetGroupPanel(string modGuid, string group, Func<VisualElement> build, Func<string, bool> replaces)
     {
         if (CoreLog.On)
         {
@@ -142,6 +168,20 @@ public static class KyHub
         return GroupPanels.ContainsKey(Key(modGuid, group));
     }
 
+    /// <summary>Same as the full overload; atTop, refreshSeconds take their default values (true, 2).</summary>
+    public static bool SetGroupPage(string modGuid, string group, Func<KyPage> build)
+    {
+        ModLog.Verbose("KyHub.SetGroupPage: overload without atTop, refreshSeconds (defaults used)");
+        return SetGroupPage(modGuid, group, build, true, 2);
+    }
+
+    /// <summary>Same as the full overload; refreshSeconds take their default values (2).</summary>
+    public static bool SetGroupPage(string modGuid, string group, Func<KyPage> build, bool atTop)
+    {
+        ModLog.Verbose("KyHub.SetGroupPage: overload without refreshSeconds (defaults used)");
+        return SetGroupPage(modGuid, group, build, atTop, 2);
+    }
+
     /// <summary>
     ///     A declarative page (<see cref="KyPage" />, the same as <see cref="AddPage" /> draws) as the panel of one
     ///     settings tab, so a mod's own buttons and notes share the tab with the category's config entries instead of
@@ -149,8 +189,7 @@ public static class KyHub
     ///     rebuilt every `refreshSeconds` while shown, like AddPage. Returns false for a blank GUID or tab name or a
     ///     null `build` (a warning is logged).
     /// </summary>
-    public static bool SetGroupPage(string modGuid, string group, Func<KyPage> build, bool atTop = true,
-        int refreshSeconds = 2)
+    public static bool SetGroupPage(string modGuid, string group, Func<KyPage> build, bool atTop, int refreshSeconds)
     {
         if (build == null)
         {
@@ -230,11 +269,18 @@ public static class KyHub
         }
     }
 
+    /// <summary>Same as the full overload; icon take their default values (null).</summary>
+    public static void SetModTitle(string modGuid, string title)
+    {
+        ModLog.Verbose("KyHub.SetModTitle: overload without icon (defaults used)");
+        SetModTitle(modGuid, title, null);
+    }
+
     /// <summary>
     ///     Sets the row-1 name of a mod (the default is the plugin's name). `icon` is reserved for later and not shown
     ///     yet.
     /// </summary>
-    public static void SetModTitle(string modGuid, string title, Sprite icon = null)
+    public static void SetModTitle(string modGuid, string title, Sprite icon)
     {
         if (!HubModel.IsHubGuid(modGuid))
         {
@@ -252,11 +298,25 @@ public static class KyHub
     }
 
     // Stryker disable all : Open needs the running game (UI root, plugin list); tested in game
+    /// <summary>Same as the full overload; modGuid, tabId take their default values (null, null).</summary>
+    public static void Open()
+    {
+        ModLog.Verbose("KyHub.Open: overload without modGuid, tabId (defaults used)");
+        Open(null, null);
+    }
+
+    /// <summary>Same as the full overload; tabId take their default values (null).</summary>
+    public static void Open(string modGuid)
+    {
+        ModLog.Verbose("KyHub.Open: overload without tabId (defaults used)");
+        Open(modGuid, null);
+    }
+
     /// <summary>
     ///     Opens the hub (or brings it to the front) and shows a mod / tab; both null = where it was last. Needs the
     ///     game UI: false when it is not there yet.
     /// </summary>
-    public static void Open(string modGuid = null, string tabId = null)
+    public static void Open(string modGuid, string tabId)
     {
         ModLog.Verbose($"KyHub: Open {modGuid ?? "(last)"} / {tabId ?? "(last)"}");
         HubHost.Open(modGuid, tabId);
