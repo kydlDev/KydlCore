@@ -13,9 +13,6 @@ namespace KydlCore.Features.Items.Contracts;
 /// </summary>
 public sealed class KyEntry
 {
-    private const string LogKyEntryLiveIcon = "KyEntry.LiveIcon()";
-    private const string LogKyEntryLiveIconReturnsNullLine = "KyEntry.LiveIcon: returns null (line 48)";
-
     /// <summary>
     ///     The namespaced KY-Items id ("stevethetroll:slippers") of an explicit contribution; "" for a prefab found the
     ///     legacy way.
@@ -86,14 +83,14 @@ public sealed class KyEntry
     {
         if (CoreLog.On)
         {
-            ModLog.Verbose(LogKyEntryLiveIcon);
+            ModLog.Verbose("KyEntry.LiveIcon()");
         }
 
         if (PrefabObject == null)
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose(LogKyEntryLiveIconReturnsNullLine);
+                ModLog.Verbose("KyEntry.LiveIcon: returns null (line 48)");
             }
 
             return null;

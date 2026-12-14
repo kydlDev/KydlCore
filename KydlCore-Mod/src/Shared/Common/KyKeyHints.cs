@@ -15,9 +15,6 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyKeyHints
 {
-    private const string LogKyKeyHintsRedraw76 = "KyKeyHints.Redraw:76";
-    private const string LogKyKeyHintsRedrawReturns = "KyKeyHints.Redraw returns";
-
     private static readonly Dictionary<string, Panel> Panels = new();
 
     /// <summary>
@@ -78,7 +75,7 @@ public static class KyKeyHints
     /// </summary>
     public static int Redraw()
     {
-        ModLog.Every(LogKyKeyHintsRedraw76, CoreLog.Brief, LogKyKeyHintsRedrawReturns);
+        ModLog.Every("KyKeyHints.Redraw:76", CoreLog.Brief, "KyKeyHints.Redraw returns");
         return MarkAllDirty();
     }
 

@@ -21,20 +21,6 @@ namespace KydlCore.Presentation.Hub.Pages;
 /// </summary>
 internal sealed partial class ConfigPage
 {
-    private const string LogPressAKeyEscCancels = "Press a key...  (Esc cancels)";
-    private const string LogConfigPageColorEditor375 = "ConfigPage.ColorEditor:375";
-    private const string LogConfigPageColorEditorReturnsLine375 = "ConfigPage.ColorEditor: returns (line 375)";
-    private const string LogConfigPageWrite386 = "ConfigPage.Write:386";
-    private const string LogConfigPageWriteReturnsLine386 = "ConfigPage.Write: returns (line 386)";
-    private const string LogConfigPageRange399 = "ConfigPage.Range:399";
-    private const string LogConfigPageRangeReturnsFalseLine = "ConfigPage.Range: returns false (line 399)";
-    private const string LogConfigPageRange402 = "ConfigPage.Range:402";
-    private const string LogConfigPageRangeReturnsFalseLine2 = "ConfigPage.Range: returns false (line 402)";
-    private const string LogConfigPageRange405 = "ConfigPage.Range:405";
-    private const string LogConfigPageRangeReturnsTrueLine = "ConfigPage.Range: returns true (line 405)";
-    private const string LogConfigPageListOf412 = "ConfigPage.ListOf:412";
-    private const string LogConfigPageListOfReturnsNullLine = "ConfigPage.ListOf: returns null (line 412)";
-
     private VisualElement Make(ConfigEntryBase entry, string key)
     {
         if (CoreLog.Due("ConfigPage.Make", CoreLog.Brief))
@@ -236,7 +222,7 @@ internal sealed partial class ConfigPage
         Button button = null;
         button = UiControls.Button(shown(), () =>
         {
-            button.text = LogPressAKeyEscCancels;
+            button.text = "Press a key...  (Esc cancels)";
             KeyCapture.Begin(shortcut, (main, mods) =>
             {
                 Write(entry, shortcut ? new KeyboardShortcut(main, mods.ToArray()) : main);
@@ -291,7 +277,7 @@ internal sealed partial class ConfigPage
             {
                 if (CoreLog.Due("ConfigPage.ColorEditor:375", CoreLog.Brief))
                 {
-                    ModLog.Every(LogConfigPageColorEditor375, CoreLog.Brief, LogConfigPageColorEditorReturnsLine375);
+                    ModLog.Every("ConfigPage.ColorEditor:375", CoreLog.Brief, "ConfigPage.ColorEditor: returns (line 375)");
                 }
 
                 return;
@@ -321,7 +307,7 @@ internal sealed partial class ConfigPage
         {
             if (CoreLog.Due("ConfigPage.Write:386", CoreLog.Brief))
             {
-                ModLog.Every(LogConfigPageWrite386, CoreLog.Brief, LogConfigPageWriteReturnsLine386);
+                ModLog.Every("ConfigPage.Write:386", CoreLog.Brief, "ConfigPage.Write: returns (line 386)");
             }
 
             return;
@@ -356,7 +342,7 @@ internal sealed partial class ConfigPage
         {
             if (CoreLog.Due("ConfigPage.Range:399", CoreLog.Brief))
             {
-                ModLog.Every(LogConfigPageRange399, CoreLog.Brief, LogConfigPageRangeReturnsFalseLine);
+                ModLog.Every("ConfigPage.Range:399", CoreLog.Brief, "ConfigPage.Range: returns false (line 399)");
             }
 
             return false;
@@ -368,7 +354,7 @@ internal sealed partial class ConfigPage
         {
             if (CoreLog.Due("ConfigPage.Range:402", CoreLog.Brief))
             {
-                ModLog.Every(LogConfigPageRange402, CoreLog.Brief, LogConfigPageRangeReturnsFalseLine2);
+                ModLog.Every("ConfigPage.Range:402", CoreLog.Brief, "ConfigPage.Range: returns false (line 402)");
             }
 
             return false;
@@ -379,7 +365,7 @@ internal sealed partial class ConfigPage
         {
             if (CoreLog.Due("ConfigPage.Range:405", CoreLog.Brief))
             {
-                ModLog.Every(LogConfigPageRange405, CoreLog.Brief, LogConfigPageRangeReturnsTrueLine);
+                ModLog.Every("ConfigPage.Range:405", CoreLog.Brief, "ConfigPage.Range: returns true (line 405)");
             }
 
             return true;
@@ -401,7 +387,7 @@ internal sealed partial class ConfigPage
         {
             if (CoreLog.Due("ConfigPage.ListOf:412", CoreLog.Brief))
             {
-                ModLog.Every(LogConfigPageListOf412, CoreLog.Brief, LogConfigPageListOfReturnsNullLine);
+                ModLog.Every("ConfigPage.ListOf:412", CoreLog.Brief, "ConfigPage.ListOf: returns null (line 412)");
             }
 
             return null;

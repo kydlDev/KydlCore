@@ -82,7 +82,7 @@ public class MutationGapTests
 
     // ---- FlightBook
     // ----------------------------------------------------------------------------------------------------------
-    private static readonly DateTime Wall = new(2026, 11, 5, 11, 32, 21, 500);
+    private static readonly DateTime Wall = new DateTimeOffset(2026, 11, 5, 11, 32, 21, 500, TimeSpan.Zero).DateTime;
 
     [Test]
     public void FlightBook_Format_TheWholeDump_WithEverythingAtTheEdgeOfTheWindow()

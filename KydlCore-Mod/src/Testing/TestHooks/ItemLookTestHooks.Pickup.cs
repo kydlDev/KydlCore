@@ -16,8 +16,6 @@ namespace KydlCore.Testing.TestHooks;
 
 internal static partial class ItemLookTestHooks
 {
-    private const string LogPopupsIdleNoMessageHudTrue = "PopupsIdle: no MessageHud -> true";
-
     /// <summary>
     ///     The real way a player gets a recipe (user, 2026-12-01: no "nocost", spawn what the recipes need and have the
     ///     player pick it up): switches the "nocost" cheat off, spawns the crafting stations, a Hammer and every
@@ -234,7 +232,7 @@ internal static partial class ItemLookTestHooks
         MessageHud hud = MessageHud.instance;
         if (hud == null)
         {
-            ModLog.Info(LogPopupsIdleNoMessageHudTrue);
+            ModLog.Info("PopupsIdle: no MessageHud -> true");
             return true;
         }
 

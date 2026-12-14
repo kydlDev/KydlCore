@@ -24,14 +24,6 @@ namespace KydlCore.Features.Hub.Contracts;
 /// </summary>
 public static class KyHub
 {
-    private const string LogKyHubClose = "KyHub: Close";
-    private const string LogKyHubConfigEntries282 = "KyHub.ConfigEntries:282";
-    private const string LogKyHubConfigEntriesReturns = "KyHub.ConfigEntries returns";
-    private const string LogGroupPanelBuildPageReturnsNullLine = "GroupPanel.BuildPage: returns null (line 228)";
-    private const string LogGroupPanelRaiseTabShownReturnsLine237 = "GroupPanel.RaiseTabShown: returns (line 237)";
-    private const string LogKyHubKey380 = "KyHub.Key:380";
-    private const string LogKyHubKeyReturns = "KyHub.Key returns";
-
     internal static readonly HubModel Model = new();
     private static readonly Dictionary<string, Func<VisualElement>> Builders = new();
     private static readonly Dictionary<string, string> Titles = new();
@@ -273,7 +265,7 @@ public static class KyHub
     // Stryker disable once Block : the body only calls the game-side window (nothing to see while no hub is open)
     public static void Close()
     {
-        ModLog.Verbose(LogKyHubClose);
+        ModLog.Verbose("KyHub: Close");
         // Stryker disable once all : only does something while the hub window is open (game)
         HubHost.Close("KyHub.Close");
     }
@@ -292,7 +284,7 @@ public static class KyHub
             $" {(sections == null || sections.Length == 0 ? "all sections" : string.Join(", ", sections))}");
         if (file == null)
         {
-            ModLog.Every(LogKyHubConfigEntries282, CoreLog.Brief, LogKyHubConfigEntriesReturns);
+            ModLog.Every("KyHub.ConfigEntries:282", CoreLog.Brief, "KyHub.ConfigEntries returns");
             return null;
         }
 
@@ -344,7 +336,7 @@ public static class KyHub
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose(LogGroupPanelBuildPageReturnsNullLine);
+                ModLog.Verbose("GroupPanel.BuildPage: returns null (line 228)");
             }
 
             return null;
@@ -369,7 +361,7 @@ public static class KyHub
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose(LogGroupPanelRaiseTabShownReturnsLine237);
+                ModLog.Verbose("GroupPanel.RaiseTabShown: returns (line 237)");
             }
 
             return;
@@ -391,7 +383,7 @@ public static class KyHub
 
     private static string Key(string modGuid, string id)
     {
-        ModLog.Every(LogKyHubKey380, CoreLog.Brief, LogKyHubKeyReturns);
+        ModLog.Every("KyHub.Key:380", CoreLog.Brief, "KyHub.Key returns");
         return $"{modGuid}\n{id}";
     }
 

@@ -8,13 +8,10 @@ namespace KydlCore.Features.Hub.Contracts;
 /// <summary>One entry of a drop-down.</summary>
 public sealed class KyChoice
 {
-    private const string LogKyChoiceKyChoice8 = "KyChoice.KyChoice:8";
-    private const string LogKyChoiceKyChoice = "KyChoice.KyChoice";
-
     /// <summary>Makes a choice.</summary>
     public KyChoice(string id, string text)
     {
-        ModLog.Every(LogKyChoiceKyChoice8, CoreLog.Brief, LogKyChoiceKyChoice);
+        ModLog.Every("KyChoice.KyChoice:8", CoreLog.Brief, "KyChoice.KyChoice");
         Id = id ?? "";
         Text = text ?? "";
     }

@@ -21,11 +21,6 @@ namespace KydlCore.Common;
 /// </summary>
 public static class UiInputLock
 {
-    private const string LogUiInputLockVisiblePostfix116 = "UiInputLock.VisiblePostfix:116";
-    private const string LogUiInputLockVisiblePostfix = "UiInputLock.VisiblePostfix";
-    private const string LogUiInputLockScrollPostfix124 = "UiInputLock.ScrollPostfix:124";
-    private const string LogUiInputLockScrollPostfix = "UiInputLock.ScrollPostfix";
-
     private static readonly HashSet<string> Holders = new();
     private static Harmony _harmony;
     private static int _patched;
@@ -121,7 +116,7 @@ public static class UiInputLock
 
     private static void VisiblePostfix(ref bool __result)
     {
-        ModLog.Every(LogUiInputLockVisiblePostfix116, CoreLog.Brief, LogUiInputLockVisiblePostfix);
+        ModLog.Every("UiInputLock.VisiblePostfix:116", CoreLog.Brief, "UiInputLock.VisiblePostfix");
         if (Holders.Count > 0)
         {
             __result = true;
@@ -130,7 +125,7 @@ public static class UiInputLock
 
     private static void ScrollPostfix(ref float __result)
     {
-        ModLog.Every(LogUiInputLockScrollPostfix124, CoreLog.Brief, LogUiInputLockScrollPostfix);
+        ModLog.Every("UiInputLock.ScrollPostfix:124", CoreLog.Brief, "UiInputLock.ScrollPostfix");
         if (Holders.Count > 0)
         {
             __result = 0f;

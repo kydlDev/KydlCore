@@ -52,11 +52,11 @@ internal static class CoreLog
     }
 
     /// <summary>Writes the line when debug logging is on.</summary>
-    internal static void Verbose(string message)
+    internal static void Verbose(string entry)
     {
         if (On)
         {
-            Sink(message);
+            Sink(entry);
         }
     }
 
@@ -64,7 +64,7 @@ internal static class CoreLog
     ///     Writes the line at most once per <paramref name="seconds" /> for this key (code that runs every frame).
     ///     Expected outcome: true when written.
     /// </summary>
-    internal static bool Every(string key, double seconds, string message)
+    internal static bool Every(string key, double seconds, string entry)
     {
         if (!On)
         {
@@ -82,7 +82,7 @@ internal static class CoreLog
             LastWritten[key] = now;
         }
 
-        Sink(message);
+        Sink(entry);
         return true;
     }
 

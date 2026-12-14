@@ -3,6 +3,7 @@
 #nullable enable
 
 using System;
+using KydlCore.Common;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
@@ -52,7 +53,7 @@ public partial class ConfigSync
 
             cacheExpirations.RemoveAll(kv =>
             {
-                if (kv.Key < DateTimeOffset.Now.Ticks)
+                if (kv.Key < KyClock.Now.Ticks)
                 {
                     configValueCache.Remove(kv.Value);
                     return true;
@@ -71,7 +72,7 @@ public partial class ConfigSync
                 {
                     dataFragments = new SortedDictionary<int, byte[]>();
                     configValueCache[cacheKey] = dataFragments;
-                    cacheExpirations.Add(new KeyValuePair<long, string>(DateTimeOffset.Now.AddSeconds(60).Ticks,
+                    cacheExpirations.Add(new KeyValuePair<long, string>(KyClock.Now.AddSeconds(60).Ticks,
                         cacheKey));
                 }
 

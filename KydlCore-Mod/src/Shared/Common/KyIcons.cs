@@ -15,11 +15,6 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyIcons
 {
-    private const string LogKyIconsRender27 = "KyIcons.Render:27";
-    private const string LogKyIconsRenderReturns = "KyIcons.Render returns";
-    private const string LogKyIconsRender36 = "KyIcons.Render:36";
-    private const string LogKyIconsRenderNoTargetNo = "KyIcons.Render: no target - no icon";
-
     private const int Layer = 31;
 
     /// <summary>The isometric icon rotation (23, 51, 25.8 degrees).</summary>
@@ -31,7 +26,7 @@ public static class KyIcons
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Sprite Render(GameObject target)
     {
-        ModLog.Every(LogKyIconsRender27, CoreLog.Brief, LogKyIconsRenderReturns);
+        ModLog.Every("KyIcons.Render:27", CoreLog.Brief, "KyIcons.Render returns");
         return Draw(ModContexts.For(Assembly.GetCallingAssembly()), new KyIconRequest(target));
     }
 
@@ -41,7 +36,7 @@ public static class KyIcons
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Sprite Render(KyIconRequest request)
     {
-        ModLog.Every(LogKyIconsRender36, CoreLog.Brief, LogKyIconsRenderReturns);
+        ModLog.Every("KyIcons.Render:36", CoreLog.Brief, "KyIcons.Render returns");
         return Draw(ModContexts.For(Assembly.GetCallingAssembly()), request);
     }
 
@@ -49,7 +44,7 @@ public static class KyIcons
     {
         if (request == null || request.Target == null)
         {
-            ModLog.Warn(ctx, LogKyIconsRenderNoTargetNo);
+            ModLog.Warn(ctx, "KyIcons.Render: no target - no icon");
             return null;
         }
 

@@ -30,8 +30,6 @@ namespace KydlCore.Testing;
     Justification = "Kydl.GameProbe finds and calls the in-game tests by reflection")]
 internal static class InGameTests
 {
-    private const string LogKyUiOpenRefused = "KyUi.Open: refused";
-
     /// The player config is bound and the mod is switched on.
     private static string Startup_ConfigBound()
     {
@@ -243,7 +241,7 @@ internal static class InGameTests
         bool replaced = closed == 1 && KyUi.IsOpen(guid, id);
         bool refused;
         // the blank id is refused with a warning ON PURPOSE: written as Info, counted here
-        using (ExpectedWarning expected = ModLog.ExpectWarning(LogKyUiOpenRefused))
+        using (ExpectedWarning expected = ModLog.ExpectWarning("KyUi.Open: refused"))
         {
             refused = KyUi.Open(guid, " ", new VisualElement()) == null && expected.Count == 1;
         }

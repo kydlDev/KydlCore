@@ -70,18 +70,18 @@ public static partial class ModLog
 
     /// <summary>
     ///     A status line for per-frame code: written at most once every <paramref name="seconds" /> per
-    ///     <paramref name="key" /> (the first call always). When the message is expensive to build, check
+    ///     <paramref name="key" /> (the first call always). When the entry is expensive to build, check
     ///     <see cref="IsDue" /> first: <c>if (ModLog.IsDue("chase", 5)) ModLog.Every("chase", 5, Describe());</c>.
     /// </summary>
     /// <returns>Whether the line was due (and was handed to the log and the flight recorder).</returns>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static bool Every(string key, double seconds, string message)
+    public static bool Every(string key, double seconds, string entry)
     {
         ModContext c = ModContexts.For(Assembly.GetCallingAssembly());
         bool due = TakeDue(c, key, seconds);
         if (due)
         {
-            string text = $"STATUS {key ?? "?"}: {message ?? ""}";
+            string text = $"STATUS {key ?? "?"}: {entry ?? ""}";
             Verbose(c, text);
             RaiseNote(c, text);
         }
@@ -91,7 +91,7 @@ public static partial class ModLog
 
     /// <summary>
     ///     Would <see cref="Every" /> write this key now? (Does not use up the slot: call it to skip building an
-    ///     expensive message.)
+    ///     expensive entry.)
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool IsDue(string key, double seconds)

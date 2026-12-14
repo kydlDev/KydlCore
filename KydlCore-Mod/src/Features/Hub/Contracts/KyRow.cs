@@ -8,12 +8,9 @@ namespace KydlCore.Features.Hub.Contracts;
 /// <summary>One row of a <see cref="KySection" />.</summary>
 public abstract class KyRow
 {
-    private const string LogKyRowKyRow7 = "KyRow.KyRow:7";
-    private const string LogKyRowKyRow = "KyRow.KyRow";
-
     private protected KyRow(string label)
     {
-        ModLog.Every(LogKyRowKyRow7, CoreLog.Brief, LogKyRowKyRow);
+        ModLog.Every("KyRow.KyRow:7", CoreLog.Brief, "KyRow.KyRow");
         Label = label ?? "";
     }
 

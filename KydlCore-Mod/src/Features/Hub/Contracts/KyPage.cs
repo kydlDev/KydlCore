@@ -16,9 +16,6 @@ namespace KydlCore.Features.Hub.Contracts;
 /// </summary>
 public sealed class KyPage
 {
-    private const string LogKyPageKyPage28 = "KyPage.KyPage:28";
-    private const string LogKyPageKyPage = "KyPage.KyPage";
-
     // read-only from outside (user 2026-11-24): a mod adds sections only through Section(...)
     private readonly List<KySection> _sections = new();
 
@@ -31,7 +28,7 @@ public sealed class KyPage
     /// <summary>A new, empty page.</summary>
     public KyPage()
     {
-        ModLog.Every(LogKyPageKyPage28, CoreLog.Brief, LogKyPageKyPage);
+        ModLog.Every("KyPage.KyPage:28", CoreLog.Brief, "KyPage.KyPage");
     }
 
     /// <summary>The sections, top to bottom.</summary>

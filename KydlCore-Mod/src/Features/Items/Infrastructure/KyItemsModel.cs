@@ -17,15 +17,6 @@ namespace KydlCore.Features.Items.Infrastructure;
 /// </summary>
 internal sealed class KyItemsModel
 {
-    private const string LogKyItemsModelAdd32 = "KyItemsModel.Add:32";
-    private const string LogKyItemsModelAddReturnsFalseLine = "KyItemsModel.Add: returns false (line 32)";
-    private const string LogKyItemsModelAdd35 = "KyItemsModel.Add:35";
-    private const string LogKyItemsModelAddReturnsTrueLine = "KyItemsModel.Add: returns true (line 35)";
-    private const string LogKyItemsModelFind42 = "KyItemsModel.Find:42";
-    private const string LogKyItemsModelFindReturnsNullLine = "KyItemsModel.Find: returns null (line 42)";
-    private const string LogKyItemsModelIsUserGuid153 = "KyItemsModel.IsUserGuid:153";
-    private const string LogKyItemsModelIsUserGuidReturns = "KyItemsModel.IsUserGuid returns";
-
     internal const string GuidPrefix = "com.kydldev.";
 
     private readonly List<KyEntry> _all = new();
@@ -50,7 +41,7 @@ internal sealed class KyItemsModel
         {
             if (CoreLog.Due("KyItemsModel.Add:32", CoreLog.Brief))
             {
-                ModLog.Every(LogKyItemsModelAdd32, CoreLog.Brief, LogKyItemsModelAddReturnsFalseLine);
+                ModLog.Every("KyItemsModel.Add:32", CoreLog.Brief, "KyItemsModel.Add: returns false (line 32)");
             }
 
             return false;
@@ -61,7 +52,7 @@ internal sealed class KyItemsModel
         {
             if (CoreLog.Due("KyItemsModel.Add:35", CoreLog.Brief))
             {
-                ModLog.Every(LogKyItemsModelAdd35, CoreLog.Brief, LogKyItemsModelAddReturnsTrueLine);
+                ModLog.Every("KyItemsModel.Add:35", CoreLog.Brief, "KyItemsModel.Add: returns true (line 35)");
             }
 
             return true;
@@ -80,7 +71,7 @@ internal sealed class KyItemsModel
         {
             if (CoreLog.Due("KyItemsModel.Find:42", CoreLog.Brief))
             {
-                ModLog.Every(LogKyItemsModelFind42, CoreLog.Brief, LogKyItemsModelFindReturnsNullLine);
+                ModLog.Every("KyItemsModel.Find:42", CoreLog.Brief, "KyItemsModel.Find: returns null (line 42)");
             }
 
             return null;
@@ -161,7 +152,7 @@ internal sealed class KyItemsModel
     /// </summary>
     internal static bool IsUserGuid(string guid)
     {
-        ModLog.Every(LogKyItemsModelIsUserGuid153, CoreLog.Brief, LogKyItemsModelIsUserGuidReturns);
+        ModLog.Every("KyItemsModel.IsUserGuid:153", CoreLog.Brief, "KyItemsModel.IsUserGuid returns");
         return KyItemRules.IsUserGuid(guid);
     }
 }

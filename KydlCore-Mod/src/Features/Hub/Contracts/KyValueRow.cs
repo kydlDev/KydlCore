@@ -8,12 +8,9 @@ namespace KydlCore.Features.Hub.Contracts;
 /// <summary>Label and value (made by <see cref="KySection.Value" />).</summary>
 public sealed class KyValueRow : KyRow
 {
-    private const string LogKyValueRowKyValueRow7 = "KyValueRow.KyValueRow:7";
-    private const string LogKyValueRowKyValueRow = "KyValueRow.KyValueRow";
-
     internal KyValueRow(string label, string value, string maxValue) : base(label)
     {
-        ModLog.Every(LogKyValueRowKyValueRow7, CoreLog.Brief, LogKyValueRowKyValueRow);
+        ModLog.Every("KyValueRow.KyValueRow:7", CoreLog.Brief, "KyValueRow.KyValueRow");
         Value = value ?? "";
         MaxValue = maxValue ?? "";
     }

@@ -27,11 +27,6 @@ namespace KydlCore.Presentation.Hub.Registration;
         "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 internal static class KyItemsTab
 {
-    private const string LogKyItemsTabSync = "KyItemsTab.Sync";
-    private const string LogKyItemsTabSync2 = "KyItemsTab.Sync()";
-    private const string LogKyItemsTabToggleView92 = "KyItemsTab.ToggleView:92";
-    private const string LogKyItemsTabToggleViewReturnsFalseLine = "KyItemsTab.ToggleView: returns false (line 92)";
-
     internal const string SettingsId = "settings", ItemsId = "ky-items", MaterialsId = "ky-materials";
     private const int ItemsOrder = 10, MaterialsOrder = 11;
 
@@ -66,7 +61,7 @@ internal static class KyItemsTab
     {
         if (CoreLog.Due("KyItemsTab.Sync", CoreLog.Brief))
         {
-            ModLog.Every(LogKyItemsTabSync, CoreLog.Brief, LogKyItemsTabSync2);
+            ModLog.Every("KyItemsTab.Sync", CoreLog.Brief, "KyItemsTab.Sync()");
         }
 
         SyncTab(ItemsId, "KY-Items", ItemsOrder, e => e.Kind != KyKind.Material);
@@ -159,7 +154,7 @@ internal static class KyItemsTab
         {
             if (CoreLog.Due("KyItemsTab.ToggleView:92", CoreLog.Brief))
             {
-                ModLog.Every(LogKyItemsTabToggleView92, CoreLog.Brief, LogKyItemsTabToggleViewReturnsFalseLine);
+                ModLog.Every("KyItemsTab.ToggleView:92", CoreLog.Brief, "KyItemsTab.ToggleView: returns false (line 92)");
             }
 
             return false;

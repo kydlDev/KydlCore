@@ -19,13 +19,6 @@ namespace KydlCore.Common;
 /// </summary>
 public sealed class Tunable<T>
 {
-    private const string LogTunableTunable30 = "Tunable.Tunable:30";
-    private const string LogTunableTunable = "Tunable.Tunable";
-    private const string LogTunableReset175 = "Tunable.Reset:175";
-    private const string LogTunableResetReturns = "Tunable.Reset returns";
-    private const string LogTunableToString182 = "Tunable.ToString:182";
-    private const string LogTunableToStringReturns = "Tunable.ToString returns";
-
     private readonly ModContext _ctx; // the mod that declared this setting: its debug lines carry that mod's name
     private T _value;
 
@@ -37,7 +30,7 @@ public sealed class Tunable<T>
 
     private Tunable(ModContext ctx, string section, string name, T value, string description)
     {
-        ModLog.Every(LogTunableTunable30, CoreLog.Brief, LogTunableTunable);
+        ModLog.Every("Tunable.Tunable:30", CoreLog.Brief, "Tunable.Tunable");
         _ctx = ctx;
         Section = section;
         Name = name;
@@ -182,7 +175,7 @@ public sealed class Tunable<T>
     public bool Reset()
     {
         Value = Default;
-        ModLog.Every(LogTunableReset175, CoreLog.Brief, LogTunableResetReturns);
+        ModLog.Every("Tunable.Reset:175", CoreLog.Brief, "Tunable.Reset returns");
         return Equals(_value, Default);
     }
 
@@ -190,7 +183,7 @@ public sealed class Tunable<T>
 
     public override string ToString()
     {
-        ModLog.Every(LogTunableToString182, CoreLog.Brief, LogTunableToStringReturns);
+        ModLog.Every("Tunable.ToString:182", CoreLog.Brief, "Tunable.ToString returns");
         return $"{Section}.{Name} = {_value}";
     }
 }

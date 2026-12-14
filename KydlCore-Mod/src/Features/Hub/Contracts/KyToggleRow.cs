@@ -9,12 +9,9 @@ namespace KydlCore.Features.Hub.Contracts;
 /// <summary>A switch (made by <see cref="KySection.Toggle" />).</summary>
 public sealed class KyToggleRow : KyRow
 {
-    private const string LogKyToggleRowKyToggleRow9 = "KyToggleRow.KyToggleRow:9";
-    private const string LogKyToggleRowKyToggleRow = "KyToggleRow.KyToggleRow";
-
     internal KyToggleRow(string label, bool on, Action<bool> changed) : base(label)
     {
-        ModLog.Every(LogKyToggleRowKyToggleRow9, CoreLog.Brief, LogKyToggleRowKyToggleRow);
+        ModLog.Every("KyToggleRow.KyToggleRow:9", CoreLog.Brief, "KyToggleRow.KyToggleRow");
         On = on;
         Changed = changed;
     }

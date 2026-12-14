@@ -20,9 +20,6 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyMaterials
 {
-    private const string LogKyMaterialsSwapOneMaterialJobPrefabIsGone = "KyMaterials.SwapOneMaterialJob: prefab is gone - skipped";
-    private const string LogKyMaterialsSwapOneShaderJobPrefabIsGone = "KyMaterials.SwapOneShaderJob: prefab is gone - skipped";
-
     private sealed class MaterialJob
     {
         internal GameObject Prefab;
@@ -171,7 +168,7 @@ public static class KyMaterials
     {
         if (job.Prefab == null)
         {
-            ModLog.Verbose(job.Context, LogKyMaterialsSwapOneMaterialJobPrefabIsGone);
+            ModLog.Verbose(job.Context, "KyMaterials.SwapOneMaterialJob: prefab is gone - skipped");
             return;
         }
 
@@ -221,7 +218,7 @@ public static class KyMaterials
     {
         if (job.Prefab == null)
         {
-            ModLog.Verbose(job.Context, LogKyMaterialsSwapOneShaderJobPrefabIsGone);
+            ModLog.Verbose(job.Context, "KyMaterials.SwapOneShaderJob: prefab is gone - skipped");
             return;
         }
 

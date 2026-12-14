@@ -15,9 +15,6 @@ namespace KydlCore.Common;
 /// </summary>
 public static class ModCache
 {
-    private const string LogModCacheFile41 = "ModCache.File:41";
-    private const string LogModCacheFileReturns = "ModCache.File returns";
-
     /// Expected outcome: the full path of BepInEx/cache/&lt;modName&gt;/; the folder exists after the call.
     public static string Dir(string modName)
     {
@@ -43,7 +40,7 @@ public static class ModCache
     /// touched).
     public static string File(string modName, string fileName)
     {
-        ModLog.Every(LogModCacheFile41, CoreLog.Brief, LogModCacheFileReturns);
+        ModLog.Every("ModCache.File:41", CoreLog.Brief, "ModCache.File returns");
         return Path.Combine(Dir(modName), fileName);
     }
 }

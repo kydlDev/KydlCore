@@ -40,7 +40,7 @@ public partial class ConfigSync
                 }
 
                 __state ??= new Dictionary<Assembly, BufferingSocket>();
-                __state[Assembly.GetExecutingAssembly()] = bufferingSocket;
+                __state[typeof(ConfigSync).Assembly] = bufferingSocket;
             }
         }
 
@@ -65,7 +65,7 @@ public partial class ConfigSync
                     }
                 }
 
-                bufferingSocket = __state[Assembly.GetExecutingAssembly()];
+                bufferingSocket = __state[typeof(ConfigSync).Assembly];
                 bufferingSocket.finished = true;
 
                 for (int i = 0; i < bufferingSocket.Package.Count; ++i)

@@ -11,9 +11,6 @@ namespace KydlCore.Features.Hub.Contracts;
 /// <summary>A block of rows under one heading.</summary>
 public sealed class KySection
 {
-    private const string LogKySectionKySection18 = "KySection.KySection:18";
-    private const string LogKySectionKySection = "KySection.KySection";
-
     // read-only from outside (user 2026-11-24): a mod adds rows only through Value(...), Note(...), Slider(...) and the
     // others
     private readonly List<KyRow> _rows = new();
@@ -21,7 +18,7 @@ public sealed class KySection
     /// <summary>Made by <see cref="KyPage.Section" />.</summary>
     internal KySection(string title)
     {
-        ModLog.Every(LogKySectionKySection18, CoreLog.Brief, LogKySectionKySection);
+        ModLog.Every("KySection.KySection:18", CoreLog.Brief, "KySection.KySection");
         Title = title ?? "";
     }
 

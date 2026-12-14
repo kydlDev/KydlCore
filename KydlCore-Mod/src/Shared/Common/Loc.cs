@@ -21,11 +21,6 @@ namespace KydlCore.Common;
         "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 public static class Loc
 {
-    private const string LogLocRegister33 = "Loc.Register:33";
-    private const string LogLocRegisterReturns = "Loc.Register returns";
-    private const string LogLocToken65 = "Loc.Token:65";
-    private const string LogLocTokenReturns = "Loc.Token returns";
-
     /// <summary>
     ///     Hands a table to the game when its Localization already exists (set by Plugin.Awake to
     ///     Integrations/Valheim/GameText; null in the unit tests).
@@ -37,7 +32,7 @@ public static class Loc
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool Register(Dictionary<string, string> en)
     {
-        ModLog.Every(LogLocRegister33, CoreLog.Brief, LogLocRegisterReturns);
+        ModLog.Every("Loc.Register:33", CoreLog.Brief, "Loc.Register returns");
         return Register(ModContexts.For(Assembly.GetCallingAssembly()), en);
     }
 
@@ -86,7 +81,7 @@ public static class Loc
     /// "$key" for names / descriptions that Valheim localizes itself.
     public static string Token(string key)
     {
-        ModLog.Every(LogLocToken65, CoreLog.Brief, LogLocTokenReturns);
+        ModLog.Every("Loc.Token:65", CoreLog.Brief, "Loc.Token returns");
         return $"${key}";
     }
 

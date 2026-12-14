@@ -17,9 +17,6 @@ namespace KydlCore.Features.Hub.Contracts;
 /// </summary>
 internal static class ConfigGroups
 {
-    private const string LogGroupMove76 = "Group.Move:76";
-    private const string LogGroupMoveReturnsLine76 = "Group.Move: returns (line 76)";
-
     internal const string Separator = " - ", First = "General", Last = "DebugLog";
 
     /// <summary>
@@ -171,7 +168,7 @@ internal static class ConfigGroups
         {
             if (CoreLog.Due("Group.Move:76", CoreLog.Brief))
             {
-                ModLog.Every(LogGroupMove76, CoreLog.Brief, LogGroupMoveReturnsLine76);
+                ModLog.Every("Group.Move:76", CoreLog.Brief, "Group.Move: returns (line 76)");
             }
 
             return;
@@ -184,12 +181,9 @@ internal static class ConfigGroups
     /// <summary>One tab: its name and the config sections it shows (in the mod's order).</summary>
     internal sealed class Group
     {
-        private const string LogConfigGroupsGroup183 = "ConfigGroups.Group:183";
-        private const string LogConfigGroupsGroup = "ConfigGroups.Group";
-
         internal Group(string name)
         {
-            ModLog.Every(LogConfigGroupsGroup183, CoreLog.Brief, LogConfigGroupsGroup);
+            ModLog.Every("ConfigGroups.Group:183", CoreLog.Brief, "ConfigGroups.Group");
             Name = name;
         }
 

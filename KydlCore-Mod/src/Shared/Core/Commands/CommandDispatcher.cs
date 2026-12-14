@@ -13,8 +13,6 @@ namespace KydlCore.Core;
 /// </summary>
 public sealed class CommandDispatcher
 {
-    private const string LogCommandDispatcherCommandDispatcherTraceNone = "CommandDispatcher.CommandDispatcher(): trace=<none>";
-
     private readonly Dictionary<Type, object> _handlers = new();
     private readonly Action<string> _trace;
 
@@ -23,7 +21,7 @@ public sealed class CommandDispatcher
     {
         if (CoreLog.On)
         {
-            CoreLog.Verbose(LogCommandDispatcherCommandDispatcherTraceNone);
+            CoreLog.Verbose("CommandDispatcher.CommandDispatcher(): trace=<none>");
         }
     }
 

@@ -33,10 +33,6 @@ namespace KydlCore.Bootstrap;
 [BepInPlugin(ModGuid, ModName, ModVersion)]
 public class Plugin : BaseUnityPlugin
 {
-    private const string LogPluginUpdate = "Plugin.Update";
-    private const string LogPluginUpdate2 = "Plugin.Update()";
-    private const string LogPluginDestroyed = "Plugin: destroyed";
-
     // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG
     // heading (tests check it).
     /// <summary>The BepInEx GUID; a mod's [BepInDependency] names it.</summary>
@@ -79,7 +75,7 @@ public class Plugin : BaseUnityPlugin
         ModLog.Info(
             $"{ModName} {ModVersion} loaded (dll " +
             $"built" +
-            $" {File.GetLastWriteTime(Assembly.GetExecutingAssembly().Location).ToString("yyyy-MM-dd HH:mm:ss")})");
+            $" {File.GetLastWriteTime(typeof(Plugin).Assembly.Location).ToString("yyyy-MM-dd HH:mm:ss")})");
 
         // The shared UI kit (KydlCore.Ui) lives in this DLL only (D-040): Core sets its log sinks, its panel owner and
         // the input lock ONCE. A mod moved onto Core never sets them itself (the last writer would take over). Debug
@@ -108,7 +104,7 @@ public class Plugin : BaseUnityPlugin
             $"lock {(UiInputLock.Install(ModGuid) ? "installed" : "NOT installed")} (the character does not move " +
             $"while a Core window is open)");
         var harmony = new Harmony(ModGuid);
-        harmony.PatchAll(Assembly.GetExecutingAssembly());
+        harmony.PatchAll(typeof(Plugin).Assembly);
         int categoryPatches =
             BuildCategoryPatchInfo.Install(harmony); // always on, cooperating with other category mods (D-106, D-181)
         ModLog.Verbose(
@@ -122,7 +118,7 @@ public class Plugin : BaseUnityPlugin
     {
         if (CoreLog.Due("Plugin.Update", CoreLog.Brief))
         {
-            ModLog.Every(LogPluginUpdate, CoreLog.Brief, LogPluginUpdate2);
+            ModLog.Every("Plugin.Update", CoreLog.Brief, "Plugin.Update()");
         }
 
         FlightHost.Tick(); // the flight recorder: one sample per interval, queued dumps written
@@ -154,7 +150,7 @@ public class Plugin : BaseUnityPlugin
         HubHost.Close("plugin destroyed");
         KyWindows.CloseAll("plugin destroyed");
         ErrorWatch.Uninstall();
-        ModLog.Verbose(LogPluginDestroyed);
+        ModLog.Verbose("Plugin: destroyed");
     }
 
     // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory: LoadFromStream breaks
@@ -163,7 +159,7 @@ public class Plugin : BaseUnityPlugin
     //    new mod.
     private static AssetBundle LoadBundle()
     {
-        var asm = Assembly.GetExecutingAssembly();
+        var asm = typeof(Plugin).Assembly;
         foreach (string res in asm.GetManifestResourceNames())
         {
             if (res != BundleName && !res.EndsWith($".{BundleName}"))

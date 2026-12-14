@@ -20,9 +20,6 @@ namespace KydlCore.Features.Hub.Contracts;
 /// </summary>
 public static class KyUi
 {
-    private const string LogKyUiClose88 = "KyUi.Close:88";
-    private const string LogKyUiCloseReturns = "KyUi.Close returns";
-
     /// <summary>The one UI root of the game's KydlDev UI (null while the UI is not available yet).</summary>
     public static VisualElement Root => UiKit.Root;
 
@@ -90,7 +87,7 @@ public static class KyUi
     /// <summary>Closes a window of a mod (its `onClosed` runs). False when it was not open.</summary>
     public static bool Close(string modGuid, string id)
     {
-        ModLog.Every(LogKyUiClose88, CoreLog.Brief, LogKyUiCloseReturns);
+        ModLog.Every("KyUi.Close:88", CoreLog.Brief, "KyUi.Close returns");
         return KyWindows.Remove(KyWindowId.Make(modGuid, id), "Close");
     }
 

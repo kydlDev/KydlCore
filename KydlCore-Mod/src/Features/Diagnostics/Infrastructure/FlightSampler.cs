@@ -22,12 +22,6 @@ namespace KydlCore.Features.Diagnostics.Infrastructure;
 /// </summary>
 internal static class FlightSampler
 {
-    private const string LogFlightSamplerSimulation = "FlightSampler.Simulation";
-    private const string LogFlightSamplerSimulation2 = "FlightSampler.Simulation()";
-    private const string LogFlightSamplerSimulationReturnsLine46 = "FlightSampler.Simulation: returns \"-\" (line 46)";
-    private const string LogFlightSamplerModFacts123 = "FlightSampler.ModFacts:123";
-    private const string LogFlightSamplerModFactsReturnsLine123 = "FlightSampler.ModFacts: returns \"\" (line 123)";
-
     // MonsterAI keeps its target private (STT reads it the same way, TrollGuard)
     private static readonly AccessTools.FieldRef<MonsterAI, Character> TargetOf =
         AccessTools.FieldRefAccess<MonsterAI, Character>("m_targetCreature");
@@ -67,7 +61,7 @@ internal static class FlightSampler
     {
         if (CoreLog.Due("FlightSampler.Simulation", CoreLog.Brief))
         {
-            ModLog.Every(LogFlightSamplerSimulation, CoreLog.Brief, LogFlightSamplerSimulation2);
+            ModLog.Every("FlightSampler.Simulation", CoreLog.Brief, "FlightSampler.Simulation()");
         }
 
         if (ZNet.instance == null)
@@ -76,7 +70,7 @@ internal static class FlightSampler
                 if (CoreLog.Due("FlightSampler.Simulation:46", CoreLog.Brief))
                 {
                     ModLog.Every("FlightSampler.Simulation:46", CoreLog.Brief,
-                        LogFlightSamplerSimulationReturnsLine46);
+                        "FlightSampler.Simulation: returns \"-\" (line 46)");
                 }
 
                 return "-";
@@ -235,7 +229,7 @@ internal static class FlightSampler
             {
                 if (CoreLog.Due("FlightSampler.ModFacts:123", CoreLog.Brief))
                 {
-                    ModLog.Every(LogFlightSamplerModFacts123, CoreLog.Brief, LogFlightSamplerModFactsReturnsLine123);
+                    ModLog.Every("FlightSampler.ModFacts:123", CoreLog.Brief, "FlightSampler.ModFacts: returns \"\" (line 123)");
                 }
 
                 return "";

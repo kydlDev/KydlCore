@@ -9,16 +9,13 @@ namespace KydlCore.Features.Items.Domain;
 /// <summary>One accepted contribution: id, owner, prefab name.</summary>
 internal readonly struct ContributionRecord
 {
-    private const string LogContributionBookContributionRecord15 = "ContributionBook.ContributionRecord:15";
-    private const string LogContributionBookContributionRecord = "ContributionBook.ContributionRecord";
-
     internal string Id { get; }
     internal string ModGuid { get; }
     internal string Prefab { get; }
 
     internal ContributionRecord(string id, string modGuid, string prefab)
     {
-        CoreLog.Every(LogContributionBookContributionRecord15, CoreLog.Brief, LogContributionBookContributionRecord);
+        CoreLog.Every("ContributionBook.ContributionRecord:15", CoreLog.Brief, "ContributionBook.ContributionRecord");
         Id = id ?? "";
         ModGuid = modGuid ?? "";
         Prefab = prefab ?? "";
@@ -31,9 +28,6 @@ internal readonly struct ContributionRecord
 /// </summary>
 internal sealed class ContributionBook
 {
-    private const string LogContributionBookContains36 = "ContributionBook.Contains:36";
-    private const string LogContributionBookContainsReturns = "ContributionBook.Contains returns";
-
     internal const string NoPrefab = "no prefab";
     private readonly Dictionary<string, ContributionRecord> _byId = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, string> _idByPrefab = new(StringComparer.OrdinalIgnoreCase);
@@ -42,7 +36,7 @@ internal sealed class ContributionBook
 
     internal bool Contains(string id)
     {
-        CoreLog.Every(LogContributionBookContains36, CoreLog.Brief, LogContributionBookContainsReturns);
+        CoreLog.Every("ContributionBook.Contains:36", CoreLog.Brief, "ContributionBook.Contains returns");
         return id != null && _byId.ContainsKey(id);
     }
 

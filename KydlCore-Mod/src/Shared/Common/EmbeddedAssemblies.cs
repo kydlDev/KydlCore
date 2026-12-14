@@ -3,6 +3,7 @@
 using System;
 using System.IO;
 using System.Reflection;
+using KydlCore.Core;
 
 namespace KydlCore.Common;
 
@@ -13,9 +14,6 @@ namespace KydlCore.Common;
 /// </summary>
 internal static class EmbeddedAssemblies
 {
-    private const string LogEmbeddedAssembliesRegisterAlreadyRegisteredReturns = "EmbeddedAssemblies.Register: already registered, returns false";
-    private const string LogEmbeddedAssembliesRegisterRegisteredReturnsTrue = "EmbeddedAssemblies.Register: registered, returns true";
-
     private const string ResourcePrefix = "KydlCore.Embedded.";
     private static readonly object Gate = new();
     private static bool _registered;
@@ -27,7 +25,7 @@ internal static class EmbeddedAssemblies
         {
             if (_registered)
             {
-                ModLog.Verbose(LogEmbeddedAssembliesRegisterAlreadyRegisteredReturns);
+                CoreLog.Verbose("EmbeddedAssemblies.Register: already registered, returns false");
                 return false;
             }
 
@@ -35,7 +33,7 @@ internal static class EmbeddedAssemblies
             _registered = true;
         }
 
-        ModLog.Verbose(LogEmbeddedAssembliesRegisterRegisteredReturnsTrue);
+        CoreLog.Verbose("EmbeddedAssemblies.Register: registered, returns true");
         return true;
     }
 
@@ -65,7 +63,7 @@ internal static class EmbeddedAssemblies
             }
         }
 
-        ModLog.Verbose($"EmbeddedAssemblies.OnAssemblyResolve: '{name}' returns {(loaded == null ? "null (not embedded)" : loaded.FullName)}");
+        CoreLog.Verbose($"EmbeddedAssemblies.OnAssemblyResolve: '{name}' returns {(loaded == null ? "null (not embedded)" : loaded.FullName)}");
         return loaded;
     }
 }

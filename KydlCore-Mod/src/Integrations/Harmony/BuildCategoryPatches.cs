@@ -20,9 +20,6 @@ namespace KydlCore.Integrations.Harmony;
 /// </summary>
 internal static class BuildCategoryPatchInfo
 {
-    private const string LogBuildCategoryPatchesHm72 = "BuildCategoryPatches.Hm:72";
-    private const string LogBuildCategoryPatchesHmReturns = "BuildCategoryPatches.Hm returns";
-
     /// <summary>
     ///     Applied by hand from Plugin.Awake (not [HarmonyPatch]): some targets are found at run time
     ///     (HudCategoryRefresh.Targets) and the Hud refresh runs after every other mod's patch on the same method
@@ -74,7 +71,7 @@ internal static class BuildCategoryPatchInfo
         // others already added
         HarmonyMethod Hm(string name)
         {
-            ModLog.Every(LogBuildCategoryPatchesHm72, CoreLog.Brief, LogBuildCategoryPatchesHmReturns);
+            ModLog.Every("BuildCategoryPatches.Hm:72", CoreLog.Brief, "BuildCategoryPatches.Hm returns");
             return new HarmonyMethod(AccessTools.Method(patches, name)) { priority = Priority.Last };
         }
 

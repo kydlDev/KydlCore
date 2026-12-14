@@ -17,15 +17,6 @@ namespace KydlCore.Common;
 /// </summary>
 public sealed class ConfigReloader : IDisposable
 {
-    private const string LogConfigReloaderConfigReloaderReturnsLine112 = "ConfigReloader.ConfigReloader: returns (line 112)";
-    private const string LogConfigReloaderDispose157 = "ConfigReloader.Dispose:157";
-    private const string LogConfigReloaderDisposeReturnsLine157 = "ConfigReloader.Dispose: returns (line 157)";
-    private const string LogConfigReloaderStopped = "ConfigReloader: stopped";
-    private const string LogConfigReloaderTick138 = "ConfigReloader.Tick:138";
-    private const string LogConfigReloaderTickReturnsFalseLine = "ConfigReloader.Tick: returns false (line 138)";
-    private const string LogConfigReloaderTheFileIsGone = "ConfigReloader: the file is gone, nothing reloaded";
-    private const string LogConfigFileChangedOnDisk = "Config file changed on disk - reloaded.";
-
     private readonly ConfigFile _config;
     private readonly ModContext _ctx;
     private volatile bool _changed;
@@ -48,7 +39,7 @@ public sealed class ConfigReloader : IDisposable
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose(LogConfigReloaderConfigReloaderReturnsLine112);
+                    ModLog.Verbose("ConfigReloader.ConfigReloader: returns (line 112)");
                 }
 
                 return;
@@ -90,7 +81,7 @@ public sealed class ConfigReloader : IDisposable
         {
             if (CoreLog.Due("ConfigReloader.Dispose:157", CoreLog.Brief))
             {
-                ModLog.Every(LogConfigReloaderDispose157, CoreLog.Brief, LogConfigReloaderDisposeReturnsLine157);
+                ModLog.Every("ConfigReloader.Dispose:157", CoreLog.Brief, "ConfigReloader.Dispose: returns (line 157)");
             }
 
             return;
@@ -99,7 +90,7 @@ public sealed class ConfigReloader : IDisposable
         _watcher.EnableRaisingEvents = false;
         _watcher.Dispose();
         _watcher = null;
-        ModLog.Verbose(_ctx, LogConfigReloaderStopped);
+        ModLog.Verbose(_ctx, "ConfigReloader: stopped");
     }
 
     /// Every frame. Expected outcome: true when the config was reloaded in this call.
@@ -116,7 +107,7 @@ public sealed class ConfigReloader : IDisposable
         {
             if (CoreLog.Due("ConfigReloader.Tick:138", CoreLog.Brief))
             {
-                ModLog.Every(LogConfigReloaderTick138, CoreLog.Brief, LogConfigReloaderTickReturnsFalseLine);
+                ModLog.Every("ConfigReloader.Tick:138", CoreLog.Brief, "ConfigReloader.Tick: returns false (line 138)");
             }
 
             return false;
@@ -127,12 +118,12 @@ public sealed class ConfigReloader : IDisposable
         {
             if (!File.Exists(_config.ConfigFilePath))
             {
-                ModLog.Verbose(_ctx, LogConfigReloaderTheFileIsGone);
+                ModLog.Verbose(_ctx, "ConfigReloader: the file is gone, nothing reloaded");
                 return false;
             }
 
             _config.Reload(); // raises SettingChanged for every entry whose value differs
-            ModLog.Info(_ctx, LogConfigFileChangedOnDisk);
+            ModLog.Info(_ctx, "Config file changed on disk - reloaded.");
             return true;
         }
         catch (IOException e)

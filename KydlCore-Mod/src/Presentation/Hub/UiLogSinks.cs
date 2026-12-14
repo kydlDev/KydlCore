@@ -18,8 +18,6 @@ namespace KydlCore.Presentation.Hub;
 /// </summary>
 internal static class UiLogSinks
 {
-    private const string LogUiLogSinksInstalledUILinesCarry = "UiLogSinks: installed (UI lines carry the mod name; a mod's debug line follows that mod's DebugLog ";
-
     /// Called once from Plugin.Awake. Expected outcome: the three sinks are set.
     internal static bool Install()
     {
@@ -27,7 +25,7 @@ internal static class UiLogSinks
         UiLog.WarnSink = Warn;
         UiLog.ErrorSink = Error;
         ModLog.Verbose(
-            LogUiLogSinksInstalledUILinesCarry +
+            "UiLogSinks: installed (UI lines carry the mod name; a mod's debug line follows that mod's DebugLog " +
             "switch)");
         return UiLog.VerboseSink != null && UiLog.WarnSink != null && UiLog.ErrorSink != null;
     }

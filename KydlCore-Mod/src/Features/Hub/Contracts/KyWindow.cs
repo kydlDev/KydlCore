@@ -11,11 +11,6 @@ namespace KydlCore.Features.Hub.Contracts;
 /// <summary>A window opened with <see cref="KyUi.Open" />.</summary>
 public sealed class KyWindow
 {
-    private const string LogKyWindowClose41 = "KyWindow.Close:41";
-    private const string LogKyWindowClose = "KyWindow.Close";
-    private const string LogKyWindowBringToFront47 = "KyWindow.BringToFront:47";
-    private const string LogKyWindowBringToFront = "KyWindow.BringToFront";
-
     internal KyWindow(string modGuid, string id, string fullId, VisualElement element, Action onClosed)
     {
         if (CoreLog.Due("KyWindow.KyWindow", CoreLog.Brief))
@@ -46,14 +41,14 @@ public sealed class KyWindow
     /// <summary>Closes the window (its `onClosed` runs). Safe to call twice.</summary>
     public void Close()
     {
-        ModLog.Every(LogKyWindowClose41, CoreLog.Brief, LogKyWindowClose);
+        ModLog.Every("KyWindow.Close:41", CoreLog.Brief, "KyWindow.Close");
         KyWindows.Remove(FullId, "KyWindow.Close");
     }
 
     /// <summary>Brings the window in front of the others.</summary>
     public void BringToFront()
     {
-        ModLog.Every(LogKyWindowBringToFront47, CoreLog.Brief, LogKyWindowBringToFront);
+        ModLog.Every("KyWindow.BringToFront:47", CoreLog.Brief, "KyWindow.BringToFront");
         KyWindows.Front(FullId);
     }
 }

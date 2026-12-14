@@ -15,9 +15,6 @@ namespace KydlCore.Common;
 /// </summary>
 public static partial class KyStatusEffects
 {
-    private const string LogKyStatusEffectsAddNullEffectIgnored = "KyStatusEffects.Add: null effect ignored";
-    private const string LogKyStatusEffectsPutIntoNoObjectDBNothing = "KyStatusEffects.PutInto: no ObjectDB - nothing put in";
-
     private static readonly List<StatusEffect> Added = new();
 
     /// <summary>
@@ -30,7 +27,7 @@ public static partial class KyStatusEffects
         ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
         if (effect == null)
         {
-            ModLog.Warn(ctx, LogKyStatusEffectsAddNullEffectIgnored);
+            ModLog.Warn(ctx, "KyStatusEffects.Add: null effect ignored");
             return false;
         }
 
@@ -63,7 +60,7 @@ public static partial class KyStatusEffects
         int put = 0;
         if (db == null)
         {
-            ModLog.Verbose(LogKyStatusEffectsPutIntoNoObjectDBNothing);
+            ModLog.Verbose("KyStatusEffects.PutInto: no ObjectDB - nothing put in");
             return put;
         }
 

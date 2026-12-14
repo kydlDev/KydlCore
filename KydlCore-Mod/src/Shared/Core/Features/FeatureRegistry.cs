@@ -14,9 +14,6 @@ namespace KydlCore.Core;
 /// </summary>
 public sealed class FeatureRegistry
 {
-    private const string LogFeatureRegistryFeatureRegistryTraceNone = "FeatureRegistry.FeatureRegistry(): trace=<none>";
-    private const string LogFeatureRegistryStopAll = "FeatureRegistry.StopAll()";
-
     private const bool BrokenGateIsOn = false;
     private const bool ThrownMeansFinished = false;
     private readonly List<IFeature> _features = new();
@@ -28,7 +25,7 @@ public sealed class FeatureRegistry
     {
         if (CoreLog.On)
         {
-            CoreLog.Verbose(LogFeatureRegistryFeatureRegistryTraceNone);
+            CoreLog.Verbose("FeatureRegistry.FeatureRegistry(): trace=<none>");
         }
     }
 
@@ -206,7 +203,7 @@ public sealed class FeatureRegistry
     {
         if (CoreLog.On)
         {
-            CoreLog.Verbose(LogFeatureRegistryStopAll);
+            CoreLog.Verbose("FeatureRegistry.StopAll()");
         }
 
         int stopped = 0;
