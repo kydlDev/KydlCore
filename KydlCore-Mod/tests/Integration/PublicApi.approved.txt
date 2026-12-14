@@ -4,7 +4,9 @@ static class KydlCore.Common.ConfigManagerRefresh
   method System.Boolean KydlCore.Common.ConfigManagerRefresh::Rebuild()
   method System.String[] KydlCore.Common.ConfigManagerRefresh::get_KnownGuids()
 static class KydlCore.Common.ConfigOrder
+  method BepInEx.Configuration.ConfigDescription KydlCore.Common.ConfigOrder::First(System.String)
   method BepInEx.Configuration.ConfigDescription KydlCore.Common.ConfigOrder::First(System.String,BepInEx.Configuration.AcceptableValueBase)
+  method BepInEx.Configuration.ConfigDescription KydlCore.Common.ConfigOrder::Last(System.String)
   method BepInEx.Configuration.ConfigDescription KydlCore.Common.ConfigOrder::Last(System.String,BepInEx.Configuration.AcceptableValueBase)
   method System.Int32 KydlCore.Common.ConfigOrder::get_FirstOrder()
   method System.Int32 KydlCore.Common.ConfigOrder::get_LastOrder()
@@ -226,6 +228,7 @@ static class KydlCore.Common.KyLocations
   method System.Boolean KydlCore.Common.KyLocations::Add(KydlCore.Common.KyLocation)
   method System.Boolean KydlCore.Common.KyLocations::Bind(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,KydlCore.Common.KyLocation,System.String)
 static class KydlCore.Common.KyMaterials
+  method System.Boolean KydlCore.Common.KyMaterials::SwapMaterials(UnityEngine.GameObject)
   method System.Boolean KydlCore.Common.KyMaterials::SwapMaterials(UnityEngine.GameObject,System.Boolean)
   method System.Boolean KydlCore.Common.KyMaterials::SwapShaders(UnityEngine.GameObject,KydlCore.Core.KyShaderKind)
   method System.Boolean KydlCore.Common.KyMaterials::get_Applied()
@@ -262,6 +265,7 @@ static class KydlCore.Common.KyPrefabs
   method T KydlCore.Common.KyPrefabs::Asset(System.String)
   method UnityEngine.GameObject KydlCore.Common.KyPrefabs::Clone(System.String,System.String)
   method UnityEngine.GameObject KydlCore.Common.KyPrefabs::Clone(System.String,UnityEngine.GameObject)
+  method UnityEngine.GameObject KydlCore.Common.KyPrefabs::CreateEmpty(System.String)
   method UnityEngine.GameObject KydlCore.Common.KyPrefabs::CreateEmpty(System.String,System.Boolean)
   method UnityEngine.GameObject KydlCore.Common.KyPrefabs::Get(System.String)
   method UnityEngine.Transform KydlCore.Common.KyPrefabs::get_Holder()
@@ -272,12 +276,15 @@ static class KydlCore.Common.KyRpc
   method System.Boolean KydlCore.Common.KyRpc::ToServer(System.String,ZPackage)
   method System.Boolean KydlCore.Common.KyRpc::get_IsServer()
 static class KydlCore.Common.KySkills
+  method Skills/SkillType KydlCore.Common.KySkills::Add(System.String,System.String,System.String,UnityEngine.Sprite)
   method Skills/SkillType KydlCore.Common.KySkills::Add(System.String,System.String,System.String,UnityEngine.Sprite,System.Single)
+  method System.Boolean KydlCore.Common.KySkills::Configure(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,Skills/SkillType,System.String)
   method System.Boolean KydlCore.Common.KySkills::Configure(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,Skills/SkillType,System.String,System.Int32)
   method System.Boolean KydlCore.Common.KySkills::SetIcon(Skills/SkillType,UnityEngine.Sprite)
   method System.Single KydlCore.Common.KySkills::EffectFactor(Skills/SkillType)
 static class KydlCore.Common.KyStatusEffects
   method System.Boolean KydlCore.Common.KyStatusEffects::Add(StatusEffect)
+  method System.Boolean KydlCore.Common.KyStatusEffects::Describe(StatusEffect,System.String,System.String)
   method System.Boolean KydlCore.Common.KyStatusEffects::Describe(StatusEffect,System.String,System.String,UnityEngine.Sprite)
   method System.Int32 KydlCore.Common.KyStatusEffects::Configure(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,System.String,KydlCore.Common.KyEffectSetting[])
 sealed class KydlCore.Common.KyTabShownEventArgs
@@ -381,6 +388,7 @@ sealed class KydlCore.Common.TestHookAttribute
   method System.String KydlCore.Common.TestHookAttribute::get_Name()
   method System.Void KydlCore.Common.TestHookAttribute::.ctor(System.String)
 static class KydlCore.Common.TestLabSupport
+  method System.String KydlCore.Common.TestLabSupport::RunInGameTests(System.Type)
   method System.String KydlCore.Common.TestLabSupport::RunInGameTests(System.Type,System.Boolean)
 static class KydlCore.Common.TestTerrainRestore
   method System.Int32 KydlCore.Common.TestTerrainRestore::Run(KydlCore.Common.ModContext,UnityEngine.Vector3)
@@ -399,7 +407,9 @@ sealed class KydlCore.Common.Tunable`1
   method System.String KydlCore.Common.Tunable`1::get_Description()
   method System.String KydlCore.Common.Tunable`1::get_Name()
   method System.String KydlCore.Common.Tunable`1::get_Section()
+  method System.Void KydlCore.Common.Tunable`1::.ctor(System.String,System.String,T)
   method System.Void KydlCore.Common.Tunable`1::.ctor(System.String,System.String,T,System.String)
+  method System.Void KydlCore.Common.Tunable`1::.ctor(System.String,System.String,T,T,T)
   method System.Void KydlCore.Common.Tunable`1::.ctor(System.String,System.String,T,T,T,System.String)
   method System.Void KydlCore.Common.Tunable`1::add_SettingChanged(System.EventHandler)
   method System.Void KydlCore.Common.Tunable`1::remove_SettingChanged(System.EventHandler)
@@ -602,6 +612,7 @@ struct KydlCore.Core.ValidationResult
   method System.String KydlCore.Core.ValidationResult::get_Reason()
 static class KydlCore.Features.Diagnostics.Contracts.FlightRecorder
   method System.Boolean KydlCore.Features.Diagnostics.Contracts.FlightRecorder::Note(System.String)
+  method System.Boolean KydlCore.Features.Diagnostics.Contracts.FlightRecorder::Track(UnityEngine.Component,System.String)
   method System.Boolean KydlCore.Features.Diagnostics.Contracts.FlightRecorder::Track(UnityEngine.Component,System.String,System.Func`1<System.String>)
   method System.Boolean KydlCore.Features.Diagnostics.Contracts.FlightRecorder::Untrack(UnityEngine.Component)
   method System.Int32 KydlCore.Features.Diagnostics.Contracts.FlightRecorder::get_TrackedCount()
@@ -639,17 +650,26 @@ sealed class KydlCore.Features.Hub.Contracts.KyHostedRow
   method System.Func`1<UnityEngine.UIElements.VisualElement> KydlCore.Features.Hub.Contracts.KyHostedRow::get_Build()
 static class KydlCore.Features.Hub.Contracts.KyHub
   event KydlCore.Features.Hub.Contracts.KyHub::TabShown : System.EventHandler`1<KydlCore.Common.KyTabShownEventArgs>
+  method KydlCore.Features.Hub.Contracts.KyTab KydlCore.Features.Hub.Contracts.KyHub::AddPage(System.String,System.String,System.String,System.Func`1<KydlCore.Features.Hub.Contracts.KyPage>)
+  method KydlCore.Features.Hub.Contracts.KyTab KydlCore.Features.Hub.Contracts.KyHub::AddPage(System.String,System.String,System.String,System.Func`1<KydlCore.Features.Hub.Contracts.KyPage>,System.Int32)
   method KydlCore.Features.Hub.Contracts.KyTab KydlCore.Features.Hub.Contracts.KyHub::AddPage(System.String,System.String,System.String,System.Func`1<KydlCore.Features.Hub.Contracts.KyPage>,System.Int32,System.Int32)
+  method KydlCore.Features.Hub.Contracts.KyTab KydlCore.Features.Hub.Contracts.KyHub::AddTab(System.String,System.String,System.String,System.Func`1<UnityEngine.UIElements.VisualElement>)
   method KydlCore.Features.Hub.Contracts.KyTab KydlCore.Features.Hub.Contracts.KyHub::AddTab(System.String,System.String,System.String,System.Func`1<UnityEngine.UIElements.VisualElement>,System.Int32)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::HasTab(System.String,System.String)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::RemoveGroupPanel(System.String,System.String)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::RemoveTab(System.String,System.String)
+  method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::SetGroupPage(System.String,System.String,System.Func`1<KydlCore.Features.Hub.Contracts.KyPage>)
+  method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::SetGroupPage(System.String,System.String,System.Func`1<KydlCore.Features.Hub.Contracts.KyPage>,System.Boolean)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::SetGroupPage(System.String,System.String,System.Func`1<KydlCore.Features.Hub.Contracts.KyPage>,System.Boolean,System.Int32)
+  method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::SetGroupPanel(System.String,System.String,System.Func`1<UnityEngine.UIElements.VisualElement>)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::SetGroupPanel(System.String,System.String,System.Func`1<UnityEngine.UIElements.VisualElement>,System.Func`2<System.String,System.Boolean>)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::SetGroupPanel(System.String,System.String,System.Func`1<UnityEngine.UIElements.VisualElement>,System.Func`2<System.String,System.Boolean>,System.Boolean)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::get_IsOpen()
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::Close()
+  method System.Void KydlCore.Features.Hub.Contracts.KyHub::Open()
+  method System.Void KydlCore.Features.Hub.Contracts.KyHub::Open(System.String)
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::Open(System.String,System.String)
+  method System.Void KydlCore.Features.Hub.Contracts.KyHub::SetModTitle(System.String,System.String)
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::SetModTitle(System.String,System.String,UnityEngine.Sprite)
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::add_TabShown(System.EventHandler`1<KydlCore.Common.KyTabShownEventArgs>)
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::remove_TabShown(System.EventHandler`1<KydlCore.Common.KyTabShownEventArgs>)
@@ -676,6 +696,7 @@ sealed class KydlCore.Features.Hub.Contracts.KySection
   method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::Table(System.Collections.Generic.IList`1<System.String>,System.Collections.Generic.IList`1<System.Collections.Generic.IList`1<KydlCore.Features.Hub.Contracts.KyCell>>)
   method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::TextBox(System.String,System.String,System.Int32,System.Action`1<System.String>)
   method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::Toggle(System.String,System.Boolean,System.Action`1<System.Boolean>)
+  method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::Value(System.String,System.String)
   method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::Value(System.String,System.String,System.String)
   method System.Collections.Generic.IReadOnlyList`1<KydlCore.Features.Hub.Contracts.KyRow> KydlCore.Features.Hub.Contracts.KySection::get_Rows()
   method System.String KydlCore.Features.Hub.Contracts.KySection::get_Title()
@@ -703,7 +724,9 @@ sealed class KydlCore.Features.Hub.Contracts.KyToggleRow
   method System.Action`1<System.Boolean> KydlCore.Features.Hub.Contracts.KyToggleRow::get_Changed()
   method System.Boolean KydlCore.Features.Hub.Contracts.KyToggleRow::get_On()
 static class KydlCore.Features.Hub.Contracts.KyUi
+  method KydlCore.Features.Hub.Contracts.KyWindow KydlCore.Features.Hub.Contracts.KyUi::Open(System.String,System.String,System.Func`1<UnityEngine.UIElements.VisualElement>)
   method KydlCore.Features.Hub.Contracts.KyWindow KydlCore.Features.Hub.Contracts.KyUi::Open(System.String,System.String,System.Func`1<UnityEngine.UIElements.VisualElement>,System.Action)
+  method KydlCore.Features.Hub.Contracts.KyWindow KydlCore.Features.Hub.Contracts.KyUi::Open(System.String,System.String,UnityEngine.UIElements.VisualElement)
   method KydlCore.Features.Hub.Contracts.KyWindow KydlCore.Features.Hub.Contracts.KyUi::Open(System.String,System.String,UnityEngine.UIElements.VisualElement,System.Action)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyUi::Close(System.String,System.String)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyUi::IsOpen(System.String,System.String)
@@ -791,6 +814,7 @@ sealed class KydlCore.Features.Items.Contracts.KyRecipe
   method System.Void KydlCore.Features.Items.Contracts.KyRecipe::set_MinStationLevel(System.Int32)
   method System.Void KydlCore.Features.Items.Contracts.KyRecipe::set_Resources(KydlCore.Features.Items.Contracts.KyResource[])
 static class KydlCore.Features.Items.Contracts.KyRecipeConfig
+  method System.Boolean KydlCore.Features.Items.Contracts.KyRecipeConfig::Bind(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,KydlCore.Features.Items.Contracts.KyContribution)
   method System.Boolean KydlCore.Features.Items.Contracts.KyRecipeConfig::Bind(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,KydlCore.Features.Items.Contracts.KyContribution,System.String)
 sealed class KydlCore.Features.Items.Contracts.KyResource
   method System.Boolean KydlCore.Features.Items.Contracts.KyResource::get_Recover()
@@ -853,6 +877,8 @@ abstract class KydlCore.ServerSync.CustomSyncedValueBase
   method System.Void KydlCore.ServerSync.CustomSyncedValueBase::set_LocalBaseValue(System.Object)
   method System.Void KydlCore.ServerSync.CustomSyncedValueBase::set_localIsOwner(System.Boolean)
 sealed class KydlCore.ServerSync.CustomSyncedValue`1
+  method System.Void KydlCore.ServerSync.CustomSyncedValue`1::.ctor(KydlCore.ServerSync.ConfigSync,System.String)
+  method System.Void KydlCore.ServerSync.CustomSyncedValue`1::.ctor(KydlCore.ServerSync.ConfigSync,System.String,T)
   method System.Void KydlCore.ServerSync.CustomSyncedValue`1::.ctor(KydlCore.ServerSync.ConfigSync,System.String,T,System.Int32)
   method System.Void KydlCore.ServerSync.CustomSyncedValue`1::AssignLocalValue(T)
   method System.Void KydlCore.ServerSync.CustomSyncedValue`1::set_Value(T)
@@ -910,6 +936,7 @@ sealed class KydlCore.Ui.UiColorPicker
   method UnityEngine.Color KydlCore.Ui.UiColorPicker::get_Color()
   method UnityEngine.UIElements.VisualElement KydlCore.Ui.UiColorPicker::get_Root()
 static class KydlCore.Ui.UiControls
+  method UnityEngine.UIElements.Button KydlCore.Ui.UiControls::Button(System.String,System.Action)
   method UnityEngine.UIElements.Button KydlCore.Ui.UiControls::Button(System.String,System.Action,System.Boolean)
   method UnityEngine.UIElements.Button KydlCore.Ui.UiControls::Dropdown(System.Collections.Generic.IList`1<System.String>,System.String,System.Func`2<System.String,System.String>,System.Action`1<System.String>)
   method UnityEngine.UIElements.Button KydlCore.Ui.UiControls::Field(System.String,System.Action)
@@ -955,6 +982,7 @@ static class KydlCore.Ui.UiKit
   method T KydlCore.Ui.UiKit::Style(T,KydlCore.Ui.TextRole)
   method T KydlCore.Ui.UiKit::Tint(T,KydlCore.Ui.TextRole)
   method UnityEngine.Color KydlCore.Ui.UiKit::ColorOf(KydlCore.Ui.TextRole)
+  method UnityEngine.UIElements.Label KydlCore.Ui.UiKit::Label(System.String,System.Single,UnityEngine.Color)
   method UnityEngine.UIElements.Label KydlCore.Ui.UiKit::Label(System.String,System.Single,UnityEngine.Color,System.Boolean)
   method UnityEngine.UIElements.Label KydlCore.Ui.UiKit::TextLabel(System.String,KydlCore.Ui.TextRole)
   method UnityEngine.UIElements.PanelSettings KydlCore.Ui.UiKit::get_Settings()
@@ -982,6 +1010,8 @@ static class KydlCore.Ui.UiPad
   method System.Collections.Generic.List`1<UnityEngine.UIElements.VisualElement> KydlCore.Ui.UiPad::Targets(UnityEngine.UIElements.VisualElement)
   method System.String KydlCore.Ui.UiPad::Describe(UnityEngine.UIElements.VisualElement)
   method System.String KydlCore.Ui.UiPad::get_PadClass()
+  method T KydlCore.Ui.UiPad::Mark(T,System.Action)
+  method T KydlCore.Ui.UiPad::Mark(T,System.Action,System.Action`1<System.Int32>)
   method T KydlCore.Ui.UiPad::Mark(T,System.Action,System.Action`1<System.Int32>,System.Func`1<System.String>)
 sealed class KydlCore.Ui.UiScroll
   method System.Void KydlCore.Ui.UiScroll::.ctor(System.String)
@@ -997,6 +1027,7 @@ sealed class KydlCore.Ui.UiSlider
   method System.Single KydlCore.Ui.UiSlider::get_Max()
   method System.Single KydlCore.Ui.UiSlider::get_Min()
   method System.Single KydlCore.Ui.UiSlider::get_Value()
+  method System.Void KydlCore.Ui.UiSlider::.ctor(System.Single,System.Single,System.Single,System.String,System.Action`1<System.Single>)
   method System.Void KydlCore.Ui.UiSlider::.ctor(System.Single,System.Single,System.Single,System.String,System.Action`1<System.Single>,System.Collections.Generic.IList`1<System.Single>)
   method System.Void KydlCore.Ui.UiSlider::set_Enabled(System.Boolean)
   method UnityEngine.UIElements.VisualElement KydlCore.Ui.UiSlider::get_Root()

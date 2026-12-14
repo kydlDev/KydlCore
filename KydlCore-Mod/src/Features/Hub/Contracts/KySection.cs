@@ -28,10 +28,17 @@ public sealed class KySection
     /// <summary>The rows, top to bottom.</summary>
     public IReadOnlyList<KyRow> Rows => _rows;
 
+    /// <summary>Same as the full overload; maxValue take their default values ("").</summary>
+    public KySection Value(string label, string value)
+    {
+        ModLog.Verbose("KySection.Value: overload without maxValue (defaults used)");
+        return Value(label, value, "");
+    }
+
     /// <summary>
     ///     A label and its value; where the value changes with quality, maxValue is shown in a second column.
     /// </summary>
-    public KySection Value(string label, string value, string maxValue = "")
+    public KySection Value(string label, string value, string maxValue)
     {
         if (CoreLog.On)
         {

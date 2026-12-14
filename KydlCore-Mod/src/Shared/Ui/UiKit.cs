@@ -412,11 +412,18 @@ public static partial class UiKit
         chip.AddToClassList(ChipClass);
     }
 
+    /// <summary>Same as the full overload; title take their default values (false).</summary>
+    public static Label Label(string text, float size, Color color)
+    {
+        UiLog.Verbose("UiKit.Label: overload without title (defaults used)");
+        return Label(text, size, color, false);
+    }
+
     /// <summary>
     ///     A text label (not clickable) with a size and colour; title = the title font. KydlCore's own pages only: a
     ///     mod uses <see cref="TextLabel" />.
     /// </summary>
-    public static Label Label(string text, float size, Color color, bool title = false)
+    public static Label Label(string text, float size, Color color, bool title)
     {
         if (UiLog.On)
         {

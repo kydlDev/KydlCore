@@ -116,7 +116,17 @@ public abstract class CustomSyncedValueBase
 [PublicAPI]
 public sealed class CustomSyncedValue<T> : CustomSyncedValueBase
 {
-    public CustomSyncedValue(ConfigSync configSync, string identifier, T value = default!, int priority = 0) : base(
+    /// <summary>Same as the full constructor; value, priority take their default values (default!, 0).</summary>
+    public CustomSyncedValue(ConfigSync configSync, string identifier) : this(configSync, identifier, default!, 0)
+    {
+    }
+
+    /// <summary>Same as the full constructor; priority take their default values (0).</summary>
+    public CustomSyncedValue(ConfigSync configSync, string identifier, T value) : this(configSync, identifier, value, 0)
+    {
+    }
+
+    public CustomSyncedValue(ConfigSync configSync, string identifier, T value, int priority) : base(
         configSync, identifier, typeof(T), priority)
     {
         Value = value;

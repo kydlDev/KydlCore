@@ -34,6 +34,14 @@ public static class FlightRecorder
     /// <summary>How many objects are tracked now (all mods).</summary>
     public static int TrackedCount => FlightHost.TrackedCount;
 
+    /// <summary>Same as the full overload; facts take their default values (null).</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool Track(Component target, string label)
+    {
+        ModLog.Verbose("FlightRecorder.Track: overload without facts (defaults used)");
+        return TrackCore(ModContexts.For(Assembly.GetCallingAssembly()), target, label, null);
+    }
+
     /// <summary>
     ///     Tracks an object: every sample records its position, speed, health, AI target, network owner, whether its
     ///     zone is loaded, and the text <paramref name="facts" /> returns (the mod's own state; keep it short and cheap
@@ -44,10 +52,17 @@ public static class FlightRecorder
     ///     Whether it is tracked afterwards (false: null object, recorder off, or 200 objects already tracked).
     /// </returns>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static bool Track(Component target, string label, Func<string> facts = null)
+    public static bool Track(Component target, string label, Func<string> facts)
+    {
+        ModLog.Verbose("FlightRecorder.Track: capturing the calling mod");
+        return TrackCore(ModContexts.For(Assembly.GetCallingAssembly()), target, label, facts);
+    }
+
+    private static bool TrackCore(ModContext ctx, Component target, string label, Func<string> facts)
     {
         return FlightHost.Track(ModContexts.For(Assembly.GetCallingAssembly()), target, label, facts);
     }
+
 
     /// <summary>Stops tracking an object (its history is dropped). Returns whether it was tracked.</summary>
     public static bool Untrack(Component target)

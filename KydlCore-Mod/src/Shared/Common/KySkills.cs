@@ -19,15 +19,27 @@ public static partial class KySkills
 {
     private static readonly Dictionary<Skills.SkillType, Skills.SkillDef> Defs = new();
 
+    /// <summary>Same as the full overload; increaseStep take their default values (1f).</summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static Skills.SkillType Add(string identifier, string name, string description, Sprite icon)
+    {
+        ModLog.Verbose("KySkills.Add: overload without increaseStep (defaults used)");
+        return AddCore(ModContexts.For(Assembly.GetCallingAssembly()), identifier, name, description, icon, 1f);
+    }
+
     /// <summary>
     ///     Adds the skill once (a second call with the same identifier returns the same type). Expected outcome: the
     ///     skill's SkillType.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static Skills.SkillType Add(string identifier, string name, string description, Sprite icon,
-        float increaseStep = 1f)
+    public static Skills.SkillType Add(string identifier, string name, string description, Sprite icon, float increaseStep)
     {
-        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        ModLog.Verbose("KySkills.Add: capturing the calling mod");
+        return AddCore(ModContexts.For(Assembly.GetCallingAssembly()), identifier, name, description, icon, increaseStep);
+    }
+
+    private static Skills.SkillType AddCore(ModContext ctx, string identifier, string name, string description, Sprite icon, float increaseStep)
+    {
         var type = (Skills.SkillType)KySkillRules.TypeNumber(identifier);
         if (!Defs.ContainsKey(type))
         {
@@ -49,6 +61,7 @@ public static partial class KySkills
             $"added {Defs.Count}");
         return type;
     }
+
 
     /// <summary>
     ///     Sets the icon of a skill added before (mods fill it in after AddSkill, e.g. RidingCrop's rendered crop
