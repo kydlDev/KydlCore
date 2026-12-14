@@ -17,11 +17,11 @@ public sealed class KyCell
     private KyCell()
     {
         ModLog.Every("KyCell.KyCell:16", CoreLog.Brief, "KyCell.KyCell");
-        Text = "";
-        ConfirmText = "";
-        YesText = "";
-        NoText = "";
-        Selected = "";
+        Text = string.Empty;
+        ConfirmText = string.Empty;
+        YesText = string.Empty;
+        NoText = string.Empty;
+        Selected = string.Empty;
     }
 
     /// <summary>True when the text may hold rich-text tags (colours, emoji) - e.g. a player-styled name.</summary>

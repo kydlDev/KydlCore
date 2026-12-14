@@ -22,8 +22,6 @@ internal sealed class TabRows
     private const float W2 = 2f;
     private const int B4 = 4;
 
-    private const string Log1 = "1";
-
     private const float RowTolerance = 6f; // tabs on one line differ by the lift of the selected one (3 px)
     private const float BarW = 4f, PagerW = 28f, Gap = 6f, Square = 26f;
     private readonly VisualElement _bar = new() { name = "kydl-tabrows-bar" };
@@ -74,7 +72,7 @@ internal sealed class TabRows
         _pager.style.alignItems = Align.Center;
         _pager.style.display = DisplayStyle.None;
         _pager.style.flexShrink = 0;
-        _number = UiKit.Label(Log1, UiKit.SmallSize, UiKit.TextDim);
+        _number = UiKit.Label(string.Empty, UiKit.SmallSize, UiKit.TextDim);
         _number.style.unityTextAlign = TextAnchor.MiddleCenter;
         _pager.Add(Arrow(-1));
         _pager.Add(_number);

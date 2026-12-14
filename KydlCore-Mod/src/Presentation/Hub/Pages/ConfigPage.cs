@@ -219,7 +219,7 @@ internal sealed partial class ConfigPage : IDisposable
 
         if (shown.Count == 0)
         {
-            Root.Add(UiControls.Note("This mod has no settings."));
+            Root.Add(UiControls.Note(Loc.T("kydlcore_hub_no_settings")));
         }
 
         ScaleFonts(Root);

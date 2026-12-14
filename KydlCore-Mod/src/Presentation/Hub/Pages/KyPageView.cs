@@ -329,7 +329,7 @@ internal static partial class KyPageView
         r.style.flexShrink = 0;
         r.style.marginTop = MarginTop2;
         r.style.marginBottom = MarginBottom2;
-        r.Add(Cell("", LabelWidth, UiKit.TextDim));
+        r.Add(Cell(string.Empty, LabelWidth, UiKit.TextDim));
         r.Add(Cell(row.Value, ValueWidth, UiKit.TextDim));
         r.Add(Cell(row.MaxValue, ValueWidth, UiKit.TextDim));
         {
