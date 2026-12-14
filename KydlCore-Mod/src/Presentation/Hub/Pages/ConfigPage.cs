@@ -208,7 +208,7 @@ internal sealed partial class ConfigPage : IDisposable
         foreach (IGrouping<string, ConfigEntryBase> section in
                  shown.GroupBy(e => e.Definition.Section)) // GroupBy keeps the order of first appearance
         {
-            Root.Add(UiControls.Heading(Text(KyConfigText.SectionKey(_modSlug, section.Key), section.Key)));
+            Root.Add(UiControls.Heading(Text(KyConfigTextRules.SectionKey(_modSlug, section.Key), section.Key)));
             foreach (ConfigEntryBase entry in section)
             {
                 Root.Add(Control(entry));
@@ -272,7 +272,7 @@ internal sealed partial class ConfigPage : IDisposable
 
     private VisualElement Control(ConfigEntryBase entry)
     {
-        string key = Text(KyConfigText.NameKey(_modSlug, entry.Definition.Section, entry.Definition.Key),
+        string key = Text(KyConfigTextRules.NameKey(_modSlug, entry.Definition.Section, entry.Definition.Key),
             entry.Definition.Key);
         var box = new VisualElement();
         box.style.flexShrink = 0;
@@ -298,7 +298,7 @@ internal sealed partial class ConfigPage : IDisposable
         if (!string.IsNullOrEmpty(text))
         {
             box.Add(UiControls.Note(Text(
-                KyConfigText.DescriptionKey(_modSlug, entry.Definition.Section, entry.Definition.Key), text)));
+                KyConfigTextRules.DescriptionKey(_modSlug, entry.Definition.Section, entry.Definition.Key), text)));
         }
 
         ModLog.Verbose(

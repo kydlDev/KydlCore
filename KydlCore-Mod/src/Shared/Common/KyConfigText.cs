@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using System.Text;
 using BepInEx.Configuration;
 using KydlCore.Core;
 using KydlCore.Presentation.Hub.Pages;
@@ -20,10 +19,6 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyConfigText
 {
-    private const string Prefix = "cfg_";
-    private const string DescriptionSuffix = "_desc";
-    private const string ValueMark = "_v_";
-    private const string PartSeparator = "__";
 
     /// <summary>
     ///     Reads the English texts of every shown entry of <paramref name="file" /> and registers them for the calling
@@ -65,17 +60,17 @@ public static class KyConfigText
                 continue;
             }
 
-            table[SectionKey(modSlug, def.Section)] = def.Section;
-            table[NameKey(modSlug, def.Section, def.Key)] = def.Key;
+            table[KyConfigTextRules.SectionKey(modSlug, def.Section)] = def.Section;
+            table[KyConfigTextRules.NameKey(modSlug, def.Section, def.Key)] = def.Key;
             string description = entry.Description?.Description;
             if (!string.IsNullOrEmpty(description))
             {
-                table[DescriptionKey(modSlug, def.Section, def.Key)] = description;
+                table[KyConfigTextRules.DescriptionKey(modSlug, def.Section, def.Key)] = description;
             }
 
             foreach (string value in ValuesOf(entry))
             {
-                table[ValueKey(modSlug, def.Section, def.Key, value)] = value;
+                table[KyConfigTextRules.ValueKey(modSlug, def.Section, def.Key, value)] = value;
             }
         }
 
@@ -100,71 +95,11 @@ public static class KyConfigText
         return values;
     }
 
-    /// <summary>
-    ///     A word for a translation key: lower case letters and digits, every other run of characters one '_'.
-    ///     Expected outcome: "Enable Mod" gives "enable_mod" (empty for null).
-    /// </summary>
-    internal static string Slug(string text)
-    {
-        var sb = new StringBuilder();
-        foreach (char c in text ?? "")
-        {
-            if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))
-            {
-                sb.Append(c);
-            }
-            else if (c >= 'A' && c <= 'Z')
-            {
-                sb.Append((char)(c + ('a' - 'A')));
-            }
-            else if (sb.Length > 0 && sb[sb.Length - 1] != '_')
-            {
-                sb.Append('_');
-            }
-        }
-
-        string slug = sb.ToString().TrimEnd('_');
-        ModLog.Verbose($"KyConfigText.Slug: returns '{slug}' for '{text}'");
-        return slug;
-    }
-
     /// <summary>Expected outcome: the mod's name as a key word.</summary>
     internal static string ModSlug(ModContext ctx)
     {
-        string slug = Slug(ctx?.Name);
+        string slug = KyConfigTextRules.Slug(ctx?.Name);
         ModLog.Verbose($"KyConfigText.ModSlug: returns '{slug}'");
         return slug;
-    }
-
-    /// <summary>Expected outcome: the key of a section's name, e.g. cfg_mymod_general.</summary>
-    internal static string SectionKey(string modSlug, string section)
-    {
-        string key = Prefix + modSlug + "_" + Slug(section);
-        ModLog.Verbose($"KyConfigText.SectionKey: returns {key}");
-        return key;
-    }
-
-    /// <summary>Expected outcome: the key of a setting's name, e.g. cfg_mymod_general__enable_mod.</summary>
-    internal static string NameKey(string modSlug, string section, string key)
-    {
-        string nameKey = SectionKey(modSlug, section) + PartSeparator + Slug(key);
-        ModLog.Verbose($"KyConfigText.NameKey: returns {nameKey}");
-        return nameKey;
-    }
-
-    /// <summary>Expected outcome: the key of a setting's description (the name key plus _desc).</summary>
-    internal static string DescriptionKey(string modSlug, string section, string key)
-    {
-        string descriptionKey = NameKey(modSlug, section, key) + DescriptionSuffix;
-        ModLog.Verbose($"KyConfigText.DescriptionKey: returns {descriptionKey}");
-        return descriptionKey;
-    }
-
-    /// <summary>Expected outcome: the key of one value of a drop-down (the name key plus _v_ and the value).</summary>
-    internal static string ValueKey(string modSlug, string section, string key, string value)
-    {
-        string valueKey = NameKey(modSlug, section, key) + ValueMark + Slug(value);
-        ModLog.Verbose($"KyConfigText.ValueKey: returns {valueKey}");
-        return valueKey;
     }
 }

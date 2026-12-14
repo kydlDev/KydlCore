@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx.Configuration;
@@ -37,7 +38,7 @@ public static class KyRecipeConfig
             ConfigEntry<int> amount = KyNetwork.Share(sync, config.Bind(group, "Amount", recipe.Amount,
                 new ConfigDescription("How many one craft makes (items).", new AcceptableValueRange<int>(1, 999))));
             ConfigEntry<string> resources = KyNetwork.Share(sync, config.Bind(group, "Resources",
-                KyRecipeTextRules.Format(recipe.Resources),
+                KyRecipeTextRules.Format(IngredientsOf(recipe.Resources)),
                 "The ingredients: item prefab, amount, optional amount per quality level - 'Wood:10, Stone:5'."));
             void Apply()
             {
@@ -63,9 +64,38 @@ public static class KyRecipeConfig
         recipe.CraftingStation = station ?? "";
         recipe.MinStationLevel = level;
         recipe.Amount = amount;
-        recipe.Resources = KyRecipeTextRules.Parse(resources, out int skipped);
+        RecipeIngredient[] parsed = KyRecipeTextRules.Parse(resources, out int skipped);
+        recipe.Resources = ResourcesOf(parsed);
         ModLog.Verbose($"KyRecipeConfig.ApplyTo: station '{recipe.CraftingStation}' level {level} amount {amount} - " +
                        $"{recipe.Resources.Length} ingredient(s), {skipped} unreadable part(s) skipped");
+    }
+
+    private static RecipeIngredient[] IngredientsOf(KyResource[] resources)
+    {
+        var list = new List<RecipeIngredient>();
+        foreach (KyResource resource in resources ?? new KyResource[0])
+        {
+            if (resource != null)
+            {
+                list.Add(new RecipeIngredient(resource.Item, resource.Amount, resource.AmountPerLevel));
+            }
+        }
+
+        ModLog.Verbose($"KyRecipeConfig.IngredientsOf: {list.Count} ingredient(s)");
+        return list.ToArray();
+    }
+
+    private static KyResource[] ResourcesOf(RecipeIngredient[] ingredients)
+    {
+        var list = new KyResource[ingredients.Length];
+        for (int i = 0; i < ingredients.Length; i++)
+        {
+            list[i] = new KyResource(ingredients[i].Item, ingredients[i].Amount)
+                { AmountPerLevel = ingredients[i].AmountPerLevel };
+        }
+
+        ModLog.Verbose($"KyRecipeConfig.ResourcesOf: {list.Length} resource(s)");
+        return list;
     }
 
     private static string NameOf(KyContribution contribution)
