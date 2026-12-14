@@ -5,15 +5,16 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using BepInEx;
+using HarmonyLib;
 using KydlCore.Bootstrap;
 using KydlCore.Common;
 using KydlCore.Features.Hub.Contracts;
 using KydlCore.Features.Hub.Infrastructure;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Object = UnityEngine.Object;
 
 namespace KydlCore.Testing.TestHooks;
 
@@ -28,7 +29,8 @@ internal static class F6ShotsTestHooks
 {
     private const int LayoutFrames = 4;
     private const int MaxSteps = 40;
-    private const int MaxWidth = 1600;
+    private const int MaxAsks = 120;
+    private const float WriteSeconds = 20f;
     private const float Overlap = 40f;
     private const string Idle = "idle";
 
@@ -167,10 +169,15 @@ internal static class F6ShotsTestHooks
             }
 
             yield return null;
-            yield return new WaitForEndOfFrame();
             CollectTexts(root, texts);
             string file = $"{F6ShotsJson.Safe(mod)}__{F6ShotsJson.Safe(tab)}__{n:00}.png";
-            Save(root, Path.Combine(_outDir, file));
+            IEnumerator photo = Photograph(root, $"{F6ShotsJson.Safe(mod)}-{F6ShotsJson.Safe(tab)}-{n:00}",
+                Path.Combine(_outDir, file));
+            while (photo.MoveNext())
+            {
+                yield return photo.Current;
+            }
+
             shots.Add(file);
             if (offset >= max)
             {
@@ -215,54 +222,54 @@ internal static class F6ShotsTestHooks
     }
 
     // The hub window as pixels: the element's panel rectangle scaled to the screen, y flipped (screen pixels start at
-    // the bottom).
-    private static void Save(VisualElement root, string path)
+    // the bottom). The picture is GameProbe's (user rule 2026-11-03: screenshots come from GameProbe; no mod references
+    // it, so it is reached by reflection): it grabs the screen, cuts the rectangle of the hub window and writes the
+    // PNG; the file is copied next to the manifest.
+    private static IEnumerator Photograph(VisualElement root, string label, string path)
     {
-        Texture2D screen = ScreenCapture.CaptureScreenshotAsTexture();
-        try
+        Rect r = root.worldBound;
+        float sx = Screen.width / root.panel.visualTree.layout.width;
+        float sy = Screen.height / root.panel.visualTree.layout.height;
+        object[] ask =
         {
-            Rect r = root.worldBound;
-            float sx = screen.width / root.panel.visualTree.layout.width;
-            float sy = screen.height / root.panel.visualTree.layout.height;
-            int x = Mathf.Clamp(Mathf.RoundToInt(r.x * sx), 0, screen.width - 1);
-            int w = Mathf.Clamp(Mathf.RoundToInt(r.width * sx), 1, screen.width - x);
-            int h = Mathf.Clamp(Mathf.RoundToInt(r.height * sy), 1, screen.height);
-            int y = Mathf.Clamp(screen.height - Mathf.RoundToInt(r.yMax * sy), 0, screen.height - h);
-            var crop = new Texture2D(w, h, TextureFormat.RGB24, false);
-            crop.SetPixels(screen.GetPixels(x, y, w, h));
-            crop.Apply();
-            File.WriteAllBytes(path, Shrunk(crop).EncodeToPNG());
-            Object.Destroy(crop);
-        }
-        finally
+            label, Mathf.RoundToInt(r.x * sx), Mathf.RoundToInt(r.y * sy), Mathf.RoundToInt(r.width * sx),
+            Mathf.RoundToInt(r.height * sy)
+        };
+        string png = null;
+        for (int tries = 0; png == null && tries < MaxAsks; tries++)
         {
-            Object.Destroy(screen);
-        }
-
-        ModLog.Verbose($"F6ShotsTestHooks.Save: wrote {path}");
-    }
-
-    // Wider than MaxWidth: scaled down (nearest) so a picture stays readable in one view.
-    private static Texture2D Shrunk(Texture2D src)
-    {
-        if (src.width <= MaxWidth)
-        {
-            return src;
-        }
-
-        float f = (float)MaxWidth / src.width;
-        var dst = new Texture2D(MaxWidth, Mathf.Max(1, Mathf.RoundToInt(src.height * f)), TextureFormat.RGB24, false);
-        for (int y = 0; y < dst.height; y++)
-        {
-            for (int x = 0; x < dst.width; x++)
+            png = Probe("ScreenshotRect", ask) as string;
+            if (png == null)
             {
-                dst.SetPixel(x, y, src.GetPixel(Mathf.RoundToInt(x / f), Mathf.RoundToInt(y / f)));
+                yield return null;
             }
         }
 
-        dst.Apply();
-        ModLog.Verbose($"F6ShotsTestHooks.Shrunk: {src.width}x{src.height} -> {dst.width}x{dst.height}");
-        return dst;
+        if (png == null)
+        {
+            throw new InvalidOperationException("GameProbe took no picture (is Kydl.GameProbe loaded?)");
+        }
+
+        float until = Time.realtimeSinceStartup + WriteSeconds;
+        while (!(Probe("ScreenshotWritten", png) is true))
+        {
+            if (Time.realtimeSinceStartup > until)
+            {
+                throw new TimeoutException("GameProbe did not finish " + png);
+            }
+
+            yield return null;
+        }
+
+        File.Copy(png, path, true);
+        ModLog.Verbose($"F6ShotsTestHooks.Photograph: {path} (GameProbe picture {png})");
+    }
+
+    private static object Probe(string method, params object[] args)
+    {
+        Type api = AccessTools.TypeByName("Kydl.GameProbe.ProbeApi");
+        MethodInfo m = api == null ? null : AccessTools.Method(api, method);
+        return m?.Invoke(null, args);
     }
 
     // what one run of the shots has collected so far

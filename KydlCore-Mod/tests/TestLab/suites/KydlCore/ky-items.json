@@ -1,6 +1,6 @@
 {
   "name": "ky-items",
-  "description": "The KY-Items registry is ready and holds the items of the installed KydlDev mods WhipItUp is switched on for the whole suite (suite.json configOverrides), so the user turning mods off in the test profile cannot decide it.",
+  "description": "The KY-Items registry is ready and lists KydlCore's own 5 lab items (vanilla prefabs, listing only), so it does not depend on any other mod being installed",
   "timeout": 60,
   "steps": [
     {
@@ -20,43 +20,46 @@
       "timeout": 15
     },
     {
-      "do": "wait",
-      "until": {
-        "check": "hook",
-        "name": "kc.itemsAtLeast",
-        "args": {
-          "min": 21,
-          "mod": "com.kydldev.WhipItUp"
-        },
-        "expect": true
-      },
-      "timeout": 15
+      "do": "hook",
+      "name": "kc.labItemsAdd",
+      "expect": "5",
+      "label": "5 lab items accepted"
     },
     {
       "do": "hook",
       "name": "kc.itemsAtLeast",
       "args": {
-        "min": 21,
-        "mod": "com.kydldev.WhipItUp"
+        "min": 5,
+        "mod": "com.kydldev.KydlCore"
       },
-      "label": "21 weapons",
-      "expect": true
+      "expect": true,
+      "label": "5 items of KydlCore"
     },
     {
       "do": "hook",
       "name": "kc.itemsAtLeast",
-      "label": "all mods",
       "args": {
-        "min": 21
+        "min": 5
       },
-      "expect": true
+      "expect": true,
+      "label": "all mods"
+    },
+    {
+      "do": "hook",
+      "name": "kc.labItemsRemove",
+      "expect": "0",
+      "label": "lab items withdrawn"
     },
     {
       "do": "cleanArena"
     }
   ],
   "asserts": [
-    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
     {
       "check": "noErrors",
       "source": "KydlCore"

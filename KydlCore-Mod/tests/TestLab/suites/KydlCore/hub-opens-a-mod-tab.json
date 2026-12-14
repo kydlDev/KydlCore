@@ -1,6 +1,6 @@
 {
   "name": "hub-opens-a-mod-tab",
-  "description": "Open(mod, tab) goes straight to that mod's tab",
+  "description": "Open(mod, tab) goes straight to that mod's tab (KydlCore's own lab mod)",
   "timeout": 60,
   "steps": [
     {
@@ -11,9 +11,15 @@
     },
     {
       "do": "hook",
+      "name": "kc.labModAdd",
+      "contains": "3 tabs"
+    },
+    {
+      "do": "hook",
       "name": "kc.hubOpen",
       "args": {
-        "mod": "com.kydldev.WhipItUp"
+        "mod": "com.kydldev.KydlCoreLab",
+        "tab": "beta"
       },
       "expect": true
     },
@@ -24,19 +30,28 @@
     {
       "do": "check",
       "check": "uiVisible",
-      "text": "WhipItUp",
-      "label": "the mod's name is on screen"
+      "text": "KydlCore Lab beta",
+      "label": "the lab mod's beta tab is on screen"
     },
     {
       "do": "hook",
       "name": "kc.hubClose"
     },
     {
+      "do": "hook",
+      "name": "kc.labModRemove",
+      "expect": "0"
+    },
+    {
       "do": "cleanArena"
     }
   ],
   "asserts": [
-    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
     {
       "check": "noErrors",
       "source": "KydlCore"
