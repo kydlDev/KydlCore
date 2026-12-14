@@ -1,0 +1,78 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using BepInEx.Configuration;
+using KydlCore.Common;
+using KydlCore.Features.Items.Domain;
+using KydlCore.ServerSync;
+
+namespace KydlCore.Features.Items.Contracts;
+
+/// <summary>
+///     Makes the recipe of a contribution a setting (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's ItemManager and
+///     PieceManager). Call <see cref="Bind" /> before <see cref="KyItems.Contribute" />: the ingredients, the crafting
+///     station, its level and the amount one craft makes come from the mod's config file (the server decides them), and a
+///     change - also one sent by the server after joining - updates the recipe in the game at once.
+/// </summary>
+public static class KyRecipeConfig
+{
+    /// <summary>
+    ///     Binds "Crafting station", "Station level", "Amount" and "Resources" in section <paramref name="section" />
+    ///     (empty = the contribution's display name or prefab name) and puts the values on its recipe. Resources are
+    ///     written <c>Wood:10, Stone:5</c> (item prefab, amount, optional amount per quality level). Expected outcome:
+    ///     true when the contribution has a recipe that is now driven by the config file.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool Bind(ConfigFile config, ConfigSync sync, KyContribution contribution, string section = "")
+    {
+        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        bool bound = config != null && contribution != null && contribution.Recipe != null;
+        if (bound)
+        {
+            KyRecipe recipe = contribution.Recipe;
+            string group = string.IsNullOrEmpty(section) ? NameOf(contribution) : section;
+            ConfigEntry<string> station = KyNetwork.Share(sync, config.Bind(group, "Crafting station",
+                recipe.CraftingStation, "The crafting station prefab ('piece_workbench'); empty = no station."));
+            ConfigEntry<int> level = KyNetwork.Share(sync, config.Bind(group, "Station level", recipe.MinStationLevel,
+                new ConfigDescription("The station level the recipe needs.", new AcceptableValueRange<int>(1, 10))));
+            ConfigEntry<int> amount = KyNetwork.Share(sync, config.Bind(group, "Amount", recipe.Amount,
+                new ConfigDescription("How many one craft makes (items).", new AcceptableValueRange<int>(1, 999))));
+            ConfigEntry<string> resources = KyNetwork.Share(sync, config.Bind(group, "Resources",
+                KyRecipeTextRules.Format(recipe.Resources),
+                "The ingredients: item prefab, amount, optional amount per quality level - 'Wood:10, Stone:5'."));
+            void Apply()
+            {
+                ApplyTo(recipe, station.Value, level.Value, amount.Value, resources.Value);
+                KyItems.RefreshRecipe(contribution);
+            }
+
+            ApplyTo(recipe, station.Value, level.Value, amount.Value, resources.Value);
+            station.SettingChanged += (_, _) => Apply();
+            level.SettingChanged += (_, _) => Apply();
+            amount.SettingChanged += (_, _) => Apply();
+            resources.SettingChanged += (_, _) => Apply();
+        }
+
+        ModLog.Verbose(ctx,
+            $"KyRecipeConfig.Bind: '{(contribution == null ? "<none>" : contribution.Id)}' - bound={bound}, server " +
+            $"decides={sync != null}");
+        return bound;
+    }
+
+    private static void ApplyTo(KyRecipe recipe, string station, int level, int amount, string resources)
+    {
+        recipe.CraftingStation = station ?? "";
+        recipe.MinStationLevel = level;
+        recipe.Amount = amount;
+        recipe.Resources = KyRecipeTextRules.Parse(resources, out int skipped);
+        ModLog.Verbose($"KyRecipeConfig.ApplyTo: station '{recipe.CraftingStation}' level {level} amount {amount} - " +
+                       $"{recipe.Resources.Length} ingredient(s), {skipped} unreadable part(s) skipped");
+    }
+
+    private static string NameOf(KyContribution contribution)
+    {
+        string name = !string.IsNullOrEmpty(contribution.DisplayName) ? contribution.DisplayName
+            : contribution.Prefab != null ? contribution.Prefab.name : contribution.Id;
+        ModLog.Verbose($"KyRecipeConfig.NameOf: '{contribution.Id}' -> '{name}'");
+        return name;
+    }
+}

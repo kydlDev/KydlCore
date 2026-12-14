@@ -22,7 +22,7 @@ namespace KydlCore.Features.Items.Contracts;
 [SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
     Justification =
         "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
-public static class KyItems
+public static partial class KyItems
 {
     /// <summary>The build menu category of the user's pieces; never change the string.</summary>
     public const string CategoryName = KyCategory.Name;

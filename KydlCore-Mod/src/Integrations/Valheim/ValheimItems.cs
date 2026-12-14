@@ -170,11 +170,8 @@ internal sealed class ValheimItems : IKyGameSide
         Recipe recipe = ScriptableObject.CreateInstance<Recipe>();
         recipe.name = name;
         recipe.m_item = c.Prefab.GetComponent<ItemDrop>();
-        recipe.m_amount = Math.Max(1, c.Recipe.Amount);
         recipe.m_enabled = true;
-        recipe.m_craftingStation = Station(c.Recipe.CraftingStation);
-        recipe.m_minStationLevel = Math.Max(1, c.Recipe.MinStationLevel);
-        recipe.m_resources = Requirements(c.Recipe, id);
+        FillRecipe(recipe, c, id);
         db.m_recipes.Add(recipe);
         ModLog.Verbose(
             $"ValheimItems.AddRecipe: {id} '{name}' - station '{c.Recipe.CraftingStation}' " +
@@ -182,6 +179,48 @@ internal sealed class ValheimItems : IKyGameSide
             $"level {recipe.m_minStationLevel}, {recipe.m_resources.Length} requirement(s), " +
             $"amount {recipe.m_amount}");
         return recipe.m_item != null;
+    }
+
+    // The values of a contribution's KyRecipe on a game recipe (made new or updated after a settings change).
+    private static void FillRecipe(Recipe recipe, KyContribution c, string id)
+    {
+        recipe.m_amount = Math.Max(1, c.Recipe.Amount);
+        recipe.m_craftingStation = Station(c.Recipe.CraftingStation);
+        recipe.m_minStationLevel = Math.Max(1, c.Recipe.MinStationLevel);
+        recipe.m_resources = Requirements(c.Recipe, id);
+        ModLog.Verbose($"ValheimItems.FillRecipe: {id} '{recipe.name}' - amount {recipe.m_amount}, level " +
+                       $"{recipe.m_minStationLevel}, {recipe.m_resources.Length} requirement(s)");
+    }
+
+    public bool RefreshRecipe(KyContribution c, string id)
+    {
+        bool updated = false;
+        if (c != null && c.Recipe != null && c.Prefab != null)
+        {
+            if (c.Kind == KyKind.Piece)
+            {
+                Piece piece = c.Prefab.GetComponent<Piece>();
+                if (piece != null)
+                {
+                    piece.m_craftingStation = Station(c.Recipe.CraftingStation);
+                    piece.m_resources = Requirements(c.Recipe, id);
+                    updated = true;
+                }
+            }
+            else if (ObjectDB.instance != null)
+            {
+                string name = $"Recipe_{c.Prefab.name}";
+                Recipe recipe = ObjectDB.instance.m_recipes.Find(r => r != null && r.name == name);
+                if (recipe != null)
+                {
+                    FillRecipe(recipe, c, id);
+                    updated = true;
+                }
+            }
+        }
+
+        ModLog.Verbose($"ValheimItems.RefreshRecipe: {id} - updated={updated}");
+        return updated;
     }
 
     private static bool AddPiece(KyContribution c, string id)
