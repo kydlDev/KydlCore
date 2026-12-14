@@ -272,6 +272,38 @@ internal sealed partial class ConfigPage : IDisposable
         return text;
     }
 
+    private void AddControlRow(VisualElement box, ConfigEntryBase entry, string key, bool locked, bool serverLocked)
+    {
+        VisualElement control = locked ? LockedValue(entry) : Make(entry, key);
+        bool toggle = control.name == "kydl-toggle";
+        if (!toggle)
+        {
+            Compact(control);
+        }
+
+        box.Add(toggle ? control : Row(key, control));
+        if (locked)
+        {
+            box.Add(UiControls.Note(serverLocked
+                ? "Set by the server: only an admin can change this."
+                : "Admin only: only the host / an admin can change this."));
+        }
+
+        ModLog.Verbose($"ConfigPage.AddControlRow: {key} toggle {toggle}, locked {locked}");
+    }
+
+    private void AddDescription(VisualElement box, ConfigEntryBase entry)
+    {
+        string text = entry.Description == null ? null : entry.Description.Description;
+        if (!string.IsNullOrEmpty(text))
+        {
+            box.Add(UiControls.Note(Text(
+                KyConfigTextRules.DescriptionKey(_modSlug, entry.Definition.Section, entry.Definition.Key), text)));
+        }
+
+        ModLog.Verbose($"ConfigPage.AddDescription: {entry.Definition.Key} has text {!string.IsNullOrEmpty(text)}");
+    }
+
     private VisualElement Control(ConfigEntryBase entry)
     {
         string key = Text(KyConfigTextRules.NameKey(_modSlug, entry.Definition.Section, entry.Definition.Key),
@@ -282,26 +314,8 @@ internal sealed partial class ConfigPage : IDisposable
         bool serverLocked =
             ConfigControlMap.IsReadOnly(tags); // ServerSync: this player may not change the server's value
         bool locked = serverLocked || (ConfigControlMap.IsAdminOnly(tags) && !MayEditAdminOnly());
-        VisualElement control = locked ? LockedValue(entry) : Make(entry, key);
-        if (control.name != "kydl-toggle")
-        {
-            Compact(control);
-        }
-
-        box.Add(control.name == "kydl-toggle" ? control : Row(key, control));
-        if (locked)
-        {
-            box.Add(UiControls.Note(serverLocked
-                ? "Set by the server: only an admin can change this."
-                : "Admin only: only the host / an admin can change this."));
-        }
-
-        string text = entry.Description == null ? null : entry.Description.Description;
-        if (!string.IsNullOrEmpty(text))
-        {
-            box.Add(UiControls.Note(Text(
-                KyConfigTextRules.DescriptionKey(_modSlug, entry.Definition.Section, entry.Definition.Key), text)));
-        }
+        AddControlRow(box, entry, key, locked, serverLocked);
+        AddDescription(box, entry);
 
         ModLog.Verbose(
             $"ConfigPage: control for {entry.Definition.Section} / {key} " +

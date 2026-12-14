@@ -196,8 +196,8 @@ public partial class ConfigSync
 
     public class InvalidDeserializationTypeException : Exception
     {
-        public string expected = null!;
-        public string field = "";
-        public string received = null!;
+        public string expected { get; set; } = null!;
+        public string field { get; set; } = "";
+        public string received { get; set; } = null!;
     }
 }

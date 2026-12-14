@@ -867,6 +867,14 @@ class KydlCore.ServerSync.ConfigSync
   method System.Void KydlCore.ServerSync.ConfigSync::set_ModRequired(System.Boolean)
   method System.Void KydlCore.ServerSync.ConfigSync::set_ProcessingServerUpdate(System.Boolean)
   method System.Void KydlCore.ServerSync.ConfigSync::set_RequireExactVersion(System.Boolean)
+class KydlCore.ServerSync.ConfigSync/InvalidDeserializationTypeException
+  method System.String KydlCore.ServerSync.ConfigSync/InvalidDeserializationTypeException::get_expected()
+  method System.String KydlCore.ServerSync.ConfigSync/InvalidDeserializationTypeException::get_field()
+  method System.String KydlCore.ServerSync.ConfigSync/InvalidDeserializationTypeException::get_received()
+  method System.Void KydlCore.ServerSync.ConfigSync/InvalidDeserializationTypeException::.ctor()
+  method System.Void KydlCore.ServerSync.ConfigSync/InvalidDeserializationTypeException::set_expected(System.String)
+  method System.Void KydlCore.ServerSync.ConfigSync/InvalidDeserializationTypeException::set_field(System.String)
+  method System.Void KydlCore.ServerSync.ConfigSync/InvalidDeserializationTypeException::set_received(System.String)
 class KydlCore.ServerSync.ConfigurationManagerAttributes
   field KydlCore.ServerSync.ConfigurationManagerAttributes::ReadOnly : System.Nullable`1<System.Boolean>
   method System.Void KydlCore.ServerSync.ConfigurationManagerAttributes::.ctor()
