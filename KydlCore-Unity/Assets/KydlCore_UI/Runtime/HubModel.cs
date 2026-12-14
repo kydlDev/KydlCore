@@ -168,6 +168,10 @@ internal sealed class HubModel
             tab.Order = order;
             _dirty = true;
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         Settle();
         return list.Any(t => t.Id == id);
@@ -314,6 +318,10 @@ internal sealed class HubModel
             _parts[key] = now;
             _dirty = true;
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         Settle();
         return true;
@@ -420,6 +428,10 @@ internal sealed class HubModel
             }
 
             tab = PartId(tab, parts[0]);
+        }
+        else
+        {
+            // no other case needs anything here
         }
 
         if (SelectedMod != guid || SelectedTab != tab)

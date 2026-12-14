@@ -71,6 +71,10 @@ public class UiLogTests
         {
             m = m.MakeGenericMethod(typeof(string));
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         return (Action<string>)m.Invoke(null, new object[] { a });
     }

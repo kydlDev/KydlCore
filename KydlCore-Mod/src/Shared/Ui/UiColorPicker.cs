@@ -180,6 +180,10 @@ public sealed class UiColorPicker
         {
             _s = s; // grey: hue undefined, keep the last one
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         Show(false);
         _changed?.Invoke(Hex);
@@ -261,6 +265,10 @@ public sealed class UiColorPicker
         else if (v > V0_001)
         {
             _s = s;
+        }
+        else
+        {
+            // no other case needs anything here
         }
 
         Show(true);

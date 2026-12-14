@@ -141,6 +141,10 @@ public static class TestWorldCleanup
         {
             kind = CleanupKind.Stump;
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         {
             CleanupKind kindOf = kind;

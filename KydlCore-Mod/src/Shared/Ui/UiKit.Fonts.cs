@@ -39,6 +39,10 @@ public static partial class UiKit
             {
                 any = f;
             }
+            else
+            {
+                // no other case needs anything here
+            }
         }
 
         if (_bodyFont == null)

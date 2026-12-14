@@ -131,6 +131,10 @@ internal static class TriggerRules
                 sb.Append('-');
                 dash = true;
             }
+            else
+            {
+                // no other case needs anything here
+            }
 
             if (sb.Length >= max)
             {

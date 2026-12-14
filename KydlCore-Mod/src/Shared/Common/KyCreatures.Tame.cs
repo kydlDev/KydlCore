@@ -49,6 +49,10 @@ public static partial class KyCreatures
             TamableOf(ai) = null;
             tameable = null;
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         if (tameable != null)
         {

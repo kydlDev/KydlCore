@@ -93,6 +93,10 @@ public static class KyConfigText
         {
             values = list.AcceptableValues;
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         ModLog.Verbose($"KyConfigText.ValuesOf: returns {values.Count} value(s) for {entry.Definition.Key}");
         return values;

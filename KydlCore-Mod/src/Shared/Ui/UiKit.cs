@@ -214,6 +214,10 @@ public static partial class UiKit
         {
             e.style.unityFont = font;
         }
+        else
+        {
+            // no other case needs anything here
+        }
     }
 
     // --- style helpers

@@ -54,6 +54,10 @@ internal sealed class FlightListener : ILogListener
             {
                 FlightHost.LabReset();
             }
+            else
+            {
+                // no other case needs anything here
+            }
 
             return;
         }

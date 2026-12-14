@@ -44,6 +44,10 @@ public static class KyConfigTextRules
             {
                 sb.Append('_');
             }
+            else
+            {
+                // no other case needs anything here
+            }
         }
 
         string slug = sb.ToString().TrimEnd('_');

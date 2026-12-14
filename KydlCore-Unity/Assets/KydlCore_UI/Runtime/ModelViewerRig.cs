@@ -168,6 +168,10 @@ internal sealed class ModelViewerRig : IModelScene
             lay = Quaternion.Euler(0f, F90, 0f);
             axis = "Z";
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         _model.transform.localRotation = lay;
         Bounds laid = WorldBounds(_model);

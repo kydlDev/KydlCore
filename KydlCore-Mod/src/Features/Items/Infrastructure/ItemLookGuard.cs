@@ -97,6 +97,10 @@ internal static class ItemLookGuard
         {
             desc = piece.m_description;
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         if (BadText(loc.Localize(token), token))
         {

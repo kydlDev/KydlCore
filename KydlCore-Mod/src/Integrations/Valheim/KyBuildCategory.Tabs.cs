@@ -131,6 +131,10 @@ internal static partial class KyBuildCategory
             table.m_categoryLabels.RemoveAt(i);
             changed = 1;
         }
+        else
+        {
+            // no other case needs anything here
+        }
 
         if (CoreLog.On)
         {

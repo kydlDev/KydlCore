@@ -47,6 +47,10 @@ internal static partial class FlightHost
                 kv.Value.Gone = true;
                 gone.Add(new KeyValuePair<string, string>(kv.Key, kv.Value.Mod));
             }
+            else
+            {
+                // no other case needs anything here
+            }
         }
 
         Store(now, env, samples, gone);
