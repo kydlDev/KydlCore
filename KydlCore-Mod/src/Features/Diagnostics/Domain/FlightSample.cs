@@ -50,8 +50,8 @@ internal readonly struct FlightSample : IEquatable<FlightSample>
 
     /// <summary>Value equality (S3898).</summary>
     bool IEquatable<FlightSample>.Equals(FlightSample other)
-        => Time.Equals(other.Time) && X.Equals(other.X) && Y.Equals(other.Y) && Z.Equals(other.Z)
-           && Speed.Equals(other.Speed) && object.Equals(Facts, other.Facts);
+        => Time.CompareTo(other.Time) == 0 && X.CompareTo(other.X) == 0 && Y.CompareTo(other.Y) == 0 && Z.CompareTo(other.Z) == 0
+           && Speed.CompareTo(other.Speed) == 0 && object.Equals(Facts, other.Facts);
 
     /// <inheritdoc />
     public override bool Equals(object obj)

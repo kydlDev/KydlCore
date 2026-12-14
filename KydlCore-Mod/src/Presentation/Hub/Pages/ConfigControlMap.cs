@@ -97,12 +97,36 @@ internal static partial class ConfigControlMap
     };
 
     private static ControlKind KindOfType(Type t, bool hasRange, bool hasList)
-        => NamedKinds.TryGetValue(t.FullName ?? string.Empty, out ControlKind named) ? named
-            : DirectKinds.TryGetValue(t, out ControlKind direct) ? direct
-            : t.IsEnum ? ControlKind.Dropdown
-            : t == typeof(string) ? (hasList ? ControlKind.Dropdown : ControlKind.Text)
-            : Array.IndexOf(RangeTypes, t) >= 0 ? (hasRange ? ControlKind.Slider : ControlKind.Number)
-            : ControlKind.Unsupported;
+    {
+        ControlKind kind;
+        if (NamedKinds.TryGetValue(t.FullName ?? string.Empty, out ControlKind named))
+        {
+            kind = named;
+        }
+        else if (DirectKinds.TryGetValue(t, out ControlKind direct))
+        {
+            kind = direct;
+        }
+        else if (t.IsEnum)
+        {
+            kind = ControlKind.Dropdown;
+        }
+        else if (t == typeof(string))
+        {
+            kind = hasList ? ControlKind.Dropdown : ControlKind.Text;
+        }
+        else if (Array.IndexOf(RangeTypes, t) >= 0)
+        {
+            kind = hasRange ? ControlKind.Slider : ControlKind.Number;
+        }
+        else
+        {
+            kind = ControlKind.Unsupported;
+        }
+
+        ModLog.Every("ConfigControlMap.KindOfType", CoreLog.Brief, $"ConfigControlMap.KindOfType({t.Name}): returns {kind}");
+        return kind;
+    }
 
     // before the enums a key is pressed, not picked from ~300 names
     private static ControlKind KindOf(Type t, bool hasRange, bool hasList)

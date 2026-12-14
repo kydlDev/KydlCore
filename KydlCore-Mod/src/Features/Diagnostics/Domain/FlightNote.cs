@@ -37,7 +37,7 @@ internal readonly struct FlightNote : IEquatable<FlightNote>
 
     /// <summary>Value equality (S3898).</summary>
     bool IEquatable<FlightNote>.Equals(FlightNote other)
-        => Time.Equals(other.Time) && object.Equals(Source, other.Source) && object.Equals(Text, other.Text);
+        => Time.CompareTo(other.Time) == 0 && object.Equals(Source, other.Source) && object.Equals(Text, other.Text);
 
     /// <inheritdoc />
     public override bool Equals(object obj)

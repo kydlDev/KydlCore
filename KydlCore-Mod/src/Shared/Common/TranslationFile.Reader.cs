@@ -356,6 +356,8 @@ internal static partial class TranslationFile
             case 'f':
                 unescaped = '\f';
                 break;
+            default:
+                break;
         }
 
         if (CoreLog.On)
@@ -455,6 +457,10 @@ internal static partial class TranslationFile
         else if (c == '}' || c == ']')
         {
             change = -1;
+        }
+        else
+        {
+            // any other character keeps the depth
         }
 
         if (CoreLog.On)
