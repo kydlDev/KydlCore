@@ -790,7 +790,6 @@ static class KydlCore.Features.Items.Contracts.KyItems
   method KydlCore.Features.Items.Contracts.KyEntry KydlCore.Features.Items.Contracts.KyItems::FindById(System.String)
   method KydlCore.Features.Items.Contracts.KyResult KydlCore.Features.Items.Contracts.KyItems::Contribute(KydlCore.Features.Items.Contracts.KyContribution)
   method System.Boolean KydlCore.Features.Items.Contracts.KyItems::IsUserGuid(System.String)
-  method System.Boolean KydlCore.Features.Items.Contracts.KyItems::Register(UnityEngine.GameObject,System.String,KydlCore.Features.Items.Contracts.KyKind,System.String[])
   method System.Boolean KydlCore.Features.Items.Contracts.KyItems::Withdraw(System.String)
   method System.Boolean KydlCore.Features.Items.Contracts.KyItems::get_Ready()
   method System.Collections.Generic.IEnumerable`1<KydlCore.Features.Items.Contracts.KyEntry> KydlCore.Features.Items.Contracts.KyItems::ByMod(System.String)
