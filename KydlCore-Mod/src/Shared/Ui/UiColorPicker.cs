@@ -15,6 +15,26 @@ namespace KydlCore.Ui;
 /// </summary>
 public sealed class UiColorPicker
 {
+    private const int Height26 = 26;
+    private const int _preview4 = 4;
+    private const int MarginTop8 = 8;
+    private const int MarginBottom4 = 4;
+    private const int Width28 = 28;
+    private const int Height28 = 28;
+    private const int MarginRight6 = 6;
+    private const int MarginTop4 = 4;
+    private const int Sw4 = 4;
+    private const int Sw2 = 2;
+    private const int UiSlider255 = 255;
+    private const float Times255 = 255f;
+    private const float DivideBy255 = 255f;
+    private const float F0_25 = 0.25f;
+    private const int Hex7 = 7;
+    private const int Width130 = 130;
+    private const float V0_001 = 0.001f;
+    private const float S0_001 = 0.001f;
+    private const float Times100 = 100f;
+
     private static readonly string[] Palette =
     {
         "#FFFFFF", "#000000", "#E8D5A9", "#FFB85C", "#C0392B", "#E67E22", "#F1C40F", "#2ECC71", "#1ABC9C", "#00FFFF",
@@ -51,8 +71,8 @@ public sealed class UiColorPicker
         Root = new VisualElement();
         Root.style.flexShrink = 0;
         _preview = new VisualElement();
-        _preview.style.height = 26;
-        UiKit.Radius(_preview, 4);
+        _preview.style.height = Height26;
+        UiKit.Radius(_preview, _preview4);
         UiKit.Borders(_preview, 1, UiKit.Border);
         Root.Add(_preview);
 
@@ -60,21 +80,21 @@ public sealed class UiColorPicker
         pal.style.flexDirection = FlexDirection.Row;
         pal.style.flexWrap = Wrap.Wrap;
         pal.style.flexShrink = 0;
-        pal.style.marginTop = 8;
-        pal.style.marginBottom = 4;
+        pal.style.marginTop = MarginTop8;
+        pal.style.marginBottom = MarginBottom4;
         foreach (string p in Palette)
         {
             Color pc;
             ColorUtility.TryParseHtmlString(p, out pc);
             var sw = new VisualElement();
-            sw.style.width = 28;
-            sw.style.height = 28;
-            sw.style.marginRight = 6;
-            sw.style.marginTop = 4;
+            sw.style.width = Width28;
+            sw.style.height = Height28;
+            sw.style.marginRight = MarginRight6;
+            sw.style.marginTop = MarginTop4;
             sw.style.backgroundColor = pc;
-            UiKit.Radius(sw, 4);
+            UiKit.Radius(sw, Sw4);
             UiKit.Borders(sw, 1, UiKit.Border);
-            sw.RegisterCallback<PointerEnterEvent>(e => UiKit.Borders(sw, 2, UiKit.Gold));
+            sw.RegisterCallback<PointerEnterEvent>(e => UiKit.Borders(sw, Sw2, UiKit.Gold));
             sw.RegisterCallback<PointerLeaveEvent>(e => UiKit.Borders(sw, 1, UiKit.Border));
             sw.RegisterCallback<PointerDownEvent>(e =>
             {
@@ -92,19 +112,19 @@ public sealed class UiColorPicker
 
         Root.Add(pal);
 
-        _r = new UiSlider(0, 255, _c.r * 255f, "0", x =>
+        _r = new UiSlider(0, UiSlider255, _c.r * Times255, "0", x =>
         {
-            _c.r = x / 255f;
+            _c.r = x / DivideBy255;
             FromRgb();
         });
-        _g = new UiSlider(0, 255, _c.g * 255f, "0", x =>
+        _g = new UiSlider(0, UiSlider255, _c.g * Times255, "0", x =>
         {
-            _c.g = x / 255f;
+            _c.g = x / DivideBy255;
             FromRgb();
         });
-        _b = new UiSlider(0, 255, _c.b * 255f, "0", x =>
+        _b = new UiSlider(0, UiSlider255, _c.b * Times255, "0", x =>
         {
-            _c.b = x / 255f;
+            _c.b = x / DivideBy255;
             FromRgb();
         });
         Root.Add(UiControls.Row("Red", _r.Root));
@@ -112,12 +132,12 @@ public sealed class UiColorPicker
         Root.Add(UiControls.Row("Blue", _b.Root));
         if (brightness)
         {
-            _bright = new UiSlider(0, 100, v * 100f, "0", OnBrightness, new[] { 0f, 0.25f, 0.5f, 0.75f, 1f });
+            _bright = new UiSlider(0, 100, v * 100f, "0", OnBrightness, new[] { 0f, F0_25, 0.5f, 0.75f, 1f });
             Root.Add(UiControls.Row("Brightness", _bright.Root));
         }
 
-        _hex = UiControls.TextField(Hex, 7, OnHexTyped);
-        _hex.style.width = 130;
+        _hex = UiControls.TextField(Hex, Hex7, OnHexTyped);
+        _hex.style.width = Width130;
         _hex.style.flexGrow = 0;
         VisualElement hexRow = UiControls.Row("Hex", _hex);
         _hex.style.flexGrow = 0;
@@ -151,12 +171,12 @@ public sealed class UiColorPicker
 
         float v, h, s;
         Color.RGBToHSV(_c, out h, out s, out v);
-        if (v > 0.001f && s > 0.001f)
+        if (v > V0_001 && s > S0_001)
         {
             _h = h;
             _s = s;
         }
-        else if (v > 0.001f)
+        else if (v > V0_001)
         {
             _s = s; // grey: hue undefined, keep the last one
         }
@@ -205,16 +225,16 @@ public sealed class UiColorPicker
         _preview.style.backgroundColor = _c;
         if (all || fromBrightness)
         {
-            _r.SetValueWithoutNotify(_c.r * 255f);
-            _g.SetValueWithoutNotify(_c.g * 255f);
-            _b.SetValueWithoutNotify(_c.b * 255f);
+            _r.SetValueWithoutNotify(_c.r * Times255);
+            _g.SetValueWithoutNotify(_c.g * Times255);
+            _b.SetValueWithoutNotify(_c.b * Times255);
         }
 
         if (_bright != null && !fromBrightness)
         {
             float h, s, v;
             Color.RGBToHSV(_c, out h, out s, out v);
-            _bright.SetValueWithoutNotify(v * 100f);
+            _bright.SetValueWithoutNotify(v * Times100);
         }
 
         _hex.SetValueWithoutNotify(Hex);
@@ -233,12 +253,12 @@ public sealed class UiColorPicker
         _c = c;
         float h, s, v;
         Color.RGBToHSV(_c, out h, out s, out v);
-        if (v > 0.001f && s > 0.001f)
+        if (v > V0_001 && s > S0_001)
         {
             _h = h;
             _s = s;
         }
-        else if (v > 0.001f)
+        else if (v > V0_001)
         {
             _s = s;
         }

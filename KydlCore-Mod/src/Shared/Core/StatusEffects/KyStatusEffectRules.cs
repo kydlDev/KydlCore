@@ -10,6 +10,8 @@ namespace KydlCore.Core;
 /// </summary>
 public static class KyStatusEffectRules
 {
+    private const int C128 = 128;
+
     /// <summary>
     ///     The key of one text of an effect: <c>kyse_&lt;effect&gt;_&lt;part&gt;</c> in lower case, every other character
     ///     an underscore. Expected outcome: that key (never empty).
@@ -38,7 +40,7 @@ public static class KyStatusEffectRules
 
         foreach (char c in word ?? "")
         {
-            builder.Append(char.IsLetterOrDigit(c) && c < 128 ? char.ToLowerInvariant(c) : '_');
+            builder.Append(char.IsLetterOrDigit(c) && c < C128 ? char.ToLowerInvariant(c) : '_');
         }
     }
 }

@@ -16,6 +16,12 @@ namespace KydlCore.Integrations.Valheim;
 
 internal static partial class KyBuildCategory
 {
+    private const float Vector23 = 3f;
+    private const float FontSizeMin10 = 10f;
+    private const float FontSizeMax20 = 20f;
+    private const float LineSpacing0_8 = 0.8f;
+    private const float Plus0_5 = 0.5f;
+
     private static int CreateTabs()
     {
         Hud hud = Hud.instance;
@@ -67,11 +73,11 @@ internal static partial class KyBuildCategory
         foreach (TMP_Text text in tab.GetComponentsInChildren<TMP_Text>(true))
         {
             text.rectTransform.offsetMin = new Vector2(3f, 1f);
-            text.rectTransform.offsetMax = new Vector2(-3f, -1f);
+            text.rectTransform.offsetMax = new Vector2(-Vector23, -1f);
             text.enableAutoSizing = true;
-            text.fontSizeMin = 10f;
-            text.fontSizeMax = 20f;
-            text.lineSpacing = 0.8f;
+            text.fontSizeMin = FontSizeMin10;
+            text.fontSizeMax = FontSizeMax20;
+            text.lineSpacing = LineSpacing0_8;
             text.textWrappingMode = TextWrappingModes.Normal;
             text.overflowMode = TextOverflowModes.Truncate;
         }
@@ -187,7 +193,7 @@ internal static partial class KyBuildCategory
         {
             RectTransform rt = hud.m_pieceCategoryTabs[i].GetComponent<RectTransform>();
             rt.anchoredPosition = origin + new Vector2(size.x * (placed % perRow),
-                -(size.y + 1f) * (Mathf.Floor(placed / (float)perRow) + 0.5f));
+                -(size.y + 1f) * (Mathf.Floor(placed / (float)perRow) + Plus0_5));
             rt.anchorMin = new Vector2(0.5f, 1f);
             rt.anchorMax = new Vector2(0.5f, 1f);
             placed++;

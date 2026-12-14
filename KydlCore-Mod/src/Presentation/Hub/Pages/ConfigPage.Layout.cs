@@ -10,6 +10,13 @@ namespace KydlCore.Presentation.Hub.Pages;
 
 internal sealed partial class ConfigPage : IDisposable
 {
+    private const int MarginTop4 = 4;
+    private const int MarginBottom4 = 4;
+    private const int MarginRight8 = 8;
+    private const int MinWidth60 = 60;
+    private const int Input5 = 5;
+    private const int B5 = 5;
+
     // One line: the name on the left, the control right of it at the size of its content (a drop-down is only as wide
     // as its text); only a slider / colour editor stretches. The name does not wrap.
     private static VisualElement Row(string label, VisualElement control)
@@ -24,8 +31,8 @@ internal sealed partial class ConfigPage : IDisposable
         r.style.flexDirection = FlexDirection.Row;
         r.style.alignItems = Align.Center;
         r.style.flexShrink = 0;
-        r.style.marginTop = 4;
-        r.style.marginBottom = 4;
+        r.style.marginTop = MarginTop4;
+        r.style.marginBottom = MarginBottom4;
         Label l = UiKit.Label(label, UiKit.NameSize, UiKit.NameColor);
         // the name takes the width its text needs; only when the text would run into the slider (the slider keeps
         // SliderMinWidth) the name is cut with "..." (user 2026-11-04: "..." only when the text really collides with
@@ -36,7 +43,7 @@ internal sealed partial class ConfigPage : IDisposable
         l.style.whiteSpace = WhiteSpace.NoWrap;
         l.style.overflow = Overflow.Hidden;
         l.style.textOverflow = TextOverflow.Ellipsis;
-        l.style.marginRight = 8;
+        l.style.marginRight = MarginRight8;
         l.tooltip = label;
         r.Add(l);
         bool stretch = control.name == "kydl-slider" || control.name == "kydl-color";
@@ -54,7 +61,7 @@ internal sealed partial class ConfigPage : IDisposable
         }
         else if (textBox)
         {
-            control.style.minWidth = 60;
+            control.style.minWidth = MinWidth60;
         }
 
         if (!stretch)
@@ -104,7 +111,7 @@ internal sealed partial class ConfigPage : IDisposable
         control.Query<TextField>().ForEach(f =>
         {
             VisualElement input = f.Q(className: TextField.inputUssClassName) ?? f;
-            UiKit.Pad(input, 1, 5);
+            UiKit.Pad(input, 1, Input5);
             input.style.fontSize = UiKit.FontSize;
             f.style.overflow =
                 Overflow.Hidden; // long text (a webhook URL) is clipped by the box, not drawn past its border
@@ -117,7 +124,7 @@ internal sealed partial class ConfigPage : IDisposable
                 t.style.minWidth = 0;
             });
         });
-        control.Query<Button>().ForEach(b => UiKit.Pad(b, 1, 5));
+        control.Query<Button>().ForEach(b => UiKit.Pad(b, 1, B5));
     }
 
     /// <summary>

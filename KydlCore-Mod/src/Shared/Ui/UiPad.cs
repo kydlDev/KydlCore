@@ -19,6 +19,12 @@ namespace KydlCore.Ui;
 /// </summary>
 public static class UiPad
 {
+    private const float Opacity0_05 = 0.05f;
+    private const int _ring2 = 2;
+    private const int _ring5 = 5;
+    private const int Minus3 = 3;
+    private const int Plus6 = 6;
+
     /// <summary>The class every gamepad-focusable control carries.</summary>
     public const string PadClass = "kydl-pad";
 
@@ -313,7 +319,7 @@ public static class UiPad
     {
         UiLog.Verbose("UiPad.Hidden");
         return p.resolvedStyle.display == DisplayStyle.None || p.resolvedStyle.visibility == Visibility.Hidden ||
-               p.resolvedStyle.opacity < 0.05f;
+               p.resolvedStyle.opacity < Opacity0_05;
     }
 
     /// <summary>
@@ -343,8 +349,8 @@ public static class UiPad
         {
             _ring = new VisualElement { name = "kydl-pad-ring", pickingMode = PickingMode.Ignore };
             _ring.style.position = Position.Absolute;
-            UiKit.Borders(_ring, 2, UiKit.Gold);
-            UiKit.Radius(_ring, 5);
+            UiKit.Borders(_ring, _ring2, UiKit.Gold);
+            UiKit.Radius(_ring, _ring5);
             root.Add(_ring);
         }
 
@@ -362,10 +368,10 @@ public static class UiPad
         }
 
         Rect r = root.WorldToLocal(target.worldBound);
-        _ring.style.left = r.x - 3;
-        _ring.style.top = r.y - 3;
-        _ring.style.width = r.width + 6;
-        _ring.style.height = r.height + 6;
+        _ring.style.left = r.x - Minus3;
+        _ring.style.top = r.y - Minus3;
+        _ring.style.width = r.width + Plus6;
+        _ring.style.height = r.height + Plus6;
         _ring.BringToFront();
         {
             bool showValue = show;

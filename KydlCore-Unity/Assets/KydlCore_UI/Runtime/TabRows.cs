@@ -16,6 +16,12 @@ namespace KydlCore.Ui;
 /// </summary>
 internal sealed class TabRows
 {
+    private const int MarginTop2 = 2;
+    private const float ViewHeight4 = 4f;
+    private const float Percent100 = 100f;
+    private const float W2 = 2f;
+    private const int B4 = 4;
+
     private const string Log1 = "1";
 
     private const float RowTolerance = 6f; // tabs on one line differ by the lift of the selected one (3 px)
@@ -51,15 +57,15 @@ internal sealed class TabRows
 
         _bar.style.width = BarW;
         _bar.style.marginLeft = Gap;
-        _bar.style.marginTop = 2;
+        _bar.style.marginTop = MarginTop2;
         _bar.style.display = DisplayStyle.None;
         _bar.style.flexShrink = 0;
-        UiKit.Radius(_bar, 2);
+        UiKit.Radius(_bar, MarginTop2);
         _bar.style.backgroundColor = UiKit.Track;
         _thumb.style.position = Position.Absolute;
         _thumb.style.left = 0;
         _thumb.style.right = 0;
-        UiKit.Radius(_thumb, 2);
+        UiKit.Radius(_thumb, MarginTop2);
         _thumb.style.backgroundColor = UiKit.GoldDim;
         _bar.Add(_thumb);
 
@@ -155,9 +161,9 @@ internal sealed class TabRows
             return;
         }
 
-        _bar.style.height = viewHeight - 4f;
-        _thumb.style.top = Length.Percent(100f * TabPaging.ThumbStart(Rows, Top));
-        _thumb.style.height = Length.Percent(100f * TabPaging.ThumbLength(Rows));
+        _bar.style.height = viewHeight - ViewHeight4;
+        _thumb.style.top = Length.Percent(Percent100 * TabPaging.ThumbStart(Rows, Top));
+        _thumb.style.height = Length.Percent(Percent100 * TabPaging.ThumbLength(Rows));
         _number.text = (Top + 1).ToString();
     }
 
@@ -198,15 +204,15 @@ internal sealed class TabRows
         p.BeginPath();
         if (up)
         {
-            p.MoveTo(new Vector2(cx - w / 2f, cy + h / 2f));
-            p.LineTo(new Vector2(cx + w / 2f, cy + h / 2f));
-            p.LineTo(new Vector2(cx, cy - h / 2f));
+            p.MoveTo(new Vector2(cx - w / W2, cy + h / W2));
+            p.LineTo(new Vector2(cx + w / W2, cy + h / W2));
+            p.LineTo(new Vector2(cx, cy - h / W2));
         }
         else
         {
-            p.MoveTo(new Vector2(cx - w / 2f, cy - h / 2f));
-            p.LineTo(new Vector2(cx + w / 2f, cy - h / 2f));
-            p.LineTo(new Vector2(cx, cy + h / 2f));
+            p.MoveTo(new Vector2(cx - w / W2, cy - h / W2));
+            p.LineTo(new Vector2(cx + w / W2, cy - h / W2));
+            p.LineTo(new Vector2(cx, cy + h / W2));
         }
 
         p.ClosePath();
@@ -239,7 +245,7 @@ internal sealed class TabRows
         tri.generateVisualContent += ctx => DrawTriangle(ctx, tri.contentRect, delta < 0);
         b.Add(tri);
         UiKit.Pad(b, 0, 0);
-        UiKit.Radius(b, 4);
+        UiKit.Radius(b, B4);
         UiKit.Borders(b, 1, UiKit.Border);
         b.RegisterCallback<PointerEnterEvent>(e =>
         {

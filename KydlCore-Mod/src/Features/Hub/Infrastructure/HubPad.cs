@@ -25,6 +25,11 @@ namespace KydlCore.Features.Hub.Infrastructure;
 /// </summary>
 internal static partial class HubPad
 {
+    private const float Stick0_25 = 0.25f;
+    private const int I4 = 4;
+    private const float Dt0_0001 = 0.0001f;
+    private const float _focus120 = 120f;
+
     private const float
         RepeatDelay = 0.35f, RepeatInterval = 0.12f; // a held direction moves again after 0.35 s, then every 0.12 s
 
@@ -86,7 +91,7 @@ internal static partial class HubPad
 
         used |= Shoulders();
         float stick = ZInput.GetJoyRightStickY();
-        if (Math.Abs(stick) > 0.25f)
+        if (Math.Abs(stick) > Stick0_25)
         {
             UiPad.Scroll(Scope(), _focus, -stick * ScrollSpeed * dt);
             used = true;
@@ -111,10 +116,10 @@ internal static partial class HubPad
     private static bool Repeats(float dt)
     {
         bool used = false;
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < I4; i++)
         {
             float before = Held[i];
-            Held[i] = Pressed(DirButtons[i]) ? before + Math.Max(dt, 0.0001f) : 0f;
+            Held[i] = Pressed(DirButtons[i]) ? before + Math.Max(dt, Dt0_0001) : 0f;
             if (PadRules.RepeatFires(before, Held[i], RepeatDelay, RepeatInterval))
             {
                 Command(((PadDir)i).ToString().ToLowerInvariant());
@@ -333,8 +338,8 @@ internal static partial class HubPad
             case "rb": StepTab(1); break;
             case "lt": StepMod(-1); break;
             case "rt": StepMod(1); break;
-            case "rsup": UiPad.Scroll(scope, _focus, -120f); break;
-            case "rsdown": UiPad.Scroll(scope, _focus, 120f); break;
+            case "rsup": UiPad.Scroll(scope, _focus, -_focus120); break;
+            case "rsdown": UiPad.Scroll(scope, _focus, _focus120); break;
             default:
                 ModLog.Warn(
                     $"HubPad.Command: unknown command '{cmd}' (up, down, left, right, a, b, lb, rb, lt, rt, rsup, " +

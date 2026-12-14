@@ -8,6 +8,19 @@ namespace KydlCore.Ui;
 
 public static partial class UiControls
 {
+    private const int Height26 = 26;
+    private const int Preview4 = 4;
+    private const int MarginTop8 = 8;
+    private const int Slider255 = 255;
+    private const float Times255 = 255f;
+    private const float DivideBy255 = 255f;
+    private const int C7 = 7;
+    private const int Width130 = 130;
+    private const int Width28 = 28;
+    private const int Height28 = 28;
+    private const int S4 = 4;
+    private const int S2 = 2;
+
     /// FollowPlayer's colour editor: preview bar, preset swatches, Red / Green / Blue sliders, hex box. `changed` gets
     /// "#RRGGBB".
     public static VisualElement ColorPicker(string hex, Action<string> changed, out Action<string> set)
@@ -17,8 +30,8 @@ public static partial class UiControls
         box.style.flexShrink = 0;
         Color c = ParsedOrWhite(hex ?? "#FFFFFF");
         var preview = new VisualElement();
-        preview.style.height = 26;
-        UiKit.Radius(preview, 4);
+        preview.style.height = Height26;
+        UiKit.Radius(preview, Preview4);
         UiKit.Borders(preview, 1, UiKit.Border);
         box.Add(preview);
 
@@ -26,8 +39,8 @@ public static partial class UiControls
         pal.style.flexDirection = FlexDirection.Row;
         pal.style.flexWrap = Wrap.Wrap;
         pal.style.flexShrink = 0;
-        pal.style.marginTop = 8;
-        pal.style.marginBottom = 4;
+        pal.style.marginTop = MarginTop8;
+        pal.style.marginBottom = MarginBottom4;
         box.Add(pal);
         var sliders = new VisualElement();
         sliders.style.flexShrink = 0;
@@ -59,19 +72,19 @@ public static partial class UiControls
             }
 
             sliders.Clear();
-            sliders.Add(Row("Red", Slider(0, 255, c.r * 255f, "0", v =>
+            sliders.Add(Row("Red", Slider(0, Slider255, c.r * Times255, "0", v =>
             {
-                c.r = v / 255f;
+                c.r = v / DivideBy255;
                 Apply(false);
             })));
-            sliders.Add(Row("Green", Slider(0, 255, c.g * 255f, "0", v =>
+            sliders.Add(Row("Green", Slider(0, Slider255, c.g * Times255, "0", v =>
             {
-                c.g = v / 255f;
+                c.g = v / DivideBy255;
                 Apply(false);
             })));
-            sliders.Add(Row("Blue", Slider(0, 255, c.b * 255f, "0", v =>
+            sliders.Add(Row("Blue", Slider(0, Slider255, c.b * Times255, "0", v =>
             {
-                c.b = v / 255f;
+                c.b = v / DivideBy255;
                 Apply(false);
             })));
         }
@@ -86,7 +99,7 @@ public static partial class UiControls
             }));
         }
 
-        field = TextField($"#{ColorUtility.ToHtmlStringRGB(c)}", 7, v =>
+        field = TextField($"#{ColorUtility.ToHtmlStringRGB(c)}", C7, v =>
         {
             Color p;
             if (HexChanged(v, c, out p))
@@ -97,7 +110,7 @@ public static partial class UiControls
                 UiLog.Verbose($"Ui: colour typed {v}, sliders set");
             }
         });
-        field.style.width = 130;
+        field.style.width = Width130;
         field.style.flexGrow = 0;
         VisualElement hexRow = Row("Hex", field);
         field.style.flexGrow = 0;
@@ -178,14 +191,14 @@ public static partial class UiControls
         Color pc;
         ColorUtility.TryParseHtmlString(p, out pc);
         var s = new VisualElement();
-        s.style.width = 28;
-        s.style.height = 28;
-        s.style.marginRight = 6;
-        s.style.marginTop = 4;
+        s.style.width = Width28;
+        s.style.height = Height28;
+        s.style.marginRight = MarginRight6;
+        s.style.marginTop = MarginTop4;
         s.style.backgroundColor = pc;
-        UiKit.Radius(s, 4);
+        UiKit.Radius(s, S4);
         UiKit.Borders(s, 1, UiKit.Border);
-        s.RegisterCallback<PointerEnterEvent>(e => UiKit.Borders(s, 2, UiKit.Gold));
+        s.RegisterCallback<PointerEnterEvent>(e => UiKit.Borders(s, S2, UiKit.Gold));
         s.RegisterCallback<PointerLeaveEvent>(e => UiKit.Borders(s, 1, UiKit.Border));
         s.RegisterCallback(Owned<PointerDownEvent>(e => pick(pc)));
         string swatchOwner = UiLog.Owner;

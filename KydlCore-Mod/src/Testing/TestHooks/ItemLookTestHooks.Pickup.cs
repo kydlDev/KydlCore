@@ -16,6 +16,9 @@ namespace KydlCore.Testing.TestHooks;
 
 internal static partial class ItemLookTestHooks
 {
+    private const float Right3 = 3f;
+    private const float Plus3 = 3f;
+
     /// <summary>
     ///     The real way a player gets a recipe (user, 2026-12-01: no "nocost", spawn what the recipes need and have the
     ///     player pick it up): switches the "nocost" cheat off, spawns the crafting stations, a Hammer and every
@@ -172,7 +175,7 @@ internal static partial class ItemLookTestHooks
                 continue;
             }
 
-            Object.Instantiate(prefab, p.transform.position + p.transform.right * (3f + 3f * n++), Quaternion.identity);
+            Object.Instantiate(prefab, p.transform.position + p.transform.right * (Right3 + Plus3 * n++), Quaternion.identity);
             spawned.Append(spawned.Length > 0 ? ", " : "").Append(st);
         }
 

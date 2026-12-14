@@ -20,6 +20,8 @@ internal enum PadDir
 /// </summary>
 internal readonly struct PadBox
 {
+    private const float DivideBy2 = 2f;
+
     internal PadBox(float x, float y, float w, float h)
     {
         CoreLog.Every("PadRules.PadBox:22", CoreLog.Brief, "PadRules.PadBox");
@@ -33,8 +35,8 @@ internal readonly struct PadBox
     internal float Y { get; }
     internal float W { get; }
     internal float H { get; }
-    internal float CenterX => X + W / 2f;
-    internal float CenterY => Y + H / 2f;
+    internal float CenterX => X + W / DivideBy2;
+    internal float CenterY => Y + H / DivideBy2;
 
     public override string ToString()
     {

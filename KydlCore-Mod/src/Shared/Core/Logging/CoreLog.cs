@@ -17,6 +17,9 @@ namespace KydlCore.Core;
 /// </summary>
 internal static class CoreLog
 {
+    private const double Times1000 = 1000d;
+    private const int Count4000 = 4000;
+
     /// <summary>Seconds between two lines of a log call that fires every frame or tick (short).</summary>
     internal const double Brief = 2d;
 
@@ -74,7 +77,7 @@ internal static class CoreLog
         long now = Clock.ElapsedMilliseconds;
         lock (LastWritten)
         {
-            if (LastWritten.TryGetValue(key, out long last) && now - last < seconds * 1000d)
+            if (LastWritten.TryGetValue(key, out long last) && now - last < seconds * Times1000)
             {
                 return false;
             }
@@ -102,12 +105,12 @@ internal static class CoreLog
         long now = Clock.ElapsedMilliseconds;
         lock (DueLast)
         {
-            if (DueLast.TryGetValue(key, out long last) && now - last < seconds * 1000d)
+            if (DueLast.TryGetValue(key, out long last) && now - last < seconds * Times1000)
             {
                 return false;
             }
 
-            if (DueLast.Count > 4000)
+            if (DueLast.Count > Count4000)
             {
                 DueLast.Clear();
             }

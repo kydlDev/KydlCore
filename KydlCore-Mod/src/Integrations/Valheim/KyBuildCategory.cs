@@ -23,6 +23,9 @@ namespace KydlCore.Integrations.Valheim;
 /// </summary>
 internal static partial class KyBuildCategory
 {
+    private const int PieceCategory100 = 100;
+    private const int PieceCategory9 = 9;
+
     private const string TokenPrefix = "kydlcore_cat_";
     private static readonly Dictionary<string, Piece.PieceCategory> Own = new();
     private static readonly Dictionary<Piece.PieceCategory, string> VanillaLabels = new();
@@ -45,11 +48,11 @@ internal static partial class KyBuildCategory
     ///     The game's "All" category value (100 in Valheim 1.0.21; read by name so a renumbering does not break it).
     /// </summary>
     private static Piece.PieceCategory AllCategory =>
-        Enum.TryParse("All", out Piece.PieceCategory all) ? all : (Piece.PieceCategory)100;
+        Enum.TryParse("All", out Piece.PieceCategory all) ? all : (Piece.PieceCategory)PieceCategory100;
 
     /// <summary>The game's own last category marker ("Max", 9 in Valheim 1.0.21).</summary>
     private static Piece.PieceCategory VanillaMax =>
-        Enum.TryParse("Max", out Piece.PieceCategory max) ? max : (Piece.PieceCategory)9;
+        Enum.TryParse("Max", out Piece.PieceCategory max) ? max : (Piece.PieceCategory)PieceCategory9;
 
     /// <summary>
     ///     The category called <paramref name="name" />, made when it does not exist. Expected outcome: its number.

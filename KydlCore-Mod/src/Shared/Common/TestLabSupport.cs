@@ -19,6 +19,10 @@ namespace KydlCore.Common;
         "the scenario")]
 public static class TestLabSupport
 {
+    private const int Length600 = 600;
+    private const int Length160 = 160;
+    private const int Substring160 = 160;
+
     /// <summary>
     ///     Runs every static, parameterless, string-returning `Startup_*` / `World_*` method of the mod's InGameTests
     ///     class (the ones Kydl.GameProbe runs) and sums the verdicts. Expected outcome: "PASS: n passed, m skipped" or
@@ -76,10 +80,10 @@ public static class TestLabSupport
             else
             {
                 fail++;
-                if (bad.Length < 600)
+                if (bad.Length < Length600)
                 {
                     bad.Append(bad.Length > 0 ? "; " : "").Append(m.Name).Append(": ")
-                        .Append(r.Length > 160 ? r.Substring(0, 160) : r);
+                        .Append(r.Length > Length160 ? r.Substring(0, Substring160) : r);
                 }
             }
 

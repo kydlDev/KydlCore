@@ -12,6 +12,13 @@ namespace KydlCore.Presentation.Hub.Pages;
 
 internal static partial class KyPageView
 {
+    private const int MarginTop3 = 3;
+    private const int MarginBottom3 = 3;
+    private const float F100 = 100f;
+    private const float Width180 = 180f;
+    private const int MarginRight4 = 4;
+    private const float Width90 = 90f;
+
     private static void AddTable(VisualElement host, KyTableRow table, Action rebuild, List<Label> live)
     {
         if (CoreLog.Due("KyPageView.AddTable", CoreLog.Brief))
@@ -55,8 +62,8 @@ internal static partial class KyPageView
         r.style.flexDirection = FlexDirection.Row;
         r.style.alignItems = Align.Center;
         r.style.flexShrink = 0;
-        r.style.marginTop = 3;
-        r.style.marginBottom = 3;
+        r.style.marginTop = MarginTop3;
+        r.style.marginBottom = MarginBottom3;
         {
             VisualElement lineResult = r;
             if (CoreLog.Due("KyPageView.Line:124", CoreLog.Brief))
@@ -72,7 +79,7 @@ internal static partial class KyPageView
     private static float ColWidth(int column)
     {
         ModLog.Every("KyPageView.ColWidth:353", CoreLog.Brief, "KyPageView.ColWidth returns");
-        return column == 0 ? 170f : 100f;
+        return column == 0 ? 170f : F100;
     }
 
     private static Label Track(Label l, List<Label> live)
@@ -186,9 +193,9 @@ internal static partial class KyPageView
 
             rebuild();
         });
-        drop.style.width = 180f;
+        drop.style.width = Width180;
         drop.style.flexShrink = 0;
-        drop.style.marginRight = 4;
+        drop.style.marginRight = MarginRight4;
         if (CoreLog.On)
         {
             ModLog.Verbose($"KyPageView.DropCell: returns {CoreLog.Shown(drop)}");
@@ -244,9 +251,9 @@ internal static partial class KyPageView
 
     private static Button Sized(Button b)
     {
-        b.style.width = 90f;
+        b.style.width = Width90;
         b.style.flexShrink = 0;
-        b.style.marginRight = 4;
+        b.style.marginRight = MarginRight4;
         ModLog.Every("KyPageView.Sized:526", CoreLog.Brief, "KyPageView.Sized returns");
         return b;
     }

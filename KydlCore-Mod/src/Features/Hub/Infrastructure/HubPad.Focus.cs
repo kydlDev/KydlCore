@@ -12,6 +12,7 @@ namespace KydlCore.Features.Hub.Infrastructure;
 
 internal static partial class HubPad
 {
+
     // the focus must be a control on screen in the front window; else the one nearest to where it was (a rebuilt page),
     // else the first
     private static void Revalidate()
@@ -140,7 +141,7 @@ internal static partial class HubPad
 
         _focus = null;
         _lastBox = default;
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < I4; i++)
         {
             Held[i] = 0f;
         }

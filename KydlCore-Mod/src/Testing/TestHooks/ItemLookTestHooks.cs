@@ -30,6 +30,9 @@ namespace KydlCore.Testing.TestHooks;
         "the scenario")]
 internal static partial class ItemLookTestHooks
 {
+    private const int Length60 = 60;
+    private const int Substring60 = 60;
+
     private const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public |
                                      BindingFlags.NonPublic;
 
@@ -120,7 +123,7 @@ internal static partial class ItemLookTestHooks
 
     private static string Trim(string s)
     {
-        return s != null && s.Length > 60 ? s.Substring(0, 60) + "..." : s;
+        return s != null && s.Length > Length60 ? s.Substring(0, Substring60) + "..." : s;
     }
 
     /// <summary>

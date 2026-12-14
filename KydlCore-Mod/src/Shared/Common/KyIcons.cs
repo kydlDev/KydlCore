@@ -15,6 +15,10 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyIcons
 {
+    private const float FarClipPlane100000 = 100000f;
+    private const float F180 = 180f;
+    private const float DivideBy2 = 2f;
+
     private const int Layer = 31;
 
     /// <summary>The isometric icon rotation (23, 51, 25.8 degrees).</summary>
@@ -67,15 +71,15 @@ public static class KyIcons
             cam.backgroundColor = new Color(0f, 0f, 0f, 0f);
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.cullingMask = 1 << Layer;
-            cam.farClipPlane = 100000f;
+            cam.farClipPlane = FarClipPlane100000;
             cam.fieldOfView = request.FieldOfView;
-            cam.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+            cam.transform.rotation = Quaternion.Euler(0f, F180, 0f);
             float size = Mathf.Max(bounds.size.x, bounds.size.y) + 0.1f;
             cam.transform.position = new Vector3(0f, 0f,
                 size / Mathf.Tan(request.FieldOfView * Mathf.Deg2Rad) * request.DistanceMultiplier);
             light.type = LightType.Directional;
             light.cullingMask = 1 << Layer;
-            light.transform.rotation = Quaternion.Euler(5f, 180f, 5f);
+            light.transform.rotation = Quaternion.Euler(5f, F180, 5f);
             var target = RenderTexture.GetTemporary(request.Width, request.Height, 24, RenderTextureFormat.ARGB32);
             RenderTexture before = RenderTexture.active;
             cam.targetTexture = target;
@@ -87,7 +91,7 @@ public static class KyIcons
             RenderTexture.active = before;
             cam.targetTexture = null;
             RenderTexture.ReleaseTemporary(target);
-            sprite = Sprite.Create(tex, new Rect(0, 0, request.Width, request.Height), Vector2.one / 2f);
+            sprite = Sprite.Create(tex, new Rect(0, 0, request.Width, request.Height), Vector2.one / DivideBy2);
             sprite.name = $"{request.Target.name}_icon";
         }
         finally

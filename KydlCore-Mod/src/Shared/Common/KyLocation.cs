@@ -11,6 +11,11 @@ namespace KydlCore.Common;
 /// </summary>
 public sealed class KyLocation
 {
+    private const float F2_19 = 2.19f;
+    private const float F10000 = 10000f;
+    private const float Set1000 = 1000f;
+    private const float F1000 = 1000f;
+
     /// <summary>The location prefab; it must have a <c>Location</c> component.</summary>
     public GameObject Prefab { get; set; }
 
@@ -60,13 +65,13 @@ public sealed class KyLocation
     public bool SnapToWater { get; set; }
 
     /// <summary>The forest density range it accepts (above 1.15 the game counts it as forest).</summary>
-    public Vector2 ForestThreshold { get; set; } = new(0f, 2.19f);
+    public Vector2 ForestThreshold { get; set; } = new(0f, F2_19);
 
     /// <summary>The distance from the middle of the map (least, most).</summary>
-    public Vector2 Distance { get; set; } = new(0f, 10000f);
+    public Vector2 Distance { get; set; } = new(0f, F10000);
 
     /// <summary>The height above the sea (lowest, highest).</summary>
-    public Vector2 Altitude { get; set; } = new(-1000f, 1000f);
+    public Vector2 Altitude { get; set; } = new(-Set1000, F1000);
 
     /// <summary>True = the vegetation inside its outer radius is removed.</summary>
     public bool ClearArea { get; set; }

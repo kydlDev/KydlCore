@@ -18,6 +18,9 @@ namespace KydlCore.Features.Diagnostics.Domain;
 /// </summary>
 internal sealed class FlightBook
 {
+    private const int PadLeft9 = 9;
+    private const int PadLeft7 = 7;
+
     private readonly FlightRing<FlightNote> _env;
     private readonly FlightRing<FlightNote> _notes;
 
@@ -316,9 +319,9 @@ internal sealed class FlightBook
         foreach (FlightSample s in t.Samples.Items(x => x.Time >= from))
         {
             sb.Append(Clock(s.Time, now, wallNow)).Append(' ')
-                .Append(Num(s.X, "0.0").PadLeft(9)).Append(' ').Append(Num(s.Y, "0.0").PadLeft(9)).Append(' ')
-                .Append(Num(s.Z, "0.0").PadLeft(9)).Append(' ')
-                .Append(Num(s.Speed, "0.00").PadLeft(7)).Append("  ")
+                .Append(Num(s.X, "0.0").PadLeft(PadLeft9)).Append(' ').Append(Num(s.Y, "0.0").PadLeft(PadLeft9)).Append(' ')
+                .Append(Num(s.Z, "0.0").PadLeft(PadLeft9)).Append(' ')
+                .Append(Num(s.Speed, "0.00").PadLeft(PadLeft7)).Append("  ")
                 .AppendLine(s.Facts == previous ? "same" : s.Facts);
             previous = s.Facts;
         }

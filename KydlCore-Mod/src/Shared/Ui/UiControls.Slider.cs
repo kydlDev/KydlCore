@@ -9,6 +9,18 @@ namespace KydlCore.Ui;
 
 public static partial class UiControls
 {
+    private const int MinHeight34 = 34;
+    private const int Height24 = 24;
+    private const int MarginRight10 = 10;
+    private const int Height6 = 6;
+    private const int Track3 = 3;
+    private const int Fill3 = 3;
+    private const int Top4 = 4;
+    private const int MarginLeft8 = 8;
+    private const int Handle8 = 8;
+    private const int Width80 = 80;
+    private const float Times100 = 100f;
+
     // --- slider
     // -----------------------------------------------------------------------------------------------------------
     /// A thin slider with a round handle and a number box (type a value, Enter or click elsewhere applies it). `format`
@@ -20,17 +32,17 @@ public static partial class UiControls
         box.style.flexDirection = FlexDirection.Row;
         box.style.alignItems = Align.Center;
         box.style.flexShrink = 0;
-        box.style.minHeight = 34;
+        box.style.minHeight = MinHeight34;
 
         var hit = new VisualElement();
         hit.style.flexGrow = 1;
-        hit.style.height = 24;
+        hit.style.height = Height24;
         hit.style.justifyContent = Justify.Center;
-        hit.style.marginRight = 10;
+        hit.style.marginRight = MarginRight10;
         var track = new VisualElement();
         track.pickingMode = PickingMode.Ignore;
-        track.style.height = 6;
-        UiKit.Radius(track, 3);
+        track.style.height = Height6;
+        UiKit.Radius(track, Track3);
         track.style.backgroundColor = UiKit.Track;
         UiKit.Borders(track, 1, UiKit.Border);
         hit.Add(track);
@@ -41,23 +53,23 @@ public static partial class UiControls
         fill.style.top = 0;
         fill.style.bottom = 0;
         fill.style.backgroundColor = UiKit.GoldDim;
-        UiKit.Radius(fill, 3);
+        UiKit.Radius(fill, Fill3);
         track.Add(fill);
         var handle = new VisualElement();
         handle.pickingMode = PickingMode.Ignore;
         handle.style.position = Position.Absolute;
-        handle.style.top = 4;
-        handle.style.width = 16;
-        handle.style.height = 16;
-        handle.style.marginLeft = -8;
-        UiKit.Radius(handle, 8);
+        handle.style.top = Top4;
+        handle.style.width = Width16;
+        handle.style.height = Height16;
+        handle.style.marginLeft = -MarginLeft8;
+        UiKit.Radius(handle, Handle8);
         handle.style.backgroundColor = UiKit.Gold;
         UiKit.Borders(handle, 1, UiKit.OnDark);
         hit.Add(handle);
         box.Add(hit);
 
         var input = new TextField { maxLength = 8 };
-        input.style.width = 80;
+        input.style.width = Width80;
         input.style.flexShrink = 0;
         input.style.marginLeft = 0;
         input.style.marginRight = 0;
@@ -166,8 +178,8 @@ public static partial class UiControls
         }
 
         float t = max > min ? Mathf.InverseLerp(min, max, v) : 0f;
-        fill.style.width = Length.Percent(t * 100f);
-        handle.style.left = Length.Percent(t * 100f);
+        fill.style.width = Length.Percent(t * Times100);
+        handle.style.left = Length.Percent(t * Times100);
         if (text != null)
         {
             input.SetValueWithoutNotify(text);

@@ -11,6 +11,11 @@ namespace KydlCore.Core;
 /// </summary>
 public static class KySkillRules
 {
+    private const int I2 = 2;
+    private const int H15 = 5;
+    private const int H25 = 5;
+    private const int Times1566083941 = 1566083941;
+
     /// <summary>
     ///     Valheim's GetStableHashCode, copied (pure): same text, same number on every machine. Expected outcome: the
     ///     number (null is read as "").
@@ -22,18 +27,18 @@ public static class KySkillRules
         unchecked
         {
             int h1 = 5381, h2 = h1;
-            for (int i = 0; i < text.Length && text[i] != '\0'; i += 2)
+            for (int i = 0; i < text.Length && text[i] != '\0'; i += I2)
             {
-                h1 = ((h1 << 5) + h1) ^ text[i];
+                h1 = ((h1 << H15) + h1) ^ text[i];
                 if (i == text.Length - 1 || text[i + 1] == '\0')
                 {
                     break;
                 }
 
-                h2 = ((h2 << 5) + h2) ^ text[i + 1];
+                h2 = ((h2 << H25) + h2) ^ text[i + 1];
             }
 
-            number = h1 + h2 * 1566083941;
+            number = h1 + h2 * Times1566083941;
         }
 
         if (CoreLog.On)

@@ -26,6 +26,10 @@ namespace KydlCore.Integrations.Harmony;
 [HarmonyPatch(typeof(MessageHud), nameof(MessageHud.QueueUnlockMsg))]
 internal static class UnlockQueueRecorder
 {
+    private const int Minus12 = 12;
+    private const int Q2 = 2;
+    private const int Count200 = 200;
+
     private static readonly List<string> Seen = new();
 
     private static HashSet<string> only;
@@ -38,7 +42,7 @@ internal static class UnlockQueueRecorder
         {
             lock (Seen)
             {
-                return string.Join(" | ", Seen.Skip(Math.Max(0, Seen.Count - 12)));
+                return string.Join(" | ", Seen.Skip(Math.Max(0, Seen.Count - Minus12)));
             }
         }
     }
@@ -104,7 +108,7 @@ internal static class UnlockQueueRecorder
         }
         catch (Exception)
         {
-            q = -2;
+            q = -Q2;
         }
 
         string sd = "n/a";
@@ -148,7 +152,7 @@ internal static class UnlockQueueRecorder
         lock (Seen)
         {
             Seen.Add(topic + ": " + description);
-            if (Seen.Count > 200)
+            if (Seen.Count > Count200)
             {
                 Seen.RemoveAt(0);
             }

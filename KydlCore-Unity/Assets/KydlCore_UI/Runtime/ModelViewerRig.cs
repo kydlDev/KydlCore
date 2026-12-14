@@ -19,6 +19,16 @@ namespace KydlCore.Ui;
 /// </summary>
 internal sealed class ModelViewerRig : IModelScene
 {
+    private const int Layer31 = 31;
+    private const float NearClipPlane0_02 = 0.02f;
+    private const float FarClipPlane200 = 200f;
+    private const float Vector310 = 10f;
+    private const float F90 = 90f;
+    private const int AntiAliasing4 = 4;
+    private const float F0_01 = 0.01f;
+    private const float Ambient0_95 = 0.95f;
+    private const float _lastLightLog2 = 2f;
+
     internal const float FieldOfView = 30f;
     private const float LogEverySeconds = 0.5f;
 
@@ -54,7 +64,7 @@ internal sealed class ModelViewerRig : IModelScene
         _makeModel = makeModel;
         _settings = settings ?? new ViewerSettings();
         _log = log;
-        _layer = Mathf.Clamp(layer, 0, 31);
+        _layer = Mathf.Clamp(layer, 0, Layer31);
         _rigName = string.IsNullOrEmpty(rigName) ? "Kydl_ViewerRig" : rigName;
         if (_layer != layer)
         {
@@ -74,8 +84,8 @@ internal sealed class ModelViewerRig : IModelScene
         _camera.clearFlags = CameraClearFlags.SolidColor;
         _camera.backgroundColor = background;
         _camera.fieldOfView = FieldOfView;
-        _camera.nearClipPlane = 0.02f;
-        _camera.farClipPlane = 200f;
+        _camera.nearClipPlane = NearClipPlane0_02;
+        _camera.farClipPlane = FarClipPlane200;
         _camera.allowHDR = false;
         _camera.useOcclusionCulling = false;
         _camera.renderingPath =
@@ -83,7 +93,7 @@ internal sealed class ModelViewerRig : IModelScene
 
         AddLight(camGo.transform, "KeyLight", new Vector3(25f, 30f, 0f),
             _settings.KeyLight); // from up-left behind the camera
-        AddLight(camGo.transform, "FillLight", new Vector3(-10f, -45f, 0f),
+        AddLight(camGo.transform, "FillLight", new Vector3(-Vector310, -45f, 0f),
             _settings.FillLight); // softer from the right
         Log("ModelViewerRig: made at " + V(Park) + ", layer " + _layer + ", fov " + FieldOfView + " deg, background " +
             background + ", " + _settings);
@@ -150,12 +160,12 @@ internal sealed class ModelViewerRig : IModelScene
         string axis = "X";
         if (local.y >= local.x && local.y >= local.z)
         {
-            lay = Quaternion.Euler(0f, 0f, -90f);
+            lay = Quaternion.Euler(0f, 0f, -F90);
             axis = "Y";
         }
         else if (local.z >= local.x && local.z >= local.y)
         {
-            lay = Quaternion.Euler(0f, 90f, 0f);
+            lay = Quaternion.Euler(0f, F90, 0f);
             axis = "Z";
         }
 
@@ -199,7 +209,7 @@ internal sealed class ModelViewerRig : IModelScene
 
         _texture = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32);
         _texture.name = _rigName + "_Texture";
-        _texture.antiAliasing = 4;
+        _texture.antiAliasing = AntiAliasing4;
         _texture.Create();
         _camera.targetTexture = _texture;
         Log("ModelViewerRig: texture " + w + "x" + h + " px (asked " + widthPx + "x" + heightPx + ")");
@@ -229,7 +239,7 @@ internal sealed class ModelViewerRig : IModelScene
         _camera.transform.position = target + new Vector3(x, y, z);
         _camera.transform.LookAt(target, Vector3.up);
         // the nearest model point is at least this far from the camera; the near plane stays just in front of it
-        _camera.nearClipPlane = Mathf.Clamp(distance - pan.magnitude - _radius * 1.2f, 0.01f, 0.5f);
+        _camera.nearClipPlane = Mathf.Clamp(distance - pan.magnitude - _radius * 1.2f, F0_01, 0.5f);
         RenderLit();
         _renders++;
         float now = Time.realtimeSinceStartup;
@@ -373,7 +383,7 @@ internal sealed class ModelViewerRig : IModelScene
 
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight =
-                new Color(_settings.Ambient, _settings.Ambient * 0.95f, _settings.Ambient * 0.9f); // slightly warm grey
+                new Color(_settings.Ambient, _settings.Ambient * Ambient0_95, _settings.Ambient * 0.9f); // slightly warm grey
             RenderSettings.ambientIntensity = 1f;
             RenderSettings.fog = false;
             _camera.Render();
@@ -394,7 +404,7 @@ internal sealed class ModelViewerRig : IModelScene
             }
 
             float now = Time.realtimeSinceStartup;
-            if (now - _lastLightLog >= 2f)
+            if (now - _lastLightLog >= _lastLightLog2)
             {
                 _lastLightLog = now;
                 Log("ModelViewerRig: lights " + _lights.Count + " switched on for this render only, " + stillOn +

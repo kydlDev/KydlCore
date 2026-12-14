@@ -23,6 +23,12 @@ namespace KydlCore.Common;
 /// </summary>
 public static class TestArena
 {
+    private const float Plus0_3 = 0.3f;
+    private const int K16 = 16;
+    private const float X5 = 5f;
+    private const float Z5 = 5f;
+    private const float Plus0_2 = 0.2f;
+
     public const float ArenaMetres = 70f, AreaHalf = 20f, MaxWater = 0.1f;
 
     /// Spawn creatures / objects at least this far from the player, in front of it (lessons: a creature next to /
@@ -140,7 +146,7 @@ public static class TestArena
         }
 
         Vector3 at = p.transform.position + off;
-        at.y = ZoneSystem.instance.GetGroundHeight(at) + 0.3f;
+        at.y = ZoneSystem.instance.GetGroundHeight(at) + Plus0_3;
         ModLog.Verbose(ctx,
             $"TestArena: spawn point {off.magnitude.ToString("F1")} m in front of the player at {at.ToString("F0")}");
         return at;
@@ -220,7 +226,7 @@ public static class TestArena
     {
         ZoneSystem zs = ZoneSystem.instance;
         var spots = new List<KeyValuePair<float, Vector3>>();
-        for (int k = 0; k < 16; k++)
+        for (int k = 0; k < K16; k++)
         {
             float a = k * Mathf.PI * 2f / 16f;
             Vector3 c = start + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * ArenaMetres;
@@ -232,9 +238,9 @@ public static class TestArena
 
             float lo = float.MaxValue, hi = float.MinValue;
             bool wet = false;
-            for (float x = -AreaHalf; x <= AreaHalf; x += 5f)
+            for (float x = -AreaHalf; x <= AreaHalf; x += X5)
             {
-                for (float z = -AreaHalf; z <= AreaHalf; z += 5f)
+                for (float z = -AreaHalf; z <= AreaHalf; z += Z5)
                 {
                     Vector3 q = c + new Vector3(x, 0f, z);
                     float h = zs.GetGroundHeight(q);
@@ -249,7 +255,7 @@ public static class TestArena
 
             float score = hi - lo + (wet ? 1000f : 0f);
             ModLog.Verbose(ctx, $"TestArena: direction {k} uneven {(hi - lo).ToString("F1")} m, water {wet}");
-            spots.Add(new KeyValuePair<float, Vector3>(score, new Vector3(c.x, zs.GetGroundHeight(c) + 0.2f, c.z)));
+            spots.Add(new KeyValuePair<float, Vector3>(score, new Vector3(c.x, zs.GetGroundHeight(c) + Plus0_2, c.z)));
         }
 
         return spots.OrderBy(kv => kv.Key).Select(kv => kv.Value).ToArray();

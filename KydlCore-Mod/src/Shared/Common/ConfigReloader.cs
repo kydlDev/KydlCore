@@ -17,6 +17,9 @@ namespace KydlCore.Common;
 /// </summary>
 public sealed class ConfigReloader : IDisposable
 {
+    private const float Plus0_5 = 0.5f;
+    private const int _retries3 = 3;
+
     private readonly ConfigFile _config;
     private readonly ModContext _ctx;
     private volatile bool _changed;
@@ -99,7 +102,7 @@ public sealed class ConfigReloader : IDisposable
         if (_changed)
         {
             _changed = false;
-            _reloadAt = Time.realtimeSinceStartup + 0.5f;
+            _reloadAt = Time.realtimeSinceStartup + Plus0_5;
             _retries = 0;
         }
 
@@ -128,7 +131,7 @@ public sealed class ConfigReloader : IDisposable
         }
         catch (IOException e)
         {
-            if (++_retries <= 3)
+            if (++_retries <= _retries3)
             {
                 _reloadAt = Time.realtimeSinceStartup + 1f;
                 ModLog.Verbose(_ctx, $"ConfigReloader: file locked, retry {_retries}: {e.Message}");
