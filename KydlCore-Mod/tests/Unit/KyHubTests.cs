@@ -66,7 +66,7 @@ public class KyHubTests
 
     private static object ModelCall(string name, params object[] args)
     {
-        return ModelType.GetMethod(name).Invoke(Model(), args);
+        return ModelType.GetMethod(name, ModAssembly.AllMembers).Invoke(Model(), args);
     }
 
     private static string[] TabIds(string mod)
@@ -76,7 +76,7 @@ public class KyHubTests
 
     private static string Prop(object o, string name)
     {
-        return Convert.ToString(o.GetType().GetProperty(name).GetValue(o, null));
+        return Convert.ToString(o.GetType().GetProperty(name, ModAssembly.AllMembers).GetValue(o, null));
     }
 
     [Test]

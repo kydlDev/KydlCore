@@ -28,9 +28,9 @@ public class WindowStackTests
         private static readonly Type T = ModAssembly.Type("KydlCore.Features.Hub.Domain.WindowStack");
         private readonly object _o = Activator.CreateInstance(T);
 
-        public int Count => (int)T.GetProperty("Count").GetValue(_o);
-        public bool AnyOpen => (bool)T.GetProperty("AnyOpen").GetValue(_o);
-        public string Top => (string)T.GetProperty("Top").GetValue(_o);
+        public int Count => (int)T.GetProperty("Count", ModAssembly.AllMembers).GetValue(_o);
+        public bool AnyOpen => (bool)T.GetProperty("AnyOpen", ModAssembly.AllMembers).GetValue(_o);
+        public string Top => (string)T.GetProperty("Top", ModAssembly.AllMembers).GetValue(_o);
 
         public bool IsOpen(string id)
         {
@@ -65,17 +65,17 @@ public class WindowStackTests
         /// Hooks the handler to the real stack's AnyOpenChanged event (EventHandler of KyValueEventArgs of bool).
         public void Subscribe(Action<bool> handler)
         {
-            EventInfo ev = T.GetEvent("AnyOpenChanged");
+            EventInfo ev = T.GetEvent("AnyOpenChanged", ModAssembly.AllMembers);
             Delegate d = EventTools.Handler(ev.EventHandlerType,
-                a => handler((bool)a[1].GetType().GetProperty("Value").GetValue(a[1])));
-            ev.AddEventHandler(_o, d);
+                a => handler((bool)a[1].GetType().GetProperty("Value", ModAssembly.AllMembers).GetValue(a[1])));
+            ev.GetAddMethod(true).Invoke(_o, new object[] { d });
         }
 
         private object Call(string name, params object[] args)
         {
             try
             {
-                return T.GetMethod(name).Invoke(_o, args);
+                return T.GetMethod(name, ModAssembly.AllMembers).Invoke(_o, args);
             }
             catch (TargetInvocationException e)
             {

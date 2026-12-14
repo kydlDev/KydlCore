@@ -33,19 +33,19 @@ public class HubModelTests
 
         public Hub()
         {
-            T.GetEvent("Changed").AddEventHandler(_o, new EventHandler((_, _) => Changes++));
+            T.GetEvent("Changed", ModAssembly.AllMembers).GetAddMethod(true).Invoke(_o, new object[] { new EventHandler((_, _) => Changes++) });
         }
 
-        public static string ModPrefix => (string)T.GetField("ModPrefix").GetValue(null);
-        public static string AutoTabId => (string)T.GetField("AutoTabId").GetValue(null);
-        public static string AutoTabTitle => (string)T.GetField("AutoTabTitle").GetValue(null);
-        public string SelectedMod => (string)T.GetProperty("SelectedMod").GetValue(_o);
-        public string SelectedTab => (string)T.GetProperty("SelectedTab").GetValue(_o);
-        public int ModCount => (int)T.GetProperty("ModCount").GetValue(_o);
+        public static string ModPrefix => (string)T.GetField("ModPrefix", ModAssembly.AllMembers).GetValue(null);
+        public static string AutoTabId => (string)T.GetField("AutoTabId", ModAssembly.AllMembers).GetValue(null);
+        public static string AutoTabTitle => (string)T.GetField("AutoTabTitle", ModAssembly.AllMembers).GetValue(null);
+        public string SelectedMod => (string)T.GetProperty("SelectedMod", ModAssembly.AllMembers).GetValue(_o);
+        public string SelectedTab => (string)T.GetProperty("SelectedTab", ModAssembly.AllMembers).GetValue(_o);
+        public int ModCount => (int)T.GetProperty("ModCount", ModAssembly.AllMembers).GetValue(_o);
 
         public static bool IsHubGuid(string g)
         {
-            return (bool)T.GetMethod("IsHubGuid").Invoke(null, new object[] { g });
+            return (bool)T.GetMethod("IsHubGuid", ModAssembly.AllMembers).Invoke(null, new object[] { g });
         }
 
         public bool AddMod(string g, string t)
@@ -112,7 +112,7 @@ public class HubModelTests
         {
             try
             {
-                return T.GetMethod(name).Invoke(_o, args);
+                return T.GetMethod(name, ModAssembly.AllMembers).Invoke(_o, args);
             }
             catch (TargetInvocationException e)
             {
@@ -641,9 +641,11 @@ public class HubModelTests
         Type t = ModAssembly.Type("KydlCore.Ui.HubModel");
         object o = Activator.CreateInstance(t);
         string seen = null;
-        t.GetEvent("Changed")
-            .AddEventHandler(o, new EventHandler((_, _) => seen = (string)t.GetProperty("SelectedMod").GetValue(o)));
-        t.GetMethod("AddMod").Invoke(o, new object[] { A, "Alpha" });
+        t.GetEvent("Changed", ModAssembly.AllMembers).GetAddMethod(true).Invoke(o, new object[]
+        {
+            new EventHandler((_, _) => seen = (string)t.GetProperty("SelectedMod", ModAssembly.AllMembers).GetValue(o))
+        });
+        t.GetMethod("AddMod", ModAssembly.AllMembers).Invoke(o, new object[] { A, "Alpha" });
         Assert.That(seen, Is.EqualTo(A));
     }
 

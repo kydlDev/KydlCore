@@ -22,14 +22,14 @@ internal static class ModSettings
     /// Opens / closes the KY hub (D-015, PLAN T-030). F6 is not bound by the game: a scan of the game assemblies for
     /// KeyCode.F6 (287) finds it only in ZInput's KeyCode -> InputSystem.Key conversion table, never as a button or a
     /// Input.GetKey call (2026-10-30). Read where it is used (PROJECT_RULES 17), never cached.
-    public static ConfigEntry<KeyCode> HubKey { get; set; }
+    internal static ConfigEntry<KeyCode> HubKey { get; set; }
 
     /// <summary>
     ///     D-176 (user 2026-11-28): the gamepad combo that opens / closes the hub (game button names: hold the first
     ///     ones, press the last; "None" = no combo). Default LT + LB + Select/Back: the game blocks its map on that
     ///     combo and opens its console on LT + LB + Start. A list, so it is chosen with the gamepad too.
     /// </summary>
-    public static ConfigEntry<string> HubPadCombo { get; set; }
+    internal static ConfigEntry<string> HubPadCombo { get; set; }
 
     /// <summary>D-176: the combos the hub's gamepad setting offers.</summary>
     internal static readonly string[] PadCombos =
@@ -40,36 +40,36 @@ internal static class ModSettings
     internal static ConfigEntry<ItemsView> KyItemsView { get; set; }
 
     /// <summary>[DebugLog] Enable: KydlCore's own verbose log lines (off by default; TestLab turns it on).</summary>
-    public static ConfigEntry<bool> DebugLog { get; set; }
+    internal static ConfigEntry<bool> DebugLog { get; set; }
 
 
     // --- dev-only fixed values (Tunables): not in the config file, KydlTools changes them for testing
     // -----------------------------------
-    public static readonly Tunable<float> ExampleSpeed = new("Example", "ExampleSpeed", 1f, 0f, 10f,
+    internal static readonly Tunable<float> ExampleSpeed = new("Example", "ExampleSpeed", 1f, 0f, 10f,
         "Example dev-only value (0-10, with a range as PROJECT_RULES 11 asks): replace or remove. Read it with " +
         "ModSettings.ExampleSpeed.Value.");
 
     // [Diagnostics] the flight recorder (Features\Diagnostics, user 2026-11-06): always on; these only size it
-    public static readonly Tunable<float> FlightSampleSeconds = new("Diagnostics", "FlightSampleSeconds", 1f, 0.25f,
+    internal static readonly Tunable<float> FlightSampleSeconds = new("Diagnostics", "FlightSampleSeconds", 1f, 0.25f,
         10f,
         "Flight recorder: seconds between two samples of every tracked object and of the environment (0.25-10 s). A " +
         "change starts a fresh recording.");
 
-    public static readonly Tunable<int> FlightWindowSeconds = new("Diagnostics", "FlightWindowSeconds", 120, 30, 600,
+    internal static readonly Tunable<int> FlightWindowSeconds = new("Diagnostics", "FlightWindowSeconds", 120, 30, 600,
         "Flight recorder: how many seconds of history a dump holds (30-600 s). A change starts a fresh recording.");
 
-    public static readonly Tunable<int> FlightMaxDumps = new("Diagnostics", "FlightMaxDumps", 30, 1, 200,
+    internal static readonly Tunable<int> FlightMaxDumps = new("Diagnostics", "FlightMaxDumps", 30, 1, 200,
         "Flight recorder: the most dump files written per game start (1-200), so a repeating problem never fills the " +
         "disk.");
 
-    public static readonly Tunable<int> FlightKeepDays = new("Diagnostics", "FlightKeepDays", 3, 1, 30,
+    internal static readonly Tunable<int> FlightKeepDays = new("Diagnostics", "FlightKeepDays", 3, 1, 30,
         "Flight recorder: dumps older than this many days are removed at game start (1-30 days).");
 
-    public static readonly Tunable<int> FlightKeepFiles = new("Diagnostics", "FlightKeepFiles", 100, 10, 1000,
+    internal static readonly Tunable<int> FlightKeepFiles = new("Diagnostics", "FlightKeepFiles", 100, 10, 1000,
         "Flight recorder: at most this many dump files are kept; the oldest go first, at game start (10-1000 files).");
 
     /// Expected outcome: every player entry is bound (returns that check).
-    public static bool Bind(ConfigFile c)
+    internal static bool Bind(ConfigFile c)
     {
         string[]
             savedLines =
