@@ -34,6 +34,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- release gate G24: the F6 screenshots (ScreenCapture, EncodeToPNG) -->
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(ValheimRefs)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule"><HintPath>$(ValheimRefs)\UnityEngine.ScreenCaptureModule.dll</HintPath><Private>false</Private></Reference>
     <!-- TimeProvider for KyClock (user 2026-12-14: use the NuGet package, no own clock class). Compile-time only: the DLL of the package
          is embedded into KydlCore.dll (below) and loaded from there, so the mod stays one file. -->
     <PackageReference Include="Microsoft.Bcl.TimeProvider" Version="8.0.1" GeneratePathProperty="true" ExcludeAssets="runtime" />
