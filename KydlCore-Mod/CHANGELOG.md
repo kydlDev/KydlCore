@@ -17,6 +17,7 @@
 - Integration tests: 49 passed.
 - Mutation tests (Stryker): 93.5%, every testable file at 80% or more.
 - Visual tests: 0 (no icon changed).
+- TestLab (DrakesTestLab): 3 full runs in a row, 12 of 12 tests each, on the release DLL. The KydlCore suite needs no other mod installed.
 
 ## 1.2.4
 
