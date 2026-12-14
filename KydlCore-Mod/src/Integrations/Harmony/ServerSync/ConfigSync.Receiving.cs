@@ -158,7 +158,7 @@ public partial class ConfigSync
 
             if (!isServer)
             {
-                serverLockedSettingChanged(); // Re-evaluate for intial locking
+                serverLockedSettingChanged(this, EventArgs.Empty); // Re-evaluate for intial locking
             }
 
             return true;

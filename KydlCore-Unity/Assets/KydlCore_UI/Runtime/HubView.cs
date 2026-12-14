@@ -65,7 +65,7 @@ internal sealed class HubView : IDisposable
     private readonly UiScroll _body;
 
     private readonly HubModel _model;
-    private readonly Action _onChanged;
+    private readonly EventHandler _onChanged;
     private readonly Func<string, string, VisualElement> _page;
     private readonly TabRows _row1, _row2;
     private readonly Func<string, string> _text;
@@ -113,7 +113,7 @@ internal sealed class HubView : IDisposable
         rows.Add(Rule("kydl-hub-page-line")); // both lines are the same element: gold, 2 px, full width
         Root.Insert(1, rows); // between the title bar and the page area
 
-        _onChanged = Rebuild;
+        _onChanged = (_, _) => Rebuild();
         _model.Changed += _onChanged;
         Rebuild();
         UiLog.Verbose("HubView: built, " + _model.ModCount + " mod(s), selected " + _model.SelectedMod + " / " +

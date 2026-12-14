@@ -33,7 +33,7 @@ public class HubModelTests
 
         public Hub()
         {
-            T.GetEvent("Changed").AddEventHandler(_o, (Action)(() => Changes++));
+            T.GetEvent("Changed").AddEventHandler(_o, new EventHandler((_, _) => Changes++));
         }
 
         public static string ModPrefix => (string)T.GetField("ModPrefix").GetValue(null);
@@ -642,7 +642,7 @@ public class HubModelTests
         object o = Activator.CreateInstance(t);
         string seen = null;
         t.GetEvent("Changed")
-            .AddEventHandler(o, (Action)(() => seen = (string)t.GetProperty("SelectedMod").GetValue(o)));
+            .AddEventHandler(o, new EventHandler((_, _) => seen = (string)t.GetProperty("SelectedMod").GetValue(o)));
         t.GetMethod("AddMod").Invoke(o, new object[] { A, "Alpha" });
         Assert.That(seen, Is.EqualTo(A));
     }

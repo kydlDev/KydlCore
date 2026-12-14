@@ -332,9 +332,13 @@ public class KyHubTests
     public void RaiseTabShown_CallsEveryHandler_AndOneThatThrowsDoesNotStopTheRest()
     {
         var seen = new List<string>();
-        Action<string, string> bad = (m, t) => { throw new InvalidOperationException("handler bug"); };
-        Action<string, string> good = (m, t) => seen.Add(m + "|" + t);
         EventInfo ev = Hub.GetEvent("TabShown");
+        Delegate bad = EventTools.Handler(ev.EventHandlerType, _ => throw new InvalidOperationException("handler bug"));
+        Delegate good = EventTools.Handler(ev.EventHandlerType, a =>
+        {
+            Type data = a[1].GetType();
+            seen.Add(data.GetProperty("ModGuid").GetValue(a[1]) + "|" + data.GetProperty("TabId").GetValue(a[1]));
+        });
         ev.AddEventHandler(null, bad);
         ev.AddEventHandler(null, good);
         try

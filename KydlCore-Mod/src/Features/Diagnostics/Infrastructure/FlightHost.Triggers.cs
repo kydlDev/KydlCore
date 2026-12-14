@@ -116,8 +116,10 @@ internal static partial class FlightHost
         }
     }
 
-    private static void OnCheckOff(ModContext c, string text)
+    private static void OnCheckOff(object sender, ModLogEventArgs e)
     {
+        ModContext c = e.Context;
+        string text = e.Text;
         if (CoreLog.On)
         {
             ModLog.Verbose($"FlightHost.OnCheckOff(c={CoreLog.Shown(c)}, text={CoreLog.Shown(text)})");
@@ -141,8 +143,10 @@ internal static partial class FlightHost
         }
     }
 
-    private static void OnNote(ModContext c, string text)
+    private static void OnNote(object sender, ModLogEventArgs e)
     {
+        ModContext c = e.Context;
+        string text = e.Text;
         if (CoreLog.Due("FlightHost.OnNote", CoreLog.Slow))
         {
             ModLog.Verbose(

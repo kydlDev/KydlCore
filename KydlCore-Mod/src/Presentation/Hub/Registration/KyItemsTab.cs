@@ -56,12 +56,18 @@ internal static class KyItemsTab
     {
         KyTab settings = KyHub.AddTab(Plugin.ModGuid, SettingsId, "Settings",
             () => KyHub.ConfigEntries(Plugin.Instance.Config));
-        KyItems.Changed -= Sync;
-        KyItems.Changed += Sync;
+        KyItems.Changed -= OnItemsChanged;
+        KyItems.Changed += OnItemsChanged;
         Sync();
         ModLog.Verbose(
             $"KyItemsTab: Settings tab {(settings != null ? "registered" : "FAILED")}, following KyItems.Changed");
         return settings != null;
+    }
+
+    private static void OnItemsChanged(object sender, EventArgs e)
+    {
+        CoreLog.Verbose("KyItemsTab.OnItemsChanged: the list of items changed");
+        Sync();
     }
 
     private static void Sync()

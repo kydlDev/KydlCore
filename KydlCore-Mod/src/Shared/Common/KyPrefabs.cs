@@ -47,10 +47,10 @@ public static class KyPrefabs
     /// <summary>
     ///     Raised every time the game copies its ObjectDB in the main menu: from then on vanilla prefabs can be cloned.
     /// </summary>
-    public static event Action VanillaPrefabsAvailable;
+    public static event EventHandler VanillaPrefabsAvailable;
 
     /// <summary>Raised after ZNetScene woke up and every added prefab is in it.</summary>
-    public static event Action PrefabsRegistered;
+    public static event EventHandler PrefabsRegistered;
 
     /// <summary>
     ///     Runs <paramref name="action" /> as soon as vanilla prefabs can be cloned: NOW when they already can (a
@@ -68,7 +68,7 @@ public static class KyPrefabs
             return false;
         }
 
-        VanillaPrefabsAvailable += action;
+        VanillaPrefabsAvailable += (_, _) => action();
         if (!VanillaAvailable)
         {
             ModLog.Verbose(
@@ -373,7 +373,7 @@ public static class KyPrefabs
         return named.ContainsKey(hash);
     }
 
-    private static int Raise(Action handlers, string what)
+    private static int Raise(EventHandler handlers, string what)
     {
         int failed = 0;
         if (handlers == null)
@@ -388,10 +388,10 @@ public static class KyPrefabs
 
         foreach (Delegate d in handlers.GetInvocationList())
         {
-            var h = (Action)d;
+            var h = (EventHandler)d;
             try
             {
-                h();
+                h(null, EventArgs.Empty);
             }
             catch (Exception e) // a mod's handler: KydlCore keeps calling the others and names the mod's method
             {

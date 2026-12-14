@@ -41,7 +41,7 @@ public static class KyHub
     ///     Raised when a tab's page is shown (the first time it is opened and every time it is built again): mod GUID,
     ///     tab id.
     /// </summary>
-    public static event Action<string, string> TabShown;
+    public static event EventHandler<KyTabShownEventArgs> TabShown;
 
     /// <summary>
     ///     Adds a row-2 tab of a mod, or updates the title / page builder / order when the id is already there. `build`
@@ -358,7 +358,7 @@ public static class KyHub
 
     internal static void RaiseTabShown(string modGuid, string id)
     {
-        Action<string, string> handler = TabShown;
+        EventHandler<KyTabShownEventArgs> handler = TabShown;
         if (handler == null)
         {
             if (CoreLog.On)
@@ -371,10 +371,10 @@ public static class KyHub
 
         foreach (Delegate d in handler.GetInvocationList())
         {
-            var h = (Action<string, string>)d;
+            var h = (EventHandler<KyTabShownEventArgs>)d;
             try
             {
-                h(modGuid, id);
+                h(null, new KyTabShownEventArgs(modGuid, id));
             }
             catch (Exception e)
             {

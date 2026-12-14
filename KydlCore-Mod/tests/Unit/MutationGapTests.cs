@@ -187,9 +187,8 @@ public class MutationGapTests
     private static Delegate Listen(string eventName, List<string> into)
     {
         EventInfo ev = Log.GetEvent(eventName, Any);
-        ParameterExpression c = Expression.Parameter(Context, "c"), text = Expression.Parameter(typeof(string), "text");
-        Delegate handler = Expression.Lambda(ev.EventHandlerType,
-            Expression.Call(Expression.Constant(into), typeof(List<string>).GetMethod("Add"), text), c, text).Compile();
+        Delegate handler = EventTools.Handler(ev.EventHandlerType,
+            a => into.Add((string)a[1].GetType().GetProperty("Text", Any).GetValue(a[1])));
         ev.GetAddMethod(true).Invoke(null, new object[] { handler });
         return handler;
     }

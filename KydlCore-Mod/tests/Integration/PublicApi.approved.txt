@@ -255,15 +255,15 @@ static class KydlCore.Common.KyPadMask
   method System.Boolean KydlCore.Common.KyPadMask::RealDown(System.String)
   method System.Boolean KydlCore.Common.KyPadMask::RealHeld(System.String)
 static class KydlCore.Common.KyPrefabs
-  event KydlCore.Common.KyPrefabs::PrefabsRegistered : System.Action
-  event KydlCore.Common.KyPrefabs::VanillaPrefabsAvailable : System.Action
+  event KydlCore.Common.KyPrefabs::PrefabsRegistered : System.EventHandler
+  event KydlCore.Common.KyPrefabs::VanillaPrefabsAvailable : System.EventHandler
   method System.Boolean KydlCore.Common.KyPrefabs::Add(UnityEngine.GameObject)
   method System.Boolean KydlCore.Common.KyPrefabs::WhenVanillaAvailable(System.Action)
   method System.Boolean KydlCore.Common.KyPrefabs::get_VanillaAvailable()
-  method System.Void KydlCore.Common.KyPrefabs::add_PrefabsRegistered(System.Action)
-  method System.Void KydlCore.Common.KyPrefabs::add_VanillaPrefabsAvailable(System.Action)
-  method System.Void KydlCore.Common.KyPrefabs::remove_PrefabsRegistered(System.Action)
-  method System.Void KydlCore.Common.KyPrefabs::remove_VanillaPrefabsAvailable(System.Action)
+  method System.Void KydlCore.Common.KyPrefabs::add_PrefabsRegistered(System.EventHandler)
+  method System.Void KydlCore.Common.KyPrefabs::add_VanillaPrefabsAvailable(System.EventHandler)
+  method System.Void KydlCore.Common.KyPrefabs::remove_PrefabsRegistered(System.EventHandler)
+  method System.Void KydlCore.Common.KyPrefabs::remove_VanillaPrefabsAvailable(System.EventHandler)
   method T KydlCore.Common.KyPrefabs::Asset(System.String)
   method UnityEngine.GameObject KydlCore.Common.KyPrefabs::Clone(System.String,System.String)
   method UnityEngine.GameObject KydlCore.Common.KyPrefabs::Clone(System.String,UnityEngine.GameObject)
@@ -285,6 +285,10 @@ static class KydlCore.Common.KyStatusEffects
   method System.Boolean KydlCore.Common.KyStatusEffects::Add(StatusEffect)
   method System.Boolean KydlCore.Common.KyStatusEffects::Describe(StatusEffect,System.String,System.String,UnityEngine.Sprite)
   method System.Int32 KydlCore.Common.KyStatusEffects::Configure(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,System.String,KydlCore.Common.KyEffectSetting[])
+sealed class KydlCore.Common.KyTabShownEventArgs
+  method System.String KydlCore.Common.KyTabShownEventArgs::get_ModGuid()
+  method System.String KydlCore.Common.KyTabShownEventArgs::get_TabId()
+  method System.Void KydlCore.Common.KyTabShownEventArgs::.ctor(System.String,System.String)
 static class KydlCore.Common.KyTrade
   method System.Boolean KydlCore.Common.KyTrade::Add(KydlCore.Common.KyTradeItem)
   method System.Boolean KydlCore.Common.KyTrade::Bind(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,KydlCore.Common.KyTradeItem,System.String)
@@ -523,6 +527,9 @@ enum KydlCore.Core.KyTrader
   field KydlCore.Core.KyTrader::Hildir : KydlCore.Core.KyTrader = 2
   field KydlCore.Core.KyTrader::None : KydlCore.Core.KyTrader = 0
   field KydlCore.Core.KyTrader::value__ : System.Int32
+sealed class KydlCore.Core.KyValueEventArgs`1
+  method System.Void KydlCore.Core.KyValueEventArgs`1::.ctor(T)
+  method T KydlCore.Core.KyValueEventArgs`1::get_Value()
 static class KydlCore.Core.KyWorldRules
   method KydlCore.Core.KyTrader KydlCore.Core.KyWorldRules::TraderOf(System.String)
   method System.Int32 KydlCore.Core.KyWorldRules::MaxAmount(System.Int32,System.Int32)
@@ -636,7 +643,7 @@ sealed class KydlCore.Features.Hub.Contracts.KyColumnsRow
 sealed class KydlCore.Features.Hub.Contracts.KyHostedRow
   method System.Func`1<UnityEngine.UIElements.VisualElement> KydlCore.Features.Hub.Contracts.KyHostedRow::get_Build()
 static class KydlCore.Features.Hub.Contracts.KyHub
-  event KydlCore.Features.Hub.Contracts.KyHub::TabShown : System.Action`2<System.String,System.String>
+  event KydlCore.Features.Hub.Contracts.KyHub::TabShown : System.EventHandler`1<KydlCore.Common.KyTabShownEventArgs>
   method KydlCore.Features.Hub.Contracts.KyTab KydlCore.Features.Hub.Contracts.KyHub::AddPage(System.String,System.String,System.String,System.Func`1<KydlCore.Features.Hub.Contracts.KyPage>,System.Int32,System.Int32)
   method KydlCore.Features.Hub.Contracts.KyTab KydlCore.Features.Hub.Contracts.KyHub::AddTab(System.String,System.String,System.String,System.Func`1<UnityEngine.UIElements.VisualElement>,System.Int32)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::HasTab(System.String,System.String)
@@ -649,8 +656,8 @@ static class KydlCore.Features.Hub.Contracts.KyHub
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::Close()
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::Open(System.String,System.String)
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::SetModTitle(System.String,System.String,UnityEngine.Sprite)
-  method System.Void KydlCore.Features.Hub.Contracts.KyHub::add_TabShown(System.Action`2<System.String,System.String>)
-  method System.Void KydlCore.Features.Hub.Contracts.KyHub::remove_TabShown(System.Action`2<System.String,System.String>)
+  method System.Void KydlCore.Features.Hub.Contracts.KyHub::add_TabShown(System.EventHandler`1<KydlCore.Common.KyTabShownEventArgs>)
+  method System.Void KydlCore.Features.Hub.Contracts.KyHub::remove_TabShown(System.EventHandler`1<KydlCore.Common.KyTabShownEventArgs>)
   method UnityEngine.UIElements.VisualElement KydlCore.Features.Hub.Contracts.KyHub::ConfigEntries(BepInEx.Configuration.ConfigFile,System.String[])
 sealed class KydlCore.Features.Hub.Contracts.KyListRow
   method System.Collections.Generic.IList`1<System.String> KydlCore.Features.Hub.Contracts.KyListRow::get_Items()
@@ -759,7 +766,7 @@ sealed class KydlCore.Features.Items.Contracts.KyEntry
   method UnityEngine.GameObject KydlCore.Features.Items.Contracts.KyEntry::get_PrefabObject()
   method UnityEngine.Sprite KydlCore.Features.Items.Contracts.KyEntry::get_Icon()
 static class KydlCore.Features.Items.Contracts.KyItems
-  event KydlCore.Features.Items.Contracts.KyItems::Changed : System.Action
+  event KydlCore.Features.Items.Contracts.KyItems::Changed : System.EventHandler
   field KydlCore.Features.Items.Contracts.KyItems::CategoryName : System.String = KY-Items
   method KydlCore.Features.Items.Contracts.KyEntry KydlCore.Features.Items.Contracts.KyItems::Find(System.String)
   method KydlCore.Features.Items.Contracts.KyEntry KydlCore.Features.Items.Contracts.KyItems::FindById(System.String)
@@ -771,8 +778,8 @@ static class KydlCore.Features.Items.Contracts.KyItems
   method System.Collections.Generic.IEnumerable`1<KydlCore.Features.Items.Contracts.KyEntry> KydlCore.Features.Items.Contracts.KyItems::ByMod(System.String)
   method System.Collections.Generic.IReadOnlyList`1<KydlCore.Features.Items.Contracts.KyEntry> KydlCore.Features.Items.Contracts.KyItems::get_All()
   method System.Nullable`1<Piece/PieceCategory> KydlCore.Features.Items.Contracts.KyItems::get_Category()
-  method System.Void KydlCore.Features.Items.Contracts.KyItems::add_Changed(System.Action)
-  method System.Void KydlCore.Features.Items.Contracts.KyItems::remove_Changed(System.Action)
+  method System.Void KydlCore.Features.Items.Contracts.KyItems::add_Changed(System.EventHandler)
+  method System.Void KydlCore.Features.Items.Contracts.KyItems::remove_Changed(System.EventHandler)
 enum KydlCore.Features.Items.Contracts.KyKind
   field KydlCore.Features.Items.Contracts.KyKind::Item : KydlCore.Features.Items.Contracts.KyKind = 0
   field KydlCore.Features.Items.Contracts.KyKind::Material : KydlCore.Features.Items.Contracts.KyKind = 2
@@ -810,7 +817,7 @@ sealed class KydlCore.Integrations.Valheim.GameClock
   method System.Single KydlCore.Integrations.Valheim.GameClock::get_Now()
   method System.Void KydlCore.Integrations.Valheim.GameClock::.ctor()
 class KydlCore.ServerSync.ConfigSync
-  event KydlCore.ServerSync.ConfigSync::SourceOfTruthChanged : System.Action`1<System.Boolean>
+  event KydlCore.ServerSync.ConfigSync::SourceOfTruthChanged : System.EventHandler`1<KydlCore.Core.KyValueEventArgs`1<System.Boolean>>
   field KydlCore.ServerSync.ConfigSync::ProcessingServerUpdate : System.Boolean
   method KydlCore.ServerSync.SyncedConfigEntry`1<T> KydlCore.ServerSync.ConfigSync::AddConfigEntry(BepInEx.Configuration.ConfigEntry`1<T>)
   method KydlCore.ServerSync.SyncedConfigEntry`1<T> KydlCore.ServerSync.ConfigSync::AddLockingConfigEntry(BepInEx.Configuration.ConfigEntry`1<T>)
@@ -827,8 +834,8 @@ class KydlCore.ServerSync.ConfigSync
   method System.String KydlCore.ServerSync.ConfigSync::get_MinimumRequiredVersion()
   method System.String KydlCore.ServerSync.ConfigSync::get_Name()
   method System.Void KydlCore.ServerSync.ConfigSync::.ctor(System.String)
-  method System.Void KydlCore.ServerSync.ConfigSync::add_SourceOfTruthChanged(System.Action`1<System.Boolean>)
-  method System.Void KydlCore.ServerSync.ConfigSync::remove_SourceOfTruthChanged(System.Action`1<System.Boolean>)
+  method System.Void KydlCore.ServerSync.ConfigSync::add_SourceOfTruthChanged(System.EventHandler`1<KydlCore.Core.KyValueEventArgs`1<System.Boolean>>)
+  method System.Void KydlCore.ServerSync.ConfigSync::remove_SourceOfTruthChanged(System.EventHandler`1<KydlCore.Core.KyValueEventArgs`1<System.Boolean>>)
   method System.Void KydlCore.ServerSync.ConfigSync::set_AnnounceVersion(System.Boolean)
   method System.Void KydlCore.ServerSync.ConfigSync::set_CurrentVersion(System.String)
   method System.Void KydlCore.ServerSync.ConfigSync::set_DisplayName(System.String)
@@ -837,7 +844,7 @@ class KydlCore.ServerSync.ConfigSync
   method System.Void KydlCore.ServerSync.ConfigSync::set_ModRequired(System.Boolean)
   method System.Void KydlCore.ServerSync.ConfigSync::set_RequireExactVersion(System.Boolean)
 abstract class KydlCore.ServerSync.CustomSyncedValueBase
-  event KydlCore.ServerSync.CustomSyncedValueBase::ValueChanged : System.Action
+  event KydlCore.ServerSync.CustomSyncedValueBase::ValueChanged : System.EventHandler
   method System.Boolean KydlCore.ServerSync.CustomSyncedValueBase::get_localIsOwner()
   method System.Int32 KydlCore.ServerSync.CustomSyncedValueBase::get_Priority()
   method System.Object KydlCore.ServerSync.CustomSyncedValueBase::get_BoxedValue()
@@ -845,8 +852,8 @@ abstract class KydlCore.ServerSync.CustomSyncedValueBase
   method System.String KydlCore.ServerSync.CustomSyncedValueBase::get_Identifier()
   method System.Type KydlCore.ServerSync.CustomSyncedValueBase::get_Type()
   method System.Void KydlCore.ServerSync.CustomSyncedValueBase::.ctor(KydlCore.ServerSync.ConfigSync,System.String,System.Type,System.Int32)
-  method System.Void KydlCore.ServerSync.CustomSyncedValueBase::add_ValueChanged(System.Action)
-  method System.Void KydlCore.ServerSync.CustomSyncedValueBase::remove_ValueChanged(System.Action)
+  method System.Void KydlCore.ServerSync.CustomSyncedValueBase::add_ValueChanged(System.EventHandler)
+  method System.Void KydlCore.ServerSync.CustomSyncedValueBase::remove_ValueChanged(System.EventHandler)
   method System.Void KydlCore.ServerSync.CustomSyncedValueBase::set_BoxedValue(System.Object)
   method System.Void KydlCore.ServerSync.CustomSyncedValueBase::set_LocalBaseValue(System.Object)
   method System.Void KydlCore.ServerSync.CustomSyncedValueBase::set_localIsOwner(System.Boolean)

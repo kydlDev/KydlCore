@@ -35,7 +35,7 @@ internal sealed class WindowStack
     public string Top => _ids.Count == 0 ? null : _ids[_ids.Count - 1];
 
     /// <summary>Fires with true when the first window opens and with false when the last one closes.</summary>
-    public event Action<bool> AnyOpenChanged;
+    public event EventHandler<KyValueEventArgs<bool>> AnyOpenChanged;
 
     /// <summary>Is a window with this id open? (null / "" are never open.)</summary>
     public bool IsOpen(string id)
@@ -202,7 +202,7 @@ internal sealed class WindowStack
         bool now = AnyOpen;
         if (now != wasOpen && AnyOpenChanged != null)
         {
-            AnyOpenChanged(now);
+            AnyOpenChanged(this, new KyValueEventArgs<bool>(now));
         }
     }
 }
