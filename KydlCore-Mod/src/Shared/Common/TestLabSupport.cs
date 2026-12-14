@@ -1,6 +1,7 @@
 // TestLabSupport.cs - Helpers the per-mod Testing/TestHooks.cs files share (KydlCore D-084)
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -72,30 +73,48 @@ public static class TestLabSupport
     private static string RunAll(Type tests, bool includeStartup)
     {
         ModContext ctx = ModContexts.For(tests);
-        int pass = 0, skip = 0, fail = 0;
-        var bad = new StringBuilder();
+        var verdicts = new List<(string Name, string Verdict)>();
         foreach (MethodInfo m in AccessTools.GetDeclaredMethods(tests).Where(x => x.IsStatic && IsSelfTest(x, includeStartup)))
         {
             string r = RunOne(m);
-            pass += r.StartsWith("PASS", StringComparison.Ordinal) ? 1 : 0;
-            skip += r.StartsWith("SKIP", StringComparison.Ordinal) ? 1 : 0;
-            bool failed = !r.StartsWith("PASS", StringComparison.Ordinal) && !r.StartsWith("SKIP", StringComparison.Ordinal);
-            fail += failed ? 1 : 0;
-            if (failed && bad.Length < Length600)
-            {
-                bad.Append(bad.Length > 0 ? "; " : "").Append(m.Name).Append(": ")
-                    .Append(r.Length > Length160 ? r.Substring(0, Substring160) : r);
-            }
-
+            verdicts.Add((m.Name, r));
             ModLog.Info(ctx, $"TestLab self-test {m.Name} -> {(r.Length > SelfTestShown ? r.Substring(0, SelfTestShown) : r)}");
         }
 
-        string result = pass + skip + fail == 0
-            ? $"FAIL: {tests.Name} has no Startup_* / World_* methods"
-            : fail == 0
-                ? $"PASS: {pass} passed, {skip} skipped"
-                : $"FAIL: {fail} of {pass + skip + fail} failed - {bad}";
+        string result = Summary(tests.Name, verdicts);
         ModLog.Verbose($"TestLabSupport.RunAll: returns {CoreLog.Shown(result)}");
         return result;
+    }
+
+    private static string Summary(string testsName, List<(string Name, string Verdict)> verdicts)
+    {
+        int pass = verdicts.Count(v => v.Verdict.StartsWith("PASS", StringComparison.Ordinal));
+        int skip = verdicts.Count(v => v.Verdict.StartsWith("SKIP", StringComparison.Ordinal));
+        int fail = verdicts.Count - pass - skip;
+        var bad = new StringBuilder();
+        foreach ((string name, string r) in verdicts.Where(v => !v.Verdict.StartsWith("PASS", StringComparison.Ordinal) &&
+                                                               !v.Verdict.StartsWith("SKIP", StringComparison.Ordinal)))
+        {
+            if (bad.Length < Length600)
+            {
+                bad.Append(bad.Length > 0 ? "; " : "").Append(name).Append(": ")
+                    .Append(r.Length > Length160 ? r.Substring(0, Substring160) : r);
+            }
+        }
+
+        string result = verdicts.Count == 0
+            ? $"FAIL: {testsName} has no Startup_* / World_* methods"
+            : FinalVerdict(pass, skip, fail, bad.ToString());
+        ModLog.Verbose($"TestLabSupport.Summary: returns {CoreLog.Shown(result)}");
+        return result;
+    }
+
+    private static string FinalVerdict(int pass, int skip, int fail, string bad)
+    {
+        string verdict = fail == 0
+            ? $"PASS: {pass} passed, {skip} skipped"
+            : $"FAIL: {fail} of {pass + skip + fail} failed - {bad}";
+        ModLog.Verbose($"TestLabSupport.FinalVerdict: returns {CoreLog.Shown(verdict)}");
+        return verdict;
     }
 }
