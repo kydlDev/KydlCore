@@ -77,45 +77,67 @@ internal static class F6ShotsTestHooks
 
     private static IEnumerator RunAll()
     {
-        var manifest = new StringBuilder("{\"pages\":[");
-        var pictures = 0;
-        var pages = 0;
-        Exception failure = null;
+        var run = new ShotRun();
         foreach (string mod in KyHub.Model.ModGuids().Where(g => _mod.Length == 0 || g == _mod).ToArray())
         {
-            foreach (string tab in KyHub.Model.TabIds(mod).ToArray())
+            IEnumerator one = ShootMod(run, mod);
+            while (one.MoveNext())
             {
-                var shots = new List<string>();
-                var texts = new List<string>();
-                IEnumerator page = ShootPage(mod, tab, shots, texts);
-                while (Step(page, ref failure))
-                {
-                    yield return null;
-                }
-
-                if (failure != null)
-                {
-                    break;
-                }
-
-                pictures += shots.Count;
-                pages++;
-                manifest.Append(pages > 1 ? "," : "").Append(PageJson(mod, tab, shots, texts));
-                _status = "running " + pictures;
+                yield return one.Current;
             }
 
-            if (failure != null)
+            if (run.Failure != null)
             {
                 break;
             }
         }
 
-        manifest.Append("]}");
-        File.WriteAllText(Path.Combine(_outDir, "manifest.json"), manifest.ToString(), new UTF8Encoding(false));
+        run.Manifest.Append("]}");
+        File.WriteAllText(Path.Combine(_outDir, "manifest.json"), run.Manifest.ToString(), new UTF8Encoding(false));
         File.WriteAllText(Path.Combine(_outDir, "expected.json"), ExpectedJson(), new UTF8Encoding(false));
         HubHost.Close("F6 shots");
-        _status = failure == null ? $"done {pictures} pictures, {pages} pages" : "failed: " + failure.Message;
+        _status = run.Failure == null
+            ? $"done {run.Pictures} pictures, {run.Pages} pages"
+            : "failed: " + run.Failure.Message;
         ModLog.Verbose($"F6ShotsTestHooks.RunAll: {_status}");
+    }
+
+    // what one run of the shots has collected so far
+    private sealed class ShotRun
+    {
+        internal StringBuilder Manifest { get; } = new("{\"pages\":[");
+
+        internal int Pictures { get; set; }
+
+        internal int Pages { get; set; }
+
+        internal Exception Failure { get; set; }
+    }
+
+    private static IEnumerator ShootMod(ShotRun run, string mod)
+    {
+        foreach (string tab in KyHub.Model.TabIds(mod).ToArray())
+        {
+            var shots = new List<string>();
+            var texts = new List<string>();
+            IEnumerator page = ShootPage(mod, tab, shots, texts);
+            Exception failure = null;
+            while (Step(page, ref failure))
+            {
+                yield return null;
+            }
+
+            run.Failure = failure;
+            if (failure != null)
+            {
+                yield break;
+            }
+
+            run.Pictures += shots.Count;
+            run.Pages++;
+            run.Manifest.Append(run.Pages > 1 ? "," : "").Append(PageJson(mod, tab, shots, texts));
+            _status = "running " + run.Pictures;
+        }
     }
 
     private static bool Step(IEnumerator it, ref Exception failure)

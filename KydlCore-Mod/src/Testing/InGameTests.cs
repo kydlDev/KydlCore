@@ -29,6 +29,10 @@ namespace KydlCore.Testing;
 internal static class InGameTests
 {
     private const int Closed2 = 2;
+    private const int OpenAfter = 0;
+    private const int Replaced = 1;
+    private const int Refused = 2;
+    private const int ClosedCleanAt = 3;
 
     /// The player config is bound and the mod is switched on.
     internal static string Startup_ConfigBound()
@@ -260,8 +264,8 @@ internal static class InGameTests
         return checks.All(c => c)
             ? $"PASS: window opened, replaced by the same id, closed once; onClosed ran 2 times, any-open back " +
               $"to {wasOpen}"
-            : $"FAIL: openAfter {checks[0]}, replaced {checks[1]}, blankIdRefused {checks[2]}, " +
-              $"closedClean {checks[3]} (onClosed {closed})";
+            : $"FAIL: openAfter {checks[OpenAfter]}, replaced {checks[Replaced]}, blankIdRefused {checks[Refused]}, " +
+              $"closedClean {checks[ClosedCleanAt]} (onClosed {closed})";
     }
 
     // the blank id is refused with a warning ON PURPOSE: written as Info, counted here

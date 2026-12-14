@@ -38,8 +38,7 @@ public partial class ConfigSync
     {
         try
         {
-            if (isServer && IsLocked && SnatchCurrentlyHandlingRPC.currentRpc?.GetSocket()?.GetHostName() is { } client
-                && !IsLockExempt(client))
+            if (RefusedByLock())
             {
                 return false;
             }
@@ -73,6 +72,12 @@ public partial class ConfigSync
         {
             SetProcessingServerUpdate(false);
         }
+    }
+
+    private bool RefusedByLock()
+    {
+        return isServer && IsLocked && SnatchCurrentlyHandlingRPC.currentRpc?.GetSocket()?.GetHostName() is { } client
+               && !IsLockExempt(client);
     }
 
     private static bool IsLockExempt(string client)
@@ -207,36 +212,50 @@ public partial class ConfigSync
             string configName = package.ReadString();
             string typeName = package.ReadString();
 
-            var type = Type.GetType(typeName);
-            if (typeName != "" && type == null)
+            if (!ReadEntry(package, configs, configMap, customValueMap, (groupName, configName, typeName)))
             {
-                Debug.LogWarning($"Got invalid type {typeName}, abort reading of received configs");
                 return new ParsedConfigs();
-            }
-
-            if (!TryReadValue(package, type, typeName, groupName, configName, out object? value))
-            {
-                continue;
-            }
-
-            if (groupName == "Internal")
-            {
-                StoreInternal(configs, customValueMap, configName, typeName, value);
-            }
-            else if (configMap.TryGetValue(groupName + "_" + configName, out OwnConfigEntryBase config))
-            {
-                StoreConfig(configs, config, groupName, configName, typeName, value);
-            }
-            else
-            {
-                Debug.LogWarning(
-                    $"Received unknown config entry {configName} in section {groupName} for " +
-                    $"mod {DisplayName ?? Name}. This may happen if client and server versions of the mod do " +
-                    $"not match.");
             }
         }
 
         return configs;
+    }
+
+    // one entry of the package; false when its type is unknown and the rest of the package must be dropped
+    private bool ReadEntry(ZPackage package, ParsedConfigs configs,
+        Dictionary<string, OwnConfigEntryBase> configMap, Dictionary<string, CustomSyncedValueBase> customValueMap,
+        (string Group, string Name, string TypeName) entry)
+    {
+        (string groupName, string configName, string typeName) = entry;
+        var type = Type.GetType(typeName);
+        if (typeName != "" && type == null)
+        {
+            Debug.LogWarning($"Got invalid type {typeName}, abort reading of received configs");
+            return false;
+        }
+
+        if (!TryReadValue(package, type, typeName, groupName, configName, out object? value))
+        {
+            return true;
+        }
+
+        if (groupName == "Internal")
+        {
+            StoreInternal(configs, customValueMap, configName, typeName, value);
+        }
+        else if (configMap.TryGetValue(groupName + "_" + configName, out OwnConfigEntryBase config))
+        {
+            StoreConfig(configs, config, groupName, configName, typeName, value);
+        }
+        else
+        {
+            Debug.LogWarning(
+                $"Received unknown config entry {configName} in section {groupName} for " +
+                $"mod {DisplayName ?? Name}. This may happen if client and server versions of the mod do " +
+                $"not match.");
+        }
+
+        return true;
     }
 
     private bool TryReadValue(ZPackage package, Type? type, string typeName, string groupName, string configName,
@@ -269,36 +288,44 @@ public partial class ConfigSync
     {
         if (configName == "serverversion")
         {
-            if (value?.ToString() != CurrentVersion)
-            {
-                Debug.LogWarning(
-                    $"Received server version is not equal: server version " +
-                    $"= {value?.ToString() ?? "null"}; local version = {CurrentVersion ?? "unknown"}");
-            }
+            WarnIfVersionDiffers(value);
         }
-        else if (configName == "lockexempt")
+        else if (configName == "lockexempt" && value is bool exempt)
         {
-            if (value is bool exempt)
-            {
-                SetLockExempt(exempt);
-            }
+            SetLockExempt(exempt);
         }
-        else if (customValueMap.TryGetValue(configName, out CustomSyncedValueBase config))
+        else if (configName != "lockexempt" && customValueMap.TryGetValue(configName, out CustomSyncedValueBase config))
         {
-            if (TypeMatches(config.Type, typeName))
-            {
-                configs.customValues[config] = value;
-            }
-            else
-            {
-                Debug.LogWarning(
-                    $"Got unexpected type {typeName} for internal value {configName} for " +
-                    $"mod {DisplayName ?? Name}, expecting {config.Type.AssemblyQualifiedName}");
-            }
+            StoreCustom(configs, config, configName, typeName, value);
         }
         else
         {
             // no other case needs anything here
+        }
+    }
+
+    private void WarnIfVersionDiffers(object? value)
+    {
+        if (value?.ToString() != CurrentVersion)
+        {
+            Debug.LogWarning(
+                $"Received server version is not equal: server version " +
+                $"= {value?.ToString() ?? "null"}; local version = {CurrentVersion ?? "unknown"}");
+        }
+    }
+
+    private void StoreCustom(ParsedConfigs configs, CustomSyncedValueBase config, string configName,
+        string typeName, object? value)
+    {
+        if (TypeMatches(config.Type, typeName))
+        {
+            configs.customValues[config] = value;
+        }
+        else
+        {
+            Debug.LogWarning(
+                $"Got unexpected type {typeName} for internal value {configName} for " +
+                $"mod {DisplayName ?? Name}, expecting {config.Type.AssemblyQualifiedName}");
         }
     }
 
