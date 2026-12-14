@@ -47,6 +47,13 @@ internal static class LabFixtureHooks
         return LabTabs.Count(t => KyHub.HasTab(LabGuid, t));
     }
 
+    /// <summary>The row-1 title of a mod in the hub ("" when the mod is not in row 1).</summary>
+    [TestHook("kc.hubModTitle")]
+    private static string HubModTitle(string mod)
+    {
+        return KyHub.Model.ModTitle(mod) ?? "";
+    }
+
     /// <summary>Contributes 5 vanilla prefabs as KydlCore's own lab items. Returns how many were accepted.</summary>
     [TestHook("kc.labItemsAdd")]
     private static int LabItemsAdd()

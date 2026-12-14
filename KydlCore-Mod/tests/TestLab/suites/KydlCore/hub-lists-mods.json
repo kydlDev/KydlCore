@@ -37,6 +37,15 @@
     },
     {
       "do": "hook",
+      "name": "kc.hubModTitle",
+      "args": {
+        "mod": "com.kydldev.KydlCoreLab"
+      },
+      "expect": "KydlCore Lab",
+      "label": "the lab mod's title is in row 1"
+    },
+    {
+      "do": "hook",
       "name": "kc.hubTabsAtLeast",
       "args": {
         "mod": "com.kydldev.KydlCore",
