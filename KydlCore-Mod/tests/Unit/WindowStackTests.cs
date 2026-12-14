@@ -421,9 +421,9 @@ public class WindowStackTests
                     expectedEvents.Add(model.Count > 0);
                 }
 
-                bool same = s.Ids().SequenceEqual(model) && s.Count == model.Count && s.AnyOpen == model.Count > 0
-                            && s.Top == (model.Count == 0 ? null : model[model.Count - 1])
-                            && s.Ids().Distinct().Count() == s.Count;
+                string expectedFront = model.Count == 0 ? null : model[model.Count - 1];
+                bool sameList = s.Ids().SequenceEqual(model) && s.Count == model.Count && s.AnyOpen == model.Count > 0;
+                bool same = sameList && s.Top == expectedFront && s.Ids().Distinct().Count() == s.Count;
                 if (!ok || !same)
                 {
                     return false;

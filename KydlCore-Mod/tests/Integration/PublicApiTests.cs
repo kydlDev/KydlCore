@@ -22,6 +22,11 @@ public class PublicApiTests
 {
     private const string ApprovedName = "PublicApi.approved.txt", ReceivedName = "PublicApi.received.txt";
 
+    private static readonly string[] PageTypeNames = { "KyPage", "KySection", "KyCell" };
+
+    private static bool IsPageType(string name)
+        => PageTypeNames.Contains(name) || (name.StartsWith("Ky") && name.EndsWith("Row"));
+
     private static string Dir => Path.Combine(TestPaths.TestsRoot, "Integration");
 
     /// One line per public type and per public / protected member, sorted ordinally, LF line ends, with a trailing
@@ -182,9 +187,7 @@ public class PublicApiTests
             var bad = new List<string>();
             foreach (TypeDefinition t in module.Types)
             {
-                if (!t.IsPublic || t.Namespace != "KydlCore" || !(t.Name == "KyPage" || t.Name == "KySection" ||
-                                                                  t.Name == "KyCell" || (t.Name.StartsWith("Ky") &&
-                                                                      t.Name.EndsWith("Row"))))
+                if (!t.IsPublic || t.Namespace != "KydlCore" || !IsPageType(t.Name))
                 {
                     continue;
                 }

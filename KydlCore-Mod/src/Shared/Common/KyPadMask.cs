@@ -154,7 +154,8 @@ public static class KyPadMask
     /// </summary>
     internal static bool Blocks(ZInput input, string name)
     {
-        if (_bypass || _evaluating || Claims.Count == 0 || input == null || name == null)
+        bool idle = _bypass || _evaluating || Claims.Count == 0;
+        if (idle || input == null || name == null)
         {
             if (CoreLog.On)
             {

@@ -28,12 +28,14 @@ internal static class ItemLookGuard
     internal static bool BadText(string shown, string token)
     {
         bool bad = string.IsNullOrWhiteSpace(shown) || shown.StartsWith("[", StringComparison.Ordinal) ||
-                   shown.Contains("$")
-                   || (!string.IsNullOrEmpty(token) && token.StartsWith("$", StringComparison.Ordinal) &&
-                       string.Equals(shown, token.TrimStart('$'), StringComparison.OrdinalIgnoreCase));
+                   shown.Contains("$") || IsBareKey(shown, token);
         ModLog.Verbose($"ItemLookGuard.BadText: shown='{shown}', token='{token}' -> {bad}");
         return bad;
     }
+
+    private static bool IsBareKey(string shown, string token)
+        => !string.IsNullOrEmpty(token) && token.StartsWith("$", StringComparison.Ordinal) &&
+           string.Equals(shown, token.TrimStart('$'), StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     ///     True when the icon is missing, too small or named like a mod logo / banner. Expected outcome: false for a

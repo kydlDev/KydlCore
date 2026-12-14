@@ -309,8 +309,8 @@ public partial class ConfigSync
             return true;
         }
 
-        return configSync.IsSourceOfTruth || !config.SynchronizedConfig || config.LocalBaseValue == null ||
-               (!configSync.IsLocked && (config != configSync.lockedConfig || lockExempt));
+        bool unlocked = !configSync.IsLocked && (config != configSync.lockedConfig || lockExempt);
+        return configSync.IsSourceOfTruth || !config.SynchronizedConfig || config.LocalBaseValue == null || unlocked;
     }
 
     private void serverLockedSettingChanged(object? sender, EventArgs e)
