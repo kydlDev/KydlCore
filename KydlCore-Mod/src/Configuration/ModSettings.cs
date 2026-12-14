@@ -22,14 +22,14 @@ internal static class ModSettings
     /// Opens / closes the KY hub (D-015, PLAN T-030). F6 is not bound by the game: a scan of the game assemblies for
     /// KeyCode.F6 (287) finds it only in ZInput's KeyCode -> InputSystem.Key conversion table, never as a button or a
     /// Input.GetKey call (2026-10-30). Read where it is used (PROJECT_RULES 17), never cached.
-    public static ConfigEntry<KeyCode> HubKey;
+    public static ConfigEntry<KeyCode> HubKey { get; set; }
 
     /// <summary>
     ///     D-176 (user 2026-11-28): the gamepad combo that opens / closes the hub (game button names: hold the first
     ///     ones, press the last; "None" = no combo). Default LT + LB + Select/Back: the game blocks its map on that
     ///     combo and opens its console on LT + LB + Start. A list, so it is chosen with the gamepad too.
     /// </summary>
-    public static ConfigEntry<string> HubPadCombo;
+    public static ConfigEntry<string> HubPadCombo { get; set; }
 
     /// <summary>D-176: the combos the hub's gamepad setting offers.</summary>
     internal static readonly string[] PadCombos =
@@ -37,10 +37,10 @@ internal static class ModSettings
 
     // [General] how the KY-Items / Materials pages show the prefabs (user 2026-11-19, D-096): a list, or a grid of big
     // icons
-    internal static ConfigEntry<ItemsView> KyItemsView;
+    internal static ConfigEntry<ItemsView> KyItemsView { get; set; }
 
     /// <summary>[DebugLog] Enable: KydlCore's own verbose log lines (off by default; TestLab turns it on).</summary>
-    public static ConfigEntry<bool> DebugLog;
+    public static ConfigEntry<bool> DebugLog { get; set; }
 
 
     // --- dev-only fixed values (Tunables): not in the config file, KydlTools changes them for testing

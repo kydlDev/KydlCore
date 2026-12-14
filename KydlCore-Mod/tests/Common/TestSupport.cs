@@ -139,7 +139,13 @@ internal static class ModAssembly
         FieldInfo f = Type(typeName).GetField(field, All);
         if (f == null)
         {
-            throw new MissingFieldException(typeName, field);
+            PropertyInfo p = Type(typeName).GetProperty(field, All);
+            if (p == null)
+            {
+                throw new MissingFieldException(typeName, field);
+            }
+
+            return p.GetValue(null);
         }
 
         return f.GetValue(null);
@@ -168,7 +174,14 @@ internal static class ModAssembly
         FieldInfo f = Type(typeName).GetField(field, All);
         if (f == null)
         {
-            throw new MissingFieldException(typeName, field);
+            PropertyInfo p = Type(typeName).GetProperty(field, All);
+            if (p == null)
+            {
+                throw new MissingFieldException(typeName, field);
+            }
+
+            p.SetValue(null, value);
+            return;
         }
 
         f.SetValue(null, value);

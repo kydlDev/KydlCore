@@ -245,19 +245,6 @@ internal static class FlightSampler
                 return modFacts;
             }
         }
-        catch (NullReferenceException e)
-        {
-            {
-                string modFactsResult = $" | (the mod's facts failed: {e.Message})";
-                if (CoreLog.Due("FlightSampler.ModFacts:133", CoreLog.Brief))
-                {
-                    ModLog.Every("FlightSampler.ModFacts:133", CoreLog.Brief,
-                        $"FlightSampler.ModFacts: returns {CoreLog.Shown(modFactsResult)} (line 133)");
-                }
-
-                return modFactsResult;
-            }
-        }
         catch (Exception e) // last resort: foreign code
         {
             {

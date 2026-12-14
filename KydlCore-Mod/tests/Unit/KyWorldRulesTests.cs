@@ -56,11 +56,11 @@ public class KyCreatureRulesTests
     {
         using (Assert.EnterMultipleScope())
         {
-            KyCreatureRules.TimeFlags(KySpawnTime.Always, out bool day, out bool night);
+            (bool day, bool night) = KyCreatureRules.TimeFlags(KySpawnTime.Always);
             Assert.That((day, night), Is.EqualTo((true, true)));
-            KyCreatureRules.TimeFlags(KySpawnTime.Day, out day, out night);
+            (day, night) = KyCreatureRules.TimeFlags(KySpawnTime.Day);
             Assert.That((day, night), Is.EqualTo((true, false)));
-            KyCreatureRules.TimeFlags(KySpawnTime.Night, out day, out night);
+            (day, night) = KyCreatureRules.TimeFlags(KySpawnTime.Night);
             Assert.That((day, night), Is.EqualTo((false, true)));
         }
     }
@@ -70,11 +70,11 @@ public class KyCreatureRulesTests
     {
         using (Assert.EnterMultipleScope())
         {
-            KyCreatureRules.ForestFlags(KyForest.Both, out bool inside, out bool outside);
+            (bool inside, bool outside) = KyCreatureRules.ForestFlags(KyForest.Both);
             Assert.That((inside, outside), Is.EqualTo((true, true)));
-            KyCreatureRules.ForestFlags(KyForest.Yes, out inside, out outside);
+            (inside, outside) = KyCreatureRules.ForestFlags(KyForest.Yes);
             Assert.That((inside, outside), Is.EqualTo((true, false)));
-            KyCreatureRules.ForestFlags(KyForest.No, out inside, out outside);
+            (inside, outside) = KyCreatureRules.ForestFlags(KyForest.No);
             Assert.That((inside, outside), Is.EqualTo((false, true)));
         }
     }
@@ -108,11 +108,11 @@ public class KyLocationRulesTests
     {
         using (Assert.EnterMultipleScope())
         {
-            KyLocationRules.IconFlags(KyMapIcon.Never, out bool always, out bool placed);
+            (bool always, bool placed) = KyLocationRules.IconFlags(KyMapIcon.Never);
             Assert.That((always, placed), Is.EqualTo((false, false)));
-            KyLocationRules.IconFlags(KyMapIcon.Always, out always, out placed);
+            (always, placed) = KyLocationRules.IconFlags(KyMapIcon.Always);
             Assert.That((always, placed), Is.EqualTo((true, false)));
-            KyLocationRules.IconFlags(KyMapIcon.Explored, out always, out placed);
+            (always, placed) = KyLocationRules.IconFlags(KyMapIcon.Explored);
             Assert.That((always, placed), Is.EqualTo((false, true)));
         }
     }
@@ -122,11 +122,11 @@ public class KyLocationRulesTests
     {
         using (Assert.EnterMultipleScope())
         {
-            KyLocationRules.RotationFlags(KyRotation.Fixed, out bool random, out bool slope);
+            (bool random, bool slope) = KyLocationRules.RotationFlags(KyRotation.Fixed);
             Assert.That((random, slope), Is.EqualTo((false, false)));
-            KyLocationRules.RotationFlags(KyRotation.Random, out random, out slope);
+            (random, slope) = KyLocationRules.RotationFlags(KyRotation.Random);
             Assert.That((random, slope), Is.EqualTo((true, false)));
-            KyLocationRules.RotationFlags(KyRotation.Slope, out random, out slope);
+            (random, slope) = KyLocationRules.RotationFlags(KyRotation.Slope);
             Assert.That((random, slope), Is.EqualTo((false, true)));
         }
     }

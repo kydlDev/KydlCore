@@ -17,21 +17,21 @@ public static class UiLog
 {
     // Stryker disable once all : the default sink only writes to the Unity console (Unity itself, not reachable from
     // the unit tests)
-    public static Action<string> VerboseSink = s => Debug.Log($"[Kydl UI] {s}");
+    public static Action<string> VerboseSink { get; set; } = s => Debug.Log($"[Kydl UI] {s}");
 
     // Stryker disable once all : the default sink only writes to the Unity console (Unity itself, not reachable from
     // the unit tests)
-    public static Action<string> WarnSink = s => Debug.LogWarning($"[Kydl UI] {s}");
+    public static Action<string> WarnSink { get; set; } = s => Debug.LogWarning($"[Kydl UI] {s}");
 
     // Stryker disable once all : the default sink only writes to the Unity console (Unity itself, not reachable from
     // the unit tests)
-    public static Action<string> ErrorSink = s => Debug.LogError($"[Kydl UI] {s}");
+    public static Action<string> ErrorSink { get; set; } = s => Debug.LogError($"[Kydl UI] {s}");
 
     /// <summary>
     ///     The plugin GUID of the mod whose UI code is running right now (null = none). Read it in a sink; set it only
     ///     through <see cref="Within{T}" /> / <see cref="Wrap" />.
     /// </summary>
-    public static string Owner;
+    public static string Owner { get; set; }
 
     /// <summary>
     ///     Whether the kit's own debug lines are written (PROJECT_RULES 8): KydlCore.Plugin.Awake sets it to KydlCore's
@@ -39,7 +39,7 @@ public static class UiLog
     ///     self-contained: Shared/Ui is also copied alone into every mod's Unity project (KydlUiSync). Internal: each
     ///     assembly that compiles the kit has its own switch, the public API does not change.
     /// </summary>
-    internal static Func<bool> DebugOn;
+    internal static Func<bool> DebugOn { get; set; }
 
     /// <summary>
     ///     True when a debug line of the kit would be written: callers check it before building the text.

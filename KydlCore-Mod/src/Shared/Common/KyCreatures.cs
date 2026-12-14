@@ -70,8 +70,8 @@ public static partial class KyCreatures
 
     private static void FillSpawnData(SpawnSystem.SpawnData data, KyCreature creature)
     {
-        KyCreatureRules.TimeFlags(creature.Time, out bool atDay, out bool atNight);
-        KyCreatureRules.ForestFlags(creature.Forest, out bool inForest, out bool outsideForest);
+        (bool atDay, bool atNight) = KyCreatureRules.TimeFlags(creature.Time);
+        (bool inForest, bool outsideForest) = KyCreatureRules.ForestFlags(creature.Forest);
         data.m_enabled = creature.Spawns;
         data.m_biome = creature.Biome;
         data.m_maxSpawned = creature.Maximum;
@@ -86,7 +86,7 @@ public static partial class KyCreatures
         data.m_minAltitude = creature.MinAltitude;
         data.m_maxAltitude = creature.MaxAltitude;
         data.m_requiredGlobalKey = creature.RequiredGlobalKey ?? "";
-        data.m_requiredEnvironments = KyCreatureRules.Names(creature.RequiredWeather);
+        data.m_requiredEnvironments = new List<string>(KyCreatureRules.Names(creature.RequiredWeather));
         data.m_huntPlayer = creature.AttackImmediately;
         data.m_maxLevel = KyCreatureRules.MaxLevel(creature.CanHaveStars);
         ModLog.Verbose($"KyCreatures.FillSpawnData: '{creature.Prefab}' biome {creature.Biome}, max {creature.Maximum}, " +

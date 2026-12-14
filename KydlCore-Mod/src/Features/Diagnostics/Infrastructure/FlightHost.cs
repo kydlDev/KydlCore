@@ -368,10 +368,6 @@ internal static partial class FlightHost
             {
                 Sample(now);
             }
-            catch (NullReferenceException e)
-            {
-                WarnSoon($"FlightRecorder: a sample failed (an object went away while it was read): {e.Message}");
-            }
             catch (Exception e) // last resort: the recorder must never break KydlCore's Update
             {
                 WarnSoon($"FlightRecorder: a sample failed: {e}");

@@ -60,7 +60,7 @@ public partial class ConfigSync
         if (package.GetArray() is { LongLength: > packageSliceSize } data)
         {
             int fragments = (int)(1 + (data.LongLength - 1) / packageSliceSize);
-            long packageIdentifier = ++packageCounter;
+            long packageIdentifier = NextPackageId();
             for (int fragment = 0; fragment < fragments; ++fragment)
             {
                 foreach (bool wait in waitForQueue())

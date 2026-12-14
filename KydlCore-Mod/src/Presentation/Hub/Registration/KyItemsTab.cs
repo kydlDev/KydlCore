@@ -38,7 +38,7 @@ internal static class KyItemsTab
     ///     Test / visual-check aid (rule 42): only the entries of this mod guid are listed ("" = all mods). Set by the
     ///     test hook kc.kyItemsFilter.
     /// </summary>
-    internal static string ModFilter = "";
+    internal static string ModFilter { get; set; } = "";
 
     /// <summary>True when the pages show the grid ([General] KY-Items View).</summary>
     internal static bool Grid => ModSettings.KyItemsView != null && ModSettings.KyItemsView.Value == ItemsView.Grid;

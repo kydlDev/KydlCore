@@ -35,25 +35,29 @@ public enum KyForest
 public static class KyCreatureRules
 {
     /// <summary>Expected outcome: the spawn at day / at night flags of <paramref name="time" />.</summary>
-    public static void TimeFlags(KySpawnTime time, out bool atDay, out bool atNight)
+    public static (bool AtDay, bool AtNight) TimeFlags(KySpawnTime time)
     {
-        atDay = time != KySpawnTime.Night;
-        atNight = time != KySpawnTime.Day;
+        bool atDay = time != KySpawnTime.Night;
+        bool atNight = time != KySpawnTime.Day;
         if (CoreLog.On)
         {
             CoreLog.Verbose($"KyCreatureRules.TimeFlags: {time} -> day {atDay}, night {atNight}");
         }
+
+        return (atDay, atNight);
     }
 
     /// <summary>Expected outcome: the in forest / outside forest flags of <paramref name="forest" />.</summary>
-    public static void ForestFlags(KyForest forest, out bool inForest, out bool outsideForest)
+    public static (bool InForest, bool OutsideForest) ForestFlags(KyForest forest)
     {
-        inForest = forest != KyForest.No;
-        outsideForest = forest != KyForest.Yes;
+        bool inForest = forest != KyForest.No;
+        bool outsideForest = forest != KyForest.Yes;
         if (CoreLog.On)
         {
             CoreLog.Verbose($"KyCreatureRules.ForestFlags: {forest} -> in {inForest}, outside {outsideForest}");
         }
+
+        return (inForest, outsideForest);
     }
 
     /// <summary>
@@ -75,7 +79,7 @@ public static class KyCreatureRules
     ///     The names of a comma separated list, trimmed, empty ones left out. Expected outcome: the names (empty list for
     ///     null).
     /// </summary>
-    public static List<string> Names(string commaList)
+    public static IList<string> Names(string commaList)
     {
         var names = new List<string>();
         foreach (string part in (commaList ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))

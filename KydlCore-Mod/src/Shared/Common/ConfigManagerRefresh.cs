@@ -22,7 +22,11 @@ public static class ConfigManagerRefresh
         { "com.bepis.bepinex.configurationmanager", "_shudnal.ConfigurationManager" };
 
     /// <summary>The plugin GUIDs of the managers this helper knows.</summary>
-    public static string[] KnownGuids => (string[])Guids.Clone();
+    public static string[] KnownGuids()
+    {
+        ModLog.Verbose($"ConfigManagerRefresh.KnownGuids: {Guids.Length} guid(s)");
+        return (string[])Guids.Clone();
+    }
 
     /// <summary>
     ///     Asks the installed configuration manager to rebuild its list. Expected outcome: true when a manager was

@@ -36,7 +36,7 @@ internal static partial class HubPad
             }
         }
 
-        List<VisualElement> targets = UiPad.Targets(scope);
+        IList<VisualElement> targets = UiPad.Targets(scope);
         if (_focus != null && targets.Contains(_focus))
         {
             _lastBox = _focus.worldBound;

@@ -3,6 +3,7 @@
 using System.IO;
 using System.Reflection;
 using BepInEx;
+using BepInEx.Logging;
 using HarmonyLib;
 using KydlCore.Bootstrap;
 using KydlCore.Common;
@@ -46,24 +47,50 @@ public class Plugin : BaseUnityPlugin
     /// UiKit.Owner: the name part of the one UI root object ("Kydl_UI_" + owner).
     internal const string UiOwner = "Root";
 
-    internal static Plugin Instance;
+    internal static Plugin Instance { get; set; }
 
     /// This mod's AssetBundle (null while the mod has none yet: Unity has not built one).
-    internal static AssetBundle Bundle;
+    internal static AssetBundle Bundle { get; set; }
 
     private ConfigReloader _cfgWatcher;
     private ModInstaller _installer;
 
-    private void Awake()
+    // The statics are written from static methods (Sonar S2696: an instance member must not write to a static field);
+    // BepInEx creates the one plugin instance, Awake is the one place that wires the shared statics.
+    private static void WireLogging(Plugin plugin, ManualLogSource logger)
     {
-        Instance = this;
-        ModLog.Init(Logger, ModName, () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value);
+        Instance = plugin;
+        ModLog.Init(logger, ModName, () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value);
         CoreLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (rule 8, 2026-11-20)
         CoreLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
         UiLog.DebugOn =
             // the UI kit's own debug lines follow the same switch; the kit cannot use CoreLog (it is copied alone into
             // Unity)
             CoreLog.DebugOn;
+        ModLog.Verbose("Plugin.WireLogging: instance, log sinks and debug switches set");
+    }
+
+    private static void WireUiOwner()
+    {
+        UiKit.Owner = UiOwner;
+        ModLog.Verbose($"Plugin.WireUiOwner: UI owner {UiOwner}");
+    }
+
+    private static void WireGameText()
+    {
+        Loc.GameSink = GameText.AddIfLoaded;
+        ModLog.Verbose("Plugin.WireGameText: mod texts go into the game's localization");
+    }
+
+    private static void WireBundle()
+    {
+        Bundle = LoadBundle();
+        ModLog.Verbose($"Plugin.WireBundle: bundle {(Bundle != null ? "loaded" : "none")}");
+    }
+
+    private void Awake()
+    {
+        WireLogging(this, Logger);
         ErrorWatch.Install(); // D-176: every error of a KydlDev mod is counted, also Unity-log exceptions from our code
         ModLog.Info(
             $"{ModName} {ModVersion} loaded (dll " +
@@ -74,7 +101,7 @@ public class Plugin : BaseUnityPlugin
         // the input lock ONCE. A mod moved onto Core never sets them itself (the last writer would take over). Debug
         // lines only with the debug switch on.
         UiLogSinks.Install(); // UI lines get the owning mod's name and follow its debug switch (D-071)
-        UiKit.Owner = UiOwner; // the one UI panel object is called Kydl_UI_Root
+        WireUiOwner(); // the one UI panel object is called Kydl_UI_Root
 
         ModSettings.Bind(Config);
         // Network (D-104, KyNetwork): client-only level - a player with only client-only mods + KydlCore joins a server
@@ -82,12 +109,12 @@ public class Plugin : BaseUnityPlugin
         // has KydlCore). Admin-only settings are decided by the server.
         ConfigSync sync = KyNetwork.Register(ModGuid, ModName, ModVersion, KyNetworkLevel.ClientOnly);
         int shared = KyNetwork.ShareAdminOnly(sync, Config);
-        Loc.GameSink = GameText.AddIfLoaded; // mod texts go into the game's own localization
+        WireGameText(); // mod texts go into the game's own localization
         _cfgWatcher = new ConfigReloader(Config);
         Loc.Register(UiText
             .En); // Ui. = KydlCore.Ui (no using: its sort position depends on the mod name, dotnet format IMPORTS)
 
-        Bundle = LoadBundle();
+        WireBundle();
         // the features (hub, KY-Items) start through the FeatureRegistry (MIGRATION_DECISIONS A4); KydlCore's are
         // always on (B12)
         _installer = new ModInstaller();

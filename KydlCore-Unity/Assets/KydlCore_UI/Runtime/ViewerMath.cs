@@ -141,17 +141,12 @@ internal static class ViewerMath
     /// The camera's right and up axes (unit vectors in world space) for a yaw / pitch, as Orbit places the camera: the
     /// camera looks at the model, so right stays level and up tilts with the pitch. Yaw 0, pitch 0 = right (1, 0, 0),
     /// up (0, 1, 0).
-    internal static void CameraAxes(float yawDeg, float pitchDeg, out float rx, out float ry, out float rz,
-        out float ux, out float uy, out float uz)
+    internal static (float Rx, float Ry, float Rz, float Ux, float Uy, float Uz) CameraAxes(float yawDeg,
+        float pitchDeg)
     {
         double yaw = yawDeg * Rad, pitch = pitchDeg * Rad;
         double sy = Math.Sin(yaw), cy = Math.Cos(yaw), sp = Math.Sin(pitch), cp = Math.Cos(pitch);
-        rx = (float)cy;
-        ry = 0f;
-        rz = (float)-sy;
-        ux = (float)(sp * sy);
-        uy = (float)cp;
-        uz = (float)(sp * cy);
+        return ((float)cy, 0f, (float)-sy, (float)(sp * sy), (float)cp, (float)(sp * cy));
     }
 
     /// A vector scaled down so its length is at most `limit` (the direction is kept). Returns whether it had to be

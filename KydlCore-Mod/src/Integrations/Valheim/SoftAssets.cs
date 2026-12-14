@@ -41,9 +41,13 @@ internal static class SoftAssets
         loader.Field("m_bundleNameToLoaderIndex").GetValue<IDictionary>()[""] = 0;
         var indices = loader.Field("m_assetIDToLoaderIndex").GetValue<IDictionary>();
         string path = asset.name;
-        for (int counter = 1; indices.Contains(id); counter++)
+        int counter = 1;
+        while (indices.Contains(id))
         {
+            // the id is taken: the next free one (the loop used to change only the path and never ended)
             path = asset.name + "_" + counter;
+            id = new AssetID(1, 1, 1, (uint)(asset.GetInstanceID() + counter));
+            counter++;
         }
 
         object assetLoader = AccessTools.Constructor(assetLoaderType, new[] { id.GetType(), typeof(AssetLocation) })

@@ -32,24 +32,28 @@ public enum KyRotation
 public static class KyLocationRules
 {
     /// <summary>Expected outcome: the game's always / placed icon flags of <paramref name="icon" />.</summary>
-    public static void IconFlags(KyMapIcon icon, out bool always, out bool placed)
+    public static (bool Always, bool Placed) IconFlags(KyMapIcon icon)
     {
-        always = icon == KyMapIcon.Always;
-        placed = icon == KyMapIcon.Explored;
+        bool always = icon == KyMapIcon.Always;
+        bool placed = icon == KyMapIcon.Explored;
         if (CoreLog.On)
         {
             CoreLog.Verbose($"KyLocationRules.IconFlags: {icon} -> always {always}, placed {placed}");
         }
+
+        return (always, placed);
     }
 
     /// <summary>Expected outcome: the game's random / slope rotation flags of <paramref name="rotation" />.</summary>
-    public static void RotationFlags(KyRotation rotation, out bool random, out bool slope)
+    public static (bool Random, bool Slope) RotationFlags(KyRotation rotation)
     {
-        random = rotation == KyRotation.Random;
-        slope = rotation == KyRotation.Slope;
+        bool random = rotation == KyRotation.Random;
+        bool slope = rotation == KyRotation.Slope;
         if (CoreLog.On)
         {
             CoreLog.Verbose($"KyLocationRules.RotationFlags: {rotation} -> random {random}, slope {slope}");
         }
+
+        return (random, slope);
     }
 }
