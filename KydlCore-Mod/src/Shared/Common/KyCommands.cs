@@ -8,6 +8,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx.Bootstrap;
 using KydlCore.Core;
+using HarmonyLib;
 
 namespace KydlCore.Common;
 
@@ -78,9 +79,7 @@ public static class KyCommands
         // needed afterwards.
         _ = new Terminal.ConsoleCommand(command.Name, command.Help, args => Run(command, args), command.IsCheat,
             optionsFetcher: () => command.Options());
-        var list = typeof(Terminal)
-            .GetField("commands", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)
-            ?.GetValue(null) as IDictionary;
+        var list = AccessTools.Field(typeof(Terminal), "commands")?.GetValue(null) as IDictionary;
         bool known = list != null && list.Contains(command.Name.ToLowerInvariant());
         if (CoreLog.On)
         {

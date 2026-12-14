@@ -46,9 +46,8 @@ internal static class SoftAssets
             path = asset.name + "_" + counter;
         }
 
-        object assetLoader = Activator.CreateInstance(assetLoaderType,
-            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null,
-            new object[] { id, new AssetLocation("", path) }, null);
+        object assetLoader = AccessTools.Constructor(assetLoaderType, new[] { id.GetType(), typeof(AssetLocation) })
+            .Invoke(new object[] { id, new AssetLocation("", path) });
         Traverse made = Traverse.Create(assetLoader);
         made.Field("m_asset").SetValue(asset);
         made.Field("m_referenceCounter").SetValue(new ReferenceCounter(2));

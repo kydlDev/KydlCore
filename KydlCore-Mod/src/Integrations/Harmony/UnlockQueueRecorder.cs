@@ -57,7 +57,7 @@ internal static class UnlockQueueRecorder
         ModLog.Info("UnlockQueueRecorder.OnlyShow: " + names.Count + " name(s)");
     }
 
-    private static bool Prefix(string description)
+    internal static bool Prefix(string description)
     {
         ModLog.Every("UnlockQueueRecorder.Prefix", CoreLog.Brief, "UnlockQueueRecorder.Prefix: " + description);
         bool pass;
@@ -75,7 +75,7 @@ internal static class UnlockQueueRecorder
         return pass;
     }
 
-    private static void Postfix(string topic, string description, bool __runOriginal)
+    internal static void Postfix(string topic, string description, bool __runOriginal)
     {
         ModLog.Every("UnlockQueueRecorder.Postfix", CoreLog.Brief, "UnlockQueueRecorder.Postfix: " + description);
         lock (Seen)
@@ -92,8 +92,7 @@ internal static class UnlockQueueRecorder
         int q = -1;
         try
         {
-            FieldInfo f = typeof(MessageHud).GetField("m_unlockMsgQueue",
-                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            FieldInfo f = AccessTools.Field(typeof(MessageHud), "m_unlockMsgQueue");
             if (f != null && MessageHud.instance != null && f.GetValue(MessageHud.instance) is ICollection c)
             {
                 q = c.Count;
@@ -110,8 +109,7 @@ internal static class UnlockQueueRecorder
             Type t = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("ServerDevcommands.Settings", false))
                 .FirstOrDefault(x => x != null);
             PropertyInfo prop = t != null
-                ? t.GetProperty("DisableUnlockMessages",
-                    BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
+                ? AccessTools.Property(t, "DisableUnlockMessages")
                 : null;
             if (prop != null)
             {
@@ -130,9 +128,8 @@ internal static class UnlockQueueRecorder
                 .Select(a => a.GetType("DrakesTestLab.Bootstrap.TestRules", false)).FirstOrDefault(x => x != null);
             Type di = AppDomain.CurrentDomain.GetAssemblies()
                 .Select(a => a.GetType("DrakesTestLab.Bootstrap.Discovery", false)).FirstOrDefault(x => x != null);
-            const BindingFlags all = BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-            lab = "hide=" + (tr?.GetField("HideUnlockPopups", all)?.GetValue(null) ?? "?") + " quiet=" +
-                  (di?.GetProperty("Quiet", all)?.GetValue(null, null) ?? "?");
+                        lab = "hide=" + ((tr == null ? null : AccessTools.Field(tr, "HideUnlockPopups"))?.GetValue(null) ?? "?") + " quiet=" +
+                  ((di == null ? null : AccessTools.Property(di, "Quiet"))?.GetValue(null, null) ?? "?");
         }
         catch (Exception)
         {

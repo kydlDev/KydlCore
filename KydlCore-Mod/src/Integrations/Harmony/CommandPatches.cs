@@ -12,7 +12,7 @@ namespace KydlCore.Integrations.Harmony;
 [HarmonyPatch(typeof(Terminal), "InitTerminal")]
 internal static class TerminalInitCommands
 {
-    private static void Postfix()
+    internal static void Postfix()
     {
         int done = KyCommands.RegisterAll();
         ModLog.Verbose($"TerminalInitCommands: {done} mod command(s) registered after the game's list");

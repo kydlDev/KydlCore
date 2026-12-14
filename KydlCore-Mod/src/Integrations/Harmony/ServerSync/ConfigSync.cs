@@ -621,7 +621,7 @@ public class VersionCheck
         }
 
         Harmony harmony = new("org.bepinex.helpers.ServerSync");
-        foreach (Type type in typeof(ConfigSync).GetNestedTypes(BindingFlags.NonPublic)
+        foreach (Type type in typeof(ConfigSync).Assembly.GetTypes().Where(t => t.DeclaringType == typeof(ConfigSync) && !t.IsNestedPublic)
                      .Concat(new[] { typeof(VersionCheck) }).Where(t => t.IsClass))
         {
             harmony.PatchAll(type);
@@ -843,14 +843,13 @@ public class VersionCheck
         notProcessedNames.Clear();
 
         var rpcFunctions =
-            (IDictionary)typeof(ZRpc).GetField("m_functions", BindingFlags.Instance | BindingFlags.NonPublic)!
+            (IDictionary)AccessTools.Field(typeof(ZRpc), "m_functions")!
                 .GetValue(peer.m_rpc);
         if (rpcFunctions.Contains("ServerSync VersionCheck".GetStableHashCode()))
         {
             object function = rpcFunctions["ServerSync VersionCheck".GetStableHashCode()];
             var action =
-                (Action<ZRpc, ZPackage>)function.GetType()
-                    .GetField("m_action", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(function);
+                (Action<ZRpc, ZPackage>)AccessTools.Field(function.GetType(), "m_action")!.GetValue(function);
             peer.m_rpc.Register<ZPackage>("ServerSync VersionCheck", (rpc, pkg) => CheckVersion(rpc, pkg, action));
         }
         else

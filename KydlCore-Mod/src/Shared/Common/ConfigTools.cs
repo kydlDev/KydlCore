@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using BepInEx.Configuration;
 using KydlCore.Core;
+using HarmonyLib;
 
 namespace KydlCore.Common;
 
@@ -128,8 +129,7 @@ public static class ConfigTools
         try
         {
             // the property is not public in every BepInEx build
-            PropertyInfo orphans = typeof(ConfigFile).GetProperty("OrphanedEntries",
-                BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            PropertyInfo orphans = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries");
             IDictionary dict = orphans != null ? orphans.GetValue(c, null) as IDictionary : null;
             if (dict != null)
             {

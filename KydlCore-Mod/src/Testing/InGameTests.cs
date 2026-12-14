@@ -30,7 +30,7 @@ internal static class InGameTests
     private const int Closed2 = 2;
 
     /// The player config is bound and the mod is switched on.
-    private static string Startup_ConfigBound()
+    internal static string Startup_ConfigBound()
     {
         if (ModSettings.HubKey == null)
         {
@@ -44,13 +44,13 @@ internal static class InGameTests
 
     /// PLAN T-022a: is Valheim's font NotoSansSC-Regular among the loaded Font objects (the same lookup UiKit.LoadFonts
     /// uses: Font.name, exact)? At the main menu ...
-    private static string Startup_FontsLoaded()
+    internal static string Startup_FontsLoaded()
     {
         return CheckFonts();
     }
 
     /// ... and again once a world is loaded (the game may load fonts lazily, so both moments are recorded).
-    private static string World_FontsLoaded()
+    internal static string World_FontsLoaded()
     {
         return CheckFonts();
     }
@@ -95,7 +95,7 @@ internal static class InGameTests
 
     /// KC-01 (DESIGN 10): at most one UI root object "Kydl_UI_Root" (two would mean two copies of the kit are running).
     /// 0 is fine before the first window.
-    private static string Startup_KC01_OneUiRoot()
+    internal static string Startup_KC01_OneUiRoot()
     {
         return CheckUiRoot();
     }
@@ -119,7 +119,7 @@ internal static class InGameTests
 
     /// KC-02: row 1 of the hub = every loaded plugin whose GUID starts with com.kydldev. (read from the hub model; SKIP
     /// while the hub was never opened).
-    private static string World_KC02_HubRowOne()
+    internal static string World_KC02_HubRowOne()
     {
         int shown = KyHub.Model.ModCount;
         if (shown == 0)
@@ -145,7 +145,7 @@ internal static class InGameTests
 
     /// KC-03: every mod in the hub has at least one tab (its own, or the automatic Settings); KydlCore has "settings"
     /// and has "ky-items" exactly when the registry has entries.
-    private static string World_KC03_HubTabs()
+    internal static string World_KC03_HubTabs()
     {
         HubModel model = KyHub.Model;
         if (model.ModCount == 0)
@@ -181,7 +181,7 @@ internal static class InGameTests
 
     /// KC-04: the KY-Items registry has read the game and holds every Hammer piece of the KY-Items build category (one
     /// per prefab name; D-104, D-181).
-    private static string World_KC04_KyItemsCount()
+    internal static string World_KC04_KyItemsCount()
     {
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         Piece.PieceCategory? ky = KyItems.Category;
@@ -219,7 +219,7 @@ internal static class InGameTests
 
     /// KC-05: KyUi opens and closes a window of a mod (D-072): IsOpen / AnyOpen follow, onClosed runs once, a same-id
     /// window replaces the old one.
-    private static string World_KC05_KyUiWindow()
+    internal static string World_KC05_KyUiWindow()
     {
         const string guid = "com.kydldev.kydlcore.test", id = "kc05";
         if (KyUi.Root == null)
@@ -276,7 +276,7 @@ internal static class InGameTests
     }
 
     /// The local player exists once a world is loaded (example of a World_ test; replace with the mod's own checks).
-    private static string World_PlayerPresent()
+    internal static string World_PlayerPresent()
     {
         Player p = Player.m_localPlayer;
         ModLog.Verbose($"InGameTests: World_PlayerPresent player {(p != null ? p.GetPlayerName() : "null")}");

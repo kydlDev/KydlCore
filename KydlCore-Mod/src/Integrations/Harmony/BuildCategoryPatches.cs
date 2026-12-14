@@ -86,7 +86,7 @@ internal static class BuildCategoryPatchInfo
 
 internal static class EnumGetValuesCategories
 {
-    private static void Postfix(Type enumType, ref Array __result)
+    internal static void Postfix(Type enumType, ref Array __result)
     {
         if (CoreLog.Due("EnumGetValuesCategories", CoreLog.Normal))
         {
@@ -103,7 +103,7 @@ internal static class EnumGetValuesCategories
 
 internal static class EnumGetNamesCategories
 {
-    private static void Postfix(Type enumType, ref string[] __result)
+    internal static void Postfix(Type enumType, ref string[] __result)
     {
         if (CoreLog.Due("EnumGetNamesCategories", CoreLog.Normal))
         {
@@ -120,7 +120,7 @@ internal static class EnumGetNamesCategories
 
 internal static class PieceTableUpdateAvailableCategories
 {
-    private static void Prefix(PieceTable __instance)
+    internal static void Prefix(PieceTable __instance)
     {
         int added = KyBuildCategory.ExpandAvailable(__instance);
         if (CoreLog.Due("PieceTableUpdateAvailableCategories.Prefix", CoreLog.Normal))
@@ -130,7 +130,7 @@ internal static class PieceTableUpdateAvailableCategories
         }
     }
 
-    private static void Postfix(PieceTable __instance)
+    internal static void Postfix(PieceTable __instance)
     {
         int size = KyBuildCategory.ResizeSelection(__instance);
         if (CoreLog.Due("PieceTableUpdateAvailableCategories.Postfix", CoreLog.Normal))
@@ -142,7 +142,7 @@ internal static class PieceTableUpdateAvailableCategories
 
     /// The game sizes its category lists with the constant PieceCategory.Max: replaced by KyBuildCategory.MaxCategory()
     /// (vanilla + custom).
-    private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+    internal static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
         int vanillaMax = Enum.TryParse("Max", out Piece.PieceCategory max) ? (int)max : 9;
         MethodInfo ours = AccessTools.Method(typeof(KyBuildCategory), nameof(KyBuildCategory.MaxCategory));
@@ -168,7 +168,7 @@ internal static class PieceTableUpdateAvailableCategories
 
 internal static class ByUsageUpdateTags
 {
-    private static void Postfix(ByUsagePieceList __instance, PieceTable pieceTable)
+    internal static void Postfix(ByUsagePieceList __instance, PieceTable pieceTable)
     {
         int added = KyBuildCategory.AddUsageTags(__instance, pieceTable);
         if (CoreLog.Due("ByUsageUpdateTags", CoreLog.Normal))
@@ -180,7 +180,7 @@ internal static class ByUsageUpdateTags
 
 internal static class ByUsageTagName
 {
-    private static bool Prefix(ByUsagePieceList __instance, int index, ref string __result)
+    internal static bool Prefix(ByUsagePieceList __instance, int index, ref string __result)
     {
         string name = KyBuildCategory.TagName(__instance, index);
         bool runGame = name == null;
@@ -201,7 +201,7 @@ internal static class ByUsageTagName
 
 internal static class ByUsagePiecesWithTag
 {
-    private static void Postfix(ByUsagePieceList __instance, int tagId, PieceTable pieceTable, IList<Piece> resultOut)
+    internal static void Postfix(ByUsagePieceList __instance, int tagId, PieceTable pieceTable, IList<Piece> resultOut)
     {
         int added = KyBuildCategory.PiecesWithTag(__instance, tagId, pieceTable, resultOut);
         if (CoreLog.Due("ByUsagePiecesWithTag.Postfix", CoreLog.Normal))
@@ -213,7 +213,7 @@ internal static class ByUsagePiecesWithTag
 
     /// The game reads its usage-tag array with the tag id; a custom id is past its end: GetTagById is replaced by a
     /// bounds-checked copy.
-    private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+    internal static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
         MethodInfo theirs = AccessTools.Method(typeof(ByUsagePieceList), "GetTagById");
         MethodInfo ours = AccessTools.Method(typeof(KyBuildCategory), nameof(KyBuildCategory.SafeGetTagById));
@@ -236,7 +236,7 @@ internal static class ByUsagePiecesWithTag
 
 internal static class ByUsageGetTagById
 {
-    private static bool Prefix(ByUsagePieceList __instance, int id, ref Piece.UsageTagFlags __result)
+    internal static bool Prefix(ByUsagePieceList __instance, int id, ref Piece.UsageTagFlags __result)
     {
         bool runGame = !KyBuildCategory.IsCustomTagId(__instance, id);
         if (!runGame)
@@ -265,7 +265,7 @@ internal static class HudCategoryRefresh
         yield return AccessTools.Method(typeof(Player), "SetPlaceMode");
     }
 
-    private static void Postfix(MethodBase __originalMethod)
+    internal static void Postfix(MethodBase __originalMethod)
     {
         if (CoreLog.Due("HudCategoryRefresh.Postfix", CoreLog.Normal))
         {

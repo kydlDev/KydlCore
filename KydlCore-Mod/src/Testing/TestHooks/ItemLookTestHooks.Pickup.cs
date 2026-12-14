@@ -11,6 +11,7 @@ using KydlCore.Features.Items.Contracts;
 using KydlCore.Integrations.Harmony;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using HarmonyLib;
 
 namespace KydlCore.Testing.TestHooks;
 
@@ -36,7 +37,7 @@ internal static partial class ItemLookTestHooks
             return "no local player";
         }
 
-        FieldInfo noCost = typeof(Player).GetField("m_noPlacementCost", Any);
+        FieldInfo noCost = AccessTools.Field(typeof(Player), "m_noPlacementCost");
         if (noCost != null)
         {
             noCost.SetValue(p, false);
@@ -98,7 +99,7 @@ internal static partial class ItemLookTestHooks
 
         // a player who owns the stations has built them (and their extensions) before: the game's known stations carry
         // the levels the recipes need
-        var known = typeof(Player).GetField("m_knownStations", Any)?.GetValue(p) as Dictionary<string, int>;
+        var known = AccessTools.Field(typeof(Player), "m_knownStations")?.GetValue(p) as Dictionary<string, int>;
         if (known != null)
         {
             foreach (KeyValuePair<string, int> kv in levels)
@@ -123,7 +124,7 @@ internal static partial class ItemLookTestHooks
         Type rules = AppDomain.CurrentDomain.GetAssemblies()
             .Select(a => a.GetType("DrakesTestLab.Bootstrap.TestRules", false)).FirstOrDefault(x => x != null);
         FieldInfo hide = rules != null
-            ? rules.GetField("HideUnlockPopups", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
+            ? AccessTools.Field(rules, "HideUnlockPopups")
             : null;
         if (hide != null)
         {
@@ -132,8 +133,8 @@ internal static partial class ItemLookTestHooks
 
         ModLog.Info("PickupFor: DrakesTestLab HideUnlockPopups " + (hide != null ? "set to false" : "not found"));
 
-        MethodInfo pickup = typeof(Player).GetMethod("Pickup", Any, null,
-            new[] { typeof(GameObject), typeof(bool), typeof(bool) }, null);
+        MethodInfo pickup = AccessTools.Method(typeof(Player), "Pickup",
+            new[] { typeof(GameObject), typeof(bool), typeof(bool) });
         if (pickup == null)
         {
             return "Player.Pickup not found";
@@ -200,7 +201,7 @@ internal static partial class ItemLookTestHooks
         }
 
         var sb = new StringBuilder();
-        foreach (FieldInfo f in typeof(MessageHud).GetFields(Any))
+        foreach (FieldInfo f in AccessTools.GetDeclaredFields(typeof(MessageHud)))
         {
             if (f.Name.IndexOf("nlock", StringComparison.OrdinalIgnoreCase) < 0)
             {
@@ -240,7 +241,7 @@ internal static partial class ItemLookTestHooks
         }
 
         int queued = 0, shown = 0;
-        foreach (FieldInfo f in typeof(MessageHud).GetFields(Any))
+        foreach (FieldInfo f in AccessTools.GetDeclaredFields(typeof(MessageHud)))
         {
             if (f.Name.IndexOf("nlock", StringComparison.OrdinalIgnoreCase) < 0)
             {
