@@ -52,86 +52,91 @@ public partial class ConfigSync
                 return;
             }
 
-            void SendBufferedData()
-            {
-                if (rpc.GetSocket() is BufferingSocket bufferingSocket)
-                {
-                    AccessTools.DeclaredField(typeof(ZRpc), "m_socket").SetValue(rpc, bufferingSocket.Original);
-                    if (AccessTools.DeclaredMethod(typeof(ZNet), "GetPeer", new[] { typeof(ZRpc) })
-                            .Invoke(__instance, new object[] { rpc }) is ZNetPeer peer)
-                    {
-                        AccessTools.DeclaredField(typeof(ZNetPeer), "m_socket")
-                            .SetValue(peer, bufferingSocket.Original);
-                    }
-                }
-
-                bufferingSocket = __state[typeof(ConfigSync).Assembly];
-                bufferingSocket.finished = true;
-
-                for (int i = 0; i < bufferingSocket.Package.Count; ++i)
-                {
-                    if (i == bufferingSocket.versionMatchQueued)
-                    {
-                        bufferingSocket.Original.VersionMatch();
-                    }
-
-                    bufferingSocket.Original.Send(bufferingSocket.Package[i]);
-                }
-
-                if (bufferingSocket.Package.Count == bufferingSocket.versionMatchQueued)
-                {
-                    bufferingSocket.Original.VersionMatch();
-                }
-            }
-
             if (AccessTools.DeclaredMethod(typeof(ZNet), "GetPeer", new[] { typeof(ZRpc) })
                     .Invoke(__instance, new object[] { rpc }) is not ZNetPeer peer)
             {
-                SendBufferedData();
+                SendBufferedData(__state, __instance, rpc);
                 return;
             }
 
-            IEnumerator sendAsync()
+            __instance.StartCoroutine(SendAsync(__state, __instance, rpc, peer));
+        }
+
+        private static void SendBufferedData(Dictionary<Assembly, BufferingSocket> state, ZNet instance, ZRpc rpc)
+        {
+            if (rpc.GetSocket() is BufferingSocket current)
             {
-                foreach (ConfigSync configSync in configSyncs)
+                AccessTools.DeclaredField(typeof(ZRpc), "m_socket").SetValue(rpc, current.Original);
+                if (AccessTools.DeclaredMethod(typeof(ZNet), "GetPeer", new[] { typeof(ZRpc) })
+                        .Invoke(instance, new object[] { rpc }) is ZNetPeer peer)
                 {
-                    List<PackageEntry> entries = new();
-                    if (configSync.CurrentVersion != null)
-                    {
-                        entries.Add(new PackageEntry
-                        {
-                            section = "Internal",
-                            key = "serverversion",
-                            type = typeof(string),
-                            value = configSync.CurrentVersion
-                        });
-                    }
-
-                    MethodInfo? listContainsId = AccessTools.DeclaredMethod(typeof(ZNet), "ListContainsId");
-                    var adminList = (SyncedList)AccessTools.DeclaredField(typeof(ZNet), "m_adminList")
-                        .GetValue(ZNet.instance);
-                    entries.Add(new PackageEntry
-                    {
-                        section = "Internal",
-                        key = "lockexempt",
-                        type = typeof(bool),
-                        value = listContainsId is null
-                            ? adminList.Contains(rpc.GetSocket().GetHostName())
-                            : listContainsId.Invoke(ZNet.instance,
-                                new object[] { adminList, rpc.GetSocket().GetHostName() })
-                    });
-
-                    ZPackage package = ConfigsToPackage(configSync.allConfigs.Select(c => c.BaseConfig),
-                        configSync.allCustomValues, entries, false);
-
-                    yield return __instance.StartCoroutine(
-                        configSync.sendZPackage(new List<ZNetPeer> { peer }, package));
+                    AccessTools.DeclaredField(typeof(ZNetPeer), "m_socket")
+                        .SetValue(peer, current.Original);
                 }
-
-                SendBufferedData();
             }
 
-            __instance.StartCoroutine(sendAsync());
+            BufferingSocket bufferingSocket = state[typeof(ConfigSync).Assembly];
+            bufferingSocket.finished = true;
+
+            for (int i = 0; i < bufferingSocket.Package.Count; ++i)
+            {
+                if (i == bufferingSocket.versionMatchQueued)
+                {
+                    bufferingSocket.Original.VersionMatch();
+                }
+
+                bufferingSocket.Original.Send(bufferingSocket.Package[i]);
+            }
+
+            if (bufferingSocket.Package.Count == bufferingSocket.versionMatchQueued)
+            {
+                bufferingSocket.Original.VersionMatch();
+            }
+        }
+
+        private static IEnumerator SendAsync(Dictionary<Assembly, BufferingSocket> state, ZNet instance, ZRpc rpc,
+            ZNetPeer peer)
+        {
+            foreach (ConfigSync configSync in configSyncs)
+            {
+                ZPackage package = ConfigsToPackage(configSync.allConfigs.Select(c => c.BaseConfig),
+                    configSync.allCustomValues, LoginEntries(configSync, rpc), false);
+
+                yield return instance.StartCoroutine(
+                    configSync.sendZPackage(new List<ZNetPeer> { peer }, package));
+            }
+
+            SendBufferedData(state, instance, rpc);
+        }
+
+        private static List<PackageEntry> LoginEntries(ConfigSync configSync, ZRpc rpc)
+        {
+            List<PackageEntry> entries = new();
+            if (configSync.CurrentVersion != null)
+            {
+                entries.Add(new PackageEntry
+                {
+                    section = "Internal",
+                    key = "serverversion",
+                    type = typeof(string),
+                    value = configSync.CurrentVersion
+                });
+            }
+
+            MethodInfo? listContainsId = AccessTools.DeclaredMethod(typeof(ZNet), "ListContainsId");
+            var adminList = (SyncedList)AccessTools.DeclaredField(typeof(ZNet), "m_adminList")
+                .GetValue(ZNet.instance);
+            entries.Add(new PackageEntry
+            {
+                section = "Internal",
+                key = "lockexempt",
+                type = typeof(bool),
+                value = listContainsId is null
+                    ? adminList.Contains(rpc.GetSocket().GetHostName())
+                    : listContainsId.Invoke(ZNet.instance,
+                        new object[] { adminList, rpc.GetSocket().GetHostName() })
+            });
+            return entries;
         }
 
         private class BufferingSocket : ZPlayFabSocket, ISocket

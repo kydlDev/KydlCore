@@ -17,6 +17,38 @@ public partial class ConfigSync
 {
     private static long packageCounter;
 
+    private const int MaximumSendQueueSize = 20000;
+
+    private static IEnumerable<bool> WaitForQueue(ZNetPeer peer)
+    {
+        float timeout = Time.time + 30;
+        while (peer.m_socket.GetSendQueueSize() > MaximumSendQueueSize)
+        {
+            if (Time.time > timeout)
+            {
+                Debug.Log($"Disconnecting {peer.m_uid} after 30 seconds config sending timeout");
+                peer.m_rpc.Invoke("Error", ZNet.ConnectionStatus.ErrorConnectFailed);
+                ZNet.instance.Disconnect(peer);
+                yield break;
+            }
+
+            yield return false;
+        }
+    }
+
+    private void SendPackage(ZRoutedRpc rpc, ZNetPeer peer, ZPackage pkg)
+    {
+        string method = Name + " ConfigSync";
+        if (isServer)
+        {
+            peer.m_rpc.Invoke(method, pkg);
+        }
+        else
+        {
+            rpc.InvokeRoutedRPC(peer.m_server ? 0 : peer.m_uid, method, pkg);
+        }
+    }
+
     private IEnumerator<bool> distributeConfigToPeers(ZNetPeer peer, ZPackage package)
     {
         if (ZRoutedRpc.instance is not { } rpc)
@@ -25,37 +57,6 @@ public partial class ConfigSync
         }
 
         const int packageSliceSize = 250000;
-        const int maximumSendQueueSize = 20000;
-
-        IEnumerable<bool> waitForQueue()
-        {
-            float timeout = Time.time + 30;
-            while (peer.m_socket.GetSendQueueSize() > maximumSendQueueSize)
-            {
-                if (Time.time > timeout)
-                {
-                    Debug.Log($"Disconnecting {peer.m_uid} after 30 seconds config sending timeout");
-                    peer.m_rpc.Invoke("Error", ZNet.ConnectionStatus.ErrorConnectFailed);
-                    ZNet.instance.Disconnect(peer);
-                    yield break;
-                }
-
-                yield return false;
-            }
-        }
-
-        void SendPackage(ZPackage pkg)
-        {
-            string method = Name + " ConfigSync";
-            if (isServer)
-            {
-                peer.m_rpc.Invoke(method, pkg);
-            }
-            else
-            {
-                rpc.InvokeRoutedRPC(peer.m_server ? 0 : peer.m_uid, method, pkg);
-            }
-        }
 
         if (package.GetArray() is { LongLength: > packageSliceSize } data)
         {
@@ -63,7 +64,7 @@ public partial class ConfigSync
             long packageIdentifier = NextPackageId();
             for (int fragment = 0; fragment < fragments; ++fragment)
             {
-                foreach (bool wait in waitForQueue())
+                foreach (bool wait in WaitForQueue(peer))
                 {
                     yield return wait;
                 }
@@ -79,7 +80,7 @@ public partial class ConfigSync
                 fragmentedPackage.Write(fragment);
                 fragmentedPackage.Write(fragments);
                 fragmentedPackage.Write(data.Skip(packageSliceSize * fragment).Take(packageSliceSize).ToArray());
-                SendPackage(fragmentedPackage);
+                SendPackage(rpc, peer, fragmentedPackage);
 
                 if (fragment != fragments - 1)
                 {
@@ -89,12 +90,12 @@ public partial class ConfigSync
         }
         else
         {
-            foreach (bool wait in waitForQueue())
+            foreach (bool wait in WaitForQueue(peer))
             {
                 yield return wait;
             }
 
-            SendPackage(package);
+            SendPackage(rpc, peer, package);
         }
     }
 
