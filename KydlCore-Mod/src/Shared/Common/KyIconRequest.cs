@@ -9,24 +9,24 @@ namespace KydlCore.Common;
 public sealed class KyIconRequest
 {
     /// <summary>Camera distance factor (above 1 = more empty border).</summary>
-    public float DistanceMultiplier = 1f;
+    public float DistanceMultiplier { get; set; } = 1f;
 
     /// <summary>Camera field of view in degrees (small = almost no perspective).</summary>
-    public float FieldOfView = 0.5f;
+    public float FieldOfView { get; set; } = 0.5f;
 
     /// <summary>Picture height in pixels.</summary>
-    public int Height = 128;
+    public int Height { get; set; } = 128;
 
     /// <summary>
     ///     Rotation of the prefab in front of the camera (<see cref="KyIcons.Isometric" /> = the isometric view).
     /// </summary>
-    public Quaternion Rotation = Quaternion.identity;
+    public Quaternion Rotation { get; set; } = Quaternion.identity;
 
     /// <summary>The prefab to draw (only its meshes are drawn).</summary>
-    public GameObject Target;
+    public GameObject Target { get; set; }
 
     /// <summary>Picture width in pixels.</summary>
-    public int Width = 128;
+    public int Width { get; set; } = 128;
 
     /// <summary>A request for <paramref name="target" /> with the defaults.</summary>
     public KyIconRequest(GameObject target)

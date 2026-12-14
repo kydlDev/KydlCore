@@ -42,7 +42,7 @@ public sealed class UiColorPicker
     };
 
     /// <summary>The colour editor element to add to a parent.</summary>
-    public readonly VisualElement Root;
+    public VisualElement Root { get; }
 
     private readonly Action<string> _changed;
     private readonly TextField _hex;

@@ -23,7 +23,7 @@ public sealed class KyPage
     ///     A text that changes exactly when something SHOWN changes (e.g. the values joined). Empty = rebuilt on every
     ///     refresh.
     /// </summary>
-    public string State = "";
+    public string State { get; set; } = "";
 
     /// <summary>A new, empty page.</summary>
     public KyPage()

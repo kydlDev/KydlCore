@@ -17,37 +17,37 @@ public sealed class KyEntry
     ///     The namespaced KY-Items id ("stevethetroll:slippers") of an explicit contribution; "" for a prefab found the
     ///     legacy way.
     /// </summary>
-    public string Id = "";
+    public string Id { get; set; } = "";
 
     /// <summary>What it is: an item, a piece or a material (shown on the Materials tab).</summary>
-    public KyKind Kind;
+    public KyKind Kind { get; set; }
 
     /// <summary>The GUID of the mod that registered it (e.g. "com.kydldev.DrainTarPit"); "" when unknown.</summary>
-    public string ModGuid = "";
+    public string ModGuid { get; set; } = "";
 
     /// <summary>The mod's name, or "build category KY-Items" for a piece found only by its category.</summary>
-    public string ModName = "";
+    public string ModName { get; set; } = "";
 
     /// <summary>
     ///     The localisation key / name from the game data ("$item_x" or a plain name); <see cref="DisplayName" /> is
     ///     the shown text.
     /// </summary>
-    public string NameToken = "";
+    public string NameToken { get; set; } = "";
 
     /// <summary>The prefab name (the key: one entry per prefab name, case ignored).</summary>
-    public string Prefab;
+    public string Prefab { get; set; }
 
     /// <summary>The prefab itself (null in unit tests).</summary>
-    public GameObject PrefabObject;
+    public GameObject PrefabObject { get; set; }
 
     /// <summary>
     ///     How the registry found it: "Contribute" (the spec API), "Register" / "category" (legacy, until every mod
     ///     contributes).
     /// </summary>
-    public string Source = "";
+    public string Source { get; set; } = "";
 
     /// <summary>Free tags the registering mod gave (may be empty).</summary>
-    public IReadOnlyList<string> Tags = new string[0];
+    public IReadOnlyList<string> Tags { get; set; } = new string[0];
 
     private Sprite _icon;
 
