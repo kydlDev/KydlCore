@@ -1,4 +1,4 @@
-// UiControls.ColorPicker.cs - the ui controls  color picker
+// UiControls.ColorPicker.cs - the ui controls color picker
 
 using System;
 using UnityEngine;
@@ -20,6 +20,8 @@ public static partial class UiControls
     private const int Height28 = 28;
     private const int S4 = 4;
     private const int S2 = 2;
+
+    private static readonly string[] Channels = { "Red", "Green", "Blue" };
 
     private static VisualElement ColorFrame(out VisualElement preview, out VisualElement pal, out VisualElement sliders)
     {
@@ -141,8 +143,6 @@ public static partial class UiControls
             return (colorPicker, set);
         }
     }
-
-    private static readonly string[] Channels = { "Red", "Green", "Blue" };
 
     private static VisualElement ChannelRow(string name, float value, Action<float> changed)
     {

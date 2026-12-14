@@ -1,4 +1,5 @@
-// TestArena.cs - The shared TestLab arena (MIGRATION_DECISIONS C26, lessons TESTLAB_PLAYBOOK "Geometry", from SteveTheTroll D-1
+// TestArena.cs - The shared TestLab arena (MIGRATION_DECISIONS C26, lessons TESTLAB_PLAYBOOK "Geometry", from
+// SteveTheTroll D-1
 
 using System;
 using System.Collections.Generic;
@@ -29,6 +30,15 @@ public static class TestArena
     private const float Z5 = 5f;
     private const float Plus0_2 = 0.2f;
 
+    private const string RankZeroOwner = "SteveTheTroll";
+    private static Vector3[] _ranked;
+    private static bool _known;
+    private static Vector3 _start;
+    private static readonly Dictionary<string, Vector3> Spots = new(); // the test spot of each mod (by mod name)
+
+    private static readonly AccessTools.FieldRef<Character, float> MaxAirAltitude =
+        AccessTools.FieldRefAccess<Character, float>("m_maxAirAltitude");
+
     public static float ArenaMetres { get; } = 70f;
 
     public static float AreaHalf { get; } = 20f;
@@ -47,15 +57,6 @@ public static class TestArena
     public static string RankedKey { get; } = "Kydl.TestArena.Ranked";
 
     public static string LanesKey { get; } = "Kydl.TestArena.Lanes";
-
-    private const string RankZeroOwner = "SteveTheTroll";
-    private static Vector3[] _ranked;
-    private static bool _known;
-    private static Vector3 _start;
-    private static readonly Dictionary<string, Vector3> Spots = new(); // the test spot of each mod (by mod name)
-
-    private static readonly AccessTools.FieldRef<Character, float> MaxAirAltitude =
-        AccessTools.FieldRefAccess<Character, float>("m_maxAirAltitude");
 
     /// The chosen spot (zero before the first MovePlayer).
     public static Vector3 Spot

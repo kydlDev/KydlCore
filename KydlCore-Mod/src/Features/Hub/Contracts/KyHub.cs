@@ -102,7 +102,8 @@ public static class KyHub
     ///     size. `build` is called when the tab is shown and again every `refreshSeconds`; the content is replaced only
     ///     when the page's State changed. Returns null for a blank GUID or id or a null `build`.
     /// </summary>
-    public static KyTab AddPage(string modGuid, string id, string title, Func<KyPage> build, int order, int refreshSeconds)
+    public static KyTab AddPage(string modGuid, string id, string title, Func<KyPage> build, int order,
+        int refreshSeconds)
     {
         if (build == null)
         {
@@ -128,7 +129,8 @@ public static class KyHub
     ///     file still hold them); null = none. A second call for the same tab replaces the first. Returns false for a
     ///     blank GUID or tab name or a null `build` (a warning is logged).
     /// </summary>
-    public static bool SetGroupPanel(string modGuid, string group, Func<VisualElement> build, Func<string, bool> replaces)
+    public static bool SetGroupPanel(string modGuid, string group, Func<VisualElement> build,
+        Func<string, bool> replaces)
     {
         if (CoreLog.On)
         {

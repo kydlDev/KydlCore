@@ -1,4 +1,5 @@
-// TabPaging.cs - The pure rules of the hub's tab rows (PLAN T-035, D-027): a row of tabs wraps onto several lines; up to lines 
+// TabPaging.cs - The pure rules of the hub's tab rows (PLAN T-035, D-027): a row of tabs wraps onto several lines; up
+// to lines
 
 using System;
 using System.Collections.Generic;

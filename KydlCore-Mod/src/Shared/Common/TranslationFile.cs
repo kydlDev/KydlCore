@@ -1,4 +1,5 @@
-// TranslationFile.cs - Translation files of a mod (KydlCore 1.2.4): the mod's English texts are written to BepInEx/config/&lt;Mod&gt;
+// TranslationFile.cs - Translation files of a mod (KydlCore 1.2.4): the mod's English texts are written to
+// BepInEx/config/&lt;Mod&gt;
 
 using System;
 using System.Collections.Generic;
@@ -46,7 +47,8 @@ internal static partial class TranslationFile
             string append = sb.Append('}').ToString();
             if (CoreLog.On)
             {
-                ModLog.Every("TranslationFile.Write:35", CoreLog.Brief, $"TranslationFile.Write: returns {append} (line 35)");
+                ModLog.Every("TranslationFile.Write:35", CoreLog.Brief,
+                    $"TranslationFile.Write: returns {append} (line 35)");
             }
 
             return append;
@@ -93,7 +95,8 @@ internal static partial class TranslationFile
     {
         if (CoreLog.On)
         {
-            ModLog.Every("TranslationFile.MoveOld", CoreLog.Brief, $"TranslationFile.MoveOld(config={config}, mod={mod})");
+            ModLog.Every("TranslationFile.MoveOld", CoreLog.Brief,
+                $"TranslationFile.MoveOld(config={config}, mod={mod})");
         }
 
         string folder = Path.Combine(Path.Combine(config, mod), "translation");

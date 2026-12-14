@@ -1,4 +1,5 @@
-// PageRulesTests.cs - T-098: the page host replaces its content only when the page's State changed (no flicker, an open drop-down st
+// PageRulesTests.cs - T-098: the page host replaces its content only when the page's State changed (no flicker, an open
+// drop-down st
 
 using System;
 using System.Reflection;

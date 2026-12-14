@@ -1,11 +1,12 @@
-// ConfigControlMap.Tags.cs - The first tag member called `name` (public or not, field or property) of type bool / bool?; null when no tag h
+// ConfigControlMap.Tags.cs - The first tag member called `name` (public or not, field or property) of type bool /
+// bool?; null when no tag h
 
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
-using HarmonyLib;
 
 namespace KydlCore.Presentation.Hub.Pages;
 
@@ -27,7 +28,8 @@ internal static partial class ConfigControlMap
         {
             if (CoreLog.Due("ConfigControlMap.Flag:139", CoreLog.Brief))
             {
-                ModLog.Every("ConfigControlMap.Flag:139", CoreLog.Brief, "ConfigControlMap.Flag: returns null (line 139)");
+                ModLog.Every("ConfigControlMap.Flag:139", CoreLog.Brief,
+                    "ConfigControlMap.Flag: returns null (line 139)");
             }
 
             return null;
@@ -52,7 +54,8 @@ internal static partial class ConfigControlMap
         {
             if (CoreLog.Due("ConfigControlMap.Flag:145", CoreLog.Brief))
             {
-                ModLog.Every("ConfigControlMap.Flag:145", CoreLog.Brief, "ConfigControlMap.Flag: returns null (line 145)");
+                ModLog.Every("ConfigControlMap.Flag:145", CoreLog.Brief,
+                    "ConfigControlMap.Flag: returns null (line 145)");
             }
 
             return null;

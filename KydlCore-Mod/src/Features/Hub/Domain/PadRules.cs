@@ -46,14 +46,49 @@ internal readonly struct PadBox : IEquatable<PadBox>
 
     /// <summary>Value equality (S3898).</summary>
     bool IEquatable<PadBox>.Equals(PadBox other)
-        => X.CompareTo(other.X) == 0 && Y.CompareTo(other.Y) == 0 && W.CompareTo(other.W) == 0 && H.CompareTo(other.H) == 0;
+    {
+        return X.CompareTo(other.X) == 0 && Y.CompareTo(other.Y) == 0 && W.CompareTo(other.W) == 0 &&
+               H.CompareTo(other.H) == 0;
+    }
 
     /// <inheritdoc />
     public override bool Equals(object obj)
-        => obj is PadBox other && ((IEquatable<PadBox>)this).Equals(other);
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("PadBox.Equals", CoreLog.Brief, "PadBox.Equals()");
+        }
+
+        bool result = obj is PadBox other && ((IEquatable<PadBox>)this).Equals(other);
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("PadBox.Equals:returns", CoreLog.Brief,
+                $"PadBox.Equals: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     /// <inheritdoc />
-    public override int GetHashCode() => unchecked((((X.GetHashCode() * 397) ^ Y.GetHashCode() * 397) ^ W.GetHashCode() * 397) ^ H.GetHashCode());
+    public override int GetHashCode()
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("PadBox.GetHashCode", CoreLog.Brief, "PadBox.GetHashCode()");
+        }
+
+        int result = unchecked((X.GetHashCode() * 397) ^ (Y.GetHashCode() * 397) ^ (W.GetHashCode() * 397) ^
+                               H.GetHashCode());
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("PadBox.GetHashCode:returns", CoreLog.Brief,
+                $"PadBox.GetHashCode: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 }
 
 /// <summary>
@@ -167,7 +202,14 @@ internal static class PadRules
     }
 
     private static float AheadOf(PadBox from, PadBox to, PadDir dir)
-        => dir switch
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("PadRules.AheadOf", CoreLog.Brief,
+                $"PadRules.AheadOf(from={CoreLog.Shown(from)}, to={CoreLog.Shown(to)}, dir={CoreLog.Shown(dir)})");
+        }
+
+        float result = dir switch
         {
             PadDir.Down => to.CenterY - from.CenterY,
             PadDir.Up => from.CenterY - to.CenterY,
@@ -175,14 +217,57 @@ internal static class PadRules
             _ => from.CenterX - to.CenterX
         };
 
+        if (CoreLog.On)
+        {
+            CoreLog.Every("PadRules.AheadOf:returns", CoreLog.Brief,
+                $"PadRules.AheadOf: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
+
     private static bool Overlaps(PadBox from, PadBox to, bool vertical)
-        => vertical
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("PadRules.Overlaps", CoreLog.Brief,
+                $"PadRules.Overlaps(from={CoreLog.Shown(from)}, to={CoreLog.Shown(to)}, " +
+                $"vertical={CoreLog.Shown(vertical)})");
+        }
+
+        bool result = vertical
             ? to.X < from.X + from.W && from.X < to.X + to.W
             : to.Y < from.Y + from.H && from.Y < to.Y + to.H;
 
+        if (CoreLog.On)
+        {
+            CoreLog.Every("PadRules.Overlaps:returns", CoreLog.Brief,
+                $"PadRules.Overlaps: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
+
     // the repeat step a held time has reached (-1 before the delay)
     private static int StepOf(float held, float delay, float interval)
-        => held < delay ? -1 : (int)Math.Floor((held - delay) / interval);
+    {
+        if (CoreLog.On)
+        {
+            CoreLog.Every("PadRules.StepOf", CoreLog.Brief,
+                $"PadRules.StepOf(held={CoreLog.Shown(held)}, delay={CoreLog.Shown(delay)}, " +
+                $"interval={CoreLog.Shown(interval)})");
+        }
+
+        int result = held < delay ? -1 : (int)Math.Floor((held - delay) / interval);
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("PadRules.StepOf:returns", CoreLog.Brief,
+                $"PadRules.StepOf: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     // float.MaxValue = not in that direction
     private static float Score(PadBox from, PadBox to, PadDir dir)

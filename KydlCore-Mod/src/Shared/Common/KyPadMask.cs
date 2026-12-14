@@ -1,4 +1,5 @@
-// KyPadMask.cs - SHARED (KydlCore 1.2.0, D-177; user 2026-11-28: GunPowdered's crank turns with the D-pad "and the game gets no
+// KyPadMask.cs - SHARED (KydlCore 1.2.0, D-177; user 2026-11-28: GunPowdered's crank turns with the D-pad "and the game
+// gets no
 
 using System;
 using System.Collections;
@@ -187,7 +188,8 @@ public static class KyPadMask
 
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadMask.ClaimedPath", CoreLog.Normal, $"KyPadMask.ClaimedPath({name}): returns {hit ?? "none"}");
+            ModLog.Every("KyPadMask.ClaimedPath", CoreLog.Normal,
+                $"KyPadMask.ClaimedPath({name}): returns {hit ?? "none"}");
         }
 
         return hit;
@@ -199,7 +201,8 @@ public static class KyPadMask
         {
             if (CoreLog.On)
             {
-                ModLog.Every("KyPadMask.Refresh:same", CoreLog.Normal, "KyPadMask.Refresh: this frame's claims are known");
+                ModLog.Every("KyPadMask.Refresh:same", CoreLog.Normal,
+                    "KyPadMask.Refresh: this frame's claims are known");
             }
 
             return;
@@ -343,20 +346,38 @@ public static class KyPadMask
 
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadMask.BindingsOf", CoreLog.Normal, $"KyPadMask.BindingsOf({name}): returns {(bindings == null ? "none" : "bindings")}");
+            ModLog.Every("KyPadMask.BindingsOf", CoreLog.Normal,
+                $"KyPadMask.BindingsOf({name}): returns {(bindings == null ? "none" : "bindings")}");
         }
 
         return bindings;
     }
 
     private static object PropertyOf(object o, string property)
-        => o?.GetType().GetProperty(property)?.GetValue(o, null);
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPadMask.PropertyOf", CoreLog.Brief,
+                $"KyPadMask.PropertyOf(o={CoreLog.Shown(o)}, property={CoreLog.Shown(property)})");
+        }
+
+        object result = o?.GetType().GetProperty(property)?.GetValue(o, null);
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPadMask.PropertyOf:returns", CoreLog.Brief,
+                $"KyPadMask.PropertyOf: returns {CoreLog.Shown(result)}");
+        }
+
+        return result;
+    }
 
     private static void AddGamepadPaths(IEnumerable bindings, List<string> paths)
     {
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadMask.AddGamepadPaths", CoreLog.Normal, $"KyPadMask.AddGamepadPaths({paths.Count} known)");
+            ModLog.Every("KyPadMask.AddGamepadPaths", CoreLog.Normal,
+                $"KyPadMask.AddGamepadPaths({paths.Count} known)");
         }
 
         foreach (object b in bindings)

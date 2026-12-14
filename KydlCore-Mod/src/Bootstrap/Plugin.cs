@@ -1,4 +1,5 @@
-// Plugin.cs - KydlCore: Shared runtime for all KydlDev mods: one UI root and theme, the KY hub window (F6; the one menu of e
+// Plugin.cs - KydlCore: Shared runtime for all KydlDev mods: one UI root and theme, the KY hub window (F6; the one menu
+// of e
 
 using System;
 using System.IO;
@@ -48,46 +49,13 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
     /// UiKit.Owner: the name part of the one UI root object ("Kydl_UI_" + owner).
     internal const string UiOwner = "Root";
 
+    private ConfigReloader _cfgWatcher;
+    private ModInstaller _installer;
+
     internal static Plugin Instance { get; set; }
 
     /// This mod's AssetBundle (null while the mod has none yet: Unity has not built one).
     internal static AssetBundle Bundle { get; set; }
-
-    private ConfigReloader _cfgWatcher;
-    private ModInstaller _installer;
-
-    // The statics are written from static methods (Sonar S2696: an instance member must not write to a static field);
-    // BepInEx creates the one plugin instance, Awake is the one place that wires the shared statics.
-    private static void WireLogging(Plugin plugin, ManualLogSource logger)
-    {
-        Instance = plugin;
-        ModLog.Init(logger, ModName, () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value);
-        CoreLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (rule 8, 2026-11-20)
-        CoreLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
-        UiLog.DebugOn =
-            // the UI kit's own debug lines follow the same switch; the kit cannot use CoreLog (it is copied alone into
-            // Unity)
-            CoreLog.DebugOn;
-        ModLog.Verbose("Plugin.WireLogging: instance, log sinks and debug switches set");
-    }
-
-    private static void WireUiOwner()
-    {
-        UiKit.Owner = UiOwner;
-        ModLog.Verbose($"Plugin.WireUiOwner: UI owner {UiOwner}");
-    }
-
-    private static void WireGameText()
-    {
-        Loc.GameSink = GameText.AddIfLoaded;
-        ModLog.Verbose("Plugin.WireGameText: mod texts go into the game's localization");
-    }
-
-    private static void WireBundle()
-    {
-        Bundle = PluginBundle.Load();
-        ModLog.Verbose($"Plugin.WireBundle: bundle {(Bundle != null ? "loaded" : "none")}");
-    }
 
     private void Awake()
     {
@@ -145,17 +113,6 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         PluginTicks.Run(_cfgWatcher);
     }
 
-    /// <summary>Stops the config watcher (S2931). Expected outcome: the watcher is gone.</summary>
-    public void Dispose()
-    {
-        ModLog.Verbose($"Plugin.Dispose: watcher {(_cfgWatcher != null ? "stopped" : "was not running")}");
-        if (_cfgWatcher != null)
-        {
-            _cfgWatcher.Dispose();
-            _cfgWatcher = null;
-        }
-    }
-
     private void OnDestroy()
     {
         Dispose();
@@ -169,5 +126,49 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         KyWindows.CloseAll("plugin destroyed");
         ErrorWatch.Uninstall();
         ModLog.Verbose("Plugin: destroyed");
+    }
+
+    /// <summary>Stops the config watcher (S2931). Expected outcome: the watcher is gone.</summary>
+    public void Dispose()
+    {
+        ModLog.Verbose($"Plugin.Dispose: watcher {(_cfgWatcher != null ? "stopped" : "was not running")}");
+        if (_cfgWatcher != null)
+        {
+            _cfgWatcher.Dispose();
+            _cfgWatcher = null;
+        }
+    }
+
+    // The statics are written from static methods (Sonar S2696: an instance member must not write to a static field);
+    // BepInEx creates the one plugin instance, Awake is the one place that wires the shared statics.
+    private static void WireLogging(Plugin plugin, ManualLogSource logger)
+    {
+        Instance = plugin;
+        ModLog.Init(logger, ModName, () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value);
+        CoreLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (rule 8, 2026-11-20)
+        CoreLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
+        UiLog.DebugOn =
+            // the UI kit's own debug lines follow the same switch; the kit cannot use CoreLog (it is copied alone into
+            // Unity)
+            CoreLog.DebugOn;
+        ModLog.Verbose("Plugin.WireLogging: instance, log sinks and debug switches set");
+    }
+
+    private static void WireUiOwner()
+    {
+        UiKit.Owner = UiOwner;
+        ModLog.Verbose($"Plugin.WireUiOwner: UI owner {UiOwner}");
+    }
+
+    private static void WireGameText()
+    {
+        Loc.GameSink = GameText.AddIfLoaded;
+        ModLog.Verbose("Plugin.WireGameText: mod texts go into the game's localization");
+    }
+
+    private static void WireBundle()
+    {
+        Bundle = PluginBundle.Load();
+        ModLog.Verbose($"Plugin.WireBundle: bundle {(Bundle != null ? "loaded" : "none")}");
     }
 }

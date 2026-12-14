@@ -61,7 +61,7 @@ public class KyRecipeTextRulesTests
     [Test]
     public void Format_WritesWhatParseReads()
     {
-        var resources = new[]
+        RecipeIngredient[] resources = new[]
         {
             new RecipeIngredient("Wood", 10, 0), new RecipeIngredient("Flint", 2, 1), new RecipeIngredient("", 5, 0)
         };

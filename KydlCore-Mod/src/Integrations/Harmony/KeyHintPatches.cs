@@ -1,4 +1,5 @@
-// KeyHintPatches.cs - KyKeyHints panels: the row template is taken when the game's KeyHints start, the panel replaces the game's hin
+// KeyHintPatches.cs - KyKeyHints panels: the row template is taken when the game's KeyHints start, the panel replaces
+// the game's hin
 
 using HarmonyLib;
 using KydlCore.Common;

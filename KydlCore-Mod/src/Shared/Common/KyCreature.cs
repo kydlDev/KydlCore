@@ -1,4 +1,5 @@
-// KyCreature.cs - What a mod says about one creature of its own (KyCreatures): where and when it spawns and whether it can be ta
+// KyCreature.cs - What a mod says about one creature of its own (KyCreatures): where and when it spawns and whether it
+// can be ta
 
 using KydlCore.Core;
 
@@ -10,6 +11,8 @@ namespace KydlCore.Common;
 /// </summary>
 public sealed class KyCreature
 {
+    internal SpawnSystem.SpawnData SpawnData;
+
     /// <summary>The creature prefab ("Greyling"-like name of the mod's prefab).</summary>
     public string Prefab { get; set; } = "";
 
@@ -72,6 +75,4 @@ public sealed class KyCreature
 
     /// <summary>The item prefabs it eats, comma separated ("Blueberries, Raspberry").</summary>
     public string FoodItems { get; set; } = "";
-
-    internal SpawnSystem.SpawnData SpawnData;
 }

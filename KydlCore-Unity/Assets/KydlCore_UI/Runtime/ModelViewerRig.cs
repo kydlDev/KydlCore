@@ -1,4 +1,5 @@
-// ModelViewerRig.cs - The 3D viewer's scene (IModelScene; from WhipItUp's WeaponViewerRig, shared through the mod template): one cam
+// ModelViewerRig.cs - The 3D viewer's scene (IModelScene; from WhipItUp's WeaponViewerRig, shared through the mod
+// template): one cam
 
 using System;
 using System.Collections.Generic;
@@ -104,21 +105,6 @@ internal sealed class ModelViewerRig : IModelScene
     }
 
     public Texture Texture => _texture;
-
-    private static (Quaternion Rotation, string Axis) LayAcross(Vector3 local)
-    {
-        if (local.y >= local.x && local.y >= local.z)
-        {
-            return (Quaternion.Euler(0f, 0f, -F90), "Y");
-        }
-
-        if (local.z >= local.x && local.z >= local.y)
-        {
-            return (Quaternion.Euler(0f, F90, 0f), "Z");
-        }
-
-        return (Quaternion.identity, "X");
-    }
 
     public bool Show(string modelId)
     {
@@ -291,6 +277,21 @@ internal sealed class ModelViewerRig : IModelScene
         Log("ModelViewerRig: disposed after " + _renders + " render(s)");
     }
 
+    private static (Quaternion Rotation, string Axis) LayAcross(Vector3 local)
+    {
+        if (local.y >= local.x && local.y >= local.z)
+        {
+            return (Quaternion.Euler(0f, 0f, -F90), "Y");
+        }
+
+        if (local.z >= local.x && local.z >= local.y)
+        {
+            return (Quaternion.Euler(0f, F90, 0f), "Z");
+        }
+
+        return (Quaternion.identity, "X");
+    }
+
     private void AddLight(Transform parent, string name, Vector3 euler, float intensity)
     {
         var go = new GameObject(name);
@@ -411,7 +412,8 @@ internal sealed class ModelViewerRig : IModelScene
 
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight =
-                new Color(_settings.Ambient, _settings.Ambient * Ambient0_95, _settings.Ambient * AmbientBlue); // slightly warm grey
+                new Color(_settings.Ambient, _settings.Ambient * Ambient0_95,
+                    _settings.Ambient * AmbientBlue); // slightly warm grey
             RenderSettings.ambientIntensity = 1f;
             RenderSettings.fog = false;
             _camera.Render();

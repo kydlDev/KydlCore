@@ -1,4 +1,5 @@
-// SkillPatches.cs - The game checks a skill number with Enum.IsDefined: a mod skill (KySkills) is valid too, so saved levels load 
+// SkillPatches.cs - The game checks a skill number with Enum.IsDefined: a mod skill (KySkills) is valid too, so saved
+// levels load
 
 using System;
 using HarmonyLib;
@@ -43,7 +44,8 @@ internal static class SkillsGetDef
 
         if (CoreLog.Due("SkillsGetDef", CoreLog.Normal))
         {
-            ModLog.Every("SkillsGetDef", CoreLog.Normal, $"SkillsGetDef: {(int)type} -> {(__result == null ? "<none>" : "found")}");
+            ModLog.Every("SkillsGetDef", CoreLog.Normal,
+                $"SkillsGetDef: {(int)type} -> {(__result == null ? "<none>" : "found")}");
         }
     }
 }

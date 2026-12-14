@@ -1,4 +1,5 @@
-// KyRecipeConfig.cs - Makes the recipe of a contribution a setting (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's ItemManager 
+// KyRecipeConfig.cs - Makes the recipe of a contribution a setting (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's
+// ItemManager
 
 using System.Collections.Generic;
 using System.Reflection;
@@ -11,10 +12,10 @@ using KydlCore.ServerSync;
 namespace KydlCore.Features.Items.Contracts;
 
 /// <summary>
-///     Makes the recipe of a contribution a setting (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's ItemManager and
-///     PieceManager). Call <see cref="Bind" /> before <see cref="KyItems.Contribute" />: the ingredients, the crafting
-///     station, its level and the amount one craft makes come from the mod's config file (the server decides them), and a
-///     change - also one sent by the server after joining - updates the recipe in the game at once.
+///     Makes the recipe of a contribution a setting (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's ItemManager
+///     and PieceManager). Call <see cref="Bind" /> before <see cref="KyItems.Contribute" />: the ingredients, the
+///     crafting station, its level and the amount one craft makes come from the mod's config file (the server decides
+///     them), and a change - also one sent by the server after joining - updates the recipe in the game at once.
 /// </summary>
 public static class KyRecipeConfig
 {
@@ -39,7 +40,8 @@ public static class KyRecipeConfig
         return BindCore(ModContexts.For(Assembly.GetCallingAssembly()), config, sync, contribution, section);
     }
 
-    private static bool BindCore(ModContext ctx, ConfigFile config, ConfigSync sync, KyContribution contribution, string section)
+    private static bool BindCore(ModContext ctx, ConfigFile config, ConfigSync sync, KyContribution contribution,
+        string section)
     {
         bool bound = config != null && contribution != null && contribution.Recipe != null;
         if (bound)
@@ -55,6 +57,7 @@ public static class KyRecipeConfig
             ConfigEntry<string> resources = KyNetwork.Share(sync, config.Bind(group, "Resources",
                 KyRecipeTextRules.Format(IngredientsOf(recipe.Resources)),
                 "The ingredients: item prefab, amount, optional amount per quality level - 'Wood:10, Stone:5'."));
+
             void Apply()
             {
                 ModLog.Verbose("KyRecipeConfig.Apply: recipe refreshed from the settings");
@@ -107,8 +110,9 @@ public static class KyRecipeConfig
         var list = new KyResource[ingredients.Length];
         for (int i = 0; i < ingredients.Length; i++)
         {
-            list[i] = new KyResource(ingredients[i].Item, ingredients[i].Amount)
-                { AmountPerLevel = ingredients[i].AmountPerLevel };
+            RecipeIngredient ingredient = ingredients[i];
+            list[i] = new KyResource(ingredient.Item, ingredient.Amount);
+            list[i].AmountPerLevel = ingredient.AmountPerLevel;
         }
 
         ModLog.Verbose($"KyRecipeConfig.ResourcesOf: {list.Length} resource(s)");

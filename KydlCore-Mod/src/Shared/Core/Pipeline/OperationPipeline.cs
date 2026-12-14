@@ -78,7 +78,8 @@ public sealed class OperationPipeline<TInput, TOutput>
     {
         if (CoreLog.Due("OperationPipeline.Run", CoreLog.Brief))
         {
-            CoreLog.Every("OperationPipeline.Run", CoreLog.Brief, $"OperationPipeline.Run(input={CoreLog.Shown(input)})");
+            CoreLog.Every("OperationPipeline.Run", CoreLog.Brief,
+                $"OperationPipeline.Run(input={CoreLog.Shown(input)})");
         }
 
         for (int i = 0; i < _checks.Count; i++)

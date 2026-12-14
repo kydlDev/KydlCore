@@ -50,12 +50,12 @@ public abstract class OwnConfigEntryBase
 [PublicAPI]
 public class SyncedConfigEntry<T> : OwnConfigEntryBase
 {
-    public ConfigEntry<T> SourceConfig { get; }
-
     public SyncedConfigEntry(ConfigEntry<T> sourceConfig)
     {
         SourceConfig = sourceConfig;
     }
+
+    public ConfigEntry<T> SourceConfig { get; }
 
     public override ConfigEntryBase BaseConfig => SourceConfig;
 
@@ -80,15 +80,7 @@ public class SyncedConfigEntry<T> : OwnConfigEntryBase
 
 public abstract class CustomSyncedValueBase
 {
-    public string Identifier { get; }
-    public int Priority { get; }
-    public Type Type { get; }
-
-    public object? LocalBaseValue { get; set; }
-
     private object? boxedValue;
-
-    protected bool localIsOwner { get; set; }
 
     protected CustomSyncedValueBase(ConfigSync configSync, string identifier, Type type, int priority)
     {
@@ -99,6 +91,14 @@ public abstract class CustomSyncedValueBase
         localIsOwner = configSync.IsSourceOfTruth;
         configSync.SourceOfTruthChanged += (_, args) => localIsOwner = args.Value;
     }
+
+    public string Identifier { get; }
+    public int Priority { get; }
+    public Type Type { get; }
+
+    public object? LocalBaseValue { get; set; }
+
+    protected bool localIsOwner { get; set; }
 
     public object? BoxedValue
     {
@@ -164,7 +164,6 @@ public partial class ConfigSync
     private const byte PARTIAL_CONFIGS = 1;
     private const byte FRAGMENTED_CONFIG = 2;
     private const byte COMPRESSED_CONFIG = 4;
-    public static bool ProcessingServerUpdate { get; set; }
 
     private static readonly HashSet<ConfigSync> configSyncs = new();
 
@@ -172,31 +171,10 @@ public partial class ConfigSync
 
     private static bool lockExempt;
 
-    public string Name { get; }
-
     private readonly HashSet<OwnConfigEntryBase> allConfigs = new();
     private readonly List<KeyValuePair<long, string>> cacheExpirations = new(); // avoid leaking memory
 
     private readonly Dictionary<string, SortedDictionary<int, byte[]>> configValueCache = new();
-
-    /// <summary>
-    ///     ValheimDiscordRelay: send this mod's version to the other side even when ModRequired is false. Needed on
-    ///     clients, so a server that enforces the version can tell a client that has the mod from one that does not.
-    /// </summary>
-    public bool AnnounceVersion { get; set; }
-
-    public string? CurrentVersion { get; set; }
-    public string? DisplayName { get; set; }
-    public string? MinimumRequiredVersion { get; set; }
-    public bool ModRequired { get; set; }
-
-    /// <summary>
-    ///     ValheimDiscordRelay: server side. When true, a client is refused unless it announced exactly CurrentVersion
-    ///     (no announcement = the mod is not installed; an older or a newer version is refused as well). Does not
-    ///     change what a client does when it connects to a server: ModRequired stays false, so a client still joins
-    ///     servers without the mod.
-    /// </summary>
-    public bool RequireExactVersion { get; set; }
 
     private HashSet<CustomSyncedValueBase> allCustomValues = new();
 
@@ -217,6 +195,29 @@ public partial class ConfigSync
         configSyncs.Add(this);
         _ = new VersionCheck(this);
     }
+
+    public static bool ProcessingServerUpdate { get; set; }
+
+    public string Name { get; }
+
+    /// <summary>
+    ///     ValheimDiscordRelay: send this mod's version to the other side even when ModRequired is false. Needed on
+    ///     clients, so a server that enforces the version can tell a client that has the mod from one that does not.
+    /// </summary>
+    public bool AnnounceVersion { get; set; }
+
+    public string? CurrentVersion { get; set; }
+    public string? DisplayName { get; set; }
+    public string? MinimumRequiredVersion { get; set; }
+    public bool ModRequired { get; set; }
+
+    /// <summary>
+    ///     ValheimDiscordRelay: server side. When true, a client is refused unless it announced exactly CurrentVersion
+    ///     (no announcement = the mod is not installed; an older or a newer version is refused as well). Does not
+    ///     change what a client does when it connects to a server: ModRequired stays false, so a client still joins
+    ///     servers without the mod.
+    /// </summary>
+    public bool RequireExactVersion { get; set; }
 
     public bool IsLocked
     {
@@ -641,7 +642,8 @@ public class VersionCheck
         }
 
         Harmony harmony = new("org.bepinex.helpers.ServerSync");
-        foreach (Type type in typeof(ConfigSync).Assembly.GetTypes().Where(t => t.DeclaringType == typeof(ConfigSync) && !t.IsNestedPublic)
+        foreach (Type type in typeof(ConfigSync).Assembly.GetTypes()
+                     .Where(t => t.DeclaringType == typeof(ConfigSync) && !t.IsNestedPublic)
                      .Concat(new[] { typeof(VersionCheck) }).Where(t => t.IsClass))
         {
             harmony.PatchAll(type);

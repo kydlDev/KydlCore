@@ -1,4 +1,5 @@
-// ConfigTools.cs - SHARED helpers around the player's BepInEx config (lessons from DrainTarPit): * CommaFix: "3,5" typed by hand 
+// ConfigTools.cs - SHARED helpers around the player's BepInEx config (lessons from DrainTarPit): * CommaFix: "3,5"
+// typed by hand
 
 using System;
 using System.Collections;
@@ -8,8 +9,8 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using BepInEx.Configuration;
-using KydlCore.Core;
 using HarmonyLib;
+using KydlCore.Core;
 
 namespace KydlCore.Common;
 
@@ -27,8 +28,8 @@ public static class ConfigTools
     private static readonly Regex Section = new(@"^\s*\[(?<s>[^\]]+)\]\s*$");
     private static readonly Regex CommaNumber = new(@"^\s*(?<k>[^=#]+?)\s*=\s*(?<v>-?\d+,\d+)\s*$");
 
-    /// The config file's lines as they were before binding (empty when there is no file yet or it cannot be read). Call BEFORE the first
-    /// Bind.
+    /// The config file's lines as they were before binding (empty when there is no file yet or it cannot be read). Call
+    /// BEFORE the first Bind.
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static string[] Capture(ConfigFile c)
     {

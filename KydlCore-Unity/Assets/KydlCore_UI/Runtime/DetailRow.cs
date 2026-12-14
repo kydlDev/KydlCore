@@ -1,4 +1,5 @@
-// DetailRow.cs - One line of a DetailsView block: a label and its value at quality 1; MaxValue is the value at the item's max q
+// DetailRow.cs - One line of a DetailsView block: a label and its value at quality 1; MaxValue is the value at the
+// item's max q
 
 namespace KydlCore.Ui;
 

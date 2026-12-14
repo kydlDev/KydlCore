@@ -11,8 +11,8 @@ namespace KydlCore.Common;
 /// <summary>
 ///     SHARED (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's CreatureManager). Lets a mod make its creature spawn
 ///     in the world and be tamed. <see cref="Add" /> a <see cref="KyCreature" /> in Awake (the prefab itself goes in
-///     through KyPrefabs.Add); the spawn rules go into the game's spawn system each time it starts, the taming into
-///     the creature each time the game's items are set up. <see cref="Bind" /> makes the numbers settings the server
+///     through KyPrefabs.Add); the spawn rules go into the game's spawn system each time it starts, the taming into the
+///     creature each time the game's items are set up. <see cref="Bind" /> makes the numbers settings the server
 ///     decides.
 /// </summary>
 public static partial class KyCreatures
@@ -37,7 +37,8 @@ public static partial class KyCreatures
 
     /// <summary>
     ///     Called when the game's SpawnSystem starts (CreaturePatches): the spawn rules of every creature go into the
-    ///     first spawn list (the ones of an earlier start are taken out first). Expected outcome: the number of rules put in.
+    ///     first spawn list (the ones of an earlier start are taken out first). Expected outcome: the number of rules
+    ///     put in.
     /// </summary>
     internal static int AddToSpawnSystem(SpawnSystem system)
     {
@@ -89,7 +90,8 @@ public static partial class KyCreatures
         data.m_requiredEnvironments = new List<string>(KyCreatureRules.Names(creature.RequiredWeather));
         data.m_huntPlayer = creature.AttackImmediately;
         data.m_maxLevel = KyCreatureRules.MaxLevel(creature.CanHaveStars);
-        ModLog.Verbose($"KyCreatures.FillSpawnData: '{creature.Prefab}' biome {creature.Biome}, max {creature.Maximum}, " +
-                       $"group {data.m_groupSizeMin}-{data.m_groupSizeMax}, chance {creature.SpawnChance}");
+        ModLog.Verbose(
+            $"KyCreatures.FillSpawnData: '{creature.Prefab}' biome {creature.Biome}, max {creature.Maximum}, " +
+            $"group {data.m_groupSizeMin}-{data.m_groupSizeMax}, chance {creature.SpawnChance}");
     }
 }

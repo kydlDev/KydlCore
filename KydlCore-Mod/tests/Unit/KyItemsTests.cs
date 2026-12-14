@@ -1,4 +1,5 @@
-// KyItemsTests.cs - KY-Items registry (PLAN T-040, DESIGN 6): the pure rules in KyItemsModel (one entry per prefab name, lookups, 
+// KyItemsTests.cs - KY-Items registry (PLAN T-040, DESIGN 6): the pure rules in KyItemsModel (one entry per prefab
+// name, lookups,
 
 using System;
 using System.Collections;

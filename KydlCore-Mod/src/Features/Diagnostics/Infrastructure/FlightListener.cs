@@ -1,8 +1,9 @@
-// FlightListener.cs - Listens to every BepInEx log line (any thread) for the flight recorder's triggers: DrakesTestLab's test result
+// FlightListener.cs - Listens to every BepInEx log line (any thread) for the flight recorder's triggers:
+// DrakesTestLab's test result
 
 using System;
-using KydlCore.Common;
 using BepInEx.Logging;
+using KydlCore.Common;
 using KydlCore.Features.Diagnostics.Domain;
 
 namespace KydlCore.Features.Diagnostics.Infrastructure;

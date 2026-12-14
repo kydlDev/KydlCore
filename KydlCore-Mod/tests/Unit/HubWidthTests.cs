@@ -1,4 +1,5 @@
-// HubWidthTests.cs - The KY hub is 15% wider than the shared 760 px window (user, 2026-10-30): 10% of the old width further right, 
+// HubWidthTests.cs - The KY hub is 15% wider than the shared 760 px window (user, 2026-10-30): 10% of the old width
+// further right,
 
 using System.Reflection;
 

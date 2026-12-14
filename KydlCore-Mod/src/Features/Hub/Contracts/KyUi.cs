@@ -1,4 +1,5 @@
-// KyUi.cs - Windows OUTSIDE the hub (DESIGN 3, D-019, PLAN T-038): a window tied to something in the world, like ChestDeco
+// KyUi.cs - Windows OUTSIDE the hub (DESIGN 3, D-019, PLAN T-038): a window tied to something in the world, like
+// ChestDeco
 
 using System;
 using KydlCore.Common;
@@ -110,7 +111,8 @@ public static class KyUi
     {
         if (CoreLog.Due("KyUi.IsOpen", CoreLog.Brief))
         {
-            ModLog.Every("KyUi.IsOpen", CoreLog.Brief, $"KyUi.IsOpen(modGuid={CoreLog.Shown(modGuid)}, id={CoreLog.Shown(id)})");
+            ModLog.Every("KyUi.IsOpen", CoreLog.Brief,
+                $"KyUi.IsOpen(modGuid={CoreLog.Shown(modGuid)}, id={CoreLog.Shown(id)})");
         }
 
         string full = KyWindowId.Make(modGuid, id);
@@ -118,7 +120,8 @@ public static class KyUi
             bool isOpen = full != null && KyWindows.Stack.IsOpen(full);
             if (CoreLog.Due("KyUi.IsOpen:59", CoreLog.Brief))
             {
-                ModLog.Every("KyUi.IsOpen:59", CoreLog.Brief, $"KyUi.IsOpen: returns {CoreLog.Shown(isOpen)} (line 59)");
+                ModLog.Every("KyUi.IsOpen:59", CoreLog.Brief,
+                    $"KyUi.IsOpen: returns {CoreLog.Shown(isOpen)} (line 59)");
             }
 
             return isOpen;

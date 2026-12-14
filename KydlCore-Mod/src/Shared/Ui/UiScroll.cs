@@ -1,4 +1,5 @@
-// UiScroll.cs - T-56R (user: "add a scroll bar so we can see all options"; the font / alignment lists showed empty lines): a s
+// UiScroll.cs - T-56R (user: "add a scroll bar so we can see all options"; the font / alignment lists showed empty
+// lines): a s
 
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -24,12 +25,6 @@ public sealed class UiScroll
     private const float Times0_9 = 0.9f;
 
     private const float BarWidth = 8f, WheelStep = 60f, MinThumb = 28f;
-
-    /// <summary>The scrolled content: add the items that should scroll here.</summary>
-    public VisualElement Content { get; }
-
-    /// <summary>The scroll area's root: add this to the parent element.</summary>
-    public VisualElement Root { get; }
 
     private readonly string _name;
 
@@ -97,6 +92,12 @@ public sealed class UiScroll
         });
         Drag();
     }
+
+    /// <summary>The scrolled content: add the items that should scroll here.</summary>
+    public VisualElement Content { get; }
+
+    /// <summary>The scroll area's root: add this to the parent element.</summary>
+    public VisualElement Root { get; }
 
     private float ContentH => Content.layout.height;
     private float ViewH => _viewport.layout.height;

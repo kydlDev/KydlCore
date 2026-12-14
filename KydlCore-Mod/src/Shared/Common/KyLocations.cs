@@ -11,8 +11,8 @@ using UnityEngine;
 namespace KydlCore.Common;
 
 /// <summary>
-///     SHARED (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's LocationManager). Lets a mod add a location (a ruin, a
-///     camp, a dungeon ...) to the world generator and the minimap. <see cref="Add" /> a <see cref="KyLocation" /> in
+///     SHARED (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's LocationManager). Lets a mod add a location (a ruin,
+///     a camp, a dungeon ...) to the world generator and the minimap. <see cref="Add" /> a <see cref="KyLocation" /> in
 ///     Awake; the game's zone system gets it each time it sets its locations up (LocationPatches), the networked parts
 ///     of the prefab go into the network scene, the icon onto the minimap.
 /// </summary>
@@ -74,8 +74,8 @@ public static partial class KyLocations
     }
 
     /// <summary>
-    ///     The network scene must know every networked object inside a location (they go in through KyPrefabs). Expected
-    ///     outcome: the number of objects handed over.
+    ///     The network scene must know every networked object inside a location (they go in through KyPrefabs).
+    ///     Expected outcome: the number of objects handed over.
     /// </summary>
     internal static int AddNetViews()
     {
@@ -103,8 +103,10 @@ public static partial class KyLocations
         {
             if (location.Icon != null)
             {
-                minimap.m_locationIcons.Add(new Minimap.LocationSpriteData
-                    { m_icon = location.Icon, m_name = location.Prefab.name });
+                var icon = new Minimap.LocationSpriteData();
+                icon.m_icon = location.Icon;
+                icon.m_name = location.Prefab.name;
+                minimap.m_locationIcons.Add(icon);
                 added++;
             }
         }
@@ -149,7 +151,8 @@ public static partial class KyLocations
             m_exteriorRadius = component.m_exteriorRadius,
             m_interiorRadius = component.m_interiorRadius
         };
-        ModLog.Verbose($"KyLocations.ZoneLocationOf: '{zone.m_prefabName}' biome {zone.m_biome}, count {zone.m_quantity}");
+        ModLog.Verbose(
+            $"KyLocations.ZoneLocationOf: '{zone.m_prefabName}' biome {zone.m_biome}, count {zone.m_quantity}");
         return zone;
     }
 

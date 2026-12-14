@@ -1,4 +1,5 @@
-// FlightBookTests.cs - The flight recorder's memory and the text of a dump: tracked keys, samples per key, gone keys, the window, the
+// FlightBookTests.cs - The flight recorder's memory and the text of a dump: tracked keys, samples per key, gone keys,
+// the window, the
 
 using System;
 using System.Text.RegularExpressions;

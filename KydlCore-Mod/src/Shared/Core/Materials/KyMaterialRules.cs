@@ -6,20 +6,22 @@ namespace KydlCore.Core;
 
 /// <summary>
 ///     The pure part of KyMaterials (unit-tested). A prefab built in Unity names a placeholder material
-///     <c>_REPLACE_&lt;game material&gt;</c> (or <c>JVLmock_...</c> for a Jotunn mock); the game's real material of that
-///     name takes its place when the game has loaded.
+///     <c>_REPLACE_&lt;game material&gt;</c> (or <c>JVLmock_...</c> for a Jotunn mock); the game's real material of
+///     that name takes its place when the game has loaded.
 /// </summary>
 public static class KyMaterialRules
 {
+    private const string InstanceSuffix = " (Instance)";
+
     /// <summary>The prefix of a placeholder material.</summary>
     public static string ReplacePrefix { get; } = "_REPLACE_";
 
     /// <summary>The prefix of a Jotunn mock material.</summary>
     public static string MockPrefix { get; } = "JVLmock_";
 
-    private const string InstanceSuffix = " (Instance)";
-
-    /// <summary>Expected outcome: true when <paramref name="materialName" /> is a placeholder of the asked kind.</summary>
+    /// <summary>
+    ///     Expected outcome: true when <paramref name="materialName" /> is a placeholder of the asked kind.
+    /// </summary>
     public static bool IsPlaceholder(string materialName, bool mock)
     {
         string prefix = mock ? MockPrefix : ReplacePrefix;
@@ -33,8 +35,8 @@ public static class KyMaterialRules
     }
 
     /// <summary>
-    ///     The name of the game's material a placeholder stands for: prefix and " (Instance)" removed. Expected outcome:
-    ///     that name ("" for null).
+    ///     The name of the game's material a placeholder stands for: prefix and " (Instance)" removed. Expected
+    ///     outcome: that name ("" for null).
     /// </summary>
     public static string GameMaterialName(string materialName, bool mock)
     {

@@ -1,4 +1,5 @@
-// UiKit.Window.cs - The window frame of the kit (see UiKit): title bar, close button, body scroll, and dragging by the title
+// UiKit.Window.cs - The window frame of the kit (see UiKit): title bar, close button, body scroll, and dragging by the
+// title
 
 using System;
 using UnityEngine;

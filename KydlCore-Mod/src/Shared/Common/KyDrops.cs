@@ -13,6 +13,10 @@ namespace KydlCore.Common;
 /// <summary>One drop of an item from a creature: which creature, which item, the chance and the amounts.</summary>
 public sealed class KyDrop
 {
+    internal CharacterDrop.Drop Applied;
+
+    internal CharacterDrop AppliedTo;
+
     /// <summary>The creature prefab ("Boar", "Troll").</summary>
     public string Creature { get; set; } = "";
 
@@ -30,9 +34,6 @@ public sealed class KyDrop
 
     /// <summary>True = a higher-star creature drops more.</summary>
     public bool LevelMultiplier { get; set; } = true;
-
-    internal CharacterDrop AppliedTo;
-    internal CharacterDrop.Drop Applied;
 }
 
 /// <summary>
@@ -82,6 +83,7 @@ public static class KyDrops
                 new ConfigDescription("The lowest amount.", new AcceptableValueRange<int>(0, 999))));
             ConfigEntry<int> max = KyNetwork.Share(sync, config.Bind(section, "Drop maximum", drop.Max,
                 new ConfigDescription("The highest amount.", new AcceptableValueRange<int>(0, 999))));
+
             void Take()
             {
                 ModLog.Verbose("KyDrops.Take: drop settings applied");

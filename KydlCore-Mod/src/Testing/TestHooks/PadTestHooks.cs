@@ -1,19 +1,9 @@
 // PadTestHooks.cs - KydlCore D-176: the gamepad and key-hint hooks for DrakesTestLab (split from TestHooks)
 
 using System;
-using System.IO;
-using System.Linq;
 using KydlCore.Common;
-using KydlCore.Configuration;
-using KydlCore.Features.Diagnostics.Contracts;
-using KydlCore.Features.Diagnostics.Infrastructure;
-using KydlCore.Features.Hub.Contracts;
 using KydlCore.Features.Hub.Infrastructure;
-using KydlCore.Features.Items.Contracts;
 using KydlCore.Integrations.Valheim;
-using KydlCore.Presentation.Hub.Registration;
-using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace KydlCore.Testing.TestHooks;
 

@@ -3,9 +3,9 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
-using HarmonyLib;
 
 namespace KydlCore.Integrations.Valheim;
 

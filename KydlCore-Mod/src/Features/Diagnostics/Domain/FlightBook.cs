@@ -1,4 +1,5 @@
-// FlightBook.cs - The flight recorder's memory (user, 2026-11-06: "track everything"): the last N samples of every tracked objec
+// FlightBook.cs - The flight recorder's memory (user, 2026-11-06: "track everything"): the last N samples of every
+// tracked objec
 
 using System;
 using System.Collections.Generic;
@@ -100,7 +101,8 @@ internal sealed class FlightBook
             bool start = IsTracked(key);
             if (CoreLog.Due("Track.Start:72", CoreLog.Brief))
             {
-                CoreLog.Every("Track.Start:72", CoreLog.Brief, $"Track.Start: returns {CoreLog.Shown(start)} (line 72)");
+                CoreLog.Every("Track.Start:72", CoreLog.Brief,
+                    $"Track.Start: returns {CoreLog.Shown(start)} (line 72)");
             }
 
             return start;
@@ -122,7 +124,8 @@ internal sealed class FlightBook
     {
         if (CoreLog.Due("Track.Add", CoreLog.Brief))
         {
-            CoreLog.Every("Track.Add", CoreLog.Brief, $"Track.Add(key={CoreLog.Shown(key)}, sample={CoreLog.Shown(sample)})");
+            CoreLog.Every("Track.Add", CoreLog.Brief,
+                $"Track.Add(key={CoreLog.Shown(key)}, sample={CoreLog.Shown(sample)})");
         }
 
         if (key == null || !_tracks.TryGetValue(key, out Track t))
@@ -131,7 +134,8 @@ internal sealed class FlightBook
                 bool isTracked = IsTracked(key);
                 if (CoreLog.Due("Track.Add:86", CoreLog.Brief))
                 {
-                    CoreLog.Every("Track.Add:86", CoreLog.Brief, $"Track.Add: returns {CoreLog.Shown(isTracked)} (line 86)");
+                    CoreLog.Every("Track.Add:86", CoreLog.Brief,
+                        $"Track.Add: returns {CoreLog.Shown(isTracked)} (line 86)");
                 }
 
                 return isTracked;
@@ -161,7 +165,8 @@ internal sealed class FlightBook
     {
         if (CoreLog.Due("Track.MarkGone", CoreLog.Brief))
         {
-            CoreLog.Every("Track.MarkGone", CoreLog.Brief, $"Track.MarkGone(key={CoreLog.Shown(key)}, now={CoreLog.Shown(now)})");
+            CoreLog.Every("Track.MarkGone", CoreLog.Brief,
+                $"Track.MarkGone(key={CoreLog.Shown(key)}, now={CoreLog.Shown(now)})");
         }
 
         if (key == null || !_tracks.TryGetValue(key, out Track t))
@@ -216,7 +221,8 @@ internal sealed class FlightBook
             int count = old.Count;
             if (CoreLog.Due("Track.Prune:124", CoreLog.Brief))
             {
-                CoreLog.Every("Track.Prune:124", CoreLog.Brief, $"Track.Prune: returns {CoreLog.Shown(count)} (line 124)");
+                CoreLog.Every("Track.Prune:124", CoreLog.Brief,
+                    $"Track.Prune: returns {CoreLog.Shown(count)} (line 124)");
             }
 
             return count;
@@ -319,7 +325,8 @@ internal sealed class FlightBook
         foreach (FlightSample s in t.Samples.Items(x => x.Time >= from))
         {
             sb.Append(Clock(s.Time, now, wallNow)).Append(' ')
-                .Append(Num(s.X, "0.0").PadLeft(PadLeft9)).Append(' ').Append(Num(s.Y, "0.0").PadLeft(PadLeft9)).Append(' ')
+                .Append(Num(s.X, "0.0").PadLeft(PadLeft9)).Append(' ').Append(Num(s.Y, "0.0").PadLeft(PadLeft9))
+                .Append(' ')
                 .Append(Num(s.Z, "0.0").PadLeft(PadLeft9)).Append(' ')
                 .Append(Num(s.Speed, "0.00").PadLeft(PadLeft7)).Append("  ")
                 .AppendLine(s.Facts == previous ? "same" : s.Facts);

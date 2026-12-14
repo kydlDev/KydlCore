@@ -1,4 +1,5 @@
-// UiControls.cs - T-023 / T-58: the controls of the mod's menus in the FollowPlayer look (UiKit): flat buttons (primary = gold),
+// UiControls.cs - T-023 / T-58: the controls of the mod's menus in the FollowPlayer look (UiKit): flat buttons (primary
+// = gold),
 
 using System;
 using UnityEngine;
@@ -123,7 +124,8 @@ public static partial class UiControls
             pressed = true;
             show();
             UiLog.Verbose(
-                $"Ui: button '{text}' down, dimmed {(PressDim * PercentScale).ToString("0")}% for at least {PressFeedbackMs} " +
+                $"Ui: button '{text}' down, dimmed {(PressDim * PercentScale).ToString("0")}% for at " +
+                $"least {PressFeedbackMs} " +
                 $"ms");
         });
         b.RegisterCallback<PointerUpEvent>(e => b.schedule.Execute(() =>
@@ -445,7 +447,7 @@ public static partial class UiControls
         }
 
         sw.style.backgroundColor = state ? UiKit.GoldDim : UiKit.Track;
-        knob.style.left = state ? KnobOn :  State2;
+        knob.style.left = state ? KnobOn : State2;
         knob.style.backgroundColor = state ? UiKit.Gold : UiKit.TextDim;
     }
 }

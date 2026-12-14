@@ -14,6 +14,7 @@ internal sealed class ViewerSettings
 {
     // Ranges: the Tunables in ModSettings use these same numbers.
     private const float Epsilon = 1e-6f;
+
     internal const float
         RotateSpeedMin = 0.05f, RotateSpeedMax = 2f, RotateSpeedDefault = 0.4f; // degrees per UI pixel dragged
 

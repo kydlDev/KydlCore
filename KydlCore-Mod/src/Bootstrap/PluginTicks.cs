@@ -1,13 +1,9 @@
 // PluginTicks.cs - what runs every frame (split from Plugin)
 
 using KydlCore.Common;
-using KydlCore.Configuration;
 using KydlCore.Core;
 using KydlCore.Features.Diagnostics.Infrastructure;
 using KydlCore.Features.Hub.Infrastructure;
-using KydlCore.Integrations.Valheim;
-using KydlCore.Presentation.Hub;
-using KydlCore.Ui;
 
 namespace KydlCore.Bootstrap;
 

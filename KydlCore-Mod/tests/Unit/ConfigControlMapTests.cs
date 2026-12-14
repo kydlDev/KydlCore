@@ -1,4 +1,5 @@
-// ConfigControlMapTests.cs - ConfigControlMap (PLAN T-033, D-023): which control a config entry gets, how typed number text is read and sho
+// ConfigControlMapTests.cs - ConfigControlMap (PLAN T-033, D-023): which control a config entry gets, how typed number
+// text is read and sho
 
 using System;
 using System.Collections.Generic;

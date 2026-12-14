@@ -1,4 +1,5 @@
-// ModLog.Diagnostics.cs - Diagnostics from the start (user, 2026-11-06, after a night of runs where the cause only showed in lines added
+// ModLog.Diagnostics.cs - Diagnostics from the start (user, 2026-11-06, after a night of runs where the cause only
+// showed in lines added
 
 using System;
 using System.Reflection;

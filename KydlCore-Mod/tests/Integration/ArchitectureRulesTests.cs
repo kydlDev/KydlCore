@@ -1,4 +1,5 @@
-// ArchitectureRulesTests.cs - The KydlDev spec / Architecture V2 rules, checked on the sources (MIGRATION_DECISIONS A3-A9, B10): pure layers
+// ArchitectureRulesTests.cs - The KydlDev spec / Architecture V2 rules, checked on the sources (MIGRATION_DECISIONS
+// A3-A9, B10): pure layers
 
 using System.Collections.Generic;
 using System.IO;

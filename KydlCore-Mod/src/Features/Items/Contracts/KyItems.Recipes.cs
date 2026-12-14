@@ -7,8 +7,8 @@ namespace KydlCore.Features.Items.Contracts;
 public static partial class KyItems
 {
     /// <summary>
-    ///     The recipe of a contribution changed (KyRecipeConfig): the game's recipe is updated. Expected outcome: true when
-    ///     it was.
+    ///     The recipe of a contribution changed (KyRecipeConfig): the game's recipe is updated. Expected outcome: true
+    ///     when it was.
     /// </summary>
     internal static bool RefreshRecipe(KyContribution contribution)
     {

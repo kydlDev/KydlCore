@@ -140,7 +140,8 @@ public sealed class Tunable<T>
             T clamp = v;
             if (CoreLog.Due("Tunable.Clamp:62", CoreLog.Brief))
             {
-                ModLog.Every("Tunable.Clamp:62", CoreLog.Brief, $"Tunable.Clamp: returns {CoreLog.Shown(clamp)} (line 62)");
+                ModLog.Every("Tunable.Clamp:62", CoreLog.Brief,
+                    $"Tunable.Clamp: returns {CoreLog.Shown(clamp)} (line 62)");
             }
 
             return clamp;
@@ -153,7 +154,8 @@ public sealed class Tunable<T>
             var clampResult = (T)Min;
             if (CoreLog.Due("Tunable.Clamp:65", CoreLog.Brief))
             {
-                ModLog.Every("Tunable.Clamp:65", CoreLog.Brief, $"Tunable.Clamp: returns {CoreLog.Shown(clampResult)} (line 65)");
+                ModLog.Every("Tunable.Clamp:65", CoreLog.Brief,
+                    $"Tunable.Clamp: returns {CoreLog.Shown(clampResult)} (line 65)");
             }
 
             return clampResult;
@@ -164,7 +166,8 @@ public sealed class Tunable<T>
             var clampValue = (T)Max;
             if (CoreLog.Due("Tunable.Clamp:66", CoreLog.Brief))
             {
-                ModLog.Every("Tunable.Clamp:66", CoreLog.Brief, $"Tunable.Clamp: returns {CoreLog.Shown(clampValue)} (line 66)");
+                ModLog.Every("Tunable.Clamp:66", CoreLog.Brief,
+                    $"Tunable.Clamp: returns {CoreLog.Shown(clampValue)} (line 66)");
             }
 
             return clampValue;
@@ -175,7 +178,8 @@ public sealed class Tunable<T>
             T vResult = v;
             if (CoreLog.Due("Tunable.Clamp:68", CoreLog.Brief))
             {
-                ModLog.Every("Tunable.Clamp:68", CoreLog.Brief, $"Tunable.Clamp: returns {CoreLog.Shown(vResult)} (line 68)");
+                ModLog.Every("Tunable.Clamp:68", CoreLog.Brief,
+                    $"Tunable.Clamp: returns {CoreLog.Shown(vResult)} (line 68)");
             }
 
             return vResult;

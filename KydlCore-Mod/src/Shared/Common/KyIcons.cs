@@ -139,7 +139,8 @@ public static class KyIcons
             mats = skinned.sharedMaterials;
         }
 
-        ModLog.Every("KyIcons.ReadMesh", CoreLog.Normal, $"KyIcons.ReadMesh('{from.name}'): returns mesh={mesh != null}");
+        ModLog.Every("KyIcons.ReadMesh", CoreLog.Normal,
+            $"KyIcons.ReadMesh('{from.name}'): returns mesh={mesh != null}");
         return (mesh, mats);
     }
 

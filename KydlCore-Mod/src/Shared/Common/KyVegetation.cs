@@ -1,4 +1,5 @@
-// KyVegetation.cs - What a mod says about a plant, rock or other thing the world generator scatters (KyVegetation): the prefab and
+// KyVegetation.cs - What a mod says about a plant, rock or other thing the world generator scatters (KyVegetation): the
+// prefab and
 
 using System.Collections.Generic;
 using System.Reflection;
@@ -8,8 +9,8 @@ using UnityEngine;
 namespace KydlCore.Common;
 
 /// <summary>
-///     What a mod says about a plant, rock or other thing the world generator scatters (KyVegetation): the prefab and how
-///     many of it appear in each zone. The defaults are a few single objects in the Meadows.
+///     What a mod says about a plant, rock or other thing the world generator scatters (KyVegetation): the prefab and
+///     how many of it appear in each zone. The defaults are a few single objects in the Meadows.
 /// </summary>
 public sealed class KyVegetationEntry
 {
@@ -60,8 +61,8 @@ public sealed class KyVegetationEntry
 }
 
 /// <summary>
-///     SHARED (KydlCore 1.3.0, user 2026-12-14). Lets a mod add vegetation to the world generator.
-///     <see cref="Add" /> in Awake; the zone system gets it each time it sets its locations up (LocationPatches).
+///     SHARED (KydlCore 1.3.0, user 2026-12-14). Lets a mod add vegetation to the world generator. <see cref="Add" />
+///     in Awake; the zone system gets it each time it sets its locations up (LocationPatches).
 /// </summary>
 public static class KyVegetation
 {
@@ -128,7 +129,9 @@ public static class KyVegetation
             m_inForest = entry.InForest,
             m_groundOffset = entry.GroundOffset
         };
-        ModLog.Verbose($"KyVegetation.VegetationOf: '{vegetation.m_name}' biome {vegetation.m_biome}, {vegetation.m_min}-{vegetation.m_max} per zone");
+        ModLog.Verbose(
+            $"KyVegetation.VegetationOf: '{vegetation.m_name}' " +
+            $"biome {vegetation.m_biome}, {vegetation.m_min}-{vegetation.m_max} per zone");
         return vegetation;
     }
 }

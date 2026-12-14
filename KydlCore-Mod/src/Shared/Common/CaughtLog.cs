@@ -9,8 +9,8 @@ namespace KydlCore.Common;
 /// <summary>
 ///     Every caught exception is logged with its exact type and message (user rule 2026-12-14), so the catch can later
 ///     be narrowed to the specific exceptions that really happen. This is the one way for code that must not loop
-///     through the logger (the log classes, the BepInEx listeners): a thread that is already inside Report does not
-///     log again, and each distinct text is written once. Like the other loggers it does not log itself.
+///     through the logger (the log classes, the BepInEx listeners): a thread that is already inside Report does not log
+///     again, and each distinct text is written once. Like the other loggers it does not log itself.
 /// </summary>
 internal static class CaughtLog
 {

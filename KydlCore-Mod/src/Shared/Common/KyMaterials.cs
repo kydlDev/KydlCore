@@ -7,41 +7,26 @@ using System.Runtime.CompilerServices;
 using KydlCore.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
-using Object = UnityEngine.Object;
 
 namespace KydlCore.Common;
 
 /// <summary>
-///     SHARED (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's MaterialReplacer). A prefab made in Unity cannot hold the
-///     game's own materials and shaders: it names a placeholder material <c>_REPLACE_&lt;game material&gt;</c> and
+///     SHARED (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's MaterialReplacer). A prefab made in Unity cannot
+///     hold the game's own materials and shaders: it names a placeholder material <c>_REPLACE_&lt;game material&gt;</c>
+///     and
 ///     <see cref="SwapMaterials" /> puts the game's real material in its place once the game has loaded;
 ///     <see cref="SwapShaders" /> gives every material of the prefab one of the game's shaders. Register in Awake; a
 ///     prefab registered after the swap ran is swapped at once.
 /// </summary>
 public static class KyMaterials
 {
-    private sealed class MaterialJob
-    {
-        internal GameObject Prefab;
-        internal bool Mock;
-        internal ModContext Context;
-    }
-
-    private sealed class ShaderJob
-    {
-        internal GameObject Prefab;
-        internal KyShaderKind Kind;
-        internal ModContext Context;
-    }
-
     private static readonly List<MaterialJob> MaterialJobs = new();
     private static readonly List<ShaderJob> ShaderJobs = new();
     private static readonly Dictionary<string, Material> GameMaterials = new();
     private static readonly Dictionary<string, Shader> GameShaders = new();
-    private static bool _applied;
 
     /// <summary>True once the swap ran (after the game's ZoneSystem started).</summary>
-    public static bool Applied => _applied;
+    public static bool Applied { get; private set; }
 
     /// <summary>Same as the full overload; jotunnMock take their default values (false).</summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -52,9 +37,9 @@ public static class KyMaterials
     }
 
     /// <summary>
-    ///     Every material of <paramref name="prefab" /> whose name starts with <c>_REPLACE_</c> (or <c>JVLmock_</c> when
-    ///     <paramref name="jotunnMock" />) becomes the game's material of the name after the prefix. Expected outcome:
-    ///     true when the prefab is registered (or swapped at once).
+    ///     Every material of <paramref name="prefab" /> whose name starts with <c>_REPLACE_</c> (or <c>JVLmock_</c>
+    ///     when <paramref name="jotunnMock" />) becomes the game's material of the name after the prefix. Expected
+    ///     outcome: true when the prefab is registered (or swapped at once).
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool SwapMaterials(GameObject prefab, bool jotunnMock)
@@ -70,7 +55,7 @@ public static class KyMaterials
         {
             var job = new MaterialJob { Prefab = prefab, Mock = jotunnMock, Context = ctx };
             MaterialJobs.Add(job);
-            if (_applied)
+            if (Applied)
             {
                 SwapOneMaterialJob(job);
             }
@@ -78,7 +63,7 @@ public static class KyMaterials
 
         ModLog.Verbose(ctx,
             $"KyMaterials.SwapMaterials: '{(prefab == null ? "<none>" : prefab.name)}' mock={jotunnMock} - " +
-            $"registered={taken}, swapped at once={taken && _applied}");
+            $"registered={taken}, swapped at once={taken && Applied}");
         return taken;
     }
 
@@ -96,7 +81,7 @@ public static class KyMaterials
         {
             var job = new ShaderJob { Prefab = prefab, Kind = kind, Context = ctx };
             ShaderJobs.Add(job);
-            if (_applied)
+            if (Applied)
             {
                 SwapOneShaderJob(job);
             }
@@ -104,7 +89,7 @@ public static class KyMaterials
 
         ModLog.Verbose(ctx,
             $"KyMaterials.SwapShaders: '{(prefab == null ? "<none>" : prefab.name)}' kind={kind} - " +
-            $"registered={taken}, swapped at once={taken && _applied}");
+            $"registered={taken}, swapped at once={taken && Applied}");
         return taken;
     }
 
@@ -114,9 +99,10 @@ public static class KyMaterials
     /// </summary>
     internal static int Apply()
     {
-        if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null || _applied)
+        if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null || Applied)
         {
-            ModLog.Verbose($"KyMaterials.Apply: nothing to do - no graphics device or done already (applied={_applied})");
+            ModLog.Verbose(
+                $"KyMaterials.Apply: nothing to do - no graphics device or done already (applied={Applied})");
             return 0;
         }
 
@@ -132,10 +118,11 @@ public static class KyMaterials
             SwapOneShaderJob(job);
         }
 
-        _applied = true;
+        Applied = true;
         int ran = MaterialJobs.Count + ShaderJobs.Count;
-        ModLog.Info($"KyMaterials.Apply: {MaterialJobs.Count} material job(s) and {ShaderJobs.Count} shader job(s) done " +
-                    $"({GameMaterials.Count} game materials, {GameShaders.Count} shaders known)");
+        ModLog.Info(
+            $"KyMaterials.Apply: {MaterialJobs.Count} material job(s) and {ShaderJobs.Count} shader job(s) done " +
+            $"({GameMaterials.Count} game materials, {GameShaders.Count} shaders known)");
         return ran;
     }
 
@@ -264,6 +251,21 @@ public static class KyMaterials
         }
 
         ModLog.Verbose(job.Context,
-            $"KyMaterials: '{job.Prefab.name}' shader '{wanted}' - found={shader != null}, {changed} material(s) changed");
+            $"KyMaterials: '{job.Prefab.name}' shader '{wanted}' - found={shader != null}, {changed} material(s) " +
+            $"changed");
+    }
+
+    private sealed class MaterialJob
+    {
+        internal ModContext Context;
+        internal bool Mock;
+        internal GameObject Prefab;
+    }
+
+    private sealed class ShaderJob
+    {
+        internal ModContext Context;
+        internal KyShaderKind Kind;
+        internal GameObject Prefab;
     }
 }

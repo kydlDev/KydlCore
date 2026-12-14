@@ -1,4 +1,5 @@
-// HubHost.cs - The GAME side of the KY hub (PLAN T-034): the key, the window, the input lock, the list of loaded KydlDev mods
+// HubHost.cs - The GAME side of the KY hub (PLAN T-034): the key, the window, the input lock, the list of loaded
+// KydlDev mods
 
 using System;
 using System.Collections.Generic;
@@ -62,7 +63,8 @@ internal static class HubHost
             bool isOpen = IsOpen;
             if (CoreLog.Due("HubHost.Tick:36", CoreLog.Brief))
             {
-                ModLog.Every("HubHost.Tick:39", CoreLog.Brief, $"HubHost.Tick: returns {CoreLog.Shown(isOpen)} (line 39)");
+                ModLog.Every("HubHost.Tick:39", CoreLog.Brief,
+                    $"HubHost.Tick: returns {CoreLog.Shown(isOpen)} (line 39)");
             }
 
             return isOpen;
@@ -88,7 +90,8 @@ internal static class HubHost
             bool tick = IsOpen;
             if (CoreLog.Due("HubHost.Tick:50", CoreLog.Brief))
             {
-                ModLog.Every("HubHost.Tick:53", CoreLog.Brief, $"HubHost.Tick: returns {CoreLog.Shown(tick)} (line 53)");
+                ModLog.Every("HubHost.Tick:53", CoreLog.Brief,
+                    $"HubHost.Tick: returns {CoreLog.Shown(tick)} (line 53)");
             }
 
             return tick;
@@ -118,7 +121,8 @@ internal static class HubHost
             bool isOpen = IsOpen;
             if (CoreLog.Due("HubHost.Tick:47", CoreLog.Brief))
             {
-                ModLog.Every("HubHost.Tick:50", CoreLog.Brief, $"HubHost.Tick: returns {CoreLog.Shown(isOpen)} (line 50)");
+                ModLog.Every("HubHost.Tick:50", CoreLog.Brief,
+                    $"HubHost.Tick: returns {CoreLog.Shown(isOpen)} (line 50)");
             }
 
             return isOpen;
@@ -222,7 +226,8 @@ internal static class HubHost
     {
         if (CoreLog.Due("HubHost.Refresh", CoreLog.Brief))
         {
-            ModLog.Every("HubHost.Refresh", CoreLog.Brief, $"HubHost.Refresh(mod={CoreLog.Shown(mod)}, tab={CoreLog.Shown(tab)})");
+            ModLog.Every("HubHost.Refresh", CoreLog.Brief,
+                $"HubHost.Refresh(mod={CoreLog.Shown(mod)}, tab={CoreLog.Shown(tab)})");
         }
 
         if (_view != null && KyHub.Model.SelectedMod == mod && KyHub.Model.SelectedTab == tab)
@@ -303,7 +308,8 @@ internal static class HubHost
             // never ConfigPage with no sections: that means "every section of the mod"
             if (plain.Count > 0)
             {
-                _config = new ConfigPage(info.Instance.Config, plain.ToArray(), ModContexts.For(info.Instance.GetType().Assembly));
+                _config = new ConfigPage(info.Instance.Config, plain.ToArray(),
+                    ModContexts.For(info.Instance.GetType().Assembly));
             }
 
             if (panel == null)

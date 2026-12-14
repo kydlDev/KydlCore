@@ -1,4 +1,5 @@
-// ModLogDiagnosticsTests.cs - ModLog.State / Decision / Every / IsDue (user, 2026-11-06: diagnostics from the start): debug lines in the log
+// ModLogDiagnosticsTests.cs - ModLog.State / Decision / Every / IsDue (user, 2026-11-06: diagnostics from the start):
+// debug lines in the log
 
 using System;
 using System.Collections.Generic;

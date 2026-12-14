@@ -1,4 +1,5 @@
-// UnlockQueueRecorder.cs - Test only: remembers every call of the game's MessageHud.QueueUnlockMsg (topic: description), so a test can te
+// UnlockQueueRecorder.cs - Test only: remembers every call of the game's MessageHud.QueueUnlockMsg (topic:
+// description), so a test can te
 
 using System;
 using System.Collections;
@@ -7,8 +8,8 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using KydlCore.Common;
-using UnityEngine;
 using KydlCore.Core;
+using UnityEngine;
 
 namespace KydlCore.Integrations.Harmony;
 

@@ -1,4 +1,5 @@
-// SuiteRulesTests.cs - Guards for the TestLab suite (lessons LESSONS_LEARNED 1.5, MIGRATION_DECISIONS C14): they catch suite rot at `
+// SuiteRulesTests.cs - Guards for the TestLab suite (lessons LESSONS_LEARNED 1.5, MIGRATION_DECISIONS C14): they catch
+// suite rot at `
 
 using System.Collections;
 using System.Collections.Generic;

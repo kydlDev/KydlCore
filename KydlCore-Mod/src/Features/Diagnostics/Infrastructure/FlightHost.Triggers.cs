@@ -242,7 +242,8 @@ internal static partial class FlightHost
                 {
                     if (CoreLog.Due("FlightHost.DrainDumps:111", CoreLog.Brief))
                     {
-                        ModLog.Every("FlightHost.DrainDumps:111", CoreLog.Brief, "FlightHost.DrainDumps: returns (line 111)");
+                        ModLog.Every("FlightHost.DrainDumps:111", CoreLog.Brief,
+                            "FlightHost.DrainDumps: returns (line 111)");
                     }
 
                     return;
@@ -269,7 +270,8 @@ internal static partial class FlightHost
                 {
                     if (CoreLog.Due("FlightHost.WriteDump:128", CoreLog.Brief))
                     {
-                        ModLog.Every("FlightHost.WriteDump:128", CoreLog.Brief, "FlightHost.WriteDump: returns null (line 128)");
+                        ModLog.Every("FlightHost.WriteDump:128", CoreLog.Brief,
+                            "FlightHost.WriteDump: returns null (line 128)");
                     }
 
                     return null;

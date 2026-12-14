@@ -1,4 +1,5 @@
-// FlightFiles.cs - Where the flight recorder's dumps go: BepInEx\cache\KydlCore\flight\&lt;yyyyMMdd-HHmmss-fff&gt;_&lt;reason&gt;
+// FlightFiles.cs - Where the flight recorder's dumps go:
+// BepInEx\cache\KydlCore\flight\&lt;yyyyMMdd-HHmmss-fff&gt;_&lt;reason&gt;
 
 using System;
 using System.Globalization;
@@ -48,8 +49,8 @@ internal static class FlightFiles
     /// <returns>The file's path, or null when it could not be written (the reason is logged).</returns>
     internal static string Write(string reason, string text)
     {
-        string path = Path.Combine(Dir(),
-            $"{KyClock.Now.ToString("yyyyMMdd-HHmmss-fff", CultureInfo.InvariantCulture)}_{TriggerRules.Slug(reason)}.txt");
+        string stamp = KyClock.Now.ToString("yyyyMMdd-HHmmss-fff", CultureInfo.InvariantCulture);
+        string path = Path.Combine(Dir(), $"{stamp}_{TriggerRules.Slug(reason)}.txt");
         try
         {
             File.WriteAllText(path, text, new UTF8Encoding(false));

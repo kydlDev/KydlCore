@@ -1,4 +1,5 @@
-// HubModelTests.cs - HubModel (PLAN T-031, DESIGN 5): row 1 = the loaded KydlDev mods ordered by title, row 2 = the selected mod's 
+// HubModelTests.cs - HubModel (PLAN T-031, DESIGN 5): row 1 = the loaded KydlDev mods ordered by title, row 2 = the
+// selected mod's
 
 using System;
 using System.Collections.Generic;
@@ -33,7 +34,8 @@ public class HubModelTests
 
         public Hub()
         {
-            T.GetEvent("Changed", ModAssembly.AllMembers).GetAddMethod(true).Invoke(_o, new object[] { new EventHandler((_, _) => Changes++) });
+            T.GetEvent("Changed", ModAssembly.AllMembers).GetAddMethod(true)
+                .Invoke(_o, new object[] { new EventHandler((_, _) => Changes++) });
         }
 
         public static string ModPrefix => (string)T.GetField("ModPrefix", ModAssembly.AllMembers).GetValue(null);

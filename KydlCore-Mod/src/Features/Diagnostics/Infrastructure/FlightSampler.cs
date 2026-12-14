@@ -1,4 +1,5 @@
-// FlightSampler.cs - The game side of the flight recorder: reads what a sample needs from the running game (main thread only)
+// FlightSampler.cs - The game side of the flight recorder: reads what a sample needs from the running game (main thread
+// only)
 
 using System;
 using System.Globalization;
@@ -239,7 +240,8 @@ internal static class FlightSampler
     {
         if (CoreLog.Due("FlightSampler.ModFacts", CoreLog.Brief))
         {
-            ModLog.Every("FlightSampler.ModFacts", CoreLog.Brief, $"FlightSampler.ModFacts(facts={CoreLog.Shown(facts)})");
+            ModLog.Every("FlightSampler.ModFacts", CoreLog.Brief,
+                $"FlightSampler.ModFacts(facts={CoreLog.Shown(facts)})");
         }
 
         if (facts == null)
@@ -247,7 +249,8 @@ internal static class FlightSampler
             {
                 if (CoreLog.Due("FlightSampler.ModFacts:123", CoreLog.Brief))
                 {
-                    ModLog.Every("FlightSampler.ModFacts:123", CoreLog.Brief, "FlightSampler.ModFacts: returns \"\" (line 123)");
+                    ModLog.Every("FlightSampler.ModFacts:123", CoreLog.Brief,
+                        "FlightSampler.ModFacts: returns \"\" (line 123)");
                 }
 
                 return "";

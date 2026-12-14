@@ -1,4 +1,5 @@
-// PublicApiTests.cs - The public API of KydlCore.dll is a contract: every other KydlDev mod builds against it (D-040 / D-042, PLAN T
+// PublicApiTests.cs - The public API of KydlCore.dll is a contract: every other KydlDev mod builds against it (D-040 /
+// D-042, PLAN T
 
 using System;
 using System.Collections.Generic;
@@ -27,7 +28,9 @@ public class PublicApiTests
     private static readonly string[] PageTypeNames = { "KyPage", "KySection", "KyCell" };
 
     private static bool IsPageType(string name)
-        => PageTypeNames.Contains(name) || (name.StartsWith("Ky") && name.EndsWith("Row"));
+    {
+        return PageTypeNames.Contains(name) || (name.StartsWith("Ky") && name.EndsWith("Row"));
+    }
 
     private static string Dir => Path.Combine(TestPaths.TestsRoot, "Integration");
 

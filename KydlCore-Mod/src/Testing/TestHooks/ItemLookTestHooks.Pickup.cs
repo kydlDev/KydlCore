@@ -1,4 +1,5 @@
-// ItemLookTestHooks.Pickup.cs - The real way a player gets a recipe (user, 2026-12-01: no "nocost", spawn what the recipes need and have the p
+// ItemLookTestHooks.Pickup.cs - The real way a player gets a recipe (user, 2026-12-01: no "nocost", spawn what the
+// recipes need and have the p
 
 using System;
 using System.Collections;
@@ -6,12 +7,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Features.Items.Contracts;
 using KydlCore.Integrations.Harmony;
 using UnityEngine;
 using Object = UnityEngine.Object;
-using HarmonyLib;
 
 namespace KydlCore.Testing.TestHooks;
 
@@ -63,8 +64,8 @@ internal static partial class ItemLookTestHooks
         return result;
     }
 
-    // a player who owns the stations has built them (and their extensions) before: the game's known stations carry
-    // the levels the recipes need
+    // a player who owns the stations has built them (and their extensions) before: the game's known stations carry the
+    // levels the recipes need
     private static void LearnStations(Player p, Dictionary<string, int> levels)
     {
         var known = AccessTools.Field(typeof(Player), "m_knownStations")?.GetValue(p) as Dictionary<string, int>;
@@ -148,75 +149,13 @@ internal static partial class ItemLookTestHooks
                 continue;
             }
 
-            Object.Instantiate(prefab, p.transform.position + p.transform.right * (Right3 + Plus3 * n), Quaternion.identity);
+            Object.Instantiate(prefab, p.transform.position + p.transform.right * (Right3 + Plus3 * n),
+                Quaternion.identity);
             n++;
             spawned.Append(spawned.Length > 0 ? ", " : "").Append(st);
         }
 
         return spawned.ToString();
-    }
-
-    // what the recipes and pieces of one mod's entries need, and the game's names of the entries themselves
-    private sealed class PickupNeeds
-    {
-        internal PickupNeeds(List<KyEntry> entries)
-        {
-            foreach (Recipe r in ObjectDB.instance.m_recipes)
-            {
-                if (r != null && r.m_item != null && entries.Any(e => e.PrefabObject == r.m_item.gameObject))
-                {
-                    Need(r.m_resources, r.m_craftingStation, r.m_minStationLevel);
-                }
-            }
-
-            foreach (KyEntry e in entries)
-            {
-                AddEntry(e);
-            }
-        }
-
-        internal Dictionary<string, int> Ingredients { get; } = new();
-
-        internal HashSet<string> Stations { get; } = new();
-
-        internal Dictionary<string, int> Levels { get; } = new();
-
-        internal HashSet<string> Ours { get; } = new();
-
-        private void AddEntry(KyEntry e)
-        {
-            Piece piece = e.PrefabObject != null ? e.PrefabObject.GetComponent<Piece>() : null;
-            if (piece != null)
-            {
-                Need(piece.m_resources, piece.m_craftingStation);
-            }
-
-            ItemDrop drop = e.PrefabObject != null ? e.PrefabObject.GetComponent<ItemDrop>() : null;
-            string pieceKey = piece != null ? piece.m_name : null;
-            string key = drop != null ? drop.m_itemData.m_shared.m_name : pieceKey;
-            if (key != null)
-            {
-                Ours.Add(key);
-            }
-        }
-
-        private void Need(Piece.Requirement[] resources, CraftingStation station, int minLevel = 1)
-        {
-            if (station != null)
-            {
-                Stations.Add(station.gameObject.name);
-                Levels[station.m_name] = Math.Max(minLevel, Levels.TryGetValue(station.m_name, out int lv) ? lv : 1);
-            }
-
-            foreach (Piece.Requirement r in resources ?? Array.Empty<Piece.Requirement>())
-            {
-                if (r != null && r.m_resItem != null)
-                {
-                    Ingredients[r.m_resItem.gameObject.name] = Math.Max(r.m_amount,
-                        Ingredients.TryGetValue(r.m_resItem.gameObject.name, out int have) ? have : 1);
-                }
-            }
-        }
     }
 
     /// <summary>
@@ -299,5 +238,68 @@ internal static partial class ItemLookTestHooks
         bool idle = queued == 0 && shown == 0;
         ModLog.Info("PopupsIdle: queued=" + queued + " shown=" + shown + " -> " + idle);
         return idle;
+    }
+
+    // what the recipes and pieces of one mod's entries need, and the game's names of the entries themselves
+    private sealed class PickupNeeds
+    {
+        internal PickupNeeds(List<KyEntry> entries)
+        {
+            foreach (Recipe r in ObjectDB.instance.m_recipes)
+            {
+                if (r != null && r.m_item != null && entries.Any(e => e.PrefabObject == r.m_item.gameObject))
+                {
+                    Need(r.m_resources, r.m_craftingStation, r.m_minStationLevel);
+                }
+            }
+
+            foreach (KyEntry e in entries)
+            {
+                AddEntry(e);
+            }
+        }
+
+        internal Dictionary<string, int> Ingredients { get; } = new();
+
+        internal HashSet<string> Stations { get; } = new();
+
+        internal Dictionary<string, int> Levels { get; } = new();
+
+        internal HashSet<string> Ours { get; } = new();
+
+        private void AddEntry(KyEntry e)
+        {
+            Piece piece = e.PrefabObject != null ? e.PrefabObject.GetComponent<Piece>() : null;
+            if (piece != null)
+            {
+                Need(piece.m_resources, piece.m_craftingStation);
+            }
+
+            ItemDrop drop = e.PrefabObject != null ? e.PrefabObject.GetComponent<ItemDrop>() : null;
+            string pieceKey = piece != null ? piece.m_name : null;
+            string key = drop != null ? drop.m_itemData.m_shared.m_name : pieceKey;
+            if (key != null)
+            {
+                Ours.Add(key);
+            }
+        }
+
+        private void Need(Piece.Requirement[] resources, CraftingStation station, int minLevel = 1)
+        {
+            if (station != null)
+            {
+                Stations.Add(station.gameObject.name);
+                Levels[station.m_name] = Math.Max(minLevel, Levels.TryGetValue(station.m_name, out int lv) ? lv : 1);
+            }
+
+            foreach (Piece.Requirement r in resources ?? Array.Empty<Piece.Requirement>())
+            {
+                if (r != null && r.m_resItem != null)
+                {
+                    Ingredients[r.m_resItem.gameObject.name] = Math.Max(r.m_amount,
+                        Ingredients.TryGetValue(r.m_resItem.gameObject.name, out int have) ? have : 1);
+                }
+            }
+        }
     }
 }

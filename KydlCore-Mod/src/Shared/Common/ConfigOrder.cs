@@ -13,6 +13,7 @@ namespace KydlCore.Common;
 public static class ConfigOrder
 {
     private const int LastOrderValue = -1000;
+
     /// <summary>The Order value of the first entry of a category.</summary>
     public static int FirstOrder { get; } = 1000;
 

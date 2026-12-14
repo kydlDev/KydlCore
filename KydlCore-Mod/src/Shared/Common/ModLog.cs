@@ -24,12 +24,6 @@ namespace KydlCore.Common;
 /// </summary>
 public static partial class ModLog
 {
-    // The embedded TimeProvider library must be known to the runtime before the first line is written (Line).
-    static ModLog()
-    {
-        EmbeddedAssemblies.Register();
-    }
-
     // ---- look of a log line: edit here and nowhere else ------------------------------------------------------------
     private const int MaxOkSeen = 500;
     private const string TimeFormat = "yyyy-MM-dd HH:mm:ss.fff";
@@ -48,7 +42,14 @@ public static partial class ModLog
     // so it works before the game runs and in the unit tests.
     private const double RepeatWindowSeconds = 2.5;
     private const int MaxRemembered = 4000;
+
     private static readonly Stopwatch Clock = Stopwatch.StartNew();
+
+    // The embedded TimeProvider library must be known to the runtime before the first line is written (Line).
+    static ModLog()
+    {
+        EmbeddedAssemblies.Register();
+    }
 
     /// Is the calling mod's debug switch on? A failing reader counts as off (logging must never take the game down).
     public static bool DebugOn

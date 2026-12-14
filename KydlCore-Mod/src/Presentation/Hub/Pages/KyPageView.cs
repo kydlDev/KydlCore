@@ -1,4 +1,4 @@
-// KyPageView.cs - T-098: the renderer of 
+// KyPageView.cs - T-098: the renderer of
 
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,6 @@ using KydlCore.Core;
 using KydlCore.Features.Hub.Contracts;
 using KydlCore.Features.Hub.Domain;
 using KydlCore.Ui;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace KydlCore.Presentation.Hub.Pages;

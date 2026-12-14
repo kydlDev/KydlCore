@@ -1,4 +1,5 @@
-// UiControls.Slider.cs - D-176: one gamepad left / right step of a slider: a 20th of its range, at least 1 for a whole-number format ("
+// UiControls.Slider.cs - D-176: one gamepad left / right step of a slider: a 20th of its range, at least 1 for a
+// whole-number format ("
 
 using System;
 using System.Globalization;

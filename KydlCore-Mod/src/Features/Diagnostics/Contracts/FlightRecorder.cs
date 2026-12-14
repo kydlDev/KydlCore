@@ -1,4 +1,5 @@
-// FlightRecorder.cs - KydlCore's flight recorder, the public API (user, 2026-11-06: diagnostics from the start, not after a failure)
+// FlightRecorder.cs - KydlCore's flight recorder, the public API (user, 2026-11-06: diagnostics from the start, not
+// after a failure)
 
 using System;
 using System.Reflection;

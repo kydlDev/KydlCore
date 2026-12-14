@@ -1,9 +1,11 @@
-// LoggingRulesTests.cs - PROJECT_RULES 8 ("with debug on, absolutely everything is tracked", user 2026-11-20): every block-bodied metho
+// LoggingRulesTests.cs - PROJECT_RULES 8 ("with debug on, absolutely everything is tracked", user 2026-11-20): every
+// block-bodied metho
 
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace KydlCore.Tests.Integration;
@@ -137,7 +139,7 @@ public class LoggingRulesTests
         }
 
         Assert.That(silent, Is.Empty,
-            "methods without any ModLog / CoreLog / UiLog line (PROJECT_RULES 8; " +
+            "methods without any ModLog / CoreLog / UiLog line: " + string.Join("; ", silent) + " (PROJECT_RULES 8; " +
             "Claude/lessons/scripts/add_method_logging.py adds them)");
     }
 
@@ -209,7 +211,7 @@ public class LoggingRulesTests
     {
         int depth = 0;
         bool opened = false;
-        var sb = new System.Text.StringBuilder();
+        var sb = new StringBuilder();
         for (int k = catchLine; k < lines.Length; k++)
         {
             string code = Code(lines[k]);
@@ -262,7 +264,8 @@ public class LoggingRulesTests
         }
 
         Assert.That(silent, Is.Empty,
-            "returns without a log line on them or right above (PROJECT_RULES 8: no method stops silently)");
+            "returns without a log line on them or right above: " + string.Join("; ", silent) +
+            " (PROJECT_RULES 8: no method stops silently)");
     }
 
     /// <summary>

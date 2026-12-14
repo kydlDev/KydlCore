@@ -39,7 +39,8 @@ internal static class KeyCaptureRules
     {
         if (CoreLog.Due("KeyCaptureRules.IsModifier", CoreLog.Brief))
         {
-            ModLog.Every("KeyCaptureRules.IsModifier", CoreLog.Brief, $"KeyCaptureRules.IsModifier(key={CoreLog.Shown(key)})");
+            ModLog.Every("KeyCaptureRules.IsModifier", CoreLog.Brief,
+                $"KeyCaptureRules.IsModifier(key={CoreLog.Shown(key)})");
         }
 
         return Modifiers.Contains(key);
@@ -51,7 +52,8 @@ internal static class KeyCaptureRules
     ///     shortcut (`withModifiers`) a modifier alone is not a choice, the capture waits for the key it modifies and
     ///     takes the held modifiers with it; for a single key every key counts, a modifier too.
     /// </summary>
-    internal static CaptureStep Decide(IList<KeyCode> pressed, IList<KeyCode> held, bool withModifiers, out KeyCode main,
+    internal static CaptureStep Decide(IList<KeyCode> pressed, IList<KeyCode> held, bool withModifiers,
+        out KeyCode main,
         out List<KeyCode> modifiers)
     {
         if (CoreLog.Due("KeyCaptureRules.Decide", CoreLog.Brief))
@@ -144,12 +146,14 @@ internal static class KeyCaptureRules
     {
         if (CoreLog.Due("KeyCaptureRules.AddHeldModifiers", CoreLog.Brief))
         {
-            ModLog.Every("KeyCaptureRules.AddHeldModifiers", CoreLog.Brief, $"KeyCaptureRules.AddHeldModifiers(key={key})");
+            ModLog.Every("KeyCaptureRules.AddHeldModifiers", CoreLog.Brief,
+                $"KeyCaptureRules.AddHeldModifiers(key={key})");
         }
 
         if (!withModifiers || held == null)
         {
-            ModLog.Every("KeyCaptureRules.AddHeldModifiers:146", CoreLog.Brief, "KeyCaptureRules.AddHeldModifiers returns");
+            ModLog.Every("KeyCaptureRules.AddHeldModifiers:146", CoreLog.Brief,
+                "KeyCaptureRules.AddHeldModifiers returns");
             return;
         }
 
@@ -169,14 +173,16 @@ internal static class KeyCaptureRules
     {
         if (CoreLog.Due("KeyCaptureRules.KeyName", CoreLog.Brief))
         {
-            ModLog.Every("KeyCaptureRules.KeyName", CoreLog.Brief, $"KeyCaptureRules.KeyName(key={CoreLog.Shown(key)})");
+            ModLog.Every("KeyCaptureRules.KeyName", CoreLog.Brief,
+                $"KeyCaptureRules.KeyName(key={CoreLog.Shown(key)})");
         }
 
         if (key == KeyCode.None)
         {
             if (CoreLog.Due("KeyCaptureRules.KeyName:63", CoreLog.Brief))
             {
-                ModLog.Every("KeyCaptureRules.KeyName:63", CoreLog.Brief, "KeyCaptureRules.KeyName: returns \"(none)\" (line 63)");
+                ModLog.Every("KeyCaptureRules.KeyName:63", CoreLog.Brief,
+                    "KeyCaptureRules.KeyName: returns \"(none)\" (line 63)");
             }
 
             return "(none)";

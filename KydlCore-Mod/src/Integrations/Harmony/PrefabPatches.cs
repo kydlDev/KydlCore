@@ -1,4 +1,5 @@
-// PrefabPatches.cs - ZNetScene wakes up when a world loads: every prefab a mod added (KyPrefabs.Add) goes into it (D-104)
+// PrefabPatches.cs - ZNetScene wakes up when a world loads: every prefab a mod added (KyPrefabs.Add) goes into it
+// (D-104)
 
 using HarmonyLib;
 using KydlCore.Common;

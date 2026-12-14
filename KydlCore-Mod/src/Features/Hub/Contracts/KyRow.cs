@@ -1,4 +1,4 @@
-// KyRow.cs - One row of a 
+// KyRow.cs - One row of a
 
 using KydlCore.Common;
 using KydlCore.Core;

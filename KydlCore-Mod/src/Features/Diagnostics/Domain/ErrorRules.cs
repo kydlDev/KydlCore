@@ -1,4 +1,5 @@
-// ErrorRules.cs - D-176 (user 2026-11-28: "this looks like hiding errors"): which error log lines belong to a KydlDev mod
+// ErrorRules.cs - D-176 (user 2026-11-28: "this looks like hiding errors"): which error log lines belong to a KydlDev
+// mod
 
 using System;
 using System.Collections.Generic;
@@ -40,9 +41,15 @@ internal static class ErrorRules
         }
     }
 
-    private static bool IsNameChar(char c) => char.IsLetterOrDigit(c) || c == '_' || c == '.';
+    private static bool IsNameChar(char c)
+    {
+        return char.IsLetterOrDigit(c) || c == '_' || c == '.';
+    }
 
-    private static bool IsTypeStart(char c) => char.IsUpper(c) || c == '_';
+    private static bool IsTypeStart(char c)
+    {
+        return char.IsUpper(c) || c == '_';
+    }
 
     /// <summary>
     ///     Does the text name a type of the namespace <paramref name="mod" /> ("GunPowdered.Features.X", not

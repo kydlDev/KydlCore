@@ -99,7 +99,8 @@ public sealed class KyPadCombo
         {
             if (CoreLog.On)
             {
-                ModLog.Every("KyPadCombo.Down:cached", CoreLog.Brief, $"KyPadCombo.Down: {Id} returns {_down} (same frame)");
+                ModLog.Every("KyPadCombo.Down:cached", CoreLog.Brief,
+                    $"KyPadCombo.Down: {Id} returns {_down} (same frame)");
             }
 
             return _down;
@@ -119,7 +120,8 @@ public sealed class KyPadCombo
         {
             if (CoreLog.On)
             {
-                ModLog.Every("KyPadCombo.Down:off", CoreLog.Brief, $"KyPadCombo.Down: {Id} returns false (no combo: {Shown})");
+                ModLog.Every("KyPadCombo.Down:off", CoreLog.Brief,
+                    $"KyPadCombo.Down: {Id} returns false (no combo: {Shown})");
             }
 
             return _down;
@@ -133,7 +135,8 @@ public sealed class KyPadCombo
         }
         else if (CoreLog.On)
         {
-            ModLog.Every("KyPadCombo.Down:" + Id, CoreLog.Brief, $"KyPadCombo.Down: {Id} returns false ({Shown} not pressed)");
+            ModLog.Every("KyPadCombo.Down:" + Id, CoreLog.Brief,
+                $"KyPadCombo.Down: {Id} returns false ({Shown} not pressed)");
         }
         else
         {

@@ -1,4 +1,5 @@
-// UiLog.cs - The shared UI code (KydlCore.Ui) logs through these hooks: in Unity they write to the console, in the game the
+// UiLog.cs - The shared UI code (KydlCore.Ui) logs through these hooks: in Unity they write to the console, in the game
+// the
 
 using System;
 using UnityEngine;

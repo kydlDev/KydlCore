@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections;
-using System.Reflection;
 using HarmonyLib;
 using KydlCore.Common;
 using SoftReferenceableAssets;
@@ -22,8 +21,8 @@ internal static class SoftAssets
     private const string AssetLoaderType = "SoftReferenceableAssets.AssetLoader";
 
     /// <summary>
-    ///     Makes <paramref name="asset" /> loadable through a soft reference. Expected outcome: that reference (a reference
-    ///     of the first loader slot's id when the game's loader could not be reached - logged).
+    ///     Makes <paramref name="asset" /> loadable through a soft reference. Expected outcome: that reference (a
+    ///     reference of the first loader slot's id when the game's loader could not be reached - logged).
     /// </summary>
     internal static SoftReference<GameObject> AddLoaded(GameObject asset)
     {
@@ -33,13 +32,14 @@ internal static class SoftAssets
         object instance = loaderType == null ? null : Traverse.Create(loaderType).Property("Instance").GetValue();
         if (instance == null || assetLoaderType == null)
         {
-            ModLog.Warn($"SoftAssets.AddLoaded: the game's asset loader was not found - '{asset.name}' is not loadable");
+            ModLog.Warn(
+                $"SoftAssets.AddLoaded: the game's asset loader was not found - '{asset.name}' is not loadable");
             return Boxed(id, asset.name);
         }
 
-        Traverse loader = Traverse.Create(instance);
+        var loader = Traverse.Create(instance);
         loader.Field("m_bundleNameToLoaderIndex").GetValue<IDictionary>()[""] = 0;
-        var indices = loader.Field("m_assetIDToLoaderIndex").GetValue<IDictionary>();
+        IDictionary indices = loader.Field("m_assetIDToLoaderIndex").GetValue<IDictionary>();
         string path = asset.name;
         int counter = 1;
         while (indices.Contains(id))
@@ -52,15 +52,15 @@ internal static class SoftAssets
 
         object assetLoader = AccessTools.Constructor(assetLoaderType, new[] { id.GetType(), typeof(AssetLocation) })
             .Invoke(new object[] { id, new AssetLocation("", path) });
-        Traverse made = Traverse.Create(assetLoader);
+        var made = Traverse.Create(assetLoader);
         made.Field("m_asset").SetValue(asset);
         made.Field("m_referenceCounter").SetValue(new ReferenceCounter(2));
         made.Field("m_shouldBeLoaded").SetValue(true);
         int index = indices.Count;
-        var loaders = loader.Field("m_assetLoaders").GetValue<Array>();
+        Array loaders = loader.Field("m_assetLoaders").GetValue<Array>();
         if (index >= loaders.Length)
         {
-            Array bigger = Array.CreateInstance(assetLoaderType, index + 256);
+            var bigger = Array.CreateInstance(assetLoaderType, index + 256);
             Array.Copy(loaders, bigger, loaders.Length);
             loader.Field("m_assetLoaders").SetValue(bigger);
             loaders = bigger;

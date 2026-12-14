@@ -25,11 +25,11 @@ public static class UiPad
     private const int Minus3 = 3;
     private const int Plus6 = 6;
 
-    /// <summary>The class every gamepad-focusable control carries.</summary>
-    public static string PadClass { get; } = "kydl-pad";
-
     private static readonly ConditionalWeakTable<VisualElement, Actions> Table = new();
     private static VisualElement _ring;
+
+    /// <summary>The class every gamepad-focusable control carries.</summary>
+    public static string PadClass { get; } = "kydl-pad";
 
     /// <summary>Same as the full overload; adjust, describe take their default values (null, null).</summary>
     public static T Mark<T>(T element, Action submit)

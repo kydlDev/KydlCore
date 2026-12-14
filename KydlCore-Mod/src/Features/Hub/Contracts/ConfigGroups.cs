@@ -1,4 +1,5 @@
-// ConfigGroups.cs - How the config sections of a mod become row-2 tabs of the KY hub (user, 2026-11-16: every category gets its ow
+// ConfigGroups.cs - How the config sections of a mod become row-2 tabs of the KY hub (user, 2026-11-16: every category
+// gets its ow
 
 using System;
 using System.Collections.Generic;
@@ -35,7 +36,8 @@ internal static class ConfigGroups
             string nameOf = section;
             if (CoreLog.Due("Group.NameOf:30", CoreLog.Brief))
             {
-                ModLog.Every("Group.NameOf:30", CoreLog.Brief, $"Group.NameOf: returns {CoreLog.Shown(nameOf)} (line 30)");
+                ModLog.Every("Group.NameOf:30", CoreLog.Brief,
+                    $"Group.NameOf: returns {CoreLog.Shown(nameOf)} (line 30)");
             }
 
             return nameOf;
@@ -46,7 +48,8 @@ internal static class ConfigGroups
             string nameOfResult = cut > 0 ? section.Substring(0, cut) : section;
             if (CoreLog.Due("Group.NameOf:32", CoreLog.Brief))
             {
-                ModLog.Every("Group.NameOf:32", CoreLog.Brief, $"Group.NameOf: returns {CoreLog.Shown(nameOfResult)} (line 32)");
+                ModLog.Every("Group.NameOf:32", CoreLog.Brief,
+                    $"Group.NameOf: returns {CoreLog.Shown(nameOfResult)} (line 32)");
             }
 
             return nameOfResult;
@@ -105,7 +108,8 @@ internal static class ConfigGroups
             List<Group> groupsResult = groups;
             if (CoreLog.Due("Group.Of:55", CoreLog.Brief))
             {
-                ModLog.Every("Group.Of:55", CoreLog.Brief, $"Group.Of: returns {CoreLog.Shown(groupsResult)} (line 55)");
+                ModLog.Every("Group.Of:55", CoreLog.Brief,
+                    $"Group.Of: returns {CoreLog.Shown(groupsResult)} (line 55)");
             }
 
             return groupsResult;

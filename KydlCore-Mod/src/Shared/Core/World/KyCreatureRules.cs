@@ -76,8 +76,8 @@ public static class KyCreatureRules
     }
 
     /// <summary>
-    ///     The names of a comma separated list, trimmed, empty ones left out. Expected outcome: the names (empty list for
-    ///     null).
+    ///     The names of a comma separated list, trimmed, empty ones left out. Expected outcome: the names (empty list
+    ///     for null).
     /// </summary>
     public static IList<string> Names(string commaList)
     {

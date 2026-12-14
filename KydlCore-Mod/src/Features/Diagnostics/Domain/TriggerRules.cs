@@ -70,7 +70,8 @@ internal static class TriggerRules
             {
                 if (CoreLog.IsOn())
                 {
-                    CoreLog.Verbose($"TriggerRules.MatchLabLine: the lab line timed out: {e.GetType().FullName}: {e.Message}");
+                    CoreLog.Verbose(
+                        $"TriggerRules.MatchLabLine: the lab line timed out: {e.GetType().FullName}: {e.Message}");
                 }
             }
         }

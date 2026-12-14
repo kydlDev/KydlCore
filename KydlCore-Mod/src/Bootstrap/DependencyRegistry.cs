@@ -1,4 +1,5 @@
-// DependencyRegistry.cs - The shared services of KydlCore's features (spec "DependencyRegistry"): the trace sink of pure code (ModLog.Ve
+// DependencyRegistry.cs - The shared services of KydlCore's features (spec "DependencyRegistry"): the trace sink of
+// pure code (ModLog.Ve
 
 using System;
 using KydlCore.Common;

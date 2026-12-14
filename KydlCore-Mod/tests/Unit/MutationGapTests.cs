@@ -1,10 +1,10 @@
-// MutationGapTests.cs - Pins down what Stryker found open on 2026-11-16 in four files that were below 80 % (every file must reach 80 %
+// MutationGapTests.cs - Pins down what Stryker found open on 2026-11-16 in four files that were below 80 % (every file
+// must reach 80 %
 
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Linq.Expressions;
 using System.Reflection;
 using BepInEx.Logging;
 using KydlCore.Features.Diagnostics.Domain;

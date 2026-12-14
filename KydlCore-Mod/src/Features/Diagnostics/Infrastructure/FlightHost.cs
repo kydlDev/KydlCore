@@ -123,7 +123,8 @@ internal static partial class FlightHost
             bool startResult = _started;
             if (CoreLog.Due("Entry.Start:106", CoreLog.Brief))
             {
-                ModLog.Every("Entry.Start:106", CoreLog.Brief, $"Entry.Start: returns {CoreLog.Shown(startResult)} (line 106)");
+                ModLog.Every("Entry.Start:106", CoreLog.Brief,
+                    $"Entry.Start: returns {CoreLog.Shown(startResult)} (line 106)");
             }
 
             return startResult;
@@ -195,7 +196,8 @@ internal static partial class FlightHost
         if (CoreLog.Due("FlightHost.Register", CoreLog.Brief))
         {
             ModLog.Every("FlightHost.Register", CoreLog.Brief,
-                $"FlightHost.Register(mod={CoreLog.Shown(mod)}, label={CoreLog.Shown(label)}, key={CoreLog.Shown(key)})");
+                $"FlightHost.Register(mod={CoreLog.Shown(mod)}, label={CoreLog.Shown(label)}, " +
+                $"key={CoreLog.Shown(key)})");
         }
 
         lock (Gate)
@@ -313,7 +315,8 @@ internal static partial class FlightHost
     {
         if (CoreLog.Due("Entry.Note", CoreLog.Brief))
         {
-            ModLog.Every("Entry.Note", CoreLog.Brief, $"Entry.Note(source={CoreLog.Shown(source)}, text={CoreLog.Shown(text)})");
+            ModLog.Every("Entry.Note", CoreLog.Brief,
+                $"Entry.Note(source={CoreLog.Shown(source)}, text={CoreLog.Shown(text)})");
         }
 
         lock (Gate)

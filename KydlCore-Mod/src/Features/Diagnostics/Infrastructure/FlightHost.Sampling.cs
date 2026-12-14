@@ -1,4 +1,4 @@
-// FlightHost.Sampling.cs - the flight host  sampling
+// FlightHost.Sampling.cs - the flight host sampling
 
 using System.Collections.Generic;
 using System.Globalization;
@@ -123,7 +123,8 @@ internal static partial class FlightHost
     {
         if (CoreLog.Due("Entry.TrySample", CoreLog.Brief))
         {
-            ModLog.Every("Entry.TrySample", CoreLog.Brief, $"Entry.TrySample(e={CoreLog.Shown(e)}, now={CoreLog.Shown(now)})");
+            ModLog.Every("Entry.TrySample", CoreLog.Brief,
+                $"Entry.TrySample(e={CoreLog.Shown(e)}, now={CoreLog.Shown(now)})");
         }
 
         if (e.Target != null) // Unity's check: false once the object is destroyed or unloaded
@@ -190,7 +191,8 @@ internal static partial class FlightHost
             double speedResult = speed;
             if (CoreLog.Due("Entry.Speed:364", CoreLog.Brief))
             {
-                ModLog.Every("Entry.Speed:364", CoreLog.Brief, $"Entry.Speed: returns {CoreLog.Shown(speedResult)} (line 364)");
+                ModLog.Every("Entry.Speed:364", CoreLog.Brief,
+                    $"Entry.Speed: returns {CoreLog.Shown(speedResult)} (line 364)");
             }
 
             return speedResult;

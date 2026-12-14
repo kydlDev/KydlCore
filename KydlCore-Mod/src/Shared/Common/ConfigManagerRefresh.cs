@@ -1,11 +1,12 @@
-// ConfigManagerRefresh.cs - SHARED: makes the F1 configuration manager (BepInEx ConfigurationManager, the Valheim build, shudnal's) list a
+// ConfigManagerRefresh.cs - SHARED: makes the F1 configuration manager (BepInEx ConfigurationManager, the Valheim
+// build, shudnal's) list a
 
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx;
 using BepInEx.Bootstrap;
-using KydlCore.Core;
 using HarmonyLib;
+using KydlCore.Core;
 
 namespace KydlCore.Common;
 

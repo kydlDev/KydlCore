@@ -1,4 +1,5 @@
-// KyBuildCategory.cs - Custom Hammer build categories (the shared "KY-Items" tab, rule 10; D-104 / D-106): a PieceCategory number abo
+// KyBuildCategory.cs - Custom Hammer build categories (the shared "KY-Items" tab, rule 10; D-104 / D-106): a
+// PieceCategory number abo
 
 using System;
 using System.Collections.Generic;
@@ -428,7 +429,8 @@ internal static partial class KyBuildCategory
 
         if (CoreLog.Due("KyBuildCategory.RefreshIfNeeded", CoreLog.Normal))
         {
-            ModLog.Every("KyBuildCategory.RefreshIfNeeded", CoreLog.Normal, $"KyBuildCategory.RefreshIfNeeded: refreshed={was}");
+            ModLog.Every("KyBuildCategory.RefreshIfNeeded", CoreLog.Normal,
+                $"KyBuildCategory.RefreshIfNeeded: refreshed={was}");
         }
 
         return was;

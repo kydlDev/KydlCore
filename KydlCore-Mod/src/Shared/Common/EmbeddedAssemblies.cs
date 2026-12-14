@@ -8,9 +8,10 @@ using KydlCore.Core;
 namespace KydlCore.Common;
 
 /// <summary>
-///     KydlCore 1.3.0. A library that KydlCore needs (Microsoft.Bcl.TimeProvider) is compiled against as a NuGet package
-///     and its DLL is stored inside KydlCore.dll, so the mod stays one file. This class hands that DLL to the runtime
-///     when it asks for it. Expected outcome: after <see cref="Register" /> the runtime finds the embedded libraries.
+///     KydlCore 1.3.0. A library that KydlCore needs (Microsoft.Bcl.TimeProvider) is compiled against as a NuGet
+///     package and its DLL is stored inside KydlCore.dll, so the mod stays one file. This class hands that DLL to the
+///     runtime when it asks for it. Expected outcome: after <see cref="Register" /> the runtime finds the embedded
+///     libraries.
 /// </summary>
 internal static class EmbeddedAssemblies
 {
@@ -18,7 +19,10 @@ internal static class EmbeddedAssemblies
     private static readonly object Gate = new();
     private static bool _registered;
 
-    /// <summary>Starts answering the runtime's search for the embedded libraries. Expected outcome: true on the first call only.</summary>
+    /// <summary>
+    ///     Starts answering the runtime's search for the embedded libraries. Expected outcome: true on the first call
+    ///     only.
+    /// </summary>
     internal static bool Register()
     {
         lock (Gate)
@@ -46,7 +50,7 @@ internal static class EmbeddedAssemblies
         {
             if (stream != null)
             {
-                var bytes = new byte[stream.Length];
+                byte[] bytes = new byte[stream.Length];
                 int read = 0;
                 while (read < bytes.Length)
                 {
@@ -63,7 +67,9 @@ internal static class EmbeddedAssemblies
             }
         }
 
-        CoreLog.Verbose($"EmbeddedAssemblies.OnAssemblyResolve: '{name}' returns {(loaded == null ? "null (not embedded)" : loaded.FullName)}");
+        CoreLog.Verbose(
+            $"EmbeddedAssemblies.OnAssemblyResolve: '{name}' " +
+            $"returns {(loaded == null ? "null (not embedded)" : loaded.FullName)}");
         return loaded;
     }
 }

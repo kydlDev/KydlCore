@@ -1,4 +1,5 @@
-// ConfigPage.cs - The page of the auto "Settings" tab (PLAN T-033, D-023): one control for EVERY config entry of a mod, grouped 
+// ConfigPage.cs - The page of the auto "Settings" tab (PLAN T-033, D-023): one control for EVERY config entry of a mod,
+// grouped
 
 using System;
 using System.Collections.Generic;
@@ -44,15 +45,15 @@ internal sealed partial class ConfigPage : IDisposable
     // inline sizes after the one-off scaling. Every element is scaled ONCE (marked with ScaledClass), so the scaling
     // can be repeated - KyHub.KeepScaled does that while the page is shown.
     internal const string ScaledClass = "kydl-font-scaled";
+    private readonly ModContext _ctx; // the mod whose texts the page shows in the player's language (null: English)
 
     private readonly ConfigFile _file;
-    private readonly ModContext _ctx; // the mod whose texts the page shows in the player's language (null: English)
-    private readonly string _modSlug;
 
     // text / number boxes by entry: when a write of the page makes the MOD change another entry (a colour row keeps
     // "Hex" in step with Red / Green / Blue), that box is updated in place - no redraw, so a slider that is being
     // dragged is never rebuilt (user 2026-11-16)
     private readonly Dictionary<ConfigEntryBase, Action> _followers = new();
+    private readonly string _modSlug;
     private readonly IVisualElementScheduledItem _poll;
     private readonly string[] _sections; // null / empty = every section
     private volatile bool _dirty;
@@ -230,7 +231,8 @@ internal sealed partial class ConfigPage : IDisposable
     {
         if (CoreLog.Due("ConfigPage.InSections", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.InSections", CoreLog.Brief, $"ConfigPage.InSections(section={CoreLog.Shown(section)})");
+            ModLog.Every("ConfigPage.InSections", CoreLog.Brief,
+                $"ConfigPage.InSections(section={CoreLog.Shown(section)})");
         }
 
         {
@@ -348,7 +350,8 @@ internal sealed partial class ConfigPage : IDisposable
     {
         if (CoreLog.Due("ConfigPage.LockedValue", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.LockedValue", CoreLog.Brief, $"ConfigPage.LockedValue(entry={CoreLog.Shown(entry)})");
+            ModLog.Every("ConfigPage.LockedValue", CoreLog.Brief,
+                $"ConfigPage.LockedValue(entry={CoreLog.Shown(entry)})");
         }
 
         {

@@ -93,14 +93,16 @@ internal sealed class WindowStack
     {
         if (CoreLog.Due("WindowStack.BringToFront", CoreLog.Brief))
         {
-            CoreLog.Every("WindowStack.BringToFront", CoreLog.Brief, $"WindowStack.BringToFront(id={CoreLog.Shown(id)})");
+            CoreLog.Every("WindowStack.BringToFront", CoreLog.Brief,
+                $"WindowStack.BringToFront(id={CoreLog.Shown(id)})");
         }
 
         if (!IsOpen(id))
         {
             if (CoreLog.Due("WindowStack.BringToFront:61", CoreLog.Brief))
             {
-                CoreLog.Every("WindowStack.BringToFront:61", CoreLog.Brief, "WindowStack.BringToFront: returns false (line 61)");
+                CoreLog.Every("WindowStack.BringToFront:61", CoreLog.Brief,
+                    "WindowStack.BringToFront: returns false (line 61)");
             }
 
             return false;
@@ -115,7 +117,8 @@ internal sealed class WindowStack
         {
             if (CoreLog.Due("WindowStack.BringToFront:63", CoreLog.Brief))
             {
-                CoreLog.Every("WindowStack.BringToFront:63", CoreLog.Brief, "WindowStack.BringToFront: returns true (line 63)");
+                CoreLog.Every("WindowStack.BringToFront:63", CoreLog.Brief,
+                    "WindowStack.BringToFront: returns true (line 63)");
             }
 
             return true;

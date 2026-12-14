@@ -32,13 +32,16 @@ public static partial class KySkills
     ///     skill's SkillType.
     /// </summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public static Skills.SkillType Add(string identifier, string name, string description, Sprite icon, float increaseStep)
+    public static Skills.SkillType Add(string identifier, string name, string description, Sprite icon,
+        float increaseStep)
     {
         ModLog.Verbose("KySkills.Add: capturing the calling mod");
-        return AddCore(ModContexts.For(Assembly.GetCallingAssembly()), identifier, name, description, icon, increaseStep);
+        return AddCore(ModContexts.For(Assembly.GetCallingAssembly()), identifier, name, description, icon,
+            increaseStep);
     }
 
-    private static Skills.SkillType AddCore(ModContext ctx, string identifier, string name, string description, Sprite icon, float increaseStep)
+    private static Skills.SkillType AddCore(ModContext ctx, string identifier, string name, string description,
+        Sprite icon, float increaseStep)
     {
         var type = (Skills.SkillType)KySkillRules.TypeNumber(identifier);
         if (!Defs.ContainsKey(type))
@@ -101,7 +104,8 @@ public static partial class KySkills
         Defs.TryGetValue(type, out Skills.SkillDef def);
         if (CoreLog.Due("KySkills.Def", CoreLog.Normal))
         {
-            ModLog.Every("KySkills.Def", CoreLog.Normal, $"KySkills.Def: {(int)type} -> {(def == null ? "<none>" : "custom")}");
+            ModLog.Every("KySkills.Def", CoreLog.Normal,
+                $"KySkills.Def: {(int)type} -> {(def == null ? "<none>" : "custom")}");
         }
 
         return def;

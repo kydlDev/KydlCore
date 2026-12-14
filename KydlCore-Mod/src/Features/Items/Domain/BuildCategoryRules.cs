@@ -1,4 +1,5 @@
-// BuildCategoryRules.cs - D-181 (user 2026-12-01: KydlCore names no third-party library and must still never clash with another mod that
+// BuildCategoryRules.cs - D-181 (user 2026-12-01: KydlCore names no third-party library and must still never clash with
+// another mod that
 
 using System.Collections.Generic;
 using KydlCore.Core;

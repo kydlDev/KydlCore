@@ -1,4 +1,5 @@
-// ViewerMath.cs - Pure float math of the 3D viewer: how far the camera stands so the model fits, zoom / pitch limits, where the 
+// ViewerMath.cs - Pure float math of the 3D viewer: how far the camera stands so the model fits, zoom / pitch limits,
+// where the
 
 using System;
 
@@ -26,10 +27,16 @@ internal static class ViewerMath
     internal const float MinDistanceRadii = 1.5f;
 
     // v when it is a real number above `low`, else the fallback (NaN and infinity are never "above")
-    private static float Over(float v, float low, float fallback) => v > low && !float.IsInfinity(v) ? v : fallback;
+    private static float Over(float v, float low, float fallback)
+    {
+        return v > low && !float.IsInfinity(v) ? v : fallback;
+    }
 
     // v when it is a real number of at least `low`, else the fallback
-    private static float AtLeast(float v, float low, float fallback) => v >= low && !float.IsInfinity(v) ? v : fallback;
+    private static float AtLeast(float v, float low, float fallback)
+    {
+        return v >= low && !float.IsInfinity(v) ? v : fallback;
+    }
 
     /// Camera distance from the model's centre at zoom 1 for a box of half width `halfWidth` (across the view), half
     /// height `halfHeight` (up the view) and bounding-sphere `radius`, with a vertical field of view and the viewport's

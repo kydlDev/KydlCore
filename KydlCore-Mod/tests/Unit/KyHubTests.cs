@@ -1,4 +1,5 @@
-// KyHubTests.cs - KyHub / KyTab (PLAN T-034, DESIGN 3): what a mod can do with the public hub API without the game: add, update 
+// KyHubTests.cs - KyHub / KyTab (PLAN T-034, DESIGN 3): what a mod can do with the public hub API without the game:
+// add, update
 
 using System;
 using System.Collections.Generic;
@@ -22,8 +23,10 @@ public class KyHubTests
     private static readonly Type Hub = ModAssembly.Type("KydlCore.Features.Hub.Contracts.KyHub");
     private static readonly Type TabType = ModAssembly.Type("KydlCore.Features.Hub.Contracts.KyTab");
     private static readonly Type ModelType = ModAssembly.Type("KydlCore.Ui.HubModel");
+
     private static readonly MethodInfo AddTabM =
         Hub.GetMethods().Single(m => m.Name == "AddTab" && m.GetParameters().Length == 5);
+
     private static readonly Type BuildType = AddTabM.GetParameters()[3].ParameterType; // Func<VisualElement>
 
     private static string Guid(string name)

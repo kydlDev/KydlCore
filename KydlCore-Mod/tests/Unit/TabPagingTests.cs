@@ -1,4 +1,5 @@
-// TabPagingTests.cs - TabPaging (PLAN T-035, D-027): lines of a wrapped tab row, at most 2 shown, with arrows / scroll bar for more
+// TabPagingTests.cs - TabPaging (PLAN T-035, D-027): lines of a wrapped tab row, at most 2 shown, with arrows / scroll
+// bar for more
 
 using System;
 using FsCheck;

@@ -1,4 +1,5 @@
-// ConfigPage.Controls.cs - ConfigPage, part 2 (G04 class size, KydlCore 1.1.2): the control builders - slider, toggle, dropdown, rebind b
+// ConfigPage.Controls.cs - ConfigPage, part 2 (G04 class size, KydlCore 1.1.2): the control builders - slider, toggle,
+// dropdown, rebind b
 
 using System;
 using System.Collections.Generic;
@@ -26,7 +27,8 @@ internal sealed partial class ConfigPage
     private const int Width46 = 46;
     private const int MarginLeft8 = 8;
 
-    private VisualElement MakeControl(ConfigEntryBase entry, string key, ControlKind kind, (double Min, double Max) range,
+    private VisualElement MakeControl(ConfigEntryBase entry, string key, ControlKind kind,
+        (double Min, double Max) range,
         IList<string> list)
     {
         Type type = entry.SettingType;
@@ -295,7 +297,8 @@ internal sealed partial class ConfigPage
     {
         if (CoreLog.Due("ConfigPage.ColorEditor", CoreLog.Brief))
         {
-            ModLog.Every("ConfigPage.ColorEditor", CoreLog.Brief, $"ConfigPage.ColorEditor(entry={CoreLog.Shown(entry)})");
+            ModLog.Every("ConfigPage.ColorEditor", CoreLog.Brief,
+                $"ConfigPage.ColorEditor(entry={CoreLog.Shown(entry)})");
         }
 
         var now = (Color)entry.BoxedValue;
@@ -306,7 +309,8 @@ internal sealed partial class ConfigPage
             {
                 if (CoreLog.Due("ConfigPage.ColorEditor:375", CoreLog.Brief))
                 {
-                    ModLog.Every("ConfigPage.ColorEditor:375", CoreLog.Brief, "ConfigPage.ColorEditor: returns (line 375)");
+                    ModLog.Every("ConfigPage.ColorEditor:375", CoreLog.Brief,
+                        "ConfigPage.ColorEditor: returns (line 375)");
                 }
 
                 return;
@@ -413,7 +417,8 @@ internal sealed partial class ConfigPage
         {
             if (CoreLog.Due("ConfigPage.ListOf:412", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.ListOf:412", CoreLog.Brief, "ConfigPage.ListOf: returns an empty list (line 412)");
+                ModLog.Every("ConfigPage.ListOf:412", CoreLog.Brief,
+                    "ConfigPage.ListOf: returns an empty list (line 412)");
             }
 
             return Array.Empty<string>();

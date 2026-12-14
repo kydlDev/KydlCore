@@ -1,4 +1,4 @@
-// ConfigSync.Distribution.cs - the config sync  distribution
+// ConfigSync.Distribution.cs - the config sync distribution
 
 #nullable enable
 
@@ -15,9 +15,8 @@ namespace KydlCore.ServerSync;
 
 public partial class ConfigSync
 {
-    private static long packageCounter;
-
     private const int MaximumSendQueueSize = 20000;
+    private static long packageCounter;
 
     private static IEnumerable<bool> WaitForQueue(ZNetPeer peer)
     {
