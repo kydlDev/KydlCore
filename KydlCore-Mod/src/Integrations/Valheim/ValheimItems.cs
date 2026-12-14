@@ -274,6 +274,7 @@ internal sealed class ValheimItems : IKyGameSide
         else
         {
             // no other case needs anything here
+            CoreLog.Verbose("ValheimItems.Station: logging is off, nothing to write");
         }
 
         return station;

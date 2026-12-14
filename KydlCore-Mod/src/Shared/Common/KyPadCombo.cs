@@ -138,6 +138,7 @@ public sealed class KyPadCombo
         else
         {
             // no other case needs anything here
+            CoreLog.Verbose("KyPadCombo.Down: logging is off, nothing to write");
         }
 
         return _down;
