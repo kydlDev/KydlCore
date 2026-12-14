@@ -94,6 +94,9 @@ internal static class TestPaths
 /// </summary>
 internal static class ModAssembly
 {
+    public const BindingFlags AllMembers = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static |
+                                           BindingFlags.Instance;
+
     private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static |
                                      BindingFlags.Instance;
 

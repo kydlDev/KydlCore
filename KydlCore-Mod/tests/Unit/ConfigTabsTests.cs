@@ -134,10 +134,10 @@ public class ConfigTabsTests
 
         public Hub()
         {
-            Model.GetEvent("Changed").AddEventHandler(_o, new EventHandler((_, _) => Changes++));
+            Model.GetEvent("Changed", ModAssembly.AllMembers).GetAddMethod(true).Invoke(_o, new object[] { new EventHandler((_, _) => Changes++) });
         }
 
-        public string SelectedTab => (string)Model.GetProperty("SelectedTab").GetValue(_o);
+        public string SelectedTab => (string)Model.GetProperty("SelectedTab", ModAssembly.AllMembers).GetValue(_o);
 
         private object Call(string name, params object[] args)
         {

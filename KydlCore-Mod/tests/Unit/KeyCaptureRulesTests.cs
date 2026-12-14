@@ -21,24 +21,24 @@ public class KeyCaptureRulesTests
     {
         object[] args = new object[]
             { new List<KeyCode>(pressed), new List<KeyCode>(held), withModifiers, KeyCode.None, null };
-        object step = Rules.GetMethod("Decide").Invoke(null, args);
+        object step = Rules.GetMethod("Decide", ModAssembly.AllMembers).Invoke(null, args);
         var mods = (List<KeyCode>)args[4];
         return step + " " + args[3] + " [" + string.Join(",", mods.ConvertAll(m => m.ToString()).ToArray()) + "]";
     }
 
     private static string Name(KeyCode k)
     {
-        return (string)Rules.GetMethod("KeyName").Invoke(null, new object[] { k });
+        return (string)Rules.GetMethod("KeyName", ModAssembly.AllMembers).Invoke(null, new object[] { k });
     }
 
     private static string Text(KeyCode main, params KeyCode[] mods)
     {
-        return (string)Rules.GetMethod("ShortcutText").Invoke(null, new object[] { main, new List<KeyCode>(mods) });
+        return (string)Rules.GetMethod("ShortcutText", ModAssembly.AllMembers).Invoke(null, new object[] { main, new List<KeyCode>(mods) });
     }
 
     private static bool IsMod(KeyCode k)
     {
-        return (bool)Rules.GetMethod("IsModifier").Invoke(null, new object[] { k });
+        return (bool)Rules.GetMethod("IsModifier", ModAssembly.AllMembers).Invoke(null, new object[] { k });
     }
 
     [TestCase(KeyCode.LeftShift)]
@@ -72,7 +72,7 @@ public class KeyCaptureRulesTests
     public void NullPressed_Waits()
     {
         object[] args = new object[] { null, null, false, KeyCode.None, null };
-        Assert.That(Rules.GetMethod("Decide").Invoke(null, args).ToString(), Is.EqualTo("Waiting"));
+        Assert.That(Rules.GetMethod("Decide", ModAssembly.AllMembers).Invoke(null, args).ToString(), Is.EqualTo("Waiting"));
     }
 
     [Test]
@@ -181,7 +181,7 @@ public class KeyCaptureRulesTests
         object[] args = new object[] { new List<KeyCode> { KeyCode.K }, null, true, KeyCode.None, null };
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(Rules.GetMethod("Decide").Invoke(null, args).ToString(), Is.EqualTo("Done"));
+            Assert.That(Rules.GetMethod("Decide", ModAssembly.AllMembers).Invoke(null, args).ToString(), Is.EqualTo("Done"));
             Assert.That((List<KeyCode>)args[4], Is.Empty);
         }
     }
@@ -230,7 +230,7 @@ public class KeyCaptureRulesTests
     [Test]
     public void ShortcutText_NullModifiers()
     {
-        Assert.That((string)Rules.GetMethod("ShortcutText").Invoke(null, new object[] { KeyCode.Alpha3, null }),
+        Assert.That((string)Rules.GetMethod("ShortcutText", ModAssembly.AllMembers).Invoke(null, new object[] { KeyCode.Alpha3, null }),
             Is.EqualTo("3"));
     }
 }

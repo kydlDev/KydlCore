@@ -62,7 +62,7 @@ internal static partial class ConfigControlMap
     ///     The control for a value type. `hasRange` = the entry has an AcceptableValueRange, `hasList` = an
     ///     AcceptableValueList.
     /// </summary>
-    public static ControlKind Classify(Type valueType, bool hasRange, bool hasList)
+    internal static ControlKind Classify(Type valueType, bool hasRange, bool hasList)
     {
         if (CoreLog.Due("ConfigControlMap.Classify", CoreLog.Brief))
         {
@@ -103,7 +103,7 @@ internal static partial class ConfigControlMap
     }
 
     /// <summary>True for the number types of the page: int, long, float, double.</summary>
-    public static bool IsNumber(Type valueType)
+    internal static bool IsNumber(Type valueType)
     {
         if (CoreLog.Due("ConfigControlMap.IsNumber", CoreLog.Brief))
         {
@@ -128,7 +128,7 @@ internal static partial class ConfigControlMap
     ///     The text of a number as the page shows it: whole numbers plain, fractions with at most 2 decimals, always
     ///     with a dot.
     /// </summary>
-    public static string Format(Type valueType, object value)
+    internal static string Format(Type valueType, object value)
     {
         if (CoreLog.Due("ConfigControlMap.Format", CoreLog.Brief))
         {
@@ -174,7 +174,7 @@ internal static partial class ConfigControlMap
     }
 
     /// <summary>The number format for a slider of this type ("0" for whole numbers, else "0.##").</summary>
-    public static string SliderFormat(Type valueType)
+    internal static string SliderFormat(Type valueType)
     {
         if (CoreLog.Due("ConfigControlMap.SliderFormat", CoreLog.Brief))
         {
@@ -199,7 +199,7 @@ internal static partial class ConfigControlMap
     ///     ignored). Null when it is not a finite number of that type; a whole-number type rejects a fraction and a
     ///     value outside its range.
     /// </summary>
-    public static object Parse(Type valueType, string text)
+    internal static object Parse(Type valueType, string text)
     {
         if (CoreLog.Due("ConfigControlMap.Parse", CoreLog.Brief))
         {
@@ -276,7 +276,7 @@ internal static partial class ConfigControlMap
     ///     `value` limited to min..max (the entry's range) and turned into `valueType`; whole-number types round to the
     ///     nearest integer.
     /// </summary>
-    public static object Clamp(Type valueType, double value, double min, double max)
+    internal static object Clamp(Type valueType, double value, double min, double max)
     {
         if (CoreLog.Due("ConfigControlMap.Clamp", CoreLog.Brief))
         {
@@ -335,7 +335,7 @@ internal static partial class ConfigControlMap
     }
 
     /// <summary>True when a tag says Browsable = false: the entry is not shown on the page.</summary>
-    public static bool IsHidden(IEnumerable<object> tags)
+    internal static bool IsHidden(IEnumerable<object> tags)
     {
         if (CoreLog.Due("ConfigControlMap.IsHidden", CoreLog.Brief))
         {
@@ -355,7 +355,7 @@ internal static partial class ConfigControlMap
     }
 
     /// <summary>True when a tag says IsAdminOnly = true: only an admin (or the host) may change the entry.</summary>
-    public static bool IsAdminOnly(IEnumerable<object> tags)
+    internal static bool IsAdminOnly(IEnumerable<object> tags)
     {
         if (CoreLog.Due("ConfigControlMap.IsAdminOnly", CoreLog.Brief))
         {
@@ -380,7 +380,7 @@ internal static partial class ConfigControlMap
     ///     this flag itself: true on a client that may not change the server's values, false for an admin, the host and
     ///     single player. So a synced entry is editable on the page exactly when ServerSync lets this player change it.
     /// </summary>
-    public static bool IsReadOnly(IEnumerable<object> tags)
+    internal static bool IsReadOnly(IEnumerable<object> tags)
     {
         if (CoreLog.Due("ConfigControlMap.IsReadOnly", CoreLog.Brief))
         {

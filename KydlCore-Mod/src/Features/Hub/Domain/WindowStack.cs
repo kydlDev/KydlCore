@@ -26,26 +26,26 @@ internal sealed class WindowStack
     private readonly List<string> _ids = new(); // bottom ... top
 
     /// <summary>Number of open windows.</summary>
-    public int Count => _ids.Count;
+    internal int Count => _ids.Count;
 
     /// <summary>Is at least one window open (= the input lock must be held)?</summary>
-    public bool AnyOpen => _ids.Count > 0;
+    internal bool AnyOpen => _ids.Count > 0;
 
     /// <summary>The id of the front window, or null when nothing is open.</summary>
-    public string Top => _ids.Count == 0 ? null : _ids[_ids.Count - 1];
+    internal string Top => _ids.Count == 0 ? null : _ids[_ids.Count - 1];
 
     /// <summary>Fires with true when the first window opens and with false when the last one closes.</summary>
-    public event EventHandler<KyValueEventArgs<bool>> AnyOpenChanged;
+    internal event EventHandler<KyValueEventArgs<bool>> AnyOpenChanged;
 
     /// <summary>Is a window with this id open? (null / "" are never open.)</summary>
-    public bool IsOpen(string id)
+    internal bool IsOpen(string id)
     {
         CoreLog.Every("WindowStack.IsOpen:41", CoreLog.Brief, "WindowStack.IsOpen returns");
         return Valid(id) && _ids.Contains(id);
     }
 
     /// <summary>The open ids from the back to the front (a copy: changing it changes nothing).</summary>
-    public string[] Ids()
+    internal string[] Ids()
     {
         CoreLog.Every("WindowStack.Ids:47", CoreLog.Brief, "WindowStack.Ids returns");
         return _ids.ToArray();
@@ -55,7 +55,7 @@ internal sealed class WindowStack
     ///     Opens a window on top, or brings it to the front when it is already open. Returns true when the window is
     ///     the front window afterwards, false (and nothing changes) for an invalid id.
     /// </summary>
-    public bool Open(string id)
+    internal bool Open(string id)
     {
         if (CoreLog.Due("WindowStack.Open", CoreLog.Brief))
         {
@@ -89,7 +89,7 @@ internal sealed class WindowStack
     /// <summary>
     ///     A click on a window: brings an open window to the front. Returns false for a window that is not open.
     /// </summary>
-    public bool BringToFront(string id)
+    internal bool BringToFront(string id)
     {
         if (CoreLog.Due("WindowStack.BringToFront", CoreLog.Brief))
         {
@@ -123,7 +123,7 @@ internal sealed class WindowStack
     }
 
     /// <summary>Closes one window wherever it is. Returns false for a window that is not open.</summary>
-    public bool Close(string id)
+    internal bool Close(string id)
     {
         if (CoreLog.Due("WindowStack.Close", CoreLog.Brief))
         {
@@ -156,7 +156,7 @@ internal sealed class WindowStack
     /// <summary>
     ///     Escape: closes only the front window and returns its id, or returns null when nothing is open.
     /// </summary>
-    public string CloseTop()
+    internal string CloseTop()
     {
         if (CoreLog.IsOn())
         {

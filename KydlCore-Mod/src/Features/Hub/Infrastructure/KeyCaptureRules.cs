@@ -29,7 +29,7 @@ internal enum CaptureStep
 internal static class KeyCaptureRules
 {
     /// <summary>Shift, Control and Alt (left or right) are the modifiers of a shortcut.</summary>
-    public static bool IsModifier(KeyCode key)
+    internal static bool IsModifier(KeyCode key)
     {
         if (CoreLog.Due("KeyCaptureRules.IsModifier", CoreLog.Brief))
         {
@@ -47,7 +47,7 @@ internal static class KeyCaptureRules
     ///     shortcut (`withModifiers`) a modifier alone is not a choice, the capture waits for the key it modifies and
     ///     takes the held modifiers with it; for a single key every key counts, a modifier too.
     /// </summary>
-    public static CaptureStep Decide(IList<KeyCode> pressed, IList<KeyCode> held, bool withModifiers, out KeyCode main,
+    internal static CaptureStep Decide(IList<KeyCode> pressed, IList<KeyCode> held, bool withModifiers, out KeyCode main,
         out List<KeyCode> modifiers)
     {
         if (CoreLog.Due("KeyCaptureRules.Decide", CoreLog.Brief))
@@ -161,7 +161,7 @@ internal static class KeyCaptureRules
     /// <summary>
     ///     A key as the button shows it: the digit row as 0..9, nothing as "(none)", every other key by its name.
     /// </summary>
-    public static string KeyName(KeyCode key)
+    internal static string KeyName(KeyCode key)
     {
         if (CoreLog.Due("KeyCaptureRules.KeyName", CoreLog.Brief))
         {
@@ -205,7 +205,7 @@ internal static class KeyCaptureRules
     /// <summary>
     ///     A shortcut as the button shows it: the modifiers, then the key, joined with " + " ("LeftControl + K").
     /// </summary>
-    public static string ShortcutText(KeyCode main, IList<KeyCode> modifiers)
+    internal static string ShortcutText(KeyCode main, IList<KeyCode> modifiers)
     {
         if (CoreLog.Due("KeyCaptureRules.ShortcutText", CoreLog.Brief))
         {

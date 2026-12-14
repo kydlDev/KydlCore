@@ -15,14 +15,14 @@ namespace KydlCore.Ui;
 internal static class TabPaging
 {
     /// <summary>How many lines are shown at once.</summary>
-    public const int MaxRows = 2;
+    internal const int MaxRows = 2;
 
     /// <summary>
     ///     The top of every line of a wrapped row, from the tops of the tabs in tab order. A tab whose top is more than
     ///     `tolerance` below the line's top starts the next line (tabs on one line differ by the lift of the selected
     ///     one); the line's top is its highest tab.
     /// </summary>
-    public static float[] RowTops(IList<float> childTops, float tolerance)
+    internal static float[] RowTops(IList<float> childTops, float tolerance)
     {
         var rows = new List<float>();
         if (childTops == null)
@@ -46,7 +46,7 @@ internal static class TabPaging
     }
 
     /// <summary>The line a tab is on (same rule as <see cref="RowTops" />); -1 for an index outside the list.</summary>
-    public static int RowOf(IList<float> childTops, float tolerance, int index)
+    internal static int RowOf(IList<float> childTops, float tolerance, int index)
     {
         if (childTops == null || index < 0 || index >= childTops.Count)
         {
@@ -63,25 +63,25 @@ internal static class TabPaging
     }
 
     /// <summary>True when there are more lines than are shown: the arrows and the scroll bar appear.</summary>
-    public static bool Needed(int rowCount)
+    internal static bool Needed(int rowCount)
     {
         return rowCount > MaxRows;
     }
 
     /// <summary>The biggest `top` (the last page): 0 when everything fits.</summary>
-    public static int MaxTop(int rowCount)
+    internal static int MaxTop(int rowCount)
     {
         return Math.Max(0, rowCount - MaxRows);
     }
 
     /// <summary>`top` kept inside 0..MaxTop.</summary>
-    public static int Clamp(int top, int rowCount)
+    internal static int Clamp(int top, int rowCount)
     {
         return Math.Max(0, Math.Min(top, MaxTop(rowCount)));
     }
 
     /// <summary>`top` moved by `delta` lines (an arrow = 1, the wheel = 1 per notch), kept inside the pages.</summary>
-    public static int Step(int top, int delta, int rowCount)
+    internal static int Step(int top, int delta, int rowCount)
     {
         return Clamp(top + delta, rowCount);
     }
@@ -90,7 +90,7 @@ internal static class TabPaging
     ///     The `top` that shows line `row` while changing the shown lines as little as possible (a selected tab on a
     ///     hidden line).
     /// </summary>
-    public static int Reveal(int row, int top, int rowCount)
+    internal static int Reveal(int row, int top, int rowCount)
     {
         int t = Math.Min(top, row); // a line above the shown ones: it becomes the first line
         t = Math.Max(t, row - MaxRows + 1); // a line below: it becomes the last shown line
@@ -100,7 +100,7 @@ internal static class TabPaging
     /// <summary>
     ///     How far the lines move up so that line `top` is at the start of the view (0 for line 0 or no lines).
     /// </summary>
-    public static float Offset(float[] rowTops, int top)
+    internal static float Offset(float[] rowTops, int top)
     {
         if (rowTops == null || rowTops.Length == 0)
         {
@@ -115,7 +115,7 @@ internal static class TabPaging
     ///     The height of the view: the shown lines from line `top` to the end of line top+1 (`contentHeight` is the end
     ///     of the last line).
     /// </summary>
-    public static float ViewHeight(float[] rowTops, float contentHeight, int top)
+    internal static float ViewHeight(float[] rowTops, float contentHeight, int top)
     {
         if (rowTops == null || rowTops.Length == 0)
         {
@@ -129,13 +129,13 @@ internal static class TabPaging
     }
 
     /// <summary>Where the scroll bar's thumb starts, 0..1 of the track.</summary>
-    public static float ThumbStart(int rowCount, int top)
+    internal static float ThumbStart(int rowCount, int top)
     {
         return rowCount <= 0 ? 0f : (float)Clamp(top, rowCount) / rowCount;
     }
 
     /// <summary>How long the scroll bar's thumb is, 0..1 of the track (the shown share of all lines).</summary>
-    public static float ThumbLength(int rowCount)
+    internal static float ThumbLength(int rowCount)
     {
         return Math.Min(1f, (float)MaxRows / Math.Max(1, rowCount));
     }

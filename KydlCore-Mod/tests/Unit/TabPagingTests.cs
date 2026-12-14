@@ -16,7 +16,7 @@ public class TabPagingTests
 
     private static object Call(string name, params object[] args)
     {
-        return P.GetMethod(name).Invoke(null, args);
+        return P.GetMethod(name, ModAssembly.AllMembers).Invoke(null, args);
     }
 
     private static float[] Tops(float[] childTops, float tol = 8f)
@@ -77,7 +77,7 @@ public class TabPagingTests
     [Test]
     public void MaxRows_IsTwo()
     {
-        Assert.That(P.GetField("MaxRows").GetRawConstantValue(), Is.EqualTo(2));
+        Assert.That(P.GetField("MaxRows", ModAssembly.AllMembers).GetRawConstantValue(), Is.EqualTo(2));
     }
 
     // --- RowTops / RowOf

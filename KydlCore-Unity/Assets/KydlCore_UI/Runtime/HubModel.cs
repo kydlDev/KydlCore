@@ -28,22 +28,22 @@ namespace KydlCore.Ui;
 internal sealed class HubModel
 {
     /// <summary>Every KydlDev plugin guid starts with this (the hub lists no other mod).</summary>
-    public const string ModPrefix = "com.kydldev.";
+    internal const string ModPrefix = "com.kydldev.";
 
     /// <summary>The id of the one automatic tab of a mod that registered no tab.</summary>
-    public const string AutoTabId = "settings";
+    internal const string AutoTabId = "settings";
 
     /// <summary>The title of that automatic tab.</summary>
-    public const string AutoTabTitle = "Settings";
+    internal const string AutoTabTitle = "Settings";
 
     /// <summary>Between a tab id and the name of one of its parts in the id of a part tab (see SplitTab).</summary>
-    public const char PartSeparator = '\u001f';
+    internal const char PartSeparator = '\u001f';
 
     /// <summary>The title of the tab "General", which is always the first tab of a mod (user, 2026-11-17).</summary>
-    public const string FirstTitle = "General";
+    internal const string FirstTitle = "General";
 
     /// <summary>The title of the tab "DebugLog", which is always the last tab of a mod (user, 2026-11-17).</summary>
-    public const string LastTitle = "DebugLog";
+    internal const string LastTitle = "DebugLog";
 
     private static readonly List<Tab> NoTabs = new(); // "registered nothing"; never changed
     private readonly Dictionary<string, string> _lastTab = new(); // guid -> tab last selected in that mod
@@ -58,22 +58,22 @@ internal sealed class HubModel
     private int _seq;
 
     /// <summary>The guid of the selected row-1 tab, or null when there is no mod.</summary>
-    public string SelectedMod { get; private set; }
+    internal string SelectedMod { get; private set; }
 
     /// <summary>The id of the selected row-2 tab of the selected mod, or null when there is no mod.</summary>
-    public string SelectedTab { get; private set; }
+    internal string SelectedTab { get; private set; }
 
     /// <summary>Number of mods in row 1.</summary>
-    public int ModCount => _mods.Count;
+    internal int ModCount => _mods.Count;
 
     /// <summary>Fires after a call changed the rows, a title or the selection (once per call).</summary>
-    public event EventHandler Changed;
+    internal event EventHandler Changed;
 
     /// <summary>
     ///     Does the hub list a mod with this guid? ("com.kydldev." + something; "000.kydldev.GameProbe" and other mods:
     ///     no.)
     /// </summary>
-    public static bool IsHubGuid(string guid)
+    internal static bool IsHubGuid(string guid)
     {
         return !string.IsNullOrEmpty(guid) && guid.Length > ModPrefix.Length &&
                guid.StartsWith(ModPrefix, StringComparison.OrdinalIgnoreCase);
@@ -83,7 +83,7 @@ internal sealed class HubModel
     ///     Adds a mod to row 1, or updates its title when it is there. A blank title shows the guid. False for a guid
     ///     the hub does not list.
     /// </summary>
-    public bool AddMod(string guid, string title)
+    internal bool AddMod(string guid, string title)
     {
         if (!IsHubGuid(guid))
         {
@@ -106,7 +106,7 @@ internal sealed class HubModel
     ///     Removes a mod from row 1 (its registered tabs stay, in case the plugin comes back). False when it was not
     ///     there.
     /// </summary>
-    public bool RemoveMod(string guid)
+    internal bool RemoveMod(string guid)
     {
         if (string.IsNullOrEmpty(guid) || !_mods.Remove(guid))
         {
@@ -119,14 +119,14 @@ internal sealed class HubModel
     }
 
     /// <summary>The guids of row 1 in display order (a copy).</summary>
-    public string[] ModGuids()
+    internal string[] ModGuids()
     {
         return _mods.OrderBy(m => m.Value, StringComparer.OrdinalIgnoreCase).ThenBy(m => m.Key, StringComparer.Ordinal)
             .Select(m => m.Key).ToArray();
     }
 
     /// <summary>The row-1 title of a mod, or null when it is not in row 1.</summary>
-    public string ModTitle(string guid)
+    internal string ModTitle(string guid)
     {
         string title = null;
         if (!string.IsNullOrEmpty(guid))
@@ -141,7 +141,7 @@ internal sealed class HubModel
     ///     Registers a row-2 tab of a mod (KyHub.AddTab), or updates its title / order when the id is already
     ///     registered. A blank title shows the id.
     /// </summary>
-    public bool AddTab(string modGuid, string id, string title, int order)
+    internal bool AddTab(string modGuid, string id, string title, int order)
     {
         if (string.IsNullOrEmpty(modGuid) || string.IsNullOrEmpty(id))
         {
@@ -180,7 +180,7 @@ internal sealed class HubModel
     /// <summary>
     ///     Removes a registered tab. False when it was not registered. A mod left with no tab shows the automatic one.
     /// </summary>
-    public bool RemoveTab(string modGuid, string id)
+    internal bool RemoveTab(string modGuid, string id)
     {
         List<Tab> list = Registered(modGuid); // NoTabs for a null / unknown mod: nothing to remove
         if (list.RemoveAll(t => t.Id == id) == 0)
@@ -197,7 +197,7 @@ internal sealed class HubModel
     ///     The row-2 tab ids of a mod in display order; just { AutoTabId } when the mod registered none (also for a mod
     ///     not in row 1). A tab that is shown as parts (SplitTab) is replaced by its part tabs, at its place.
     /// </summary>
-    public string[] TabIds(string modGuid)
+    internal string[] TabIds(string modGuid)
     {
         var ids = new List<string>();
         foreach (string id in OwnTabIds(modGuid))
@@ -276,13 +276,13 @@ internal sealed class HubModel
     }
 
     /// <summary>The id of the part tab that shows one part of a tab.</summary>
-    public static string PartId(string tabId, string part)
+    internal static string PartId(string tabId, string part)
     {
         return tabId + PartSeparator + part;
     }
 
     /// <summary>The part a part-tab id names, or null for the id of a whole tab.</summary>
-    public static string PartOf(string id)
+    internal static string PartOf(string id)
     {
         int cut = string.IsNullOrEmpty(id) ? -1 : id.IndexOf(PartSeparator);
         return cut < 0 ? null : id.Substring(cut + 1);
@@ -294,7 +294,7 @@ internal sealed class HubModel
     ///     shown whole again. The tab itself stays registered: HasTab still knows it, and selecting it selects its
     ///     first part. False for a blank guid or tab id.
     /// </summary>
-    public bool SplitTab(string modGuid, string tabId, IList<string> parts)
+    internal bool SplitTab(string modGuid, string tabId, IList<string> parts)
     {
         if (string.IsNullOrEmpty(modGuid) || string.IsNullOrEmpty(tabId))
         {
@@ -343,7 +343,7 @@ internal sealed class HubModel
     ///     Does the mod have this tab: one it registered (also while it is shown as parts), its automatic tab, or a
     ///     part tab on screen?
     /// </summary>
-    public bool HasTab(string modGuid, string id)
+    internal bool HasTab(string modGuid, string id)
     {
         if (string.IsNullOrEmpty(modGuid) || string.IsNullOrEmpty(id))
         {
@@ -356,7 +356,7 @@ internal sealed class HubModel
     /// <summary>
     ///     The title of a row-2 tab, or null when the mod has no such tab. A part tab is titled with its part.
     /// </summary>
-    public string TabTitle(string modGuid, string id)
+    internal string TabTitle(string modGuid, string id)
     {
         if (string.IsNullOrEmpty(id))
         {
@@ -380,7 +380,7 @@ internal sealed class HubModel
     }
 
     /// <summary>Is the mod's only tab the automatic "Settings" one (it registered no tab)?</summary>
-    public bool IsAutoTab(string modGuid)
+    internal bool IsAutoTab(string modGuid)
     {
         return Registered(modGuid).Count == 0;
     }
@@ -389,7 +389,7 @@ internal sealed class HubModel
     ///     Row-1 click: selects the mod and shows the tab last selected in it (the first one when none). False for a
     ///     mod not in row 1; nothing changes then.
     /// </summary>
-    public bool SelectMod(string guid)
+    internal bool SelectMod(string guid)
     {
         return Select(guid, null);
     }
@@ -397,7 +397,7 @@ internal sealed class HubModel
     /// <summary>
     ///     Row-2 click: selects a tab of the selected mod. False when there is no such tab; nothing changes then.
     /// </summary>
-    public bool SelectTab(string id)
+    internal bool SelectTab(string id)
     {
         return SelectedMod != null && !string.IsNullOrEmpty(id) && Select(SelectedMod, id);
     }
@@ -406,7 +406,7 @@ internal sealed class HubModel
     ///     Selects a mod and one of its tabs (KyHub.Open): tabId null = the tab last selected in that mod (the first
     ///     one when none). False when the mod is not in row 1 or the tab does not exist; nothing changes then.
     /// </summary>
-    public bool Select(string guid, string tabId)
+    internal bool Select(string guid, string tabId)
     {
         if (string.IsNullOrEmpty(guid) || !_mods.ContainsKey(guid))
         {

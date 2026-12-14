@@ -25,7 +25,7 @@ public class ConfigControlMapTests
 
     private static object Call(string name, params object[] args)
     {
-        return Map.GetMethod(name).Invoke(null, args);
+        return Map.GetMethod(name, ModAssembly.AllMembers).Invoke(null, args);
     }
 
     private static string Kind(Type t, bool range = false, bool list = false)
