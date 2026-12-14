@@ -326,17 +326,31 @@ public static class KyPadMask
             ModLog.Every("KyPadMask.ReadBindings", CoreLog.Normal, $"KyPadMask.ReadBindings(name={name})");
         }
 
-        _buttonsField ??= AccessTools.Field(typeof(ZInput), "m_buttons");
-        if (_buttonsField?.GetValue(input) is IDictionary buttons && buttons.Contains(name))
+        if (BindingsOf(input, name) is IEnumerable bindings)
         {
-            object def = buttons[name];
-            object action = def?.GetType().GetProperty("ButtonAction")?.GetValue(def, null);
-            if (action?.GetType().GetProperty("bindings")?.GetValue(action, null) is IEnumerable bindings)
-            {
-                AddGamepadPaths(bindings, paths);
-            }
+            AddGamepadPaths(bindings, paths);
         }
     }
+
+    private static object BindingsOf(ZInput input, string name)
+    {
+        _buttonsField ??= AccessTools.Field(typeof(ZInput), "m_buttons");
+        object bindings = null;
+        if (_buttonsField?.GetValue(input) is IDictionary buttons && buttons.Contains(name))
+        {
+            bindings = PropertyOf(PropertyOf(buttons[name], "ButtonAction"), "bindings");
+        }
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPadMask.BindingsOf", CoreLog.Normal, $"KyPadMask.BindingsOf({name}): returns {(bindings == null ? "none" : "bindings")}");
+        }
+
+        return bindings;
+    }
+
+    private static object PropertyOf(object o, string property)
+        => o?.GetType().GetProperty(property)?.GetValue(o, null);
 
     private static void AddGamepadPaths(IEnumerable bindings, List<string> paths)
     {

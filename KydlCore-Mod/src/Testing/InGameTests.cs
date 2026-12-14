@@ -1,6 +1,7 @@
 // InGameTests.cs - In-game tests run by the user's Kydl.GameProbe (dev tool, never a dependency: it finds this class by its NAME 
 
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using BepInEx;
 using BepInEx.Bootstrap;
@@ -241,13 +242,26 @@ internal static class InGameTests
         bool refused = BlankIdRefused(guid);
         second.Close();
         second.Close();
-        bool done = !KyUi.IsOpen(guid, id) && closed == 2 && KyUi.AnyOpen == wasOpen;
+        bool done = ClosedClean(guid, id, closed, wasOpen);
         ModLog.Check("KC-05 KyUi window", closed, Closed2, 0, "onClosed calls");
-        return openAfter && replaced && refused && done
+        return Verdict05(new[] { openAfter, replaced, refused, done }, wasOpen, closed);
+    }
+
+    private static bool ClosedClean(string guid, string id, int closed, bool wasOpen)
+    {
+        bool clean = !KyUi.IsOpen(guid, id) && closed == Closed2 && KyUi.AnyOpen == wasOpen;
+        ModLog.Verbose($"InGameTests.ClosedClean: returns {clean}");
+        return clean;
+    }
+
+    // the KC-05 verdict: the four checks are openAfter, replaced, blank id refused, closed clean
+    private static string Verdict05(bool[] checks, bool wasOpen, int closed)
+    {
+        return checks.All(c => c)
             ? $"PASS: window opened, replaced by the same id, closed once; onClosed ran 2 times, any-open back " +
               $"to {wasOpen}"
-            : $"FAIL: openAfter {openAfter}, replaced {replaced}, blankIdRefused {refused}, closedClean {done} " +
-              $"(onClosed {closed})";
+            : $"FAIL: openAfter {checks[0]}, replaced {checks[1]}, blankIdRefused {checks[2]}, " +
+              $"closedClean {checks[3]} (onClosed {closed})";
     }
 
     // the blank id is refused with a warning ON PURPOSE: written as Info, counted here
