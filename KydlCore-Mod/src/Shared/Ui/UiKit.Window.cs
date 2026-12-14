@@ -11,6 +11,18 @@ namespace KydlCore.Ui;
 /// </summary>
 public static partial class UiKit
 {
+    private const int Width760 = 760;
+    private const int Percent60 = 60;
+    private const int Percent5 = 5;
+    private const int W8 = 8;
+    private const int W2 = 2;
+    private const int Head18 = 18;
+    private const float LetterSpacing2 = 2f;
+    private const int Content14 = 14;
+    private const int MarginTop4 = 4;
+    private const int MarginBottom8 = 8;
+    private const float Plus80 = 80f;
+
     // --- window
     // ---------------------------------------------------------------------------------------------------------------
     /// A movable window (drag the title bar): fixed 70% of the screen high (the KydlCore build: 80%, D-048; taller
@@ -20,18 +32,18 @@ public static partial class UiKit
     {
         var w = new VisualElement { name = "kydl-window" };
         w.style.position = Position.Absolute;
-        w.style.width = 760;
-        w.style.maxWidth = Length.Percent(60);
+        w.style.width = Width760;
+        w.style.maxWidth = Length.Percent(Percent60);
         w.style.height = Length.Percent(WindowHeight);
-        w.style.right = Length.Percent(5);
+        w.style.right = Length.Percent(Percent5);
         w.style.left = StyleKeyword.Auto;
         w.style.top = Length.Percent(WindowTop);
         UiLog.Verbose(
             $"UiKit: window '{title}' opened 5% from the right edge, {WindowTop.ToString("0")}% from the " +
             $"top, {WindowHeight.ToString("0")}% of the screen high");
         w.style.backgroundColor = Panel;
-        Radius(w, 8);
-        Borders(w, 2, Border);
+        Radius(w, W8);
+        Borders(w, W2, Border);
         w.style.borderTopColor = Gold; // accent
         w.style.flexDirection = FlexDirection.Column;
         w.pickingMode = PickingMode.Position;
@@ -42,24 +54,24 @@ public static partial class UiKit
         head.style.justifyContent = Justify.SpaceBetween;
         head.style.alignItems = Align.Center;
         head.style.flexShrink = 0;
-        Pad(head, 12, 18);
+        Pad(head, 12, Head18);
         head.style.borderBottomWidth = 1;
         head.style.borderBottomColor = Border;
         Label t = Label(title, TitleSize, TabColor, true); // the mod name as written (PascalCase), red (D-048)
-        t.style.letterSpacing = 2f;
+        t.style.letterSpacing = LetterSpacing2;
         head.Add(t);
         head.Add(UiControls.Button("X", onClose));
         w.Add(head);
         Drag(head, w);
 
         body = new UiScroll(title);
-        Pad(body.Content, 14, 18);
+        Pad(body.Content, Content14, 18);
         w.Add(body.Root);
 
         Label foot = Label(footer ?? "", SmallSize, TextDim);
         foot.style.alignSelf = Align.Center;
-        foot.style.marginTop = 4;
-        foot.style.marginBottom = 8;
+        foot.style.marginTop = MarginTop4;
+        foot.style.marginBottom = MarginBottom8;
         foot.style.flexShrink = 0;
         w.Add(foot);
         {
@@ -120,7 +132,7 @@ public static partial class UiKit
         VisualElement parent = target.parent;
         float maxX = parent != null ? parent.resolvedStyle.width - 80f : 2000f,
             maxY = parent != null ? parent.resolvedStyle.height - 40f : 2000f;
-        target.style.left = Mathf.Clamp(p.x, -target.resolvedStyle.width + 80f, maxX);
+        target.style.left = Mathf.Clamp(p.x, -target.resolvedStyle.width + Plus80, maxX);
         target.style.top = Mathf.Clamp(p.y, 0f, maxY);
     }
 }

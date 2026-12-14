@@ -9,6 +9,8 @@ namespace KydlCore.Ui;
 
 public static partial class UiKit
 {
+    private const int Emoji32 = 32;
+
     private static string LoadFonts()
     {
         Font emoji = null, norse = null, any = null;
@@ -70,7 +72,7 @@ public static partial class UiKit
         if (emoji == null)
         {
             emoji = UnityEngine.Font.CreateDynamicFontFromOSFont(
-                new[] { "Segoe UI Emoji", "Segoe UI Symbol", "Noto Emoji" }, 32);
+                new[] { "Segoe UI Emoji", "Segoe UI Symbol", "Noto Emoji" }, Emoji32);
         }
 
         FontAsset emojiAsset = MakeAsset(emoji, null);

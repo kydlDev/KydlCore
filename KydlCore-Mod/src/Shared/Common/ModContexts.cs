@@ -13,6 +13,8 @@ namespace KydlCore.Common;
 /// </summary>
 public static class ModContexts
 {
+    private const int Plus16 = 16;
+
     private static readonly object Gate = new();
     private static readonly Dictionary<Assembly, ModContext> ByAssembly = new();
     private static volatile Last _last; // a mod logs thousands of times in a row: the previous answer is the answer
@@ -218,7 +220,7 @@ public static class ModContexts
 
             if (key.Length > 0 && TryEnglish(key, out string english))
             {
-                sb ??= new StringBuilder(text.Length + 16);
+                sb ??= new StringBuilder(text.Length + Plus16);
                 sb.Append(text, copied, open - copied).Append(english);
                 copied = close + 1;
             }

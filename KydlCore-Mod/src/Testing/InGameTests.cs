@@ -30,6 +30,8 @@ namespace KydlCore.Testing;
     Justification = "Kydl.GameProbe finds and calls the in-game tests by reflection")]
 internal static class InGameTests
 {
+    private const int Closed2 = 2;
+
     /// The player config is bound and the mod is switched on.
     private static string Startup_ConfigBound()
     {
@@ -249,7 +251,7 @@ internal static class InGameTests
         second.Close();
         second.Close();
         bool done = !KyUi.IsOpen(guid, id) && closed == 2 && KyUi.AnyOpen == wasOpen;
-        ModLog.Check("KC-05 KyUi window", closed, 2, 0, "onClosed calls");
+        ModLog.Check("KC-05 KyUi window", closed, Closed2, 0, "onClosed calls");
         if (openAfter && replaced && refused && done)
         {
             return

@@ -16,6 +16,10 @@ namespace KydlCore.Features.Diagnostics.Infrastructure;
 /// </summary>
 internal static partial class FlightHost
 {
+    private const int Why400 = 400;
+    private const int Ordinal60 = 60;
+    private const int Plus10 = 10;
+
     // ---- triggers (any thread: queue only)
     // ----------------------------------------------------------------------------------------
 
@@ -46,7 +50,7 @@ internal static partial class FlightHost
                 ? $" after {(now - _testStart).ToString("0", CultureInfo.InvariantCulture)} s"
                 : "";
             _book.Note(new FlightNote(now, "TestLab",
-                $"test {test}: {(failed ? $"FAILED{took} - {TriggerRules.Short(why, 400)}" : $"passed{took}")}"));
+                $"test {test}: {(failed ? $"FAILED{took} - {TriggerRules.Short(why, Why400)}" : $"passed{took}")}"));
             if (failed)
             {
                 PendingDumps.Enqueue(new KeyValuePair<string, string>("testlab",
@@ -295,7 +299,7 @@ internal static partial class FlightHost
 
     private static double ManualGap(string kind)
     {
-        return kind.StartsWith("manual", StringComparison.Ordinal) ? 5 : 60;
+        return kind.StartsWith("manual", StringComparison.Ordinal) ? 5 : Ordinal60;
     }
 
     private static void WarnSoon(string text)
@@ -310,7 +314,7 @@ internal static partial class FlightHost
             return;
         }
 
-        _nextWarn = Now + 10;
+        _nextWarn = Now + Plus10;
         ModLog.Warn(text);
     }
 }

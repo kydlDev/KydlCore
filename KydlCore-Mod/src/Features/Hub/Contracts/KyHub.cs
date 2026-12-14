@@ -24,6 +24,8 @@ namespace KydlCore.Features.Hub.Contracts;
 /// </summary>
 public static class KyHub
 {
+    private const int Times1000 = 1000;
+
     internal static readonly HubModel Model = new();
     private static readonly Dictionary<string, Func<VisualElement>> Builders = new();
     private static readonly Dictionary<string, string> Titles = new();
@@ -87,7 +89,7 @@ public static class KyHub
             return null;
         }
 
-        return AddTab(modGuid, id, title, () => KyPageView.Host(build, refreshSeconds * 1000), order);
+        return AddTab(modGuid, id, title, () => KyPageView.Host(build, refreshSeconds * Times1000), order);
     }
 
     /// <summary>
@@ -156,7 +158,7 @@ public static class KyHub
             return false;
         }
 
-        return SetGroupPanel(modGuid, group, () => KyPageView.Host(build, refreshSeconds * 1000), null, atTop);
+        return SetGroupPanel(modGuid, group, () => KyPageView.Host(build, refreshSeconds * Times1000), null, atTop);
     }
 
     /// <summary>

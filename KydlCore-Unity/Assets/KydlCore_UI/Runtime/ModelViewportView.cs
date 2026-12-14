@@ -15,6 +15,9 @@ namespace KydlCore.Ui;
 /// </summary>
 internal static class ModelViewportView
 {
+    private const int MarginTop10 = 10;
+    private const int Frame4 = 4;
+
     /// `title` = shown top-left, `modelId` = what makeScene's rig shows, `hint` / `reset` / `unavailable` = the texts
     /// (the caller localizes).
     internal static VisualElement Build(string title, string modelId, Func<IModelScene> makeScene,
@@ -25,10 +28,10 @@ internal static class ModelViewportView
         var frame = new VisualElement { name = "kydl-viewport" };
         frame.style.flexShrink = 0;
         frame.style.height = settings.FrameHeight;
-        frame.style.marginTop = 10;
+        frame.style.marginTop = MarginTop10;
         frame.style.backgroundColor = UiKit.Track;
         UiKit.Borders(frame, 1, UiKit.Border);
-        UiKit.Radius(frame, 4);
+        UiKit.Radius(frame, Frame4);
         frame.style.overflow = Overflow.Hidden; // what is zoomed past the frame is never shown
 
         IModelScene scene = null;
@@ -58,6 +61,13 @@ internal static class ModelViewportView
     /// The live viewport: owns the scene (disposed when the window goes away), the orbit and the input.
     private sealed class Viewport
     {
+        private const int Left10 = 10;
+        private const int Top6 = 6;
+        private const int Bottom8 = 8;
+        private const int Bottom4 = 4;
+        private const int W16 = 16;
+        private const float F8 = 8f;
+
         private const string LogText = "+";
         private const string LogZoomInButton = "zoom in button";
         private const string LogText2 = "-";
@@ -92,22 +102,22 @@ internal static class ModelViewportView
 
             Label name = UiKit.Label(title ?? "", UiKit.SectionSize, UiKit.Gold, true);
             name.style.position = Position.Absolute;
-            name.style.left = 10;
-            name.style.top = 6;
+            name.style.left = Left10;
+            name.style.top = Top6;
             name.pickingMode = PickingMode.Ignore;
             frame.Add(name);
 
             Label hintLabel = UiKit.Label(hint ?? "", UiKit.SmallSize, UiKit.TextDim);
             hintLabel.style.position = Position.Absolute;
-            hintLabel.style.left = 10;
-            hintLabel.style.bottom = 8;
+            hintLabel.style.left = Left10;
+            hintLabel.style.bottom = Bottom8;
             hintLabel.pickingMode = PickingMode.Ignore;
             frame.Add(hintLabel);
 
             var buttons = new VisualElement { name = "kydl-viewport-buttons" };
             buttons.style.position = Position.Absolute;
-            buttons.style.right = 6;
-            buttons.style.bottom = 4;
+            buttons.style.right = Top6;
+            buttons.style.bottom = Bottom4;
             buttons.style.flexDirection = FlexDirection.Row;
             buttons.Add(UiControls.Button(LogText, () => Changed(_orbit.StepZoom(1f), LogZoomInButton)));
             buttons.Add(UiControls.Button(LogText2, () => Changed(_orbit.StepZoom(-1f), LogZoomOutButton)));
@@ -226,7 +236,7 @@ internal static class ModelViewportView
             Rect r = frame.contentRect;
             float scale = PixelsPerPoint();
             int w = Mathf.RoundToInt(r.width * scale), h = Mathf.RoundToInt(r.height * scale);
-            if (w < 16 || h < 16)
+            if (w < W16 || h < W16)
             {
                 UiLog.Verbose("ModelViewportView: frame " + r.width + "x" + r.height +
                               " UI px is too small (hidden tab?), no texture");
@@ -255,7 +265,7 @@ internal static class ModelViewportView
             }
 
             float height = s.targetTexture != null ? s.targetTexture.height : Screen.height;
-            return Mathf.Clamp(height / s.referenceResolution.y, 0.25f, 8f);
+            return Mathf.Clamp(height / s.referenceResolution.y, 0.25f, F8);
         }
 
         private void Changed(bool changed, string why)

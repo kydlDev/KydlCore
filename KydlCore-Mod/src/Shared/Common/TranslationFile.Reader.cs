@@ -10,6 +10,8 @@ namespace KydlCore.Common;
 /// <summary>The reading and quoting side of the translation files (split from TranslationFile, class size).</summary>
 internal static partial class TranslationFile
 {
+    private const int I4 = 4;
+
     /// <summary>
     ///     Reads <c>{ "key": "text", ... }</c> from <paramref name="i" /> on into <paramref name="table" />. Expected
     ///     outcome: null when the object is complete, else the problem (where it went wrong).
@@ -350,7 +352,7 @@ internal static partial class TranslationFile
         if (valid)
         {
             sb.Append((char)code);
-            i += 4;
+            i += I4;
         }
 
         if (CoreLog.On)

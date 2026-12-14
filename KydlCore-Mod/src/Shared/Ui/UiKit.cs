@@ -27,6 +27,9 @@ namespace KydlCore.Ui;
         "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 public static partial class UiKit
 {
+    private const int SortingOrder500 = 500;
+    private const float TimeValue0_12 = 0.12f;
+
     // sizes (FollowPlayer: 12 - 26; user: "a bit bigger")
     internal const int TitleSize = 34;
 
@@ -161,7 +164,7 @@ public static partial class UiKit
             settings.referenceResolution = new Vector2Int(1920, 1080);
             settings.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
             settings.match = 1f; // by height: ultrawide screens get the same text size as 16:9
-            settings.sortingOrder = 500;
+            settings.sortingOrder = SortingOrder500;
             Settings = settings;
             var go = new GameObject($"Kydl_UI_{Owner}");
             if (Application.isPlaying)
@@ -279,7 +282,7 @@ public static partial class UiKit
         }
 
         e.style.transitionProperty = names;
-        e.style.transitionDuration = new List<TimeValue> { new(0.12f, TimeUnit.Second) };
+        e.style.transitionDuration = new List<TimeValue> { new(TimeValue0_12, TimeUnit.Second) };
     }
 
     /// <summary>A text label (not clickable) in the size, colour and font of its role.</summary>

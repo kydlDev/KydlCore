@@ -9,11 +9,13 @@ namespace KydlCore.Features.Hub.Contracts;
 /// <summary>A text box (made by <see cref="KySection.TextBox" />).</summary>
 public sealed class KyTextRow : KyRow
 {
+    private const int MaxLength64 = 64;
+
     internal KyTextRow(string label, string value, int maxLength, Action<string> changed) : base(label)
     {
         ModLog.Every("KyTextRow.KyTextRow:9", CoreLog.Brief, "KyTextRow.KyTextRow");
         Value = value ?? "";
-        MaxLength = maxLength < 1 ? 64 : maxLength;
+        MaxLength = maxLength < 1 ? MaxLength64 : maxLength;
         Changed = changed;
     }
 

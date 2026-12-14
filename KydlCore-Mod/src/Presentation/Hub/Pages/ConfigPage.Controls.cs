@@ -21,6 +21,12 @@ namespace KydlCore.Presentation.Hub.Pages;
 /// </summary>
 internal sealed partial class ConfigPage
 {
+    private const float BoxedValue160 = 160f;
+    private const float BoxedValue360 = 360f;
+    private const int MinHeight24 = 24;
+    private const int Width46 = 46;
+    private const int MarginLeft8 = 8;
+
     private VisualElement Make(ConfigEntryBase entry, string key)
     {
         if (CoreLog.Due("ConfigPage.Make", CoreLog.Brief))
@@ -47,12 +53,12 @@ internal sealed partial class ConfigPage
                     Follow(entry,
                         UiControls.TextField(ConfigControlMap.Format(type, entry.BoxedValue), TextMax,
                             t => Write(entry, ConfigControlMap.Parse(type, t))),
-                        () => ConfigControlMap.Format(type, entry.BoxedValue)), 160f, "kydl-text");
+                        () => ConfigControlMap.Format(type, entry.BoxedValue)), BoxedValue160, "kydl-text");
                 break;
             case ControlKind.Text:
                 made = Sized(
                     Follow(entry, UiControls.TextField((string)entry.BoxedValue, TextMax, t => Write(entry, t)),
-                        () => (string)entry.BoxedValue), 360f, "kydl-text");
+                        () => (string)entry.BoxedValue), BoxedValue360, "kydl-text");
                 break;
             case ControlKind.Dropdown:
                 made = Dropdown(entry, list);
@@ -138,11 +144,11 @@ internal sealed partial class ConfigPage
         VisualElement slider = UiControls.Slider((float)min, (float)max, Convert.ToSingle(entry.BoxedValue),
             ConfigControlMap.SliderFormat(type), v => Write(entry, ConfigControlMap.Clamp(type, v, min, max)));
         slider.name = "kydl-slider";
-        slider.style.minHeight = 24;
+        slider.style.minHeight = MinHeight24;
         TextField input = slider.Q<TextField>(); // the number box: narrower and lower (user 2026-10-30, D-061)
         if (input != null)
         {
-            input.style.width = 46;
+            input.style.width = Width46;
         }
 
         {
@@ -173,7 +179,7 @@ internal sealed partial class ConfigPage
         t.Insert(0, label);
         label.style.flexGrow = 1;
         sw.style.marginRight = 0;
-        sw.style.marginLeft = 8;
+        sw.style.marginLeft = MarginLeft8;
         t.style.paddingLeft = 0;
         t.style.marginRight = 0;
         {

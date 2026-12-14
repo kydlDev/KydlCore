@@ -19,6 +19,9 @@ namespace KydlCore.Presentation.Hub.Pages;
 /// </summary>
 internal static partial class KyPageView
 {
+    private const int MarginTop2 = 2;
+    private const int MarginBottom2 = 2;
+
     private const float LabelWidth = 210f, ValueWidth = 140f;
 
     /// <summary>A host element showing what `build` returns, refreshed every `refreshMs`.</summary>
@@ -324,8 +327,8 @@ internal static partial class KyPageView
         r.style.flexDirection = FlexDirection.Row;
         r.style.alignItems = Align.FlexStart;
         r.style.flexShrink = 0;
-        r.style.marginTop = 2;
-        r.style.marginBottom = 2;
+        r.style.marginTop = MarginTop2;
+        r.style.marginBottom = MarginBottom2;
         r.Add(Cell("", LabelWidth, UiKit.TextDim));
         r.Add(Cell(row.Value, ValueWidth, UiKit.TextDim));
         r.Add(Cell(row.MaxValue, ValueWidth, UiKit.TextDim));
@@ -352,8 +355,8 @@ internal static partial class KyPageView
         r.style.flexDirection = FlexDirection.Row;
         r.style.alignItems = Align.FlexStart;
         r.style.flexShrink = 0;
-        r.style.marginTop = 2;
-        r.style.marginBottom = 2;
+        r.style.marginTop = MarginTop2;
+        r.style.marginBottom = MarginBottom2;
         bool max = row.MaxValue.Length > 0;
         r.Add(Cell(row.Label, LabelWidth, UiKit.TextDim));
         r.Add(Cell(row.Value, max ? ValueWidth : -1f, UiKit.Text));

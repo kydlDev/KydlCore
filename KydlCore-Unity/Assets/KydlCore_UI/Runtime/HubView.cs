@@ -23,6 +23,12 @@ namespace KydlCore.Ui;
 /// </summary>
 internal sealed class HubView : IDisposable
 {
+    private const int PaddingTop6 = 6;
+    private const int MarginTop8 = 8;
+    private const float Screen100 = 100f;
+    private const int Height2 = 2;
+    private const int MarginTop3 = 3;
+
     private const float UnderW = 3f; // the bottom border of a selected / hovered tab
     private const float TabEdge = 6f; // space between the window edge and the first tab
 
@@ -89,8 +95,8 @@ internal sealed class HubView : IDisposable
             titleLabel.style.color = NameGold;
         }
 
-        head.style.paddingTop = 6;
-        head.style.paddingBottom = 6;
+        head.style.paddingTop = PaddingTop6;
+        head.style.paddingBottom = PaddingTop6;
         head.style.paddingLeft = TextX;
         _body.Content.style.paddingLeft = TextX;
 
@@ -98,7 +104,7 @@ internal sealed class HubView : IDisposable
         rows.style.flexShrink = 0;
         rows.style.marginLeft = TabEdge;
         rows.style.marginRight = TabEdge;
-        rows.style.marginTop = 8;
+        rows.style.marginTop = MarginTop8;
         _row1 = new TabRows("kydl-hub-row1");
         _row2 = new TabRows("kydl-hub-row2");
         rows.Add(_row1.Root);
@@ -137,7 +143,7 @@ internal sealed class HubView : IDisposable
     private void Widen()
     {
         float screen = UiKit.Root != null ? UiKit.Root.resolvedStyle.width : 0f;
-        if (float.IsNaN(screen) || screen < 100f)
+        if (float.IsNaN(screen) || screen < Screen100)
         {
             screen = Screen.width;
         }
@@ -165,10 +171,10 @@ internal sealed class HubView : IDisposable
     private static VisualElement Rule(string name)
     {
         var l = new VisualElement { name = name };
-        l.style.height = 2;
+        l.style.height = Height2;
         l.style.backgroundColor = UiKit.Gold;
-        l.style.marginTop = 2;
-        l.style.marginBottom = 6;
+        l.style.marginTop = Height2;
+        l.style.marginBottom = PaddingTop6;
         l.style.flexShrink = 0;
         return l;
     }
@@ -213,7 +219,7 @@ internal sealed class HubView : IDisposable
         Label l = UiControls.Note(text);
         l.style.fontSize = UiKit.SmallSize * PageFontScale;
         l.style.marginTop = 0;
-        l.style.marginBottom = 2;
+        l.style.marginBottom = Height2;
         return l;
     }
 
@@ -254,16 +260,16 @@ internal sealed class HubView : IDisposable
         b.style.color = NameGold;
         b.style.flexShrink = 1;
         b.style.minWidth = 0;
-        b.style.maxWidth = Length.Percent(100f);
+        b.style.maxWidth = Length.Percent(Screen100);
         b.style.overflow = Overflow.Hidden;
         b.style.textOverflow = TextOverflow.Ellipsis;
         b.style.whiteSpace = WhiteSpace.NoWrap;
         b.style.marginLeft = 0;
-        b.style.marginRight = 6;
-        b.style.marginTop = 3;
-        b.style.marginBottom = 3;
+        b.style.marginRight = PaddingTop6;
+        b.style.marginTop = MarginTop3;
+        b.style.marginBottom = MarginTop3;
         b.style.backgroundColor = selected ? SelectedFill : Color.clear;
-        UiKit.Pad(b, 6, PadH);
+        UiKit.Pad(b, PaddingTop6, PadH);
         UiKit.Radius(b, 0);
         UiKit.Borders(b, 0, Color.clear);
         b.style.borderBottomWidth = UnderW;

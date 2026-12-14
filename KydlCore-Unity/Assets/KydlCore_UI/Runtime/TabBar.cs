@@ -14,6 +14,10 @@ namespace KydlCore.Ui;
 /// </summary>
 internal sealed class TabBar
 {
+    private const int MarginTop8 = 8;
+    private const int MarginRight4 = 4;
+    private const int BorderBottomWidth3 = 3;
+
     private const float
         RailMargin = 18f; // the window body's own side padding, so the bar lines up with the content below it
 
@@ -29,7 +33,7 @@ internal sealed class TabBar
         Root.style.flexShrink = 0;
         Root.style.marginLeft = RailMargin;
         Root.style.marginRight = RailMargin;
-        Root.style.marginTop = 8;
+        Root.style.marginTop = MarginTop8;
         Root.style.borderBottomWidth = 1;
         Root.style.borderBottomColor = UiKit.Border;
         for (int i = 0; i < names.Count; i++)
@@ -39,14 +43,14 @@ internal sealed class TabBar
             b.style.fontSize = UiKit.ButtonSize;
             b.style.flexShrink = 0;
             b.style.marginLeft = 0;
-            b.style.marginRight = 4;
+            b.style.marginRight = MarginRight4;
             b.style.marginTop = 0;
             b.style.marginBottom = 0;
-            UiKit.Pad(b, 8, 22);
+            UiKit.Pad(b, MarginTop8, 22);
             b.style.borderTopWidth = 0;
             b.style.borderLeftWidth = 0;
             b.style.borderRightWidth = 0;
-            b.style.borderBottomWidth = 3;
+            b.style.borderBottomWidth = BorderBottomWidth3;
             UiKit.Radius(b, 0);
             UiKit.Fade(b, "background-color", "color");
             b.RegisterCallback<PointerEnterEvent>(e => Paint(index, true));

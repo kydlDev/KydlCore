@@ -15,6 +15,8 @@ namespace KydlCore.Features.Diagnostics.Domain;
 /// </summary>
 internal static class TriggerRules
 {
+    private const int Ch128 = 128;
+
     /// <summary>The BepInEx log source name of DrakesTestLab.</summary>
     internal const string LabSource = "DrakesTestLab";
 
@@ -119,7 +121,7 @@ internal static class TriggerRules
         bool dash = false;
         foreach (char ch in reason ?? "")
         {
-            if (char.IsLetterOrDigit(ch) && ch < 128)
+            if (char.IsLetterOrDigit(ch) && ch < Ch128)
             {
                 sb.Append(char.ToLowerInvariant(ch));
                 dash = false;

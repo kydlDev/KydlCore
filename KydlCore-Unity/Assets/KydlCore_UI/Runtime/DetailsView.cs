@@ -13,6 +13,8 @@ namespace KydlCore.Ui;
 /// </summary>
 internal static class DetailsView
 {
+    private const int MarginTop2 = 2;
+
     private const float LabelWidth = 210f; // px at the 1080p reference of the shared panel
     private const float ValueWidth = 140f;
 
@@ -94,8 +96,8 @@ internal static class DetailsView
         r.style.flexDirection = FlexDirection.Row;
         r.style.alignItems = Align.FlexStart;
         r.style.flexShrink = 0;
-        r.style.marginTop = 2;
-        r.style.marginBottom = 2;
+        r.style.marginTop = MarginTop2;
+        r.style.marginBottom = MarginTop2;
         return r;
     }
 

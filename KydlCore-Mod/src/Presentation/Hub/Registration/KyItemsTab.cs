@@ -27,6 +27,13 @@ namespace KydlCore.Presentation.Hub.Registration;
         "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 internal static class KyItemsTab
 {
+    private const int MarginLeft12 = 12;
+    private const int MarginTop2 = 2;
+    private const int MarginBottom2 = 2;
+    private const int Width28 = 28;
+    private const int Height28 = 28;
+    private const int MarginRight8 = 8;
+
     internal const string SettingsId = "settings", ItemsId = "ky-items", MaterialsId = "ky-materials";
     private const int ItemsOrder = 10, MaterialsOrder = 11;
 
@@ -195,7 +202,7 @@ internal static class KyItemsTab
         Button toggle = UiControls.Button(grid ? "List view" : "Grid view", () => ToggleView());
         toggle.name = "kydl-kyitems-view";
         toggle.style.flexShrink = 0;
-        toggle.style.marginLeft = 12;
+        toggle.style.marginLeft = MarginLeft12;
         row.Add(toggle);
         {
             VisualElement headerResult = row;
@@ -238,13 +245,13 @@ internal static class KyItemsTab
         r.style.flexDirection = FlexDirection.Row;
         r.style.alignItems = Align.Center;
         r.style.flexShrink = 0;
-        r.style.marginTop = 2;
-        r.style.marginBottom = 2;
+        r.style.marginTop = MarginTop2;
+        r.style.marginBottom = MarginBottom2;
         var icon = new VisualElement { pickingMode = PickingMode.Ignore };
-        icon.style.width = 28;
-        icon.style.height = 28;
+        icon.style.width = Width28;
+        icon.style.height = Height28;
         icon.style.flexShrink = 0;
-        icon.style.marginRight = 8;
+        icon.style.marginRight = MarginRight8;
         if (entry.Icon != null)
         {
             icon.style.backgroundImage = new StyleBackground(entry.Icon);

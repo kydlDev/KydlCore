@@ -12,6 +12,12 @@ namespace KydlCore.Ui;
 /// </summary>
 internal static class ViewerMath
 {
+    private const float VerticalFovDeg179 = 179f;
+    private const float VerticalFovDeg30 = 30f;
+    private const float Aspect0_01 = 0.01f;
+    private const float Radius0_5 = 0.5f;
+    private const float Min89 = 89f;
+
     private const double Rad = Math.PI / 180.0;
 
     /// The camera never comes closer to the model's centre than this many bounding-sphere radii (so turning a long
@@ -27,12 +33,12 @@ internal static class ViewerMath
     internal static float FitDistance(float halfWidth, float halfHeight, float radius, float verticalFovDeg,
         float aspect, float margin)
     {
-        if (!(verticalFovDeg > 1f && verticalFovDeg < 179f))
+        if (!(verticalFovDeg > 1f && verticalFovDeg < VerticalFovDeg179))
         {
-            verticalFovDeg = 30f;
+            verticalFovDeg = VerticalFovDeg30;
         }
 
-        if (!(aspect > 0.01f) || float.IsInfinity(aspect))
+        if (!(aspect > Aspect0_01) || float.IsInfinity(aspect))
         {
             aspect = 1f;
         }
@@ -44,7 +50,7 @@ internal static class ViewerMath
 
         if (!(radius > 0f) || float.IsInfinity(radius))
         {
-            radius = 0.5f;
+            radius = Radius0_5;
         }
 
         halfWidth = halfWidth > 0f && !float.IsInfinity(halfWidth) ? halfWidth : radius;
@@ -61,7 +67,7 @@ internal static class ViewerMath
     /// Pitch kept within -limit..limit (limit itself 0..89).
     internal static float ClampPitch(float pitch, float limit)
     {
-        limit = Math.Max(0f, Math.Min(89f, float.IsNaN(limit) ? 0f : limit));
+        limit = Math.Max(0f, Math.Min(Min89, float.IsNaN(limit) ? 0f : limit));
         if (float.IsNaN(pitch))
         {
             return 0f;
@@ -99,7 +105,7 @@ internal static class ViewerMath
     {
         if (!(min > 0f))
         {
-            min = 0.01f;
+            min = Aspect0_01;
         }
 
         if (max < min)
