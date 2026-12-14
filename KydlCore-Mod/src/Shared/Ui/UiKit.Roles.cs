@@ -24,12 +24,36 @@ public static partial class UiKit
     }
 
     private static int SizeOfRole(TextRole role)
-        => role is TextRole.Section or TextRole.SectionMuted ? SectionSize
-            : role == TextRole.Name ? NameSize
-            : role == TextRole.Button ? ButtonSize
-            : role is TextRole.Small or TextRole.SmallNote ? SmallSize
-            : role == TextRole.Chip ? ChipSize
-            : FontSize;
+    {
+        int size = FontSize;
+        if (role == TextRole.Section || role == TextRole.SectionMuted)
+        {
+            size = SectionSize;
+        }
+        else if (role == TextRole.Name)
+        {
+            size = NameSize;
+        }
+        else if (role == TextRole.Button)
+        {
+            size = ButtonSize;
+        }
+        else if (role == TextRole.Small || role == TextRole.SmallNote)
+        {
+            size = SmallSize;
+        }
+        else if (role == TextRole.Chip)
+        {
+            size = ChipSize;
+        }
+        else
+        {
+            // every other role uses the normal size
+        }
+
+        UiLog.Verbose($"UiKit.SizeOfRole({role}): returns {size}");
+        return size;
+    }
 
     /// <summary>The text colour of a role.</summary>
     public static Color ColorOf(TextRole role)
@@ -49,10 +73,34 @@ public static partial class UiKit
     }
 
     private static Color ColorOfRole(TextRole role)
-        => role == TextRole.Name ? NameColor
-            : role is TextRole.Value or TextRole.Section ? ValueColor
-            : role is TextRole.Note or TextRole.SmallNote or TextRole.SectionMuted ? TextDim
-            : role == TextRole.Good ? Good
-            : role == TextRole.Bad ? Bad
-            : Text;
+    {
+        Color color = Text;
+        if (role == TextRole.Name)
+        {
+            color = NameColor;
+        }
+        else if (role == TextRole.Value || role == TextRole.Section)
+        {
+            color = ValueColor;
+        }
+        else if (role == TextRole.Note || role == TextRole.SmallNote || role == TextRole.SectionMuted)
+        {
+            color = TextDim;
+        }
+        else if (role == TextRole.Good)
+        {
+            color = Good;
+        }
+        else if (role == TextRole.Bad)
+        {
+            color = Bad;
+        }
+        else
+        {
+            // every other role uses the normal colour
+        }
+
+        UiLog.Verbose($"UiKit.ColorOfRole({role}): returns {color}");
+        return color;
+    }
 }

@@ -504,9 +504,9 @@ internal sealed class HubModel
 
     private sealed class Tab
     {
-        public string Id;
-        public int Order;
-        public int Seq;
-        public string Title;
+        internal string Id;
+        internal int Order;
+        internal int Seq;
+        internal string Title;
     }
 }

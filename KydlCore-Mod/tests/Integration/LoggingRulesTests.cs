@@ -228,6 +228,10 @@ public class LoggingRulesTests
                 {
                     depth--;
                 }
+                else
+                {
+                    // other characters do not change the depth
+                }
             }
 
             if (opened && depth <= 0)

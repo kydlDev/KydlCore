@@ -255,13 +255,15 @@ internal static class KeyHintPanels
         return "no panel shown";
     }
 
+    private static bool CannotAim(Player p) => p == null || p.IsDead() || Game.IsPaused();
+
     private static bool ChatOrInventoryOpen()
         => (Chat.instance != null && Chat.instance.IsChatDialogWindowVisible()) || InventoryGui.IsVisible();
 
     private static string ItemInHand(KeyHints hints)
     {
         Player p = Player.m_localPlayer;
-        bool blocked = !HintsEnabled(hints) || p == null || p.IsDead() || Game.IsPaused() || ChatOrInventoryOpen();
+        bool blocked = !HintsEnabled(hints) || CannotAim(p) || ChatOrInventoryOpen();
         ItemDrop.ItemData data = blocked ? null : p.GetCurrentWeapon();
         string name = data == null || data.m_dropPrefab == null ? null : data.m_dropPrefab.name;
         if (CoreLog.Due("KeyHintPanels.ItemInHand", CoreLog.Normal))

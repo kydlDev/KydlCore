@@ -178,6 +178,9 @@ internal static partial class KyPageView
                     rebuild();
                 }));
                 break;
+            default:
+                ModLog.Verbose($"KyPageView.AddRow: no view for {row?.GetType().Name ?? "null"} - skipped");
+                break;
         }
     }
 

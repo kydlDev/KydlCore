@@ -123,6 +123,10 @@ internal static class TriggerRules
             sb.Append('-');
             nowDash = true;
         }
+        else
+        {
+            // a repeated separator or a leading one adds nothing
+        }
 
         if (CoreLog.On)
         {
