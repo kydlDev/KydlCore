@@ -131,4 +131,26 @@ public static class Loc
             return tResult;
         }
     }
+
+    /// <summary>
+    ///     The text of a key registered by a mod (KyConfigText: the F6 page), in the game's language. A mod that did not
+    ///     register the key, or a language without it, shows the <paramref name="english" /> text. Expected outcome: never
+    ///     null, never a "[key]".
+    /// </summary>
+    internal static string TextFor(ModContext ctx, string key, string english)
+    {
+        string text = english;
+        if (ctx != null && ctx.English.ContainsKey(key))
+        {
+            Localization l = Localization.instance;
+            string shown = l != null ? ModContexts.ReplaceMissing(l.Localize($"${key}")) : ctx.English[key];
+            if (!string.IsNullOrEmpty(shown) && shown.IndexOf('[') != 0)
+            {
+                text = shown;
+            }
+        }
+
+        ModLog.Verbose($"Loc.TextFor: returns '{text}' for {key}");
+        return text;
+    }
 }

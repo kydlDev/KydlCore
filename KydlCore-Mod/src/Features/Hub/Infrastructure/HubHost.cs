@@ -321,7 +321,7 @@ internal static class HubHost
             // never ConfigPage with no sections: that means "every section of the mod"
             if (plain.Count > 0)
             {
-                _config = new ConfigPage(info.Instance.Config, plain.ToArray());
+                _config = new ConfigPage(info.Instance.Config, plain.ToArray(), ModContexts.For(info.Instance.GetType().Assembly));
             }
 
             if (panel == null)
@@ -451,7 +451,7 @@ internal static class HubHost
 
         try
         {
-            _config = new ConfigPage(info.Instance.Config);
+            _config = new ConfigPage(info.Instance.Config, null, ModContexts.For(info.Instance.GetType().Assembly));
             {
                 VisualElement autoPage = _config.Root;
                 if (CoreLog.On)

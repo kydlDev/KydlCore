@@ -1,0 +1,244 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using KydlCore.Core;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
+
+namespace KydlCore.Common;
+
+/// <summary>
+///     SHARED (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's MaterialReplacer). A prefab made in Unity cannot hold the
+///     game's own materials and shaders: it names a placeholder material <c>_REPLACE_&lt;game material&gt;</c> and
+///     <see cref="SwapMaterials" /> puts the game's real material in its place once the game has loaded;
+///     <see cref="SwapShaders" /> gives every material of the prefab one of the game's shaders. Register in Awake; a
+///     prefab registered after the swap ran is swapped at once.
+/// </summary>
+public static class KyMaterials
+{
+    private sealed class MaterialJob
+    {
+        internal GameObject Prefab;
+        internal bool Mock;
+        internal ModContext Context;
+    }
+
+    private sealed class ShaderJob
+    {
+        internal GameObject Prefab;
+        internal KyShaderKind Kind;
+        internal ModContext Context;
+    }
+
+    private static readonly List<MaterialJob> MaterialJobs = new();
+    private static readonly List<ShaderJob> ShaderJobs = new();
+    private static readonly Dictionary<string, Material> GameMaterials = new();
+    private static readonly Dictionary<string, Shader> GameShaders = new();
+    private static bool _applied;
+
+    /// <summary>True once the swap ran (after the game's ZoneSystem started).</summary>
+    public static bool Applied => _applied;
+
+    /// <summary>
+    ///     Every material of <paramref name="prefab" /> whose name starts with <c>_REPLACE_</c> (or <c>JVLmock_</c> when
+    ///     <paramref name="jotunnMock" />) becomes the game's material of the name after the prefix. Expected outcome:
+    ///     true when the prefab is registered (or swapped at once).
+    /// </summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool SwapMaterials(GameObject prefab, bool jotunnMock = false)
+    {
+        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        bool taken = prefab != null;
+        if (taken)
+        {
+            var job = new MaterialJob { Prefab = prefab, Mock = jotunnMock, Context = ctx };
+            MaterialJobs.Add(job);
+            if (_applied)
+            {
+                SwapOneMaterialJob(job);
+            }
+        }
+
+        ModLog.Verbose(ctx,
+            $"KyMaterials.SwapMaterials: '{(prefab == null ? "<none>" : prefab.name)}' mock={jotunnMock} - " +
+            $"registered={taken}, swapped at once={taken && _applied}");
+        return taken;
+    }
+
+    /// <summary>
+    ///     Every material of <paramref name="prefab" /> uses the game's shader of <paramref name="kind" />. Expected
+    ///     outcome: true when the prefab is registered (or swapped at once).
+    /// </summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool SwapShaders(GameObject prefab, KyShaderKind kind)
+    {
+        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        bool taken = prefab != null;
+        if (taken)
+        {
+            var job = new ShaderJob { Prefab = prefab, Kind = kind, Context = ctx };
+            ShaderJobs.Add(job);
+            if (_applied)
+            {
+                SwapOneShaderJob(job);
+            }
+        }
+
+        ModLog.Verbose(ctx,
+            $"KyMaterials.SwapShaders: '{(prefab == null ? "<none>" : prefab.name)}' kind={kind} - " +
+            $"registered={taken}, swapped at once={taken && _applied}");
+        return taken;
+    }
+
+    /// <summary>
+    ///     Called once when the game's ZoneSystem started (MaterialPatches). Runs every registered job. Expected
+    ///     outcome: the number of jobs run (0 on a server without a graphics device).
+    /// </summary>
+    internal static int Apply()
+    {
+        if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null || _applied)
+        {
+            ModLog.Verbose($"KyMaterials.Apply: nothing to do - no graphics device or done already (applied={_applied})");
+            return 0;
+        }
+
+        CollectGameMaterials();
+        CollectGameShaders();
+        foreach (MaterialJob job in MaterialJobs)
+        {
+            SwapOneMaterialJob(job);
+        }
+
+        foreach (ShaderJob job in ShaderJobs)
+        {
+            SwapOneShaderJob(job);
+        }
+
+        _applied = true;
+        int ran = MaterialJobs.Count + ShaderJobs.Count;
+        ModLog.Info($"KyMaterials.Apply: {MaterialJobs.Count} material job(s) and {ShaderJobs.Count} shader job(s) done " +
+                    $"({GameMaterials.Count} game materials, {GameShaders.Count} shaders known)");
+        return ran;
+    }
+
+    private static void CollectGameMaterials()
+    {
+        foreach (Material material in Resources.FindObjectsOfTypeAll<Material>())
+        {
+            GameMaterials[material.name] = material;
+        }
+
+        ModLog.Verbose($"KyMaterials.CollectGameMaterials: {GameMaterials.Count} materials");
+    }
+
+    private static void CollectGameShaders()
+    {
+        foreach (AssetBundle bundle in Resources.FindObjectsOfTypeAll<AssetBundle>())
+        {
+            AddShadersOf(bundle);
+        }
+
+        ModLog.Verbose($"KyMaterials.CollectGameShaders: {GameShaders.Count} shaders");
+    }
+
+    private static void AddShadersOf(AssetBundle bundle)
+    {
+        try
+        {
+            Shader[] shaders = bundle.LoadAllAssets<Shader>();
+            foreach (Shader shader in shaders)
+            {
+                GameShaders[shader.name] = shader;
+            }
+
+            ModLog.Verbose($"KyMaterials.AddShadersOf: '{bundle.name}' - {shaders.Length} shader(s)");
+        }
+        catch (Exception e)
+        {
+            // Streamed scene bundles cannot load assets: they hold no shaders, so skipping them loses nothing.
+            ModLog.Verbose($"KyMaterials.AddShadersOf: '{bundle.name}' skipped - {e.GetType().Name}");
+        }
+    }
+
+    private static void SwapOneMaterialJob(MaterialJob job)
+    {
+        if (job.Prefab == null)
+        {
+            ModLog.Verbose(job.Context, "KyMaterials.SwapOneMaterialJob: prefab is gone - skipped");
+            return;
+        }
+
+        int replaced = 0;
+        foreach (Renderer renderer in job.Prefab.GetComponentsInChildren<Renderer>(true))
+        {
+            Material[] materials = renderer.sharedMaterials;
+            for (int i = 0; i < materials.Length; i++)
+            {
+                Material swapped = ReplacementFor(materials[i], job);
+                if (swapped != materials[i])
+                {
+                    materials[i] = swapped;
+                    replaced++;
+                }
+            }
+
+            renderer.sharedMaterials = materials;
+        }
+
+        ModLog.Verbose(job.Context, $"KyMaterials: '{job.Prefab.name}' - {replaced} material(s) replaced");
+    }
+
+    private static Material ReplacementFor(Material original, MaterialJob job)
+    {
+        Material result = original;
+        if (original != null && KyMaterialRules.IsPlaceholder(original.name, job.Mock))
+        {
+            string wanted = KyMaterialRules.GameMaterialName(original.name, job.Mock);
+            if (GameMaterials.TryGetValue(wanted, out Material found))
+            {
+                result = found;
+            }
+            else
+            {
+                ModLog.Warn(job.Context, $"KyMaterials: no game material named '{wanted}' for '{job.Prefab.name}'");
+            }
+        }
+
+        ModLog.Verbose(job.Context,
+            $"KyMaterials.ReplacementFor: '{(original == null ? "<none>" : original.name)}' -> " +
+            $"'{(result == null ? "<none>" : result.name)}'");
+        return result;
+    }
+
+    private static void SwapOneShaderJob(ShaderJob job)
+    {
+        if (job.Prefab == null)
+        {
+            ModLog.Verbose(job.Context, "KyMaterials.SwapOneShaderJob: prefab is gone - skipped");
+            return;
+        }
+
+        string wanted = KyMaterialRules.ShaderName(job.Kind);
+        GameShaders.TryGetValue(wanted, out Shader shader);
+        int changed = 0;
+        if (shader != null)
+        {
+            foreach (Renderer renderer in job.Prefab.GetComponentsInChildren<Renderer>(true))
+            {
+                foreach (Material material in renderer.sharedMaterials)
+                {
+                    if (material != null && material.shader != shader)
+                    {
+                        material.shader = shader;
+                        changed++;
+                    }
+                }
+            }
+        }
+
+        ModLog.Verbose(job.Context,
+            $"KyMaterials: '{job.Prefab.name}' shader '{wanted}' - found={shader != null}, {changed} material(s) changed");
+    }
+}

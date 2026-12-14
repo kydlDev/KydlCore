@@ -44,6 +44,8 @@ internal sealed partial class ConfigPage : IDisposable
     internal const string ScaledClass = "kydl-font-scaled";
 
     private readonly ConfigFile _file;
+    private readonly ModContext _ctx; // the mod whose texts the page shows in the player's language (null: English)
+    private readonly string _modSlug;
 
     // text / number boxes by entry: when a write of the page makes the MOD change another entry (a colour row keeps
     // "Hex" in step with Red / Green / Blue), that box is updated in place - no redraw, so a slider that is being
@@ -60,9 +62,11 @@ internal sealed partial class ConfigPage : IDisposable
 
     private ConfigEntryBase _writingEntry; // the entry this page is writing right now
 
-    internal ConfigPage(ConfigFile file, string[] sections = null)
+    internal ConfigPage(ConfigFile file, string[] sections = null, ModContext ctx = null)
     {
         _file = file;
+        _ctx = ctx;
+        _modSlug = KyConfigText.ModSlug(ctx);
         _sections = sections != null && sections.Length > 0 ? sections : null;
         Root.style.flexShrink = 0;
         _file.SettingChanged += OnSettingChanged;
@@ -204,7 +208,7 @@ internal sealed partial class ConfigPage : IDisposable
         foreach (IGrouping<string, ConfigEntryBase> section in
                  shown.GroupBy(e => e.Definition.Section)) // GroupBy keeps the order of first appearance
         {
-            Root.Add(UiControls.Heading(section.Key));
+            Root.Add(UiControls.Heading(Text(KyConfigText.SectionKey(_modSlug, section.Key), section.Key)));
             foreach (ConfigEntryBase entry in section)
             {
                 Root.Add(Control(entry));
@@ -258,9 +262,18 @@ internal sealed partial class ConfigPage : IDisposable
         }
     }
 
+    // The text in the player's language (the English one when the mod registered no translation key for it).
+    private string Text(string key, string english)
+    {
+        string text = Loc.TextFor(_ctx, key, english);
+        ModLog.Verbose($"ConfigPage.Text: returns '{text}'");
+        return text;
+    }
+
     private VisualElement Control(ConfigEntryBase entry)
     {
-        string key = entry.Definition.Key;
+        string key = Text(KyConfigText.NameKey(_modSlug, entry.Definition.Section, entry.Definition.Key),
+            entry.Definition.Key);
         var box = new VisualElement();
         box.style.flexShrink = 0;
         IEnumerable<object> tags = Tags(entry);
@@ -284,7 +297,8 @@ internal sealed partial class ConfigPage : IDisposable
         string text = entry.Description == null ? null : entry.Description.Description;
         if (!string.IsNullOrEmpty(text))
         {
-            box.Add(UiControls.Note(text));
+            box.Add(UiControls.Note(Text(
+                KyConfigText.DescriptionKey(_modSlug, entry.Definition.Section, entry.Definition.Key), text)));
         }
 
         ModLog.Verbose(
