@@ -339,14 +339,24 @@ public static class KyPadMask
             object action = def?.GetType().GetProperty("ButtonAction")?.GetValue(def, null);
             if (action?.GetType().GetProperty("bindings")?.GetValue(action, null) is IEnumerable bindings)
             {
-                foreach (object b in bindings)
-                {
-                    string path = b.GetType().GetProperty("effectivePath")?.GetValue(b, null) as string;
-                    if (!string.IsNullOrEmpty(path) && path.StartsWith("<Gamepad>", StringComparison.OrdinalIgnoreCase))
-                    {
-                        paths.Add(path);
-                    }
-                }
+                AddGamepadPaths(bindings, paths);
+            }
+        }
+    }
+
+    private static void AddGamepadPaths(IEnumerable bindings, List<string> paths)
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPadMask.AddGamepadPaths", CoreLog.Normal, $"KyPadMask.AddGamepadPaths({paths.Count} known)");
+        }
+
+        foreach (object b in bindings)
+        {
+            string path = b.GetType().GetProperty("effectivePath")?.GetValue(b, null) as string;
+            if (!string.IsNullOrEmpty(path) && path.StartsWith("<Gamepad>", StringComparison.OrdinalIgnoreCase))
+            {
+                paths.Add(path);
             }
         }
     }

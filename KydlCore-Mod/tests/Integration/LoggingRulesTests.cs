@@ -141,6 +141,23 @@ public class LoggingRulesTests
             "Claude/lessons/scripts/add_method_logging.py adds them)");
     }
 
+    private static IEnumerable<string> SilentReturns(string f, string[] lines, Method m)
+    {
+        for (int k = m.Open + 1; k < m.Close; k++)
+        {
+            string code = Code(lines[k]);
+            if (!Return.IsMatch(code) || code.Contains("yield") || code.Contains("=>"))
+            {
+                continue;
+            }
+
+            if (!Logs(code) && !Logs(StatementAbove(lines, k)))
+            {
+                yield return Path.GetFileName(f) + ":" + (k + 1) + " in " + m.Name;
+            }
+        }
+    }
+
     [Test]
     public void EveryReturn_IsLogged()
     {
@@ -150,19 +167,7 @@ public class LoggingRulesTests
             string[] lines = File.ReadAllLines(f);
             foreach (Method m in Methods(f, lines))
             {
-                for (int k = m.Open + 1; k < m.Close; k++)
-                {
-                    string code = Code(lines[k]);
-                    if (!Return.IsMatch(code) || code.Contains("yield") || code.Contains("=>"))
-                    {
-                        continue;
-                    }
-
-                    if (!Logs(code) && !Logs(StatementAbove(lines, k)))
-                    {
-                        silent.Add(Path.GetFileName(f) + ":" + (k + 1) + " in " + m.Name);
-                    }
-                }
+                silent.AddRange(SilentReturns(f, lines, m));
             }
         }
 

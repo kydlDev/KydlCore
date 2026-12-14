@@ -228,6 +228,27 @@ public static class TestArena
         }
     }
 
+    /// Lowest and highest ground and whether any of the 40 x 40 m area is under water.
+    private static (float Lo, float Hi, bool Wet) Survey(ModContext ctx, ZoneSystem zs, Vector3 c)
+    {
+        float lo = float.MaxValue, hi = float.MinValue;
+        bool wet = false;
+        for (float x = -AreaHalf; x <= AreaHalf; x += X5)
+        {
+            for (float z = -AreaHalf; z <= AreaHalf; z += Z5)
+            {
+                Vector3 q = c + new Vector3(x, 0f, z);
+                float h = zs.GetGroundHeight(q);
+                lo = Mathf.Min(lo, h);
+                hi = Mathf.Max(hi, h);
+                wet |= Floating.GetLiquidLevel(new Vector3(q.x, h, q.z)) - h > MaxWater;
+            }
+        }
+
+        ModLog.Verbose(ctx, $"TestArena.Survey: lo={lo}, hi={hi}, wet={wet}");
+        return (lo, hi, wet);
+    }
+
     /// The 16 directions at ArenaMetres from the start, flattest dry 40 x 40 m area first.
     private static Vector3[] Rank(ModContext ctx, Vector3 start)
     {
@@ -243,23 +264,7 @@ public static class TestArena
                 continue;
             }
 
-            float lo = float.MaxValue, hi = float.MinValue;
-            bool wet = false;
-            for (float x = -AreaHalf; x <= AreaHalf; x += X5)
-            {
-                for (float z = -AreaHalf; z <= AreaHalf; z += Z5)
-                {
-                    Vector3 q = c + new Vector3(x, 0f, z);
-                    float h = zs.GetGroundHeight(q);
-                    lo = Mathf.Min(lo, h);
-                    hi = Mathf.Max(hi, h);
-                    if (Floating.GetLiquidLevel(new Vector3(q.x, h, q.z)) - h > MaxWater)
-                    {
-                        wet = true;
-                    }
-                }
-            }
-
+            (float lo, float hi, bool wet) = Survey(ctx, zs, c);
             float score = hi - lo + (wet ? 1000f : 0f);
             ModLog.Verbose(ctx, $"TestArena: direction {k} uneven {(hi - lo).ToString("F1")} m, water {wet}");
             spots.Add(new KeyValuePair<float, Vector3>(score, new Vector3(c.x, zs.GetGroundHeight(c) + Plus0_2, c.z)));
