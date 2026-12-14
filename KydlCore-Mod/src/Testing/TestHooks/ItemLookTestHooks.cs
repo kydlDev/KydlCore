@@ -77,6 +77,15 @@ internal static partial class ItemLookTestHooks
         return piece != null ? (piece.m_name, piece.m_description) : (e.NameToken, "");
     }
 
+    private static (string Texture, float Width, float Height, bool Bad) IconFacts(Sprite icon)
+    {
+        string tex = icon != null && icon.texture != null ? icon.texture.name : "";
+        float w = icon != null ? icon.rect.width : 0f, h = icon != null ? icon.rect.height : 0f;
+        string lower = (tex + " " + (icon != null ? icon.name : "")).ToLowerInvariant();
+        bool bad = icon == null || Math.Min(w, h) < 64f || NamedLikeALogo(lower, tex);
+        return (tex, w, h, bad);
+    }
+
     private static void LookAt(KyEntry e, HashSet<string> seenIcons, LookTally tally)
     {
         tally.Entries++;
@@ -87,10 +96,7 @@ internal static partial class ItemLookTestHooks
         bool nameBad = BadText(shown, token);
         bool descBad = !string.IsNullOrEmpty(desc) && BadText(shownDesc, desc);
         Sprite icon = e.Icon;
-        string tex = icon != null && icon.texture != null ? icon.texture.name : "";
-        float w = icon != null ? icon.rect.width : 0f, h = icon != null ? icon.rect.height : 0f;
-        string lower = (tex + " " + (icon != null ? icon.name : "")).ToLowerInvariant();
-        bool iconBad = icon == null || Math.Min(w, h) < 64f || NamedLikeALogo(lower, tex);
+        (string tex, float w, float h, bool iconBad) = IconFacts(icon);
         tally.BadName += nameBad ? 1 : 0;
         tally.BadDesc += descBad ? 1 : 0;
         tally.BadIcon += iconBad ? 1 : 0;
@@ -117,6 +123,24 @@ internal static partial class ItemLookTestHooks
         return s != null && s.Length > Length60 ? s.Substring(0, Substring60) + "..." : s;
     }
 
+    private static (CraftingStation Station, float Distance) NearestStation(string name, Vector3 from)
+    {
+        CraftingStation best = null;
+        float bestDistance = float.MaxValue;
+        foreach (CraftingStation s in Object.FindObjectsByType<CraftingStation>(FindObjectsSortMode.None)
+                     .Where(x => x.gameObject.name.StartsWith(name, StringComparison.OrdinalIgnoreCase)))
+        {
+            float d = Vector3.Distance(s.transform.position, from);
+            if (d < bestDistance)
+            {
+                best = s;
+                bestDistance = d;
+            }
+        }
+
+        return (best, bestDistance);
+    }
+
     /// <summary>
     ///     Opens the game's own inventory + crafting panel at the crafting station named <paramref name="station" />
     ///     that is closest to the player (spawn it first). Expected outcome: "craft menu open at STATION, N recipe(s)"
@@ -131,23 +155,7 @@ internal static partial class ItemLookTestHooks
             return "no local player";
         }
 
-        CraftingStation best = null;
-        float bestDistance = float.MaxValue;
-        foreach (CraftingStation s in Object.FindObjectsByType<CraftingStation>(FindObjectsSortMode.None))
-        {
-            if (!s.gameObject.name.StartsWith(station, StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-
-            float d = Vector3.Distance(s.transform.position, player.transform.position);
-            if (d < bestDistance)
-            {
-                best = s;
-                bestDistance = d;
-            }
-        }
-
+        (CraftingStation best, float bestDistance) = NearestStation(station, player.transform.position);
         if (best == null)
         {
             return "no crafting station '" + station + "' in the scene";
@@ -248,20 +256,15 @@ internal static partial class ItemLookTestHooks
         {
             GameObject go = e.PrefabObject;
             ItemDrop drop = go != null ? go.GetComponent<ItemDrop>() : null;
-            Piece piece = go != null ? go.GetComponent<Piece>() : null;
-            string pieceKey = piece != null ? piece.m_name : null;
-            string key = drop != null ? drop.m_itemData.m_shared.m_name : pieceKey;
+            string key = LearnKey(go, drop);
             if (key == null || !Learnable(e))
             {
                 continue; // nothing to learn: an item without an enabled recipe, a piece in no build tool's table
             }
 
             total++;
-            if (known.Contains(key))
-            {
-                got++;
-            }
-            else
+            got += known.Contains(key) ? 1 : 0;
+            if (!known.Contains(key))
             {
                 missing.Append(missing.Length > 0 ? ", " : "").Append(e.Prefab).Append(Why(p, go, drop));
             }
@@ -270,6 +273,13 @@ internal static partial class ItemLookTestHooks
         string result = "known " + got + " of " + total + (missing.Length > 0 ? ", unknown: " + missing : "");
         ModLog.Info("ItemsKnown: " + mod + " - " + result);
         return result;
+    }
+
+    private static string LearnKey(GameObject go, ItemDrop drop)
+    {
+        Piece piece = go != null ? go.GetComponent<Piece>() : null;
+        string pieceKey = piece != null ? piece.m_name : null;
+        return drop != null ? drop.m_itemData.m_shared.m_name : pieceKey;
     }
 
     /// <summary>
@@ -294,29 +304,35 @@ internal static partial class ItemLookTestHooks
 
         var stations = AccessTools.Field(typeof(Player), "m_knownStations")?.GetValue(p) as Dictionary<string, int>;
         var mats = AccessTools.Field(typeof(Player), "m_knownMaterial")?.GetValue(p) as HashSet<string>;
-        string station = "none";
-        if (recipe.m_craftingStation != null)
-        {
-            int lvl = -1;
-            if (stations != null)
-            {
-                stations.TryGetValue(recipe.m_craftingStation.m_name, out lvl);
-            }
+        string station = StationText(recipe, stations);
+        string lacksText = LacksText(recipe, mats);
+        string result = " [station " + station + "; unknown materials: " +
+                        lacksText + "]";
+        ModLog.Info("Why: " + go.name + result);
+        return result;
+    }
 
-            station = recipe.m_craftingStation.name + " lvl " + recipe.m_minStationLevel + " (known " +
-                      (stations != null && stations.ContainsKey(recipe.m_craftingStation.m_name)
-                          ? lvl.ToString()
-                          : "no") + ")";
+    private static string StationText(Recipe recipe, Dictionary<string, int> stations)
+    {
+        if (recipe.m_craftingStation == null)
+        {
+            return "none";
         }
 
-        var lacks = new StringBuilder();
-        foreach (Piece.Requirement r in recipe.m_resources)
+        string known = "no";
+        if (stations != null && stations.TryGetValue(recipe.m_craftingStation.m_name, out int lvl))
         {
-            if (r == null || r.m_resItem == null)
-            {
-                continue;
-            }
+            known = lvl.ToString();
+        }
 
+        return recipe.m_craftingStation.name + " lvl " + recipe.m_minStationLevel + " (known " + known + ")";
+    }
+
+    private static string LacksText(Recipe recipe, HashSet<string> mats)
+    {
+        var lacks = new StringBuilder();
+        foreach (Piece.Requirement r in recipe.m_resources.Where(x => x != null && x.m_resItem != null))
+        {
             string n = r.m_resItem.m_itemData.m_shared.m_name;
             if (mats == null || !mats.Contains(n))
             {
@@ -324,10 +340,7 @@ internal static partial class ItemLookTestHooks
             }
         }
 
-        string result = " [station " + station + "; unknown materials: " +
-                        (lacks.Length > 0 ? lacks.ToString() : "none") + "]";
-        ModLog.Info("Why: " + go.name + result);
-        return result;
+        return lacks.Length > 0 ? lacks.ToString() : "none";
     }
 
     private static bool Learnable(KyEntry e)
