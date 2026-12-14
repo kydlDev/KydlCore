@@ -13,7 +13,7 @@ namespace KydlCore.Common;
 ///     (Integrations/Harmony/SkillPatches). Not ported: the "raiseskill / resetskill &lt;name&gt;" cheat console
 ///     commands for custom skills.
 /// </summary>
-public static class KySkills
+public static partial class KySkills
 {
     private static readonly Dictionary<Skills.SkillType, Skills.SkillDef> Defs = new();
 

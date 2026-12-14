@@ -22,4 +22,7 @@ internal interface IKyGameSide
 
     /// Adds a contribution's prefab to the game. Expected outcome: Accepted when the game side took it.
     KyResult Register(KyContribution contribution, string id);
+
+    /// Puts the (changed) recipe of a registered contribution on the game's recipe / piece. Expected outcome: true when it was updated.
+    bool RefreshRecipe(KyContribution contribution, string id);
 }

@@ -11,7 +11,7 @@ namespace KydlCore.Common;
 ///     that wakes up or copies the menu one (Integrations/Harmony/PrefabPatches), so ObjectDB.GetStatusEffect(name
 ///     hash) finds it in the menu and in every world.
 /// </summary>
-public static class KyStatusEffects
+public static partial class KyStatusEffects
 {
     private static readonly List<StatusEffect> Added = new();
 

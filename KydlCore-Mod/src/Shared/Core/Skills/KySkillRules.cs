@@ -85,4 +85,21 @@ public static class KySkillRules
 
         return token;
     }
+
+    /// <summary>
+    ///     The level a skill has after a death that takes <paramref name="lossPercent" /> percent of it. Expected
+    ///     outcome: the new level, never below 0 (a loss outside 0-100 is cut to that range).
+    /// </summary>
+    public static float LevelAfterLoss(float level, int lossPercent)
+    {
+        int loss = lossPercent < 0 ? 0 : lossPercent > 100 ? 100 : lossPercent;
+        float after = level - level * loss / 100f;
+        after = after < 0f ? 0f : after;
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KySkillRules.LevelAfterLoss: level {level} loss {lossPercent}% -> {after}");
+        }
+
+        return after;
+    }
 }
