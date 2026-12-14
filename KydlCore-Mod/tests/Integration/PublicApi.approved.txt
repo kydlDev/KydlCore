@@ -1,17 +1,13 @@
 class KydlCore.Bootstrap.Plugin
-  field KydlCore.Bootstrap.Plugin::BundleName : System.String = kydlcore
-  field KydlCore.Bootstrap.Plugin::ModGuid : System.String = com.kydldev.KydlCore
-  field KydlCore.Bootstrap.Plugin::ModName : System.String = KydlCore
-  field KydlCore.Bootstrap.Plugin::ModVersion : System.String
   method System.Void KydlCore.Bootstrap.Plugin::.ctor()
 static class KydlCore.Common.ConfigManagerRefresh
   method System.Boolean KydlCore.Common.ConfigManagerRefresh::Rebuild()
   method System.String[] KydlCore.Common.ConfigManagerRefresh::get_KnownGuids()
 static class KydlCore.Common.ConfigOrder
-  field KydlCore.Common.ConfigOrder::FirstOrder : System.Int32 = 1000
-  field KydlCore.Common.ConfigOrder::LastOrder : System.Int32 = -1000
   method BepInEx.Configuration.ConfigDescription KydlCore.Common.ConfigOrder::First(System.String,BepInEx.Configuration.AcceptableValueBase)
   method BepInEx.Configuration.ConfigDescription KydlCore.Common.ConfigOrder::Last(System.String,BepInEx.Configuration.AcceptableValueBase)
+  method System.Int32 KydlCore.Common.ConfigOrder::get_FirstOrder()
+  method System.Int32 KydlCore.Common.ConfigOrder::get_LastOrder()
 sealed class KydlCore.Common.ConfigReloader
   method System.Boolean KydlCore.Common.ConfigReloader::Tick()
   method System.Boolean KydlCore.Common.ConfigReloader::get_Watching()
@@ -21,7 +17,7 @@ static class KydlCore.Common.ConfigTools
   method System.Int32 KydlCore.Common.ConfigTools::ApplyCommaFix(BepInEx.Configuration.ConfigFile,System.String[])
   method System.Int32 KydlCore.Common.ConfigTools::DropRemoved(BepInEx.Configuration.ConfigFile)
   method System.String[] KydlCore.Common.ConfigTools::Capture(BepInEx.Configuration.ConfigFile)
-sealed class KydlCore.Common.ConfigurationManagerAttributes
+struct KydlCore.Common.ConfigurationManagerAttributes
   field KydlCore.Common.ConfigurationManagerAttributes::Browsable : System.Nullable`1<System.Boolean>
   field KydlCore.Common.ConfigurationManagerAttributes::Category : System.String
   field KydlCore.Common.ConfigurationManagerAttributes::CustomDrawer : System.Action`1<BepInEx.Configuration.ConfigEntryBase>
@@ -37,14 +33,13 @@ sealed class KydlCore.Common.ConfigurationManagerAttributes
   field KydlCore.Common.ConfigurationManagerAttributes::ReadOnly : System.Nullable`1<System.Boolean>
   field KydlCore.Common.ConfigurationManagerAttributes::ShowRangeAsPercent : System.Nullable`1<System.Boolean>
   field KydlCore.Common.ConfigurationManagerAttributes::StrToObj : System.Func`2<System.String,System.Object>
-  method System.Void KydlCore.Common.ConfigurationManagerAttributes::.ctor()
 sealed class KydlCore.Common.ExpectedWarning
   method System.Int32 KydlCore.Common.ExpectedWarning::get_Count()
   method System.String KydlCore.Common.ExpectedWarning::get_Text()
   method System.Void KydlCore.Common.ExpectedWarning::Dispose()
 static class KydlCore.Common.KyCategory
-  field KydlCore.Common.KyCategory::Name : System.String = KY-Items
   method System.String KydlCore.Common.KyCategory::For(System.String)
+  method System.String KydlCore.Common.KyCategory::get_Name()
 static class KydlCore.Common.KyClock
   method System.DateTimeOffset KydlCore.Common.KyClock::get_Now()
   method System.DateTimeOffset KydlCore.Common.KyClock::get_UtcNow()
@@ -59,8 +54,8 @@ abstract class KydlCore.Common.KyCommand
   method System.Void KydlCore.Common.KyCommand::.ctor()
   method System.Void KydlCore.Common.KyCommand::Run(System.String[])
 static class KydlCore.Common.KyCommands
-  field KydlCore.Common.KyCommands::KydlToolsGuid : System.String = com.kydldev.KydlTools
   method System.Boolean KydlCore.Common.KyCommands::Add(KydlCore.Common.KyCommand)
+  method System.String KydlCore.Common.KyCommands::get_KydlToolsGuid()
 static class KydlCore.Common.KyConfigText
   method System.Int32 KydlCore.Common.KyConfigText::Register(BepInEx.Configuration.ConfigFile)
 sealed class KydlCore.Common.KyConversion
@@ -371,15 +366,15 @@ static class KydlCore.Common.PieceLearning
   method System.Boolean KydlCore.Common.PieceLearning::KnowsPiece(Player,Piece)
   method System.Boolean KydlCore.Common.PieceLearning::Learn(Player,System.String)
 static class KydlCore.Common.TestArena
-  field KydlCore.Common.TestArena::AreaHalf : System.Single = 20
-  field KydlCore.Common.TestArena::ArenaMetres : System.Single = 70
-  field KydlCore.Common.TestArena::LanesKey : System.String = Kydl.TestArena.Lanes
-  field KydlCore.Common.TestArena::MaxWater : System.Single = 0.1
-  field KydlCore.Common.TestArena::MinSpawnMetres : System.Single = 16
-  field KydlCore.Common.TestArena::RankedKey : System.String = Kydl.TestArena.Ranked
-  field KydlCore.Common.TestArena::SpotKey : System.String = Kydl.TestArena.Spot
-  field KydlCore.Common.TestArena::StartKey : System.String = Kydl.TestArena.Start
+  method System.Single KydlCore.Common.TestArena::get_AreaHalf()
+  method System.Single KydlCore.Common.TestArena::get_ArenaMetres()
+  method System.Single KydlCore.Common.TestArena::get_MaxWater()
+  method System.Single KydlCore.Common.TestArena::get_MinSpawnMetres()
   method System.String KydlCore.Common.TestArena::MovePlayer()
+  method System.String KydlCore.Common.TestArena::get_LanesKey()
+  method System.String KydlCore.Common.TestArena::get_RankedKey()
+  method System.String KydlCore.Common.TestArena::get_SpotKey()
+  method System.String KydlCore.Common.TestArena::get_StartKey()
   method UnityEngine.Vector3 KydlCore.Common.TestArena::InFront(System.Single,System.Single)
   method UnityEngine.Vector3 KydlCore.Common.TestArena::get_Spot()
 sealed class KydlCore.Common.TestHookAttribute
@@ -388,11 +383,11 @@ sealed class KydlCore.Common.TestHookAttribute
 static class KydlCore.Common.TestLabSupport
   method System.String KydlCore.Common.TestLabSupport::RunInGameTests(System.Type,System.Boolean)
 static class KydlCore.Common.TestTerrainRestore
-  field KydlCore.Common.TestTerrainRestore::ZoneSnapshotKey : System.String = Kydl.TestCleanup.TerrainByZone
   method System.Int32 KydlCore.Common.TestTerrainRestore::Run(KydlCore.Common.ModContext,UnityEngine.Vector3)
+  method System.String KydlCore.Common.TestTerrainRestore::get_ZoneSnapshotKey()
 static class KydlCore.Common.TestWorldCleanup
-  field KydlCore.Common.TestWorldCleanup::TemplateKey : System.String = Kydl.TestCleanup.Template
   method System.String KydlCore.Common.TestWorldCleanup::Run(KydlCore.Common.ModContext,UnityEngine.Vector3)
+  method System.String KydlCore.Common.TestWorldCleanup::get_TemplateKey()
 sealed class KydlCore.Common.Tunable`1
   event KydlCore.Common.Tunable`1::SettingChanged : System.EventHandler
   method KydlCore.Common.Tunable`1<T> KydlCore.Common.Tunable`1::SetFromConfigOf(System.String)
@@ -458,15 +453,15 @@ interface KydlCore.Core.IOwnership
   method System.Boolean KydlCore.Core.IOwnership::get_IsOwner()
   method System.Int64 KydlCore.Core.IOwnership::get_OwnerId()
 static class KydlCore.Core.KyConfigTextRules
-  field KydlCore.Core.KyConfigTextRules::DescriptionSuffix : System.String = _desc
-  field KydlCore.Core.KyConfigTextRules::PartSeparator : System.String = __
-  field KydlCore.Core.KyConfigTextRules::Prefix : System.String = cfg_
-  field KydlCore.Core.KyConfigTextRules::ValueMark : System.String = _v_
   method System.String KydlCore.Core.KyConfigTextRules::DescriptionKey(System.String,System.String,System.String)
   method System.String KydlCore.Core.KyConfigTextRules::NameKey(System.String,System.String,System.String)
   method System.String KydlCore.Core.KyConfigTextRules::SectionKey(System.String,System.String)
   method System.String KydlCore.Core.KyConfigTextRules::Slug(System.String)
   method System.String KydlCore.Core.KyConfigTextRules::ValueKey(System.String,System.String,System.String,System.String)
+  method System.String KydlCore.Core.KyConfigTextRules::get_DescriptionSuffix()
+  method System.String KydlCore.Core.KyConfigTextRules::get_PartSeparator()
+  method System.String KydlCore.Core.KyConfigTextRules::get_Prefix()
+  method System.String KydlCore.Core.KyConfigTextRules::get_ValueMark()
 static class KydlCore.Core.KyCreatureRules
   method System.Collections.Generic.List`1<System.String> KydlCore.Core.KyCreatureRules::Names(System.String)
   method System.Int32 KydlCore.Core.KyCreatureRules::MaxLevel(System.Boolean)
@@ -486,11 +481,11 @@ enum KydlCore.Core.KyMapIcon
   field KydlCore.Core.KyMapIcon::Never : KydlCore.Core.KyMapIcon = 0
   field KydlCore.Core.KyMapIcon::value__ : System.Int32
 static class KydlCore.Core.KyMaterialRules
-  field KydlCore.Core.KyMaterialRules::MockPrefix : System.String = JVLmock_
-  field KydlCore.Core.KyMaterialRules::ReplacePrefix : System.String = _REPLACE_
   method System.Boolean KydlCore.Core.KyMaterialRules::IsPlaceholder(System.String,System.Boolean)
   method System.String KydlCore.Core.KyMaterialRules::GameMaterialName(System.String,System.Boolean)
   method System.String KydlCore.Core.KyMaterialRules::ShaderName(KydlCore.Core.KyShaderKind)
+  method System.String KydlCore.Core.KyMaterialRules::get_MockPrefix()
+  method System.String KydlCore.Core.KyMaterialRules::get_ReplacePrefix()
 static class KydlCore.Core.KyNetworkRules
   method System.Boolean KydlCore.Core.KyNetworkRules::IsAdminOnly(System.Collections.Generic.IEnumerable`1<System.Object>)
   method System.Boolean KydlCore.Core.KyNetworkRules::ModRequired(System.Enum)
@@ -767,7 +762,6 @@ sealed class KydlCore.Features.Items.Contracts.KyEntry
   method UnityEngine.Sprite KydlCore.Features.Items.Contracts.KyEntry::get_Icon()
 static class KydlCore.Features.Items.Contracts.KyItems
   event KydlCore.Features.Items.Contracts.KyItems::Changed : System.EventHandler
-  field KydlCore.Features.Items.Contracts.KyItems::CategoryName : System.String = KY-Items
   method KydlCore.Features.Items.Contracts.KyEntry KydlCore.Features.Items.Contracts.KyItems::Find(System.String)
   method KydlCore.Features.Items.Contracts.KyEntry KydlCore.Features.Items.Contracts.KyItems::FindById(System.String)
   method KydlCore.Features.Items.Contracts.KyResult KydlCore.Features.Items.Contracts.KyItems::Contribute(KydlCore.Features.Items.Contracts.KyContribution)
@@ -778,6 +772,7 @@ static class KydlCore.Features.Items.Contracts.KyItems
   method System.Collections.Generic.IEnumerable`1<KydlCore.Features.Items.Contracts.KyEntry> KydlCore.Features.Items.Contracts.KyItems::ByMod(System.String)
   method System.Collections.Generic.IReadOnlyList`1<KydlCore.Features.Items.Contracts.KyEntry> KydlCore.Features.Items.Contracts.KyItems::get_All()
   method System.Nullable`1<Piece/PieceCategory> KydlCore.Features.Items.Contracts.KyItems::get_Category()
+  method System.String KydlCore.Features.Items.Contracts.KyItems::get_CategoryName()
   method System.Void KydlCore.Features.Items.Contracts.KyItems::add_Changed(System.EventHandler)
   method System.Void KydlCore.Features.Items.Contracts.KyItems::remove_Changed(System.EventHandler)
 enum KydlCore.Features.Items.Contracts.KyKind
@@ -929,27 +924,27 @@ static class KydlCore.Ui.UiControls
 static class KydlCore.Ui.UiKit
   field KydlCore.Ui.UiKit::Bad : UnityEngine.Color
   field KydlCore.Ui.UiKit::Border : UnityEngine.Color
-  field KydlCore.Ui.UiKit::ButtonSize : System.Int32 = 21
-  field KydlCore.Ui.UiKit::ChipClass : System.String = kydl-colour-chip
-  field KydlCore.Ui.UiKit::FontSize : System.Int32 = 22
   field KydlCore.Ui.UiKit::Gold : UnityEngine.Color
   field KydlCore.Ui.UiKit::GoldDim : UnityEngine.Color
   field KydlCore.Ui.UiKit::Good : UnityEngine.Color
   field KydlCore.Ui.UiKit::NameColor : UnityEngine.Color
-  field KydlCore.Ui.UiKit::NameSize : System.Int32 = 24
   field KydlCore.Ui.UiKit::OnDark : UnityEngine.Color
   field KydlCore.Ui.UiKit::Owner : System.String
   field KydlCore.Ui.UiKit::Panel : UnityEngine.Color
   field KydlCore.Ui.UiKit::PanelHover : UnityEngine.Color
   field KydlCore.Ui.UiKit::PanelLight : UnityEngine.Color
-  field KydlCore.Ui.UiKit::SectionSize : System.Int32 = 24
-  field KydlCore.Ui.UiKit::SmallSize : System.Int32 = 18
   field KydlCore.Ui.UiKit::TabColor : UnityEngine.Color
   field KydlCore.Ui.UiKit::Text : UnityEngine.Color
   field KydlCore.Ui.UiKit::TextDim : UnityEngine.Color
   field KydlCore.Ui.UiKit::Track : UnityEngine.Color
   field KydlCore.Ui.UiKit::ValueColor : UnityEngine.Color
   method System.Int32 KydlCore.Ui.UiKit::SizeOf(KydlCore.Ui.TextRole)
+  method System.Int32 KydlCore.Ui.UiKit::get_ButtonSize()
+  method System.Int32 KydlCore.Ui.UiKit::get_FontSize()
+  method System.Int32 KydlCore.Ui.UiKit::get_NameSize()
+  method System.Int32 KydlCore.Ui.UiKit::get_SectionSize()
+  method System.Int32 KydlCore.Ui.UiKit::get_SmallSize()
+  method System.String KydlCore.Ui.UiKit::get_ChipClass()
   method System.Void KydlCore.Ui.UiKit::Borders(UnityEngine.UIElements.VisualElement,System.Single,UnityEngine.Color)
   method System.Void KydlCore.Ui.UiKit::ColourChip(UnityEngine.UIElements.VisualElement,UnityEngine.Color)
   method System.Void KydlCore.Ui.UiKit::Fade(UnityEngine.UIElements.VisualElement,System.String[])
@@ -977,7 +972,6 @@ static class KydlCore.Ui.UiLog
   method System.Void KydlCore.Ui.UiLog::Warn(System.String)
   method T KydlCore.Ui.UiLog::Within(System.String,System.Func`1<T>)
 static class KydlCore.Ui.UiPad
-  field KydlCore.Ui.UiPad::PadClass : System.String = kydl-pad
   method System.Boolean KydlCore.Ui.UiPad::Adjust(UnityEngine.UIElements.VisualElement,System.Int32)
   method System.Boolean KydlCore.Ui.UiPad::CanAdjust(UnityEngine.UIElements.VisualElement)
   method System.Boolean KydlCore.Ui.UiPad::Reveal(UnityEngine.UIElements.VisualElement)
@@ -987,6 +981,7 @@ static class KydlCore.Ui.UiPad
   method System.Boolean KydlCore.Ui.UiPad::Submit(UnityEngine.UIElements.VisualElement)
   method System.Collections.Generic.List`1<UnityEngine.UIElements.VisualElement> KydlCore.Ui.UiPad::Targets(UnityEngine.UIElements.VisualElement)
   method System.String KydlCore.Ui.UiPad::Describe(UnityEngine.UIElements.VisualElement)
+  method System.String KydlCore.Ui.UiPad::get_PadClass()
   method T KydlCore.Ui.UiPad::Mark(T,System.Action,System.Action`1<System.Int32>,System.Func`1<System.String>)
 sealed class KydlCore.Ui.UiScroll
   method System.Void KydlCore.Ui.UiScroll::.ctor(System.String)

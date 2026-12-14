@@ -36,13 +36,19 @@ public static partial class UiKit
     /// <summary>
     ///     Text sizes in px at the 1080p reference: section titles, normal text, button text, small text and notes.
     /// </summary>
-    public const int SectionSize = 24, FontSize = 22, ButtonSize = 21, SmallSize = 18;
+    public static int SectionSize { get; } = 24;
+
+    public static int FontSize { get; } = 22;
+
+    public static int ButtonSize { get; } = 21;
+
+    public static int SmallSize { get; } = 18;
 
     /// <summary>
     ///     Text size of the NAMES (setting and switch names). KydlCore build: a little bigger than normal text instead
     ///     of bold (D-043); the others = FontSize.
     /// </summary>
-    public const int NameSize = FontSize + 2;
+    public static int NameSize { get; } = FontSize + 2;
 
     // window height and top edge in % of the screen (the window is centred up and down); KydlCore build: 80% high
     // (D-048), the others 70%
@@ -60,7 +66,7 @@ public static partial class UiKit
     /// <summary>
     ///     Marks a colour chip: its text colour is the player's choice, the one text colour the hub does not replace.
     /// </summary>
-    public const string ChipClass = "kydl-colour-chip";
+    public static string ChipClass { get; } = "kydl-colour-chip";
 
     // palette (from FollowPlayer's Theme; dim text a little brighter: the user found grey notes hard to read)
     /// <summary>Window / panel background (Panel) and the lighter row and button background (PanelLight).</summary>

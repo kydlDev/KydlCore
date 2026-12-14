@@ -13,7 +13,7 @@ namespace KydlCore.Common;
 ///     </c>
 ///     .
 /// </summary>
-public sealed class ConfigurationManagerAttributes
+public struct ConfigurationManagerAttributes
 {
     /// <summary>False hides the entry from the manager and from the KY hub.</summary>
     public bool? Browsable;
