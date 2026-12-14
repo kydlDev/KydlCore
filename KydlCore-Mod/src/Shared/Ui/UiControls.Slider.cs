@@ -75,6 +75,22 @@ public static partial class UiControls
         return input;
     }
 
+    // D-176: A types a value, left / right step it
+    private static void MarkSliderForPad(VisualElement box, TextField input, float step, string format,
+        Func<float> get, Action<float> set)
+    {
+        string padOwner = UiLog.Owner;
+        UiPad.Mark(box, () => input.Focus(),
+            d => UiLog.Within(padOwner, () =>
+            {
+                set(get() + d * step);
+                UiLog.Verbose($"Ui: slider set to {get().ToString(format)} (gamepad)");
+                return get();
+            }),
+            () => $"Slider {get().ToString(format)}");
+        UiLog.Verbose("UiControls.MarkSliderForPad");
+    }
+
     // --- slider
     // -----------------------------------------------------------------------------------------------------------
     /// A thin slider with a round handle and a number box (type a value, Enter or click elsewhere applies it). `format`
@@ -156,16 +172,7 @@ public static partial class UiControls
                 input.Blur();
             }
         }));
-        float step = PadStep(min, max, format);
-        string padOwner = UiLog.Owner;
-        UiPad.Mark(box, () => input.Focus(), // D-176: A types a value, left / right step it
-            d => UiLog.Within(padOwner, () =>
-            {
-                Set(v + d * step);
-                UiLog.Verbose($"Ui: slider set to {v.ToString(format)} (gamepad)");
-                return v;
-            }),
-            () => $"Slider {v.ToString(format)}");
+        MarkSliderForPad(box, input, PadStep(min, max, format), format, () => v, Set);
         Show();
         {
             VisualElement sliderResult = box;

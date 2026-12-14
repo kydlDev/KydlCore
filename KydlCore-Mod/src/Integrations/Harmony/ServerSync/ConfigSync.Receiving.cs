@@ -151,6 +151,22 @@ public partial class ConfigSync
 
     private void ApplyConfigs(ParsedConfigs configs, long sender, bool clientUpdate)
     {
+        ApplyConfigValues(configs);
+        ApplyCustomValues(configs);
+
+        Debug.Log(
+            $"Received {configs.configValues.Count} configs and {configs.customValues.Count} custom values " +
+            $"from {(isServer || clientUpdate ? $"client {sender}" : "the server")} for " +
+            $"mod {DisplayName ?? Name}");
+
+        if (!isServer)
+        {
+            serverLockedSettingChanged(this, EventArgs.Empty); // Re-evaluate for intial locking
+        }
+    }
+
+    private void ApplyConfigValues(ParsedConfigs configs)
+    {
         ConfigFile? configFile = null;
         bool originalSaveOnConfigSet = false;
         foreach (KeyValuePair<OwnConfigEntryBase, object?> configKv in configs.configValues)
@@ -175,7 +191,10 @@ public partial class ConfigSync
             configFile.SaveOnConfigSet = originalSaveOnConfigSet;
             configFile.Save();
         }
+    }
 
+    private void ApplyCustomValues(ParsedConfigs configs)
+    {
         foreach (KeyValuePair<CustomSyncedValueBase, object?> configKv in configs.customValues)
         {
             if (!isServer)
@@ -184,16 +203,6 @@ public partial class ConfigSync
             }
 
             configKv.Key.BoxedValue = configKv.Value;
-        }
-
-        Debug.Log(
-            $"Received {configs.configValues.Count} configs and {configs.customValues.Count} custom values " +
-            $"from {(isServer || clientUpdate ? $"client {sender}" : "the server")} for " +
-            $"mod {DisplayName ?? Name}");
-
-        if (!isServer)
-        {
-            serverLockedSettingChanged(this, EventArgs.Empty); // Re-evaluate for intial locking
         }
     }
 
