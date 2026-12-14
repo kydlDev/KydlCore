@@ -29,17 +29,24 @@ public static class TestArena
     private const float Z5 = 5f;
     private const float Plus0_2 = 0.2f;
 
-    public const float ArenaMetres = 70f, AreaHalf = 20f, MaxWater = 0.1f;
+    public static float ArenaMetres { get; } = 70f;
+
+    public static float AreaHalf { get; } = 20f;
+
+    public static float MaxWater { get; } = 0.1f;
 
     /// Spawn creatures / objects at least this far from the player, in front of it (lessons: a creature next to /
     /// behind the player walks into it).
-    public const float MinSpawnMetres = 16f;
+    public static float MinSpawnMetres { get; } = 16f;
 
     /// AppDomain keys of the session-wide arena (SteveTheTroll's own TestArena uses the same keys until it is ported).
-    public const string StartKey = "Kydl.TestArena.Start",
-        SpotKey = "Kydl.TestArena.Spot",
-        RankedKey = "Kydl.TestArena.Ranked",
-        LanesKey = "Kydl.TestArena.Lanes";
+    public static string StartKey { get; } = "Kydl.TestArena.Start";
+
+    public static string SpotKey { get; } = "Kydl.TestArena.Spot";
+
+    public static string RankedKey { get; } = "Kydl.TestArena.Ranked";
+
+    public static string LanesKey { get; } = "Kydl.TestArena.Lanes";
 
     private const string RankZeroOwner = "SteveTheTroll";
     private static Vector3[] _ranked;

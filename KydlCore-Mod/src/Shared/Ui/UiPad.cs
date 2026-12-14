@@ -26,7 +26,7 @@ public static class UiPad
     private const int Plus6 = 6;
 
     /// <summary>The class every gamepad-focusable control carries.</summary>
-    public const string PadClass = "kydl-pad";
+    public static string PadClass { get; } = "kydl-pad";
 
     private static readonly ConditionalWeakTable<VisualElement, Actions> Table = new();
     private static VisualElement _ring;

@@ -26,7 +26,7 @@ namespace KydlCore.Common;
 public static class TestWorldCleanup
 {
     /// AppDomain key of the template snapshot (the ZDOIDs of every object that existed when the first test started).
-    public const string TemplateKey = "Kydl.TestCleanup.Template";
+    public static string TemplateKey { get; } = "Kydl.TestCleanup.Template";
 
     /// Removes what the earlier tests left near `spot`. Expected outcome: "cleanup: removed N (...)" - 0 on a clean
     /// arena; the first call only takes the snapshot of the template.

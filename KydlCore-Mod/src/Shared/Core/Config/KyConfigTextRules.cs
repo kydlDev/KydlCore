@@ -12,16 +12,16 @@ namespace KydlCore.Core;
 public static class KyConfigTextRules
 {
     /// <summary>The start of every key.</summary>
-    public const string Prefix = "cfg_";
+    public static string Prefix { get; } = "cfg_";
 
     /// <summary>The end of a description's key.</summary>
-    public const string DescriptionSuffix = "_desc";
+    public static string DescriptionSuffix { get; } = "_desc";
 
     /// <summary>The middle of a drop-down value's key.</summary>
-    public const string ValueMark = "_v_";
+    public static string ValueMark { get; } = "_v_";
 
     /// <summary>Between the section part and the setting part of a key.</summary>
-    public const string PartSeparator = "__";
+    public static string PartSeparator { get; } = "__";
 
     /// <summary>
     ///     A word for a translation key. Expected outcome: "Enable Mod" gives "enable_mod" (empty for null or only

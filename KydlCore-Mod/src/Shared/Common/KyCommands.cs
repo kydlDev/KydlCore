@@ -25,7 +25,7 @@ namespace KydlCore.Common;
 public static class KyCommands
 {
     /// <summary>KydlTools' BepInEx GUID: commands exist only when it is loaded (rule 33).</summary>
-    public const string KydlToolsGuid = "com.kydldev.KydlTools";
+    public static string KydlToolsGuid { get; } = "com.kydldev.KydlTools";
 
     private static readonly List<KyCommand> Commands = new();
 

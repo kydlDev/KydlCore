@@ -12,10 +12,10 @@ namespace KydlCore.Core;
 public static class KyMaterialRules
 {
     /// <summary>The prefix of a placeholder material.</summary>
-    public const string ReplacePrefix = "_REPLACE_";
+    public static string ReplacePrefix { get; } = "_REPLACE_";
 
     /// <summary>The prefix of a Jotunn mock material.</summary>
-    public const string MockPrefix = "JVLmock_";
+    public static string MockPrefix { get; } = "JVLmock_";
 
     private const string InstanceSuffix = " (Instance)";
 

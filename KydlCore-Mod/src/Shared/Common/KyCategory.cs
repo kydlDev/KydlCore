@@ -12,7 +12,7 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyCategory
 {
-    public const string Name = "KY-Items";
+    public static string Name { get; } = "KY-Items";
 
     /// The category for a new piece (logged once per piece, so a piece that ends up elsewhere can be traced).
     [MethodImpl(MethodImplOptions.NoInlining)]

@@ -30,7 +30,7 @@ public static class TestTerrainRestore
     ///     id, and the ZDOID-keyed copy wrote one zone's levelling into another (GunPowdered 20261124-001640: hills,
     ///     holes, floating slabs, torn terrain edges). Zones do not move, so the copy stays right across a relog.
     /// </summary>
-    public const string ZoneSnapshotKey = "Kydl.TestCleanup.TerrainByZone";
+    public static string ZoneSnapshotKey { get; } = "Kydl.TestCleanup.TerrainByZone";
 
     private static readonly AccessTools.FieldRef<TerrainComp, ZNetView> NView =
         AccessTools.FieldRefAccess<TerrainComp, ZNetView>("m_nview");

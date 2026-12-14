@@ -27,7 +27,7 @@ namespace KydlCore.Features.Items.Contracts;
 public static partial class KyItems
 {
     /// <summary>The build menu category of the user's pieces; never change the string.</summary>
-    public const string CategoryName = KyCategory.Name;
+    public static string CategoryName { get; } = KyCategory.Name;
 
     private static readonly KyItemsModel Model = new();
     private static readonly ContributionBook Book = new();
