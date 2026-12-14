@@ -1,5 +1,5 @@
 // TranslationFile.cs - Translation files of a mod (KydlCore 1.2.4): the mod's English texts are written to
-// BepInEx/config/&lt;Mod&gt;
+// the mod folder of BepInEx/config
 
 using System;
 using System.Collections.Generic;

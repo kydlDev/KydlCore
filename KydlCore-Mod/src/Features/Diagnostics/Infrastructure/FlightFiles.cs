@@ -1,5 +1,5 @@
 // FlightFiles.cs - Where the flight recorder's dumps go:
-// BepInEx\cache\KydlCore\flight\&lt;yyyyMMdd-HHmmss-fff&gt;_&lt;reason&gt;
+// BepInEx\cache\KydlCore\flight, one file per dump named by time stamp and reason
 
 using System;
 using System.Globalization;

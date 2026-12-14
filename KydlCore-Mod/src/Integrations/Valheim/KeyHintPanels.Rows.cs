@@ -60,7 +60,7 @@ internal static partial class KeyHintPanels
                 bool addPadRowResult = addPadRow;
                 if (CoreLog.On)
                 {
-                    ModLog.Every("KeyHintPanels.AddPadRow:62", 2d,
+                    ModLog.Every("KeyHintPanels.AddPadRow:62", CoreLog.Brief,
                         $"KeyHintPanels.AddPadRow: returns {addPadRowResult} (line 62)");
                 }
 
@@ -87,7 +87,7 @@ internal static partial class KeyHintPanels
                 string padGlyph = combo;
                 if (CoreLog.On)
                 {
-                    ModLog.Every("KeyHintPanels.PadGlyph:80", 2d,
+                    ModLog.Every("KeyHintPanels.PadGlyph:80", CoreLog.Brief,
                         $"KeyHintPanels.PadGlyph: returns {padGlyph} (line 80)");
                 }
 
@@ -95,6 +95,18 @@ internal static partial class KeyHintPanels
             }
         } // D-177
 
+        string bound = BoundGlyph(hint);
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyHintPanels.PadGlyph:bound", CoreLog.Brief,
+                $"KeyHintPanels.PadGlyph: returns {bound}");
+        }
+
+        return bound;
+    }
+
+    private static string BoundGlyph(KyKeyHint hint)
+    {
         string binding = KeyHintRules.PadBinding(hint.Key != null ? null : hint.Button, hint.GamepadButton);
         string glyph = binding == null || Localization.instance == null
             ? ""
@@ -113,7 +125,7 @@ internal static partial class KeyHintPanels
             string padGlyphResult = glyph;
             if (CoreLog.On)
             {
-                ModLog.Every("KeyHintPanels.PadGlyph:97", 2d,
+                ModLog.Every("KeyHintPanels.PadGlyph:97", CoreLog.Brief,
                     $"KeyHintPanels.PadGlyph: returns {padGlyphResult} (line 97)");
             }
 
@@ -135,7 +147,7 @@ internal static partial class KeyHintPanels
             string localizedResult = result;
             if (CoreLog.On)
             {
-                ModLog.Every("KeyHintPanels.Localized:110", 2d,
+                ModLog.Every("KeyHintPanels.Localized:110", CoreLog.Brief,
                     $"KeyHintPanels.Localized: returns {localizedResult} (line 110)");
             }
 
@@ -175,7 +187,8 @@ internal static partial class KeyHintPanels
             string keyText = text;
             if (CoreLog.On)
             {
-                ModLog.Every("KeyHintPanels.KeyText:141", 2d, $"KeyHintPanels.KeyText: returns {keyText} (line 141)");
+                ModLog.Every("KeyHintPanels.KeyText:141", CoreLog.Brief,
+                    $"KeyHintPanels.KeyText: returns {keyText} (line 141)");
             }
 
             return keyText;
@@ -192,7 +205,7 @@ internal static partial class KeyHintPanels
                 bool setText = t != null;
                 if (CoreLog.On)
                 {
-                    ModLog.Every("KeyHintPanels.SetText:150", 2d,
+                    ModLog.Every("KeyHintPanels.SetText:150", CoreLog.Brief,
                         $"KeyHintPanels.SetText: returns {setText} (line 150)");
                 }
 
@@ -222,7 +235,7 @@ internal static partial class KeyHintPanels
             bool setTextResult = set;
             if (CoreLog.On)
             {
-                ModLog.Every("KeyHintPanels.SetText:171", 2d,
+                ModLog.Every("KeyHintPanels.SetText:171", CoreLog.Brief,
                     $"KeyHintPanels.SetText: returns {setTextResult} (line 171)");
             }
 
