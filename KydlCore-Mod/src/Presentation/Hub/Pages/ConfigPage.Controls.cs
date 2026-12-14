@@ -197,7 +197,8 @@ internal sealed partial class ConfigPage
         Type type = entry.SettingType;
         IList<string> options = type.IsEnum ? Enum.GetNames(type) : list;
         string current = type.IsEnum ? Enum.GetName(type, entry.BoxedValue) : (string)entry.BoxedValue;
-        return UiControls.Dropdown(options, current ?? options.FirstOrDefault() ?? "", s => s,
+        return UiControls.Dropdown(options, current ?? options.FirstOrDefault() ?? "",
+            s => Text(KyConfigText.ValueKey(_modSlug, entry.Definition.Section, entry.Definition.Key, s), s),
             chosen => Write(entry, type.IsEnum ? Enum.Parse(type, chosen) : chosen));
     }
 

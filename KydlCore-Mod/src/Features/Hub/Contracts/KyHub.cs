@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Core;
@@ -271,6 +273,7 @@ public static class KyHub
     ///     the named ones), the same controls and hot reload as the automatic Settings tab. Call it inside the `build`
     ///     of <see cref="AddTab" />. Entries tagged Browsable = false are left out.
     /// </summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
     public static VisualElement ConfigEntries(ConfigFile file, params string[] sections)
     {
         ModLog.Verbose(
@@ -284,7 +287,7 @@ public static class KyHub
         }
 
         // Stryker disable all : needs a real ConfigFile and the UI; tested in game
-        var page = new ConfigPage(file, sections);
+        var page = new ConfigPage(file, sections, ModContexts.For(Assembly.GetCallingAssembly()));
         page.Root.RegisterCallback<DetachFromPanelEvent>(e =>
             page.Dispose()); // the page stops listening when it leaves the screen
         {
