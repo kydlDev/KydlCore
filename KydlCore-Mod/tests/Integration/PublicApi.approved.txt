@@ -452,6 +452,7 @@ interface KydlCore.Core.IClock
 interface KydlCore.Core.ICommandHandler`2
   method KydlCore.Core.OperationResponse`1<TResult> KydlCore.Core.ICommandHandler`2::Handle(TCommand)
 interface KydlCore.Core.ICommand`1
+  method System.Type KydlCore.Core.ICommand`1::get_ResultType()
 interface KydlCore.Core.IFeature
   method System.Boolean KydlCore.Core.IFeature::IsEnabled()
   method System.Boolean KydlCore.Core.IFeature::Start()
@@ -863,6 +864,9 @@ class KydlCore.ServerSync.ConfigSync
   method System.Void KydlCore.ServerSync.ConfigSync::set_ModRequired(System.Boolean)
   method System.Void KydlCore.ServerSync.ConfigSync::set_ProcessingServerUpdate(System.Boolean)
   method System.Void KydlCore.ServerSync.ConfigSync::set_RequireExactVersion(System.Boolean)
+class KydlCore.ServerSync.ConfigurationManagerAttributes
+  field KydlCore.ServerSync.ConfigurationManagerAttributes::ReadOnly : System.Nullable`1<System.Boolean>
+  method System.Void KydlCore.ServerSync.ConfigurationManagerAttributes::.ctor()
 abstract class KydlCore.ServerSync.CustomSyncedValueBase
   event KydlCore.ServerSync.CustomSyncedValueBase::ValueChanged : System.EventHandler
   method System.Boolean KydlCore.ServerSync.CustomSyncedValueBase::get_localIsOwner()

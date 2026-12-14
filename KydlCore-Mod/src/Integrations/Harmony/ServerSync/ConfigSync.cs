@@ -24,7 +24,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
@@ -35,6 +34,7 @@ using HarmonyLib;
 using JetBrains.Annotations;
 using KydlCore.Core;
 using UnityEngine;
+using SysVersion = System.Version;
 
 namespace KydlCore.ServerSync;
 
@@ -151,7 +151,9 @@ public sealed class CustomSyncedValue<T> : CustomSyncedValueBase
     }
 }
 
-internal class ConfigurationManagerAttributes
+// The tag object Configuration Manager reads by reflection (field name ReadOnly). User 2026-12-14: public fields are
+// accepted for this class only (S2357 stays reported, no suppression).
+public class ConfigurationManagerAttributes
 {
     [UsedImplicitly] public bool? ReadOnly = false;
 }
@@ -697,7 +699,6 @@ public class VersionCheck
         return IsVersionOk();
     }
 
-    [SuppressMessage("ReSharper", "RedundantNameQualifier")]
     private bool IsVersionOk()
     {
         if (ReceivedMinimumRequiredVersion == null || ReceivedCurrentVersion == null)
@@ -705,12 +706,11 @@ public class VersionCheck
             return !ModRequired;
         }
 
-        bool myVersionOk = new System.Version(CurrentVersion) >= new System.Version(ReceivedMinimumRequiredVersion);
-        bool otherVersionOk = new System.Version(ReceivedCurrentVersion) >= new System.Version(MinimumRequiredVersion);
+        bool myVersionOk = new SysVersion(CurrentVersion) >= new SysVersion(ReceivedMinimumRequiredVersion);
+        bool otherVersionOk = new SysVersion(ReceivedCurrentVersion) >= new SysVersion(MinimumRequiredVersion);
         return myVersionOk && otherVersionOk;
     }
 
-    [SuppressMessage("ReSharper", "RedundantNameQualifier")]
     private string ErrorClient()
     {
         if (ReceivedMinimumRequiredVersion == null)
@@ -718,7 +718,7 @@ public class VersionCheck
             return $"{DisplayName} is not installed on the server.";
         }
 
-        bool myVersionOk = new System.Version(CurrentVersion) >= new System.Version(ReceivedMinimumRequiredVersion);
+        bool myVersionOk = new SysVersion(CurrentVersion) >= new SysVersion(ReceivedMinimumRequiredVersion);
         return myVersionOk
             ? $"{DisplayName} may not be higher than version {ReceivedCurrentVersion}. You have " +
               $"version {CurrentVersion}."

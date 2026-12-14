@@ -170,10 +170,13 @@ public class CommandTests
     private sealed class Add : ICommand<int>
     {
         public int A, B;
+
+        public Type ResultType => typeof(int);
     }
 
     private sealed class Other : ICommand<int>
     {
+        public Type ResultType => typeof(int);
     }
 
     private sealed class AddHandler : ICommandHandler<Add, int>
