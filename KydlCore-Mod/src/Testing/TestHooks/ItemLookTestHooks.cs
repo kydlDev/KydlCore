@@ -61,6 +61,15 @@ internal static partial class ItemLookTestHooks
         internal int BadIcon { get; set; }
 
         internal int SharedIcon { get; set; }
+
+        internal void Add(bool nameBad, bool descBad, bool iconBad, bool iconShared)
+        {
+            Entries++;
+            BadName += nameBad ? 1 : 0;
+            BadDesc += descBad ? 1 : 0;
+            BadIcon += iconBad ? 1 : 0;
+            SharedIcon += iconShared ? 1 : 0;
+        }
     }
 
     // the name token and the description of an entry: from its item, else from its piece, else the entry's own token
@@ -88,7 +97,6 @@ internal static partial class ItemLookTestHooks
 
     private static void LookAt(KyEntry e, HashSet<string> seenIcons, LookTally tally)
     {
-        tally.Entries++;
         (string token, string desc) = TextOf(e);
         Localization loc = Localization.instance;
         string shown = loc != null ? loc.Localize(token ?? "") : token;
@@ -97,21 +105,20 @@ internal static partial class ItemLookTestHooks
         bool descBad = !string.IsNullOrEmpty(desc) && BadText(shownDesc, desc);
         Sprite icon = e.Icon;
         (string tex, float w, float h, bool iconBad) = IconFacts(icon);
-        tally.BadName += nameBad ? 1 : 0;
-        tally.BadDesc += descBad ? 1 : 0;
-        tally.BadIcon += iconBad ? 1 : 0;
 
         // two items of one mod drawn with the same picture (user, 2026-11-30: whips and crops all alike)
         bool iconShared = icon != null && !seenIcons.Add(icon.name);
-        tally.SharedIcon += iconShared ? 1 : 0;
+        tally.Add(nameBad, descBad, iconBad, iconShared);
 
         ModLog.Info(
-            $"ItemLook: {e.Prefab} [{e.Kind}] name='{shown}' (token {token}){(nameBad ? " BAD-NAME" : "")} " +
-            $"desc='{Trim(shownDesc)}'{(descBad ? " BAD-DESC" : "")} " +
+            $"ItemLook: {e.Prefab} [{e.Kind}] name='{shown}' (token {token}){Flag(nameBad, " BAD-NAME")} " +
+            $"desc='{Trim(shownDesc)}'{Flag(descBad, " BAD-DESC")} " +
             $"icon={(icon != null ? icon.name : "none")} " +
             $"texture='{tex}'" +
-            $" {w:0}x{h:0}{(iconBad ? " BAD-ICON" : "")}{(iconShared ? " SHARED-ICON" : "")}");
+            $" {w:0}x{h:0}{Flag(iconBad, " BAD-ICON")}{Flag(iconShared, " SHARED-ICON")}");
     }
+
+    private static string Flag(bool on, string text) => on ? text : "";
 
     private static bool BadText(string shown, string token)
     {
@@ -137,13 +144,20 @@ internal static partial class ItemLookTestHooks
             return "no local player";
         }
 
-        FieldInfo field = AccessTools.Field(typeof(Player), "m_knownRecipes");
-        HashSet<string> known = field != null ? field.GetValue(p) as HashSet<string> : null;
+        HashSet<string> known = AccessTools.Field(typeof(Player), "m_knownRecipes")?.GetValue(p) as HashSet<string>;
         if (known == null)
         {
             return "known recipes not found";
         }
 
+        (int got, int total, string missing) = ScanKnown(p, mod, known);
+        string result = "known " + got + " of " + total + (missing.Length > 0 ? ", unknown: " + missing : "");
+        ModLog.Info("ItemsKnown: " + mod + " - " + result);
+        return result;
+    }
+
+    private static (int Got, int Total, string Missing) ScanKnown(Player p, string mod, HashSet<string> known)
+    {
         int total = 0, got = 0;
         var missing = new StringBuilder();
         foreach (KyEntry e in KyItems.ByMod(mod).Where(x => x.Kind != KyKind.Material))
@@ -164,9 +178,7 @@ internal static partial class ItemLookTestHooks
             }
         }
 
-        string result = "known " + got + " of " + total + (missing.Length > 0 ? ", unknown: " + missing : "");
-        ModLog.Info("ItemsKnown: " + mod + " - " + result);
-        return result;
+        return (got, total, missing.ToString());
     }
 
     private static string LearnKey(GameObject go, ItemDrop drop)

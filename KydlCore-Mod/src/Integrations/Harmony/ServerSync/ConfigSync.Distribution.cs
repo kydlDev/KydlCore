@@ -49,6 +49,37 @@ public partial class ConfigSync
         }
     }
 
+    private IEnumerable<bool> SendFragments(ZRoutedRpc rpc, ZNetPeer peer, byte[] data, int packageSliceSize)
+    {
+        int fragments = (int)(1 + (data.LongLength - 1) / packageSliceSize);
+        long packageIdentifier = NextPackageId();
+        for (int fragment = 0; fragment < fragments; ++fragment)
+        {
+            foreach (bool wait in WaitForQueue(peer))
+            {
+                yield return wait;
+            }
+
+            if (!peer.m_socket.IsConnected())
+            {
+                yield break;
+            }
+
+            ZPackage fragmentedPackage = new();
+            fragmentedPackage.Write(FRAGMENTED_CONFIG);
+            fragmentedPackage.Write(packageIdentifier);
+            fragmentedPackage.Write(fragment);
+            fragmentedPackage.Write(fragments);
+            fragmentedPackage.Write(data.Skip(packageSliceSize * fragment).Take(packageSliceSize).ToArray());
+            SendPackage(rpc, peer, fragmentedPackage);
+
+            if (fragment != fragments - 1)
+            {
+                yield return true;
+            }
+        }
+    }
+
     private IEnumerator<bool> distributeConfigToPeers(ZNetPeer peer, ZPackage package)
     {
         if (ZRoutedRpc.instance is not { } rpc)
@@ -60,32 +91,9 @@ public partial class ConfigSync
 
         if (package.GetArray() is { LongLength: > packageSliceSize } data)
         {
-            int fragments = (int)(1 + (data.LongLength - 1) / packageSliceSize);
-            long packageIdentifier = NextPackageId();
-            for (int fragment = 0; fragment < fragments; ++fragment)
+            foreach (bool step in SendFragments(rpc, peer, data, packageSliceSize))
             {
-                foreach (bool wait in WaitForQueue(peer))
-                {
-                    yield return wait;
-                }
-
-                if (!peer.m_socket.IsConnected())
-                {
-                    yield break;
-                }
-
-                ZPackage fragmentedPackage = new();
-                fragmentedPackage.Write(FRAGMENTED_CONFIG);
-                fragmentedPackage.Write(packageIdentifier);
-                fragmentedPackage.Write(fragment);
-                fragmentedPackage.Write(fragments);
-                fragmentedPackage.Write(data.Skip(packageSliceSize * fragment).Take(packageSliceSize).ToArray());
-                SendPackage(rpc, peer, fragmentedPackage);
-
-                if (fragment != fragments - 1)
-                {
-                    yield return true;
-                }
+                yield return step;
             }
         }
         else
