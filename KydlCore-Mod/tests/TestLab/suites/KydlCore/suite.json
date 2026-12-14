@@ -31,12 +31,6 @@
       "section": "DebugLog",
       "key": "Enable",
       "value": "true"
-    },
-    {
-      "guid": "com.kydldev.WhipItUp",
-      "section": "General",
-      "key": "Enable Mod",
-      "value": "true"
     }
   ],
   "resetBetweenTests": true,
@@ -46,7 +40,7 @@
     "hub-open-close",
     "f6-shots",
     "hub-key-f6",
-    "hub-lists-ported-mods",
+    "hub-lists-mods",
     "hub-opens-a-mod-tab",
     "ky-items",
     "ky-items-contribute",

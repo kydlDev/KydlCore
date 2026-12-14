@@ -1,0 +1,83 @@
+{
+  "name": "hub-lists-mods",
+  "description": "Row 1 of the hub shows KydlCore and a KydlDev mod that registered tabs (KydlCore's own lab mod, so no other mod has to be installed); every mod has at least one tab",
+  "timeout": 60,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "kc.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "kc.labModAdd",
+      "contains": "com.kydldev.KydlCoreLab, 3 tabs",
+      "label": "lab mod registered with 3 tabs"
+    },
+    {
+      "do": "hook",
+      "name": "kc.hubOpen"
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "hook",
+      "name": "kc.hubMods",
+      "contains": "com.kydldev.KydlCore,",
+      "label": "KydlCore"
+    },
+    {
+      "do": "hook",
+      "name": "kc.hubMods",
+      "contains": "com.kydldev.KydlCoreLab",
+      "label": "lab mod"
+    },
+    {
+      "do": "hook",
+      "name": "kc.hubTabsAtLeast",
+      "args": {
+        "mod": "com.kydldev.KydlCore",
+        "min": 1
+      },
+      "expect": true,
+      "label": "at least 1 tab: KydlCore"
+    },
+    {
+      "do": "hook",
+      "name": "kc.hubTabsAtLeast",
+      "args": {
+        "mod": "com.kydldev.KydlCoreLab",
+        "min": 3
+      },
+      "expect": true,
+      "label": "3 tabs: lab mod"
+    },
+    {
+      "do": "hook",
+      "name": "kc.hubClose"
+    },
+    {
+      "do": "hook",
+      "name": "kc.labModRemove",
+      "expect": "0",
+      "label": "lab tabs removed"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "KydlCore"
+    }
+  ]
+}

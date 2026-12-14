@@ -364,7 +364,7 @@ internal static partial class TranslationFile
             ModLog.Every("TranslationFile.Unescaped", CoreLog.Brief, $"TranslationFile.Unescaped(e={e})");
         }
 
-        char unescaped = e;
+        char unescaped;
         switch (e)
         {
             case 'n':
@@ -381,6 +381,9 @@ internal static partial class TranslationFile
                 break;
             case 'f':
                 unescaped = '\f';
+                break;
+            default:
+                unescaped = e; // an unknown escape keeps the character itself
                 break;
         }
 
