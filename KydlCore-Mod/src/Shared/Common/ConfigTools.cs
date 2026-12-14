@@ -27,7 +27,7 @@ public static class ConfigTools
     private static readonly Regex Section = new(@"^\s*\[(?<s>[^\]]+)\]\s*$");
     private static readonly Regex CommaNumber = new(@"^\s*(?<k>[^=#]+?)\s*=\s*(?<v>-?\d+,\d+)\s*$");
 
-    /// The config file's lines as they were before binding (null when there is no file yet). Call BEFORE the first
+    /// The config file's lines as they were before binding (empty when there is no file yet or it cannot be read). Call BEFORE the first
     /// Bind.
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static string[] Capture(ConfigFile c)
@@ -39,7 +39,7 @@ public static class ConfigTools
                 string[] capture =
                     c != null && !string.IsNullOrEmpty(c.ConfigFilePath) && File.Exists(c.ConfigFilePath)
                         ? File.ReadAllLines(c.ConfigFilePath)
-                        : null;
+                        : Array.Empty<string>();
                 if (CoreLog.On)
                 {
                     ModLog.Verbose($"ConfigTools.Capture: returns {CoreLog.Shown(capture)} (line 31)");
@@ -51,12 +51,12 @@ public static class ConfigTools
         catch (IOException e)
         {
             ModLog.Warn(ctx, $"Config comma check skipped (file not readable): {e.Message}");
-            return null;
+            return Array.Empty<string>();
         }
         catch (UnauthorizedAccessException e)
         {
             ModLog.Warn(ctx, $"Config comma check skipped (no access): {e.Message}");
-            return null;
+            return Array.Empty<string>();
         }
     }
 

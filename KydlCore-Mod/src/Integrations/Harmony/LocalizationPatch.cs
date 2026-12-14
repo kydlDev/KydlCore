@@ -32,7 +32,7 @@ internal static class LocalizeMissingWord
 {
     internal static void Postfix(string text, ref string __result)
     {
-        bool missing = __result != null && __result.IndexOf('[') >= 0 && __result.IndexOf(']') > 0;
+        bool missing = __result != null && __result.IndexOf('[') >= 0 && __result.IndexOf(']') > __result.IndexOf('[');
         string replaced = missing ? ModContexts.ReplaceMissing(__result) : __result;
         bool known =
             missing && !ReferenceEquals(replaced, __result); // also "[a]: [b]" inside a longer text (KydlCore 1.2.4)

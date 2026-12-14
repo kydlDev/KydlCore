@@ -2,7 +2,7 @@ class KydlCore.Bootstrap.Plugin
   method System.Void KydlCore.Bootstrap.Plugin::.ctor()
 static class KydlCore.Common.ConfigManagerRefresh
   method System.Boolean KydlCore.Common.ConfigManagerRefresh::Rebuild()
-  method System.String[] KydlCore.Common.ConfigManagerRefresh::get_KnownGuids()
+  method System.String[] KydlCore.Common.ConfigManagerRefresh::KnownGuids()
 static class KydlCore.Common.ConfigOrder
   method BepInEx.Configuration.ConfigDescription KydlCore.Common.ConfigOrder::First(System.String)
   method BepInEx.Configuration.ConfigDescription KydlCore.Common.ConfigOrder::First(System.String,BepInEx.Configuration.AcceptableValueBase)
@@ -50,7 +50,7 @@ static class KydlCore.Common.KyClock
   method System.Void KydlCore.Common.KyClock::Set(System.DateTimeOffset)
 abstract class KydlCore.Common.KyCommand
   method System.Boolean KydlCore.Common.KyCommand::get_IsCheat()
-  method System.Collections.Generic.List`1<System.String> KydlCore.Common.KyCommand::Options()
+  method System.Collections.Generic.IList`1<System.String> KydlCore.Common.KyCommand::Options()
   method System.String KydlCore.Common.KyCommand::get_Help()
   method System.String KydlCore.Common.KyCommand::get_Name()
   method System.Void KydlCore.Common.KyCommand::.ctor()
@@ -473,18 +473,18 @@ static class KydlCore.Core.KyConfigTextRules
   method System.String KydlCore.Core.KyConfigTextRules::get_Prefix()
   method System.String KydlCore.Core.KyConfigTextRules::get_ValueMark()
 static class KydlCore.Core.KyCreatureRules
-  method System.Collections.Generic.List`1<System.String> KydlCore.Core.KyCreatureRules::Names(System.String)
+  method System.Collections.Generic.IList`1<System.String> KydlCore.Core.KyCreatureRules::Names(System.String)
   method System.Int32 KydlCore.Core.KyCreatureRules::MaxLevel(System.Boolean)
-  method System.Void KydlCore.Core.KyCreatureRules::ForestFlags(KydlCore.Core.KyForest,System.Boolean&,System.Boolean&)
-  method System.Void KydlCore.Core.KyCreatureRules::TimeFlags(KydlCore.Core.KySpawnTime,System.Boolean&,System.Boolean&)
+  method System.ValueTuple`2<System.Boolean,System.Boolean> KydlCore.Core.KyCreatureRules::ForestFlags(KydlCore.Core.KyForest)
+  method System.ValueTuple`2<System.Boolean,System.Boolean> KydlCore.Core.KyCreatureRules::TimeFlags(KydlCore.Core.KySpawnTime)
 enum KydlCore.Core.KyForest
   field KydlCore.Core.KyForest::Both : KydlCore.Core.KyForest = 0
   field KydlCore.Core.KyForest::No : KydlCore.Core.KyForest = 2
   field KydlCore.Core.KyForest::Yes : KydlCore.Core.KyForest = 1
   field KydlCore.Core.KyForest::value__ : System.Int32
 static class KydlCore.Core.KyLocationRules
-  method System.Void KydlCore.Core.KyLocationRules::IconFlags(KydlCore.Core.KyMapIcon,System.Boolean&,System.Boolean&)
-  method System.Void KydlCore.Core.KyLocationRules::RotationFlags(KydlCore.Core.KyRotation,System.Boolean&,System.Boolean&)
+  method System.ValueTuple`2<System.Boolean,System.Boolean> KydlCore.Core.KyLocationRules::IconFlags(KydlCore.Core.KyMapIcon)
+  method System.ValueTuple`2<System.Boolean,System.Boolean> KydlCore.Core.KyLocationRules::RotationFlags(KydlCore.Core.KyRotation)
 enum KydlCore.Core.KyMapIcon
   field KydlCore.Core.KyMapIcon::Always : KydlCore.Core.KyMapIcon = 1
   field KydlCore.Core.KyMapIcon::Explored : KydlCore.Core.KyMapIcon = 2
@@ -837,7 +837,6 @@ sealed class KydlCore.Integrations.Valheim.GameClock
   method System.Void KydlCore.Integrations.Valheim.GameClock::.ctor()
 class KydlCore.ServerSync.ConfigSync
   event KydlCore.ServerSync.ConfigSync::SourceOfTruthChanged : System.EventHandler`1<KydlCore.Core.KyValueEventArgs`1<System.Boolean>>
-  field KydlCore.ServerSync.ConfigSync::ProcessingServerUpdate : System.Boolean
   method KydlCore.ServerSync.SyncedConfigEntry`1<T> KydlCore.ServerSync.ConfigSync::AddConfigEntry(BepInEx.Configuration.ConfigEntry`1<T>)
   method KydlCore.ServerSync.SyncedConfigEntry`1<T> KydlCore.ServerSync.ConfigSync::AddLockingConfigEntry(BepInEx.Configuration.ConfigEntry`1<T>)
   method KydlCore.ServerSync.SyncedConfigEntry`1<T> KydlCore.ServerSync.ConfigSync::ConfigData(BepInEx.Configuration.ConfigEntry`1<T>)
@@ -847,6 +846,7 @@ class KydlCore.ServerSync.ConfigSync
   method System.Boolean KydlCore.ServerSync.ConfigSync::get_IsLocked()
   method System.Boolean KydlCore.ServerSync.ConfigSync::get_IsSourceOfTruth()
   method System.Boolean KydlCore.ServerSync.ConfigSync::get_ModRequired()
+  method System.Boolean KydlCore.ServerSync.ConfigSync::get_ProcessingServerUpdate()
   method System.Boolean KydlCore.ServerSync.ConfigSync::get_RequireExactVersion()
   method System.String KydlCore.ServerSync.ConfigSync::get_CurrentVersion()
   method System.String KydlCore.ServerSync.ConfigSync::get_DisplayName()
@@ -861,6 +861,7 @@ class KydlCore.ServerSync.ConfigSync
   method System.Void KydlCore.ServerSync.ConfigSync::set_IsLocked(System.Boolean)
   method System.Void KydlCore.ServerSync.ConfigSync::set_MinimumRequiredVersion(System.String)
   method System.Void KydlCore.ServerSync.ConfigSync::set_ModRequired(System.Boolean)
+  method System.Void KydlCore.ServerSync.ConfigSync::set_ProcessingServerUpdate(System.Boolean)
   method System.Void KydlCore.ServerSync.ConfigSync::set_RequireExactVersion(System.Boolean)
 abstract class KydlCore.ServerSync.CustomSyncedValueBase
   event KydlCore.ServerSync.CustomSyncedValueBase::ValueChanged : System.EventHandler
@@ -936,13 +937,13 @@ sealed class KydlCore.Ui.UiColorPicker
   method UnityEngine.Color KydlCore.Ui.UiColorPicker::get_Color()
   method UnityEngine.UIElements.VisualElement KydlCore.Ui.UiColorPicker::get_Root()
 static class KydlCore.Ui.UiControls
+  method System.ValueTuple`2<UnityEngine.UIElements.VisualElement,System.Action`1<System.String>> KydlCore.Ui.UiControls::ColorPicker(System.String,System.Action`1<System.String>)
   method UnityEngine.UIElements.Button KydlCore.Ui.UiControls::Button(System.String,System.Action)
   method UnityEngine.UIElements.Button KydlCore.Ui.UiControls::Button(System.String,System.Action,System.Boolean)
   method UnityEngine.UIElements.Button KydlCore.Ui.UiControls::Dropdown(System.Collections.Generic.IList`1<System.String>,System.String,System.Func`2<System.String,System.String>,System.Action`1<System.String>)
   method UnityEngine.UIElements.Button KydlCore.Ui.UiControls::Field(System.String,System.Action)
   method UnityEngine.UIElements.Label KydlCore.Ui.UiControls::Note(System.String)
   method UnityEngine.UIElements.TextField KydlCore.Ui.UiControls::TextField(System.String,System.Int32,System.Action`1<System.String>)
-  method UnityEngine.UIElements.VisualElement KydlCore.Ui.UiControls::ColorPicker(System.String,System.Action`1<System.String>,System.Action`1<System.String>&)
   method UnityEngine.UIElements.VisualElement KydlCore.Ui.UiControls::Heading(System.String)
   method UnityEngine.UIElements.VisualElement KydlCore.Ui.UiControls::Line(UnityEngine.UIElements.VisualElement[])
   method UnityEngine.UIElements.VisualElement KydlCore.Ui.UiControls::Row(System.String,UnityEngine.UIElements.VisualElement)
@@ -956,7 +957,6 @@ static class KydlCore.Ui.UiKit
   field KydlCore.Ui.UiKit::Good : UnityEngine.Color
   field KydlCore.Ui.UiKit::NameColor : UnityEngine.Color
   field KydlCore.Ui.UiKit::OnDark : UnityEngine.Color
-  field KydlCore.Ui.UiKit::Owner : System.String
   field KydlCore.Ui.UiKit::Panel : UnityEngine.Color
   field KydlCore.Ui.UiKit::PanelHover : UnityEngine.Color
   field KydlCore.Ui.UiKit::PanelLight : UnityEngine.Color
@@ -972,12 +972,15 @@ static class KydlCore.Ui.UiKit
   method System.Int32 KydlCore.Ui.UiKit::get_SectionSize()
   method System.Int32 KydlCore.Ui.UiKit::get_SmallSize()
   method System.String KydlCore.Ui.UiKit::get_ChipClass()
+  method System.String KydlCore.Ui.UiKit::get_Owner()
+  method System.ValueTuple`2<UnityEngine.UIElements.VisualElement,KydlCore.Ui.UiScroll> KydlCore.Ui.UiKit::Window(System.String,System.String,System.Action)
   method System.Void KydlCore.Ui.UiKit::Borders(UnityEngine.UIElements.VisualElement,System.Single,UnityEngine.Color)
   method System.Void KydlCore.Ui.UiKit::ColourChip(UnityEngine.UIElements.VisualElement,UnityEngine.Color)
   method System.Void KydlCore.Ui.UiKit::Fade(UnityEngine.UIElements.VisualElement,System.String[])
   method System.Void KydlCore.Ui.UiKit::Pad(UnityEngine.UIElements.VisualElement,System.Single,System.Single)
   method System.Void KydlCore.Ui.UiKit::Radius(UnityEngine.UIElements.VisualElement,System.Single)
   method System.Void KydlCore.Ui.UiKit::TabText(UnityEngine.UIElements.VisualElement,System.Boolean,System.Boolean)
+  method System.Void KydlCore.Ui.UiKit::set_Owner(System.String)
   method T KydlCore.Ui.UiKit::Size(T,KydlCore.Ui.TextRole)
   method T KydlCore.Ui.UiKit::Style(T,KydlCore.Ui.TextRole)
   method T KydlCore.Ui.UiKit::Tint(T,KydlCore.Ui.TextRole)
@@ -986,18 +989,21 @@ static class KydlCore.Ui.UiKit
   method UnityEngine.UIElements.Label KydlCore.Ui.UiKit::Label(System.String,System.Single,UnityEngine.Color,System.Boolean)
   method UnityEngine.UIElements.Label KydlCore.Ui.UiKit::TextLabel(System.String,KydlCore.Ui.TextRole)
   method UnityEngine.UIElements.PanelSettings KydlCore.Ui.UiKit::get_Settings()
-  method UnityEngine.UIElements.VisualElement KydlCore.Ui.UiKit::Window(System.String,System.String,System.Action,KydlCore.Ui.UiScroll&)
   method UnityEngine.UIElements.VisualElement KydlCore.Ui.UiKit::get_Root()
 static class KydlCore.Ui.UiLog
-  field KydlCore.Ui.UiLog::ErrorSink : System.Action`1<System.String>
-  field KydlCore.Ui.UiLog::Owner : System.String
-  field KydlCore.Ui.UiLog::VerboseSink : System.Action`1<System.String>
-  field KydlCore.Ui.UiLog::WarnSink : System.Action`1<System.String>
   method System.Action KydlCore.Ui.UiLog::Wrap(System.Action)
+  method System.Action`1<System.String> KydlCore.Ui.UiLog::get_ErrorSink()
+  method System.Action`1<System.String> KydlCore.Ui.UiLog::get_VerboseSink()
+  method System.Action`1<System.String> KydlCore.Ui.UiLog::get_WarnSink()
   method System.Action`1<T> KydlCore.Ui.UiLog::Wrap(System.Action`1<T>)
+  method System.String KydlCore.Ui.UiLog::get_Owner()
   method System.Void KydlCore.Ui.UiLog::Error(System.String)
   method System.Void KydlCore.Ui.UiLog::Verbose(System.String)
   method System.Void KydlCore.Ui.UiLog::Warn(System.String)
+  method System.Void KydlCore.Ui.UiLog::set_ErrorSink(System.Action`1<System.String>)
+  method System.Void KydlCore.Ui.UiLog::set_Owner(System.String)
+  method System.Void KydlCore.Ui.UiLog::set_VerboseSink(System.Action`1<System.String>)
+  method System.Void KydlCore.Ui.UiLog::set_WarnSink(System.Action`1<System.String>)
   method T KydlCore.Ui.UiLog::Within(System.String,System.Func`1<T>)
 static class KydlCore.Ui.UiPad
   method System.Boolean KydlCore.Ui.UiPad::Adjust(UnityEngine.UIElements.VisualElement,System.Int32)
@@ -1007,7 +1013,7 @@ static class KydlCore.Ui.UiPad
   method System.Boolean KydlCore.Ui.UiPad::Scroll(UnityEngine.UIElements.VisualElement,UnityEngine.UIElements.VisualElement,System.Single)
   method System.Boolean KydlCore.Ui.UiPad::Shown(UnityEngine.UIElements.VisualElement)
   method System.Boolean KydlCore.Ui.UiPad::Submit(UnityEngine.UIElements.VisualElement)
-  method System.Collections.Generic.List`1<UnityEngine.UIElements.VisualElement> KydlCore.Ui.UiPad::Targets(UnityEngine.UIElements.VisualElement)
+  method System.Collections.Generic.IList`1<UnityEngine.UIElements.VisualElement> KydlCore.Ui.UiPad::Targets(UnityEngine.UIElements.VisualElement)
   method System.String KydlCore.Ui.UiPad::Describe(UnityEngine.UIElements.VisualElement)
   method System.String KydlCore.Ui.UiPad::get_PadClass()
   method T KydlCore.Ui.UiPad::Mark(T,System.Action)

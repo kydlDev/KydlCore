@@ -92,7 +92,7 @@ public partial class ConfigSync
                 packageFlags = package.ReadByte();
             }
 
-            ProcessingServerUpdate = true;
+            SetProcessingServerUpdate(true);
 
             if ((packageFlags & COMPRESSED_CONFIG) != 0)
             {
@@ -165,7 +165,7 @@ public partial class ConfigSync
         }
         finally
         {
-            ProcessingServerUpdate = false;
+            SetProcessingServerUpdate(false);
         }
     }
 
@@ -216,7 +216,7 @@ public partial class ConfigSync
                     {
                         if (value is bool exempt)
                         {
-                            lockExempt = exempt;
+                            SetLockExempt(exempt);
                         }
                     }
                     else if (customValueMap.TryGetValue(configName, out CustomSyncedValueBase config))

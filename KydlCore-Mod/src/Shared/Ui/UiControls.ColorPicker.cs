@@ -23,7 +23,7 @@ public static partial class UiControls
 
     /// FollowPlayer's colour editor: preview bar, preset swatches, Red / Green / Blue sliders, hex box. `changed` gets
     /// "#RRGGBB".
-    public static VisualElement ColorPicker(string hex, Action<string> changed, out Action<string> set)
+    public static (VisualElement Root, Action<string> Set) ColorPicker(string hex, Action<string> changed)
     {
         changed = UiLog.Wrap(changed);
         var box = new VisualElement();
@@ -117,7 +117,7 @@ public static partial class UiControls
         box.Add(hexRow);
         RebuildSliders();
         preview.style.backgroundColor = c;
-        set = h =>
+        Action<string> set = h =>
         {
             Color p;
             if (ColorUtility.TryParseHtmlString(h, out p))
@@ -135,7 +135,7 @@ public static partial class UiControls
                 UiLog.Verbose($"UiControls.ColorPicker: returns {UiLog.Shown(colorPicker)} (line 371)");
             }
 
-            return colorPicker;
+            return (colorPicker, set);
         }
     }
 

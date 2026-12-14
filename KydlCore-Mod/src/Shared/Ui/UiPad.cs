@@ -201,7 +201,7 @@ public static class UiPad
     ///     The gamepad-focusable controls inside <paramref name="scope" /> that are on screen, in tree order (marked
     ///     ones and plain Buttons).
     /// </summary>
-    public static List<VisualElement> Targets(VisualElement scope)
+    public static IList<VisualElement> Targets(VisualElement scope)
     {
         if (UiLog.On)
         {

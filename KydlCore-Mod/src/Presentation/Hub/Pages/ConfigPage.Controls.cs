@@ -39,7 +39,7 @@ internal sealed partial class ConfigPage
         bool hasRange = Range(entry, out min, out max);
         IList<string> list = ListOf(entry);
         VisualElement made;
-        switch (ConfigControlMap.Classify(type, hasRange, list != null))
+        switch (ConfigControlMap.Classify(type, hasRange, list.Count > 0))
         {
             case ControlKind.Toggle:
                 made = Toggle(entry, key);
@@ -274,8 +274,7 @@ internal sealed partial class ConfigPage
         }
 
         var now = (Color)entry.BoxedValue;
-        Action<string> set;
-        VisualElement picker = UiControls.ColorPicker($"#{ColorUtility.ToHtmlStringRGB(now)}", hex =>
+        (VisualElement picker, _) = UiControls.ColorPicker($"#{ColorUtility.ToHtmlStringRGB(now)}", hex =>
         {
             Color c;
             if (!ColorUtility.TryParseHtmlString(hex, out c))
@@ -290,7 +289,7 @@ internal sealed partial class ConfigPage
 
             c.a = ((Color)entry.BoxedValue).a; // the picker has no alpha: keep the entry's
             Write(entry, c);
-        }, out set);
+        });
         picker.name = "kydl-color";
         {
             VisualElement colorEditor = picker;
@@ -389,14 +388,14 @@ internal sealed partial class ConfigPage
         {
             if (CoreLog.Due("ConfigPage.ListOf:412", CoreLog.Brief))
             {
-                ModLog.Every("ConfigPage.ListOf:412", CoreLog.Brief, "ConfigPage.ListOf: returns null (line 412)");
+                ModLog.Every("ConfigPage.ListOf:412", CoreLog.Brief, "ConfigPage.ListOf: returns an empty list (line 412)");
             }
 
-            return null;
+            return Array.Empty<string>();
         }
 
         PropertyInfo p = av.GetType().GetProperty("AcceptableValues");
-        string[] values = p == null ? null : p.GetValue(av, null) as string[];
+        string[] values = (p == null ? null : p.GetValue(av, null) as string[]) ?? Array.Empty<string>();
         {
             string[] listOf = values;
             if (CoreLog.Due("ConfigPage.ListOf:415", CoreLog.Brief))

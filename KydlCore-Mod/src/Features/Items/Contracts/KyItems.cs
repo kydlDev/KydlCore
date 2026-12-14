@@ -32,7 +32,7 @@ public static partial class KyItems
     private static bool _hooked;
 
     /// <summary>The game side (Valheim). Internal: swapped only by tests / a later adapter.</summary>
-    internal static IKyGameSide Game = new ValheimItems();
+    internal static IKyGameSide Game { get; set; } = new ValheimItems();
 
     /// <summary>
     ///     True once the registry has read the game at least once (after the game registered the items / pieces).
@@ -411,29 +411,25 @@ public static partial class KyItems
     {
         string token = go.name;
         Sprite icon = null;
-        try
+        ItemDrop drop = go.GetComponent<ItemDrop>();
+        Piece piece = go.GetComponent<Piece>();
+        if (drop != null)
         {
-            ItemDrop drop = go.GetComponent<ItemDrop>();
-            Piece piece = go.GetComponent<Piece>();
-            if (drop != null)
+            ItemDrop.ItemData.SharedData shared = drop.m_itemData?.m_shared;
+            if (shared != null)
             {
-                ItemDrop.ItemData.SharedData shared = drop.m_itemData.m_shared;
                 token = shared.m_name;
                 icon = shared.m_icons != null && shared.m_icons.Length > 0 ? shared.m_icons[0] : null;
             }
-            else if (piece != null)
-            {
-                token = piece.m_name;
-                icon = piece.m_icon;
-            }
-            else
-            {
-                icon = KyEntry.DepositIcon(go);
-            }
         }
-        catch (NullReferenceException e)
+        else if (piece != null)
         {
-            ModLog.Verbose($"KyItems: name / icon of '{go.name}' could not be read: {e.Message}");
+            token = piece.m_name;
+            icon = piece.m_icon;
+        }
+        else
+        {
+            icon = KyEntry.DepositIcon(go);
         }
 
         ModLog.Verbose($"KyItems: '{go.name}' ({kind}) from {modName} via {source}");

@@ -21,7 +21,7 @@ public static class Loc
     ///     Hands a table to the game when its Localization already exists (set by Plugin.Awake to
     ///     Integrations/Valheim/GameText; null in the unit tests).
     /// </summary>
-    internal static Func<Dictionary<string, string>, int> GameSink;
+    internal static Func<Dictionary<string, string>, int> GameSink { get; set; }
 
     /// Once, from Plugin.Awake, before any piece / item is added. Expected outcome: the English table is in use for T()
     /// before the game runs.

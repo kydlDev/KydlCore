@@ -28,7 +28,7 @@ public static partial class UiKit
     /// A movable window (drag the title bar): fixed 70% of the screen high (the KydlCore build: 80%, D-048; taller
     /// content scrolls), 760 wide (at most 60%), its right side 5% from the right screen edge (user: so the sign stays
     /// visible while it is edited).
-    public static VisualElement Window(string title, string footer, Action onClose, out UiScroll body)
+    public static (VisualElement Root, UiScroll Body) Window(string title, string footer, Action onClose)
     {
         var w = new VisualElement { name = "kydl-window" };
         w.style.position = Position.Absolute;
@@ -64,7 +64,7 @@ public static partial class UiKit
         w.Add(head);
         Drag(head, w);
 
-        body = new UiScroll(title);
+        var body = new UiScroll(title);
         Pad(body.Content, Content14, 18);
         w.Add(body.Root);
 
@@ -81,7 +81,7 @@ public static partial class UiKit
                 UiLog.Verbose($"UiKit.Window: returns {UiLog.Shown(windowResult)} (line 350)");
             }
 
-            return windowResult;
+            return (windowResult, body);
         }
     }
 

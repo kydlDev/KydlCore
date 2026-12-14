@@ -106,7 +106,7 @@ public static partial class UiKit
     /// Who owns this panel (the mod's name: GameObject name and log lines). Set it before the first window
     /// (Plugin.Awake);
     /// default = the DLL name.
-    public static string Owner = typeof(UiKit).Assembly.GetName().Name;
+    public static string Owner { get; set; } = typeof(UiKit).Assembly.GetName().Name;
 
     private static UIDocument _doc;
     private static Font _bodyFont, _titleFont;

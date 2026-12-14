@@ -82,7 +82,7 @@ internal sealed class HubView : IDisposable
         _model = model;
         _text = text;
         _page = page;
-        Root = UiKit.Window(text("kydlcore_hub_title"), "", onClose, out _body);
+        (Root, _body) = UiKit.Window(text("kydlcore_hub_title"), "", onClose);
         Widen();
         Root.style.backgroundColor =
             new Color(UiKit.Panel.r, UiKit.Panel.g, UiKit.Panel.b,

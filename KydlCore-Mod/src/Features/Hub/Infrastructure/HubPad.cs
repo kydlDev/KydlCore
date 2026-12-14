@@ -389,7 +389,7 @@ internal static partial class HubPad
             ModLog.Every("HubPad.Move", CoreLog.Brief, $"HubPad.Move(dir={dir})");
         }
 
-        List<VisualElement> targets = UiPad.Targets(Scope());
+        IList<VisualElement> targets = UiPad.Targets(Scope());
         var boxes = new List<PadBox>(targets.Count);
         foreach (VisualElement t in targets)
         {

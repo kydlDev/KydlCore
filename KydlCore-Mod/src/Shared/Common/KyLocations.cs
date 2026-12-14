@@ -115,8 +115,8 @@ public static partial class KyLocations
 
     private static ZoneSystem.ZoneLocation ZoneLocationOf(KyLocation location, SoftReference<GameObject> prefab)
     {
-        KyLocationRules.IconFlags(location.ShowIcon, out bool always, out bool placed);
-        KyLocationRules.RotationFlags(location.Rotation, out bool random, out bool slope);
+        (bool always, bool placed) = KyLocationRules.IconFlags(location.ShowIcon);
+        (bool random, bool slope) = KyLocationRules.RotationFlags(location.Rotation);
         Location component = location.Prefab.GetComponent<Location>();
         var zone = new ZoneSystem.ZoneLocation
         {

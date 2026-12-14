@@ -78,7 +78,7 @@ public static class KyCommands
         // The game's ConsoleCommand adds itself to Terminal.commands in its constructor; the object itself is not
         // needed afterwards.
         _ = new Terminal.ConsoleCommand(command.Name, command.Help, args => Run(command, args), command.IsCheat,
-            optionsFetcher: () => command.Options());
+            optionsFetcher: () => new List<string>(command.Options() ?? new List<string>()));
         var list = AccessTools.Field(typeof(Terminal), "commands")?.GetValue(null) as IDictionary;
         bool known = list != null && list.Contains(command.Name.ToLowerInvariant());
         if (CoreLog.On)

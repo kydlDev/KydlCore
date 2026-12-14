@@ -60,7 +60,7 @@ public static class FlightRecorder
 
     private static bool TrackCore(ModContext ctx, Component target, string label, Func<string> facts)
     {
-        return FlightHost.Track(ModContexts.For(Assembly.GetCallingAssembly()), target, label, facts);
+        return FlightHost.Track(ctx, target, label, facts);
     }
 
 

@@ -21,8 +21,8 @@ internal static class MainMenuView
     /// Builds the window. `text` turns a text key into the shown text (game: the mod's localization, Unity: English).
     internal static VisualElement Build(Func<string, string> text, Action onClose)
     {
-        VisualElement w = UiKit.Window(text("kydlcore_menu_title"), text("kydlcore_menu_footer"), onClose,
-            out UiScroll body);
+        (VisualElement w, UiScroll body) = UiKit.Window(text("kydlcore_menu_title"), text("kydlcore_menu_footer"),
+            onClose);
         VisualElement c = body.Content;
         c.Add(UiControls.Heading(text("kydlcore_menu_section")));
         c.Add(UiControls.Note(text("kydlcore_menu_note")));

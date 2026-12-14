@@ -296,10 +296,10 @@ public static partial class ModLog
         {
             return c.DebugOn != null && c.DebugOn();
         }
-        catch (NullReferenceException)
+        catch (Exception) // the mod's switch may throw while its config entry is not bound yet: off
         {
             return false;
-        } // the config entry is not bound yet
+        }
     }
 
     /// Test support: forget every line seen so far (a fresh game launch). Expected outcome: the table is empty

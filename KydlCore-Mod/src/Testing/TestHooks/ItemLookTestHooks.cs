@@ -165,7 +165,7 @@ internal static partial class ItemLookTestHooks
             update.Invoke(gui, update.GetParameters().Length == 1 ? new object[] { true } : new object[0]);
         }
 
-        int count = Recipes(gui)?.Count ?? -1;
+        int count = Recipes(gui).Count;
         return $"craft menu open at {best.gameObject.name} ({bestDistance:0.0} m), {count} recipe(s)";
     }
 
@@ -183,9 +183,9 @@ internal static partial class ItemLookTestHooks
         }
 
         IList list = Recipes(gui);
-        if (list == null)
+        if (list.Count == 0)
         {
-            return "recipe list not found";
+            return "recipe list not found or empty";
         }
 
         for (int i = 0; i < list.Count; i++)
@@ -377,7 +377,7 @@ internal static partial class ItemLookTestHooks
     private static IList Recipes(InventoryGui gui)
     {
         FieldInfo field = AccessTools.Field(typeof(InventoryGui), "m_availableRecipes");
-        return field != null ? field.GetValue(gui) as IList : null;
+        return (field != null ? field.GetValue(gui) as IList : null) ?? Array.Empty<object>();
     }
 
     private static Recipe RecipeOf(object pair)

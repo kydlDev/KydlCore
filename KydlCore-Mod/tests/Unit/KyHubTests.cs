@@ -195,7 +195,7 @@ public class KyHubTests
     private static Delegate OwnerRecorder(string[] seen)
     {
         Expression read = Expression.Assign(Expression.ArrayAccess(Expression.Constant(seen), Expression.Constant(0)),
-            Expression.Field(null, ModAssembly.Type("KydlCore.Ui.UiLog").GetField("Owner")));
+            Expression.Property(null, ModAssembly.Type("KydlCore.Ui.UiLog").GetProperty("Owner")));
         BlockExpression body = Expression.Block(read, Expression.Constant(null, BuildType.GetGenericArguments()[0]));
         return Expression.Lambda(BuildType, body).Compile();
     }
