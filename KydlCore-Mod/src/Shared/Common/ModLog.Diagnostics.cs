@@ -23,13 +23,13 @@ public static partial class ModLog
     /// <summary>
     ///     Raised for every CHECK OFF warning (mod context, the check's text). The flight recorder writes a dump.
     /// </summary>
-    internal static event Action<ModContext, string> CheckOffWritten;
+    internal static event EventHandler<ModLogEventArgs> CheckOffWritten;
 
     /// <summary>
     ///     Raised for every <see cref="State" />, <see cref="Decision" /> and written <see cref="Every" /> line (mod
     ///     context, text).
     /// </summary>
-    internal static event Action<ModContext, string> NoteWritten;
+    internal static event EventHandler<ModLogEventArgs> NoteWritten;
 
     /// <summary>
     ///     A state change: what changed, from which state to which, and why. Written as "STATE what: from -> to
@@ -128,7 +128,7 @@ public static partial class ModLog
     // A listener that throws must never break the logger (logging must never take the game down).
     private static void RaiseNote(ModContext c, string text)
     {
-        Action<ModContext, string> handler = NoteWritten;
+        EventHandler<ModLogEventArgs> handler = NoteWritten;
         if (handler == null)
         {
             return;
@@ -136,7 +136,7 @@ public static partial class ModLog
 
         try
         {
-            handler(c, text);
+            handler(null, new ModLogEventArgs(c, text));
         }
         catch (InvalidOperationException)
         {
@@ -150,7 +150,7 @@ public static partial class ModLog
 
     private static void RaiseCheckOff(ModContext c, string text)
     {
-        Action<ModContext, string> handler = CheckOffWritten;
+        EventHandler<ModLogEventArgs> handler = CheckOffWritten;
         if (handler == null)
         {
             return;
@@ -158,7 +158,7 @@ public static partial class ModLog
 
         try
         {
-            handler(c, text);
+            handler(null, new ModLogEventArgs(c, text));
         }
         catch (InvalidOperationException)
         {

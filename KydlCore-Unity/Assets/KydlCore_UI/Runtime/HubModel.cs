@@ -67,7 +67,7 @@ internal sealed class HubModel
     public int ModCount => _mods.Count;
 
     /// <summary>Fires after a call changed the rows, a title or the selection (once per call).</summary>
-    public event Action Changed;
+    public event EventHandler Changed;
 
     /// <summary>
     ///     Does the hub list a mod with this guid? ("com.kydldev." + something; "000.kydldev.GameProbe" and other mods:
@@ -498,7 +498,7 @@ internal sealed class HubModel
         _dirty = false;
         if (Changed != null)
         {
-            Changed();
+            Changed(this, EventArgs.Empty);
         }
     }
 

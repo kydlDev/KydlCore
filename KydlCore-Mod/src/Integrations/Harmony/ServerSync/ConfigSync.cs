@@ -33,6 +33,7 @@ using BepInEx;
 using BepInEx.Configuration;
 using HarmonyLib;
 using JetBrains.Annotations;
+using KydlCore.Core;
 using UnityEngine;
 
 namespace KydlCore.ServerSync;
@@ -96,7 +97,7 @@ public abstract class CustomSyncedValueBase
         Type = type;
         configSync.AddCustomValue(this);
         localIsOwner = configSync.IsSourceOfTruth;
-        configSync.SourceOfTruthChanged += truth => localIsOwner = truth;
+        configSync.SourceOfTruthChanged += (_, args) => localIsOwner = args.Value;
     }
 
     public object? BoxedValue
@@ -105,11 +106,11 @@ public abstract class CustomSyncedValueBase
         set
         {
             boxedValue = value;
-            ValueChanged?.Invoke();
+            ValueChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 
-    public event Action? ValueChanged;
+    public event EventHandler? ValueChanged;
 }
 
 [PublicAPI]
@@ -223,15 +224,15 @@ public partial class ConfigSync
             if (value != isSourceOfTruth)
             {
                 isSourceOfTruth = value;
-                SourceOfTruthChanged?.Invoke(value);
+                SourceOfTruthChanged?.Invoke(this, new KyValueEventArgs<bool>(value));
             }
         }
     }
 
     public bool InitialSyncDone { get; private set; }
 
-    public event Action<bool>? SourceOfTruthChanged;
-    private event Action? lockedConfigChanged;
+    public event EventHandler<KyValueEventArgs<bool>>? SourceOfTruthChanged;
+    private event EventHandler? lockedConfigChanged;
 
     public SyncedConfigEntry<T> AddConfigEntry<T>(ConfigEntry<T> configEntry)
     {
@@ -264,7 +265,7 @@ public partial class ConfigSync
         }
 
         lockedConfig = AddConfigEntry(lockingConfig);
-        lockingConfig.SettingChanged += (_, _) => lockedConfigChanged?.Invoke();
+        lockingConfig.SettingChanged += (_, _) => lockedConfigChanged?.Invoke(this, EventArgs.Empty);
 
         return (SyncedConfigEntry<T>)lockedConfig;
     }
@@ -280,7 +281,7 @@ public partial class ConfigSync
 
         allCustomValues.Add(customValue);
         allCustomValues = new HashSet<CustomSyncedValueBase>(allCustomValues.OrderByDescending(v => v.Priority));
-        customValue.ValueChanged += () =>
+        customValue.ValueChanged += (_, _) =>
         {
             if (!ProcessingServerUpdate)
             {
@@ -300,7 +301,7 @@ public partial class ConfigSync
                (!configSync.IsLocked && (config != configSync.lockedConfig || lockExempt));
     }
 
-    private void serverLockedSettingChanged()
+    private void serverLockedSettingChanged(object? sender, EventArgs e)
     {
         foreach (OwnConfigEntryBase configEntryBase in allConfigs)
         {
@@ -338,7 +339,7 @@ public partial class ConfigSync
         }
 
         lockedConfigChanged -= serverLockedSettingChanged;
-        serverLockedSettingChanged();
+        serverLockedSettingChanged(this, EventArgs.Empty);
     }
 
     private void Broadcast(long target, params ConfigEntryBase[] configs)

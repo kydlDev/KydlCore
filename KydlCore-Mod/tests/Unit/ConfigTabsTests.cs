@@ -134,7 +134,7 @@ public class ConfigTabsTests
 
         public Hub()
         {
-            Model.GetEvent("Changed").AddEventHandler(_o, (Action)(() => Changes++));
+            Model.GetEvent("Changed").AddEventHandler(_o, new EventHandler((_, _) => Changes++));
         }
 
         public string SelectedTab => (string)Model.GetProperty("SelectedTab").GetValue(_o);

@@ -62,10 +62,26 @@ public class WindowStackTests
             return (string)Call("CloseTop");
         }
 
+        private readonly System.Collections.Generic.Dictionary<Action<bool>, Delegate> _handlers = new();
+
         public event Action<bool> AnyOpenChanged
         {
-            add => T.GetEvent("AnyOpenChanged").AddEventHandler(_o, value);
-            remove => T.GetEvent("AnyOpenChanged").RemoveEventHandler(_o, value);
+            add
+            {
+                EventInfo ev = T.GetEvent("AnyOpenChanged");
+                Delegate d = EventTools.Handler(ev.EventHandlerType,
+                    a => value((bool)a[1].GetType().GetProperty("Value").GetValue(a[1])));
+                _handlers[value] = d;
+                ev.AddEventHandler(_o, d);
+            }
+            remove
+            {
+                if (_handlers.TryGetValue(value, out Delegate d))
+                {
+                    T.GetEvent("AnyOpenChanged").RemoveEventHandler(_o, d);
+                    _handlers.Remove(value);
+                }
+            }
         }
 
         private object Call(string name, params object[] args)

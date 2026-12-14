@@ -43,9 +43,9 @@ internal static class KyWindows
         }
 
         _wired = true;
-        Stack.AnyOpenChanged += open =>
+        Stack.AnyOpenChanged += (_, args) =>
         {
-            if (open)
+            if (args.Value)
             {
                 UiInputLock.Hold(LockName);
             }
@@ -54,7 +54,7 @@ internal static class KyWindows
                 UiInputLock.Release(LockName);
             }
 
-            ModLog.Verbose($"KyWindows: any window open {open}, input lock {(open ? "held" : "released")}");
+            ModLog.Verbose($"KyWindows: any window open {args.Value}, input lock {(args.Value ? "held" : "released")}");
         };
     }
 

@@ -56,7 +56,7 @@ public static partial class KyItems
     ///     Raised (on the main thread) when the set of the user's prefabs changed: the first read that found some, a
     ///     later one, a Contribute / Withdraw.
     /// </summary>
-    public static event Action Changed;
+    public static event EventHandler Changed;
 
     /// <summary>The entry of a prefab name (case ignored), or null.</summary>
     public static KyEntry Find(string prefab)
@@ -464,7 +464,7 @@ public static partial class KyItems
         ModLog.Verbose($"KyItems: Changed ({Model.All.Count} prefab(s))");
         try
         {
-            Changed?.Invoke();
+            Changed?.Invoke(null, EventArgs.Empty);
         }
         catch (Exception e)
         {
