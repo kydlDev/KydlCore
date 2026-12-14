@@ -78,6 +78,8 @@ internal static class F6ShotsTestHooks
     private static IEnumerator RunAll()
     {
         var run = new ShotRun();
+        HubHost.Open(null, null); // lists every KydlDev mod in row 1 (the list is made when the hub opens)
+        yield return null;
         foreach (string mod in KyHub.Model.ModGuids().Where(g => _mod.Length == 0 || g == _mod).ToArray())
         {
             IEnumerator one = ShootMod(run, mod);
