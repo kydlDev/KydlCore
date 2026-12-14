@@ -77,18 +77,8 @@ internal static partial class HubPad
 
         float dt = Time.unscaledDeltaTime;
         bool used = Repeats(dt);
-        if (ZInput.GetButtonDown("JoyButtonA"))
-        {
-            Command("a");
-            used = true;
-        }
-
-        if (ZInput.GetButtonDown("JoyButtonB"))
-        {
-            Command("b");
-            used = true;
-        }
-
+        used |= PressedCommand("JoyButtonA", "a");
+        used |= PressedCommand("JoyButtonB", "b");
         used |= Shoulders();
         float stick = ZInput.GetJoyRightStickY();
         if (Math.Abs(stick) > Stick0_25)
@@ -159,6 +149,40 @@ internal static partial class HubPad
         }
     }
 
+    // runs the command when the game button went down this frame
+    private static bool PressedCommand(string button, string cmd)
+    {
+        bool pressed = ZInput.GetButtonDown(button);
+        if (pressed)
+        {
+            Command(cmd);
+        }
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("HubPad.PressedCommand", CoreLog.Brief, $"HubPad.PressedCommand({button}): returns {pressed}");
+        }
+
+        return pressed;
+    }
+
+    // runs the command when the game button was released this frame
+    private static bool ReleasedCommand(string button, string cmd)
+    {
+        bool released = ZInput.GetButtonUp(button);
+        if (released)
+        {
+            Command(cmd);
+        }
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("HubPad.ReleasedCommand", CoreLog.Brief, $"HubPad.ReleasedCommand({button}): returns {released}");
+        }
+
+        return released;
+    }
+
     // LB / RB = tabs, LT / RT = mods, on RELEASE and only when LT + LB were not held together (that is the open combo)
     private static bool Shoulders()
     {
@@ -176,29 +200,11 @@ internal static partial class HubPad
         bool used = false;
         if (!_comboTouched)
         {
-            if (ZInput.GetButtonUp("JoyLBumper"))
-            {
-                Command("lb");
-                used = true;
-            } // the physical bumpers / triggers: the same in every controller layout
-
-            if (ZInput.GetButtonUp("JoyRBumper"))
-            {
-                Command("rb");
-                used = true;
-            }
-
-            if (ZInput.GetButtonUp("JoyLTrigger"))
-            {
-                Command("lt");
-                used = true;
-            }
-
-            if (ZInput.GetButtonUp("JoyRTrigger"))
-            {
-                Command("rt");
-                used = true;
-            }
+            // the physical bumpers / triggers: the same in every controller layout
+            used |= ReleasedCommand("JoyLBumper", "lb");
+            used |= ReleasedCommand("JoyRBumper", "rb");
+            used |= ReleasedCommand("JoyLTrigger", "lt");
+            used |= ReleasedCommand("JoyRTrigger", "rt");
         }
 
         if (!lt && !lb)
@@ -299,6 +305,36 @@ internal static partial class HubPad
         }
     }
 
+    private static void MoveOrAdjust(int step, PadDir dir)
+    {
+        if (CoreLog.On)
+        {
+            ModLog.Every("HubPad.MoveOrAdjust", CoreLog.Brief, $"HubPad.MoveOrAdjust(step={step}, dir={dir})");
+        }
+
+        if (!UiPad.CanAdjust(_focus) || !UiPad.Adjust(_focus, step))
+        {
+            Move(dir);
+        }
+    }
+
+    // the gamepad commands the hub understands (HubPad.Command)
+    private static readonly Dictionary<string, Action<VisualElement>> Commands = new()
+    {
+        ["up"] = _ => Move(PadDir.Up),
+        ["down"] = _ => Move(PadDir.Down),
+        ["left"] = _ => MoveOrAdjust(-1, PadDir.Left),
+        ["right"] = _ => MoveOrAdjust(1, PadDir.Right),
+        ["a"] = _ => UiPad.Submit(_focus),
+        ["b"] = Back,
+        ["lb"] = _ => StepTab(-1),
+        ["rb"] = _ => StepTab(1),
+        ["lt"] = _ => StepMod(-1),
+        ["rt"] = _ => StepMod(1),
+        ["rsup"] = scope => UiPad.Scroll(scope, _focus, -_focus120),
+        ["rsdown"] = scope => UiPad.Scroll(scope, _focus, _focus120)
+    };
+
     /// <summary>
     ///     One gamepad command on the front window: up / down / left / right, a, b, lb / rb (tab), lt / rt (mod), rsup
     ///     / rsdown (scroll). Returns "&lt;cmd&gt;: focus &lt;control&gt;" (the test hooks compare it).
@@ -314,57 +350,15 @@ internal static partial class HubPad
         }
 
         Revalidate();
-        switch (cmd)
+        if (Commands.TryGetValue(cmd, out Action<VisualElement> run))
         {
-            case "up":
-                Move(PadDir.Up);
-                break;
-            case "down":
-                Move(PadDir.Down);
-                break;
-            case "left":
-                if (!UiPad.CanAdjust(_focus) || !UiPad.Adjust(_focus, -1))
-                {
-                    Move(PadDir.Left);
-                }
-
-                break;
-            case "right":
-                if (!UiPad.CanAdjust(_focus) || !UiPad.Adjust(_focus, 1))
-                {
-                    Move(PadDir.Right);
-                }
-
-                break;
-            case "a":
-                UiPad.Submit(_focus);
-                break;
-            case "b":
-                Back(scope);
-                break;
-            case "lb":
-                StepTab(-1);
-                break;
-            case "rb":
-                StepTab(1);
-                break;
-            case "lt":
-                StepMod(-1);
-                break;
-            case "rt":
-                StepMod(1);
-                break;
-            case "rsup":
-                UiPad.Scroll(scope, _focus, -_focus120);
-                break;
-            case "rsdown":
-                UiPad.Scroll(scope, _focus, _focus120);
-                break;
-            default:
-                ModLog.Warn(
-                    $"HubPad.Command: unknown command '{cmd}' (up, down, left, right, a, b, lb, rb, lt, rt, rsup, " +
-                    $"rsdown)");
-                break;
+            run(scope);
+        }
+        else
+        {
+            ModLog.Warn(
+                $"HubPad.Command: unknown command '{cmd}' (up, down, left, right, a, b, lb, rb, lt, rt, rsup, " +
+                $"rsdown)");
         }
 
         Revalidate();

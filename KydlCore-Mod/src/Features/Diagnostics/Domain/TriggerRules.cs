@@ -58,8 +58,13 @@ internal static class TriggerRules
         {
             m = LabResult.Match(text.Trim());
         }
-        catch (RegexMatchTimeoutException)
+        catch (RegexMatchTimeoutException e)
         {
+            if (CoreLog.IsOn())
+            {
+                CoreLog.Verbose($"TriggerRules.TryLabResult: the lab line timed out: {e.GetType().FullName}: {e.Message}");
+            }
+
             {
                 bool tryLabResultResult = test != null;
                 if (CoreLog.IsOn())
@@ -105,6 +110,28 @@ internal static class TriggerRules
         return source == LabSource && text != null && text.Trim() == LabReset;
     }
 
+    private static bool AppendSlugPart(StringBuilder sb, char ch, bool dash)
+    {
+        bool nowDash = dash;
+        if (char.IsLetterOrDigit(ch) && ch < Ch128)
+        {
+            sb.Append(char.ToLowerInvariant(ch));
+            nowDash = false;
+        }
+        else if (!dash && sb.Length > 0)
+        {
+            sb.Append('-');
+            nowDash = true;
+        }
+
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"TriggerRules.AppendSlugPart: '{ch}' -> dash {nowDash}");
+        }
+
+        return nowDash;
+    }
+
     /// <summary>
     ///     A file-name part made from a reason: letters, digits and '-' only, at most <paramref name="max" />
     ///     characters, never empty.
@@ -121,21 +148,7 @@ internal static class TriggerRules
         bool dash = false;
         foreach (char ch in reason ?? "")
         {
-            if (char.IsLetterOrDigit(ch) && ch < Ch128)
-            {
-                sb.Append(char.ToLowerInvariant(ch));
-                dash = false;
-            }
-            else if (!dash && sb.Length > 0)
-            {
-                sb.Append('-');
-                dash = true;
-            }
-            else
-            {
-                // no other case needs anything here
-            }
-
+            dash = AppendSlugPart(sb, ch, dash);
             if (sb.Length >= max)
             {
                 break;

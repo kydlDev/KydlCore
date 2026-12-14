@@ -40,6 +40,10 @@ internal static class ErrorRules
         }
     }
 
+    private static bool IsNameChar(char c) => char.IsLetterOrDigit(c) || c == '_' || c == '.';
+
+    private static bool IsTypeStart(char c) => char.IsUpper(c) || c == '_';
+
     /// <summary>
     ///     Does the text name a type of the namespace <paramref name="mod" /> ("GunPowdered.Features.X", not
     ///     "MyGunPowdered.X" or "GunPowdered.dll")?
@@ -69,8 +73,8 @@ internal static class ErrorRules
         {
             char before = at == 0 ? ' ' : text[at - 1];
             int next = at + token.Length;
-            bool start = !(char.IsLetterOrDigit(before) || before == '_' || before == '.');
-            bool type = next < text.Length && (char.IsUpper(text[next]) || text[next] == '_');
+            bool start = !IsNameChar(before);
+            bool type = next < text.Length && IsTypeStart(text[next]);
             found = start && type;
             at = text.IndexOf(token, at + 1, StringComparison.Ordinal);
         }

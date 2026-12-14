@@ -138,13 +138,15 @@ public static partial class ModLog
         {
             handler(null, new ModLogEventArgs(c, text));
         }
-        catch (InvalidOperationException)
+        catch (InvalidOperationException e)
         {
             /* the recorder is stopping (plugin unload) */
+            CaughtLog.Report("ModLog.RaiseNote", e);
         }
-        catch (Exception)
+        catch (Exception e)
         {
             /* last resort */
+            CaughtLog.Report("ModLog.RaiseNote", e);
         }
     }
 
@@ -160,13 +162,15 @@ public static partial class ModLog
         {
             handler(null, new ModLogEventArgs(c, text));
         }
-        catch (InvalidOperationException)
+        catch (InvalidOperationException e)
         {
             /* the recorder is stopping (plugin unload) */
+            CaughtLog.Report("ModLog.RaiseCheckOff", e);
         }
-        catch (Exception)
+        catch (Exception e)
         {
             /* last resort */
+            CaughtLog.Report("ModLog.RaiseCheckOff", e);
         }
     }
 }

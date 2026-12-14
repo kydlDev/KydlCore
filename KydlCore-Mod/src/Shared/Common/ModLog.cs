@@ -297,8 +297,9 @@ public static partial class ModLog
         {
             return c.DebugOn != null && c.DebugOn();
         }
-        catch (Exception) // the mod's switch may throw while its config entry is not bound yet: off
+        catch (Exception e) // the mod's switch may throw while its config entry is not bound yet: off
         {
+            CaughtLog.Report("ModLog.IsDebugOn", e);
             return false;
         }
     }
@@ -384,13 +385,15 @@ public static partial class ModLog
             // game thread (a background writer froze a relog, GunPowdered a16full2, 2026-11-21)
             Source(c).Log(level, Line(entry));
         }
-        catch (ObjectDisposedException)
+        catch (ObjectDisposedException e)
         {
             /* the BepInEx log is closed while the game shuts down */
+            CaughtLog.Report("ModLog.Write", e);
         }
-        catch (Exception)
+        catch (Exception e)
         {
             /* last resort: never throw out of the logger */
+            CaughtLog.Report("ModLog.Write", e);
         }
     }
 }

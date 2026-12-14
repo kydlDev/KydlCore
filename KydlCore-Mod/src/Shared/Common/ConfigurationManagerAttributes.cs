@@ -70,21 +70,15 @@ public struct ConfigurationManagerAttributes : IEquatable<ConfigurationManagerAt
 
     /// <summary>Value equality (S3898).</summary>
     bool IEquatable<ConfigurationManagerAttributes>.Equals(ConfigurationManagerAttributes other)
-        => object.Equals(Browsable, other.Browsable)
-           && object.Equals(Category, other.Category)
-           && object.Equals(CustomDrawer, other.CustomDrawer)
-           && object.Equals(DefaultValue, other.DefaultValue)
-           && object.Equals(Description, other.Description)
-           && object.Equals(DispName, other.DispName)
-           && object.Equals(HideDefaultButton, other.HideDefaultButton)
-           && object.Equals(HideSettingName, other.HideSettingName)
-           && object.Equals(IsAdminOnly, other.IsAdminOnly)
-           && object.Equals(IsAdvanced, other.IsAdvanced)
-           && object.Equals(ObjToStr, other.ObjToStr)
-           && object.Equals(Order, other.Order)
-           && object.Equals(ReadOnly, other.ReadOnly)
-           && object.Equals(ShowRangeAsPercent, other.ShowRangeAsPercent)
-           && object.Equals(StrToObj, other.StrToObj);
+        => (
+            Browsable, Category, CustomDrawer, DefaultValue,
+            Description, DispName, HideDefaultButton, HideSettingName,
+            IsAdminOnly, IsAdvanced, ObjToStr, Order,
+            ReadOnly, ShowRangeAsPercent, StrToObj).Equals((
+            other.Browsable, other.Category, other.CustomDrawer, other.DefaultValue,
+            other.Description, other.DispName, other.HideDefaultButton, other.HideSettingName,
+            other.IsAdminOnly, other.IsAdvanced, other.ObjToStr, other.Order,
+            other.ReadOnly, other.ShowRangeAsPercent, other.StrToObj));
 
     /// <inheritdoc />
     public override bool Equals(object obj)
@@ -92,12 +86,9 @@ public struct ConfigurationManagerAttributes : IEquatable<ConfigurationManagerAt
 
     /// <inheritdoc />
     public override int GetHashCode()
-        => unchecked((((((((((((((((17 * 397) ^ (Browsable?.GetHashCode() ?? 0) * 397) ^
-           (Category?.GetHashCode() ?? 0) * 397) ^ (CustomDrawer?.GetHashCode() ?? 0) * 397) ^
-           (DefaultValue?.GetHashCode() ?? 0) * 397) ^ (Description?.GetHashCode() ?? 0) * 397) ^
-           (DispName?.GetHashCode() ?? 0) * 397) ^ (HideDefaultButton?.GetHashCode() ?? 0) * 397) ^
-           (HideSettingName?.GetHashCode() ?? 0) * 397) ^ (IsAdminOnly?.GetHashCode() ?? 0) * 397) ^
-           (IsAdvanced?.GetHashCode() ?? 0) * 397) ^ (ObjToStr?.GetHashCode() ?? 0) * 397) ^
-           (Order?.GetHashCode() ?? 0) * 397) ^ (ReadOnly?.GetHashCode() ?? 0) * 397) ^
-           (ShowRangeAsPercent?.GetHashCode() ?? 0) * 397) ^ (StrToObj?.GetHashCode() ?? 0));
+        => (
+            Browsable, Category, CustomDrawer, DefaultValue,
+            Description, DispName, HideDefaultButton, HideSettingName,
+            IsAdminOnly, IsAdvanced, ObjToStr, Order,
+            ReadOnly, ShowRangeAsPercent, StrToObj).GetHashCode();
 }

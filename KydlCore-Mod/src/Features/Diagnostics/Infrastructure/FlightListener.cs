@@ -1,6 +1,7 @@
 // FlightListener.cs - Listens to every BepInEx log line (any thread) for the flight recorder's triggers: DrakesTestLab's test result
 
 using System;
+using KydlCore.Common;
 using BepInEx.Logging;
 using KydlCore.Features.Diagnostics.Domain;
 
@@ -26,13 +27,15 @@ internal sealed class FlightListener : ILogListener
         {
             Handle(eventArgs.Source.SourceName, eventArgs.Level, Convert.ToString(eventArgs.Data));
         }
-        catch (InvalidOperationException)
+        catch (InvalidOperationException e)
         {
             // the recorder is stopping (plugin unload)
+            CaughtLog.Report("FlightListener.LogEvent", e);
         }
-        catch (Exception)
+        catch (Exception e)
         {
             // last resort: a recorder bug must never break the game's logging
+            CaughtLog.Report("FlightListener.LogEvent", e);
         }
     }
 

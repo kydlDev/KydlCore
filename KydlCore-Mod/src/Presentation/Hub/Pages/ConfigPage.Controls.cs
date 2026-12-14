@@ -26,26 +26,18 @@ internal sealed partial class ConfigPage
     private const int Width46 = 46;
     private const int MarginLeft8 = 8;
 
-    private VisualElement Make(ConfigEntryBase entry, string key)
+    private VisualElement MakeControl(ConfigEntryBase entry, string key, ControlKind kind, (double Min, double Max) range,
+        IList<string> list)
     {
-        if (CoreLog.Due("ConfigPage.Make", CoreLog.Brief))
-        {
-            ModLog.Every("ConfigPage.Make", CoreLog.Brief,
-                $"ConfigPage.Make(entry={CoreLog.Shown(entry)}, key={CoreLog.Shown(key)})");
-        }
-
         Type type = entry.SettingType;
-        double min, max;
-        bool hasRange = Range(entry, out min, out max);
-        IList<string> list = ListOf(entry);
         VisualElement made;
-        switch (ConfigControlMap.Classify(type, hasRange, list.Count > 0))
+        switch (kind)
         {
             case ControlKind.Toggle:
                 made = Toggle(entry, key);
                 break;
             case ControlKind.Slider:
-                made = Slider(entry, min, max);
+                made = Slider(entry, range.Min, range.Max);
                 break;
             case ControlKind.Number:
                 made = Sized(
@@ -59,6 +51,20 @@ internal sealed partial class ConfigPage
                     Follow(entry, UiControls.TextField((string)entry.BoxedValue, TextMax, t => Write(entry, t)),
                         () => (string)entry.BoxedValue), BoxedValue360, "kydl-text");
                 break;
+            default:
+                made = MakeChoice(entry, kind, list);
+                break;
+        }
+
+        ModLog.Every("ConfigPage.MakeControl", CoreLog.Brief, $"ConfigPage.MakeControl: returns {CoreLog.Shown(made)}");
+        return made;
+    }
+
+    private VisualElement MakeChoice(ConfigEntryBase entry, ControlKind kind, IList<string> list)
+    {
+        VisualElement made;
+        switch (kind)
+        {
             case ControlKind.Dropdown:
                 made = Dropdown(entry, list);
                 break;
@@ -75,6 +81,25 @@ internal sealed partial class ConfigPage
                 made = UiControls.Note(entry.GetSerializedValue());
                 break;
         }
+
+        ModLog.Every("ConfigPage.MakeChoice", CoreLog.Brief, $"ConfigPage.MakeChoice: returns {CoreLog.Shown(made)}");
+        return made;
+    }
+
+    private VisualElement Make(ConfigEntryBase entry, string key)
+    {
+        if (CoreLog.Due("ConfigPage.Make", CoreLog.Brief))
+        {
+            ModLog.Every("ConfigPage.Make", CoreLog.Brief,
+                $"ConfigPage.Make(entry={CoreLog.Shown(entry)}, key={CoreLog.Shown(key)})");
+        }
+
+        Type type = entry.SettingType;
+        double min, max;
+        bool hasRange = Range(entry, out min, out max);
+        IList<string> list = ListOf(entry);
+        VisualElement made = MakeControl(entry, key, ConfigControlMap.Classify(type, hasRange, list.Count > 0),
+            (min, max), list);
 
         if (CoreLog.Due("ConfigPage.Make:made", CoreLog.Brief))
         {

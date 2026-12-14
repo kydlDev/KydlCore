@@ -166,6 +166,24 @@ internal static class PadRules
         return best;
     }
 
+    private static float AheadOf(PadBox from, PadBox to, PadDir dir)
+        => dir switch
+        {
+            PadDir.Down => to.CenterY - from.CenterY,
+            PadDir.Up => from.CenterY - to.CenterY,
+            PadDir.Right => to.CenterX - from.CenterX,
+            _ => from.CenterX - to.CenterX
+        };
+
+    private static bool Overlaps(PadBox from, PadBox to, bool vertical)
+        => vertical
+            ? to.X < from.X + from.W && from.X < to.X + to.W
+            : to.Y < from.Y + from.H && from.Y < to.Y + to.H;
+
+    // the repeat step a held time has reached (-1 before the delay)
+    private static int StepOf(float held, float delay, float interval)
+        => held < delay ? -1 : (int)Math.Floor((held - delay) / interval);
+
     // float.MaxValue = not in that direction
     private static float Score(PadBox from, PadBox to, PadDir dir)
     {
@@ -175,13 +193,7 @@ internal static class PadRules
         }
 
         bool vertical = dir == PadDir.Up || dir == PadDir.Down;
-        float ahead = dir switch
-        {
-            PadDir.Down => to.CenterY - from.CenterY,
-            PadDir.Up => from.CenterY - to.CenterY,
-            PadDir.Right => to.CenterX - from.CenterX,
-            _ => from.CenterX - to.CenterX
-        };
+        float ahead = AheadOf(from, to, dir);
         if (ahead < Ahead)
         {
             const float maxValue = float.MaxValue;
@@ -193,9 +205,7 @@ internal static class PadRules
             return maxValue;
         }
 
-        bool overlaps = vertical
-            ? to.X < from.X + from.W && from.X < to.X + to.W
-            : to.Y < from.Y + from.H && from.Y < to.Y + to.H;
+        bool overlaps = Overlaps(from, to, vertical);
         float centreGap = vertical ? to.CenterX - from.CenterX : to.CenterY - from.CenterY;
         float side = overlaps ? 0f : Math.Abs(centreGap);
         {
@@ -330,10 +340,8 @@ internal static class PadRules
             return repeatFiresValue;
         }
 
-        int before = heldBefore < delay ? -1 : (int)Math.Floor((heldBefore - delay) / interval);
-        int now = (int)Math.Floor((heldNow - delay) / interval);
         {
-            bool repeatFires2 = now > before;
+            bool repeatFires2 = StepOf(heldNow, delay, interval) > StepOf(heldBefore, delay, interval);
             if (CoreLog.On)
             {
                 CoreLog.Every("PadRules.RepeatFires:134", CoreLog.Brief,
