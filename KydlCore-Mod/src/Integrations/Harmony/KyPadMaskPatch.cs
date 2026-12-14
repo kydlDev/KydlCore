@@ -19,7 +19,7 @@ internal static class KyPadMaskPatch
         {
             if (CoreLog.On)
             {
-                ModLog.Every("KyPadMaskPatch.Prefix:free", 5d,
+                ModLog.Every("KyPadMaskPatch.Prefix:free", CoreLog.Normal,
                     $"KyPadMaskPatch.Prefix: {name} read by the game as usual");
             }
 
@@ -29,7 +29,7 @@ internal static class KyPadMaskPatch
         __result = false;
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadMaskPatch.Prefix:" + name, 2d,
+            ModLog.Every("KyPadMaskPatch.Prefix:" + name, CoreLog.Brief,
                 $"KyPadMaskPatch.Prefix: {name} claimed by a mod - reads as not pressed");
         }
 

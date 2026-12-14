@@ -14,7 +14,7 @@ public readonly struct PlayerId : IEquatable<PlayerId>
 
     public PlayerId(long id, string name)
     {
-        if (CoreLog.Due("PlayerId.PlayerId", 2d))
+        if (CoreLog.Due("PlayerId.PlayerId", CoreLog.Brief))
         {
             CoreLog.Verbose($"PlayerId.PlayerId (one in 2 s, D-147)(id={id}, name={name ?? "<none>"})");
         }
@@ -29,7 +29,7 @@ public readonly struct PlayerId : IEquatable<PlayerId>
     public override string ToString()
     {
         // the fields themselves, never CoreLog.Shown(this): Shown calls ToString and would loop
-        if (CoreLog.Due("PlayerId.ToString", 2d))
+        if (CoreLog.Due("PlayerId.ToString", CoreLog.Brief))
         {
             CoreLog.Verbose($"PlayerId.ToString (one in 2 s, D-147): id={Id}, name={Name}, nobody={IsNobody}");
         }
@@ -42,7 +42,7 @@ public readonly struct PlayerId : IEquatable<PlayerId>
     public bool Equals(PlayerId other)
     {
         bool same = (Id, Name).Equals((other.Id, other.Name));
-        if (CoreLog.Due("PlayerId.Equals", 2d))
+        if (CoreLog.Due("PlayerId.Equals", CoreLog.Brief))
         {
             CoreLog.Verbose($"PlayerId.Equals (one in 2 s, D-147): returns {same}");
         }
@@ -53,7 +53,7 @@ public readonly struct PlayerId : IEquatable<PlayerId>
     public override bool Equals(object obj)
     {
         bool same = obj is PlayerId other && Equals(other);
-        if (CoreLog.Due("PlayerId.Equals(object)", 2d))
+        if (CoreLog.Due("PlayerId.Equals(object)", CoreLog.Brief))
         {
             CoreLog.Verbose($"PlayerId.Equals(object) (one in 2 s, D-147): returns {same}");
         }
@@ -64,7 +64,7 @@ public readonly struct PlayerId : IEquatable<PlayerId>
     public override int GetHashCode()
     {
         int hash = (Id, Name).GetHashCode();
-        if (CoreLog.Due("PlayerId.GetHashCode", 2d))
+        if (CoreLog.Due("PlayerId.GetHashCode", CoreLog.Brief))
         {
             CoreLog.Verbose($"PlayerId.GetHashCode (one in 2 s, D-147): returns {hash}");
         }
@@ -75,7 +75,7 @@ public readonly struct PlayerId : IEquatable<PlayerId>
     public static bool operator ==(PlayerId left, PlayerId right)
     {
         bool same = left.Equals(right);
-        if (CoreLog.Due("PlayerId.operator==", 2d))
+        if (CoreLog.Due("PlayerId.operator==", CoreLog.Brief))
         {
             CoreLog.Verbose($"PlayerId.operator== (one in 2 s, D-147): returns {same}");
         }
@@ -86,7 +86,7 @@ public readonly struct PlayerId : IEquatable<PlayerId>
     public static bool operator !=(PlayerId left, PlayerId right)
     {
         bool differ = !left.Equals(right);
-        if (CoreLog.Due("PlayerId.operator!=", 2d))
+        if (CoreLog.Due("PlayerId.operator!=", CoreLog.Brief))
         {
             CoreLog.Verbose($"PlayerId.operator!= (one in 2 s, D-147): returns {differ}");
         }

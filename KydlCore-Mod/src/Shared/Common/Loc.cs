@@ -21,6 +21,11 @@ namespace KydlCore.Common;
         "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 public static class Loc
 {
+    private const string LogLocRegister33 = "Loc.Register:33";
+    private const string LogLocRegisterReturns = "Loc.Register returns";
+    private const string LogLocToken65 = "Loc.Token:65";
+    private const string LogLocTokenReturns = "Loc.Token returns";
+
     /// <summary>
     ///     Hands a table to the game when its Localization already exists (set by Plugin.Awake to
     ///     Integrations/Valheim/GameText; null in the unit tests).
@@ -32,7 +37,7 @@ public static class Loc
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool Register(Dictionary<string, string> en)
     {
-        ModLog.Every("Loc.Register:33", 2d, "Loc.Register returns");
+        ModLog.Every(LogLocRegister33, CoreLog.Brief, LogLocRegisterReturns);
         return Register(ModContexts.For(Assembly.GetCallingAssembly()), en);
     }
 
@@ -81,7 +86,7 @@ public static class Loc
     /// "$key" for names / descriptions that Valheim localizes itself.
     public static string Token(string key)
     {
-        ModLog.Every("Loc.Token:65", 2d, "Loc.Token returns");
+        ModLog.Every(LogLocToken65, CoreLog.Brief, LogLocTokenReturns);
         return $"${key}";
     }
 
@@ -90,9 +95,9 @@ public static class Loc
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static string T(string key, params string[] args)
     {
-        if (CoreLog.Due("Loc.T", 2d))
+        if (CoreLog.Due("Loc.T", CoreLog.Brief))
         {
-            ModLog.Every("Loc.T", 2d, $"Loc.T(key={CoreLog.Shown(key)})");
+            ModLog.Every("Loc.T", CoreLog.Brief, $"Loc.T(key={CoreLog.Shown(key)})");
         }
 
         ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
@@ -125,9 +130,9 @@ public static class Loc
 
         {
             string tResult = s;
-            if (CoreLog.Due("Loc.T:70", 2d))
+            if (CoreLog.Due("Loc.T:70", CoreLog.Brief))
             {
-                ModLog.Every("Loc.T:70", 2d, $"Loc.T: returns {CoreLog.Shown(tResult)} (line 70)");
+                ModLog.Every("Loc.T:70", CoreLog.Brief, $"Loc.T: returns {CoreLog.Shown(tResult)} (line 70)");
             }
 
             return tResult;

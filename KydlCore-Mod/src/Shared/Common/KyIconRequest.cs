@@ -1,12 +1,16 @@
 // KyIconRequest.cs - How draws a prefab (KydlCore 1.2.0, D-104)
 
 using UnityEngine;
+using KydlCore.Core;
 
 namespace KydlCore.Common;
 
 /// <summary>How <see cref="KyIcons.Render(KyIconRequest)" /> draws a prefab (KydlCore 1.2.0, D-104).</summary>
 public sealed class KyIconRequest
 {
+    private const string LogKyIconRequestKyIconRequest30 = "KyIconRequest.KyIconRequest:30";
+    private const string LogKyIconRequestKyIconRequest = "KyIconRequest.KyIconRequest";
+
     /// <summary>Camera distance factor (above 1 = more empty border).</summary>
     public float DistanceMultiplier = 1f;
 
@@ -30,7 +34,7 @@ public sealed class KyIconRequest
     /// <summary>A request for <paramref name="target" /> with the defaults.</summary>
     public KyIconRequest(GameObject target)
     {
-        ModLog.Every("KyIconRequest.KyIconRequest:30", 2d, "KyIconRequest.KyIconRequest");
+        ModLog.Every(LogKyIconRequestKyIconRequest30, CoreLog.Brief, LogKyIconRequestKyIconRequest);
         Target = target;
     }
 }

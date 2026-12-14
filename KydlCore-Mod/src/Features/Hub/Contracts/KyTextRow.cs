@@ -2,15 +2,19 @@
 
 using System;
 using KydlCore.Common;
+using KydlCore.Core;
 
 namespace KydlCore.Features.Hub.Contracts;
 
 /// <summary>A text box (made by <see cref="KySection.TextBox" />).</summary>
 public sealed class KyTextRow : KyRow
 {
+    private const string LogKyTextRowKyTextRow9 = "KyTextRow.KyTextRow:9";
+    private const string LogKyTextRowKyTextRow = "KyTextRow.KyTextRow";
+
     internal KyTextRow(string label, string value, int maxLength, Action<string> changed) : base(label)
     {
-        ModLog.Every("KyTextRow.KyTextRow:9", 2d, "KyTextRow.KyTextRow");
+        ModLog.Every(LogKyTextRowKyTextRow9, CoreLog.Brief, LogKyTextRowKyTextRow);
         Value = value ?? "";
         MaxLength = maxLength < 1 ? 64 : maxLength;
         Changed = changed;

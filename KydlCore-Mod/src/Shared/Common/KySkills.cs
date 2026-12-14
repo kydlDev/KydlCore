@@ -74,9 +74,9 @@ public static partial class KySkills
     internal static bool IsCustom(Skills.SkillType type)
     {
         bool custom = Defs.ContainsKey(type);
-        if (CoreLog.Due("KySkills.IsCustom", 5d))
+        if (CoreLog.Due("KySkills.IsCustom", CoreLog.Normal))
         {
-            ModLog.Every("KySkills.IsCustom", 5d, $"KySkills.IsCustom: {(int)type} -> {custom}");
+            ModLog.Every("KySkills.IsCustom", CoreLog.Normal, $"KySkills.IsCustom: {(int)type} -> {custom}");
         }
 
         return custom;
@@ -86,9 +86,9 @@ public static partial class KySkills
     internal static Skills.SkillDef Def(Skills.SkillType type)
     {
         Defs.TryGetValue(type, out Skills.SkillDef def);
-        if (CoreLog.Due("KySkills.Def", 5d))
+        if (CoreLog.Due("KySkills.Def", CoreLog.Normal))
         {
-            ModLog.Every("KySkills.Def", 5d, $"KySkills.Def: {(int)type} -> {(def == null ? "<none>" : "custom")}");
+            ModLog.Every("KySkills.Def", CoreLog.Normal, $"KySkills.Def: {(int)type} -> {(def == null ? "<none>" : "custom")}");
         }
 
         return def;

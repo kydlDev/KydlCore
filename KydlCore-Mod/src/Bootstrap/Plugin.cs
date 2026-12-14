@@ -33,6 +33,10 @@ namespace KydlCore.Bootstrap;
 [BepInPlugin(ModGuid, ModName, ModVersion)]
 public class Plugin : BaseUnityPlugin
 {
+    private const string LogPluginUpdate = "Plugin.Update";
+    private const string LogPluginUpdate2 = "Plugin.Update()";
+    private const string LogPluginDestroyed = "Plugin: destroyed";
+
     // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG
     // heading (tests check it).
     /// <summary>The BepInEx GUID; a mod's [BepInDependency] names it.</summary>
@@ -116,9 +120,9 @@ public class Plugin : BaseUnityPlugin
 
     private void Update()
     {
-        if (CoreLog.Due("Plugin.Update", 2d))
+        if (CoreLog.Due("Plugin.Update", CoreLog.Brief))
         {
-            ModLog.Every("Plugin.Update", 2d, "Plugin.Update()");
+            ModLog.Every(LogPluginUpdate, CoreLog.Brief, LogPluginUpdate2);
         }
 
         FlightHost.Tick(); // the flight recorder: one sample per interval, queued dumps written
@@ -150,7 +154,7 @@ public class Plugin : BaseUnityPlugin
         HubHost.Close("plugin destroyed");
         KyWindows.CloseAll("plugin destroyed");
         ErrorWatch.Uninstall();
-        ModLog.Verbose("Plugin: destroyed");
+        ModLog.Verbose(LogPluginDestroyed);
     }
 
     // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory: LoadFromStream breaks

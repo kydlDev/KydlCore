@@ -15,6 +15,9 @@ namespace KydlCore.Features.Items.Domain;
 /// </summary>
 internal static class BuildCategoryRules
 {
+    private const string LogBuildCategoryRulesCount132 = "BuildCategoryRules.Count:132";
+    private const string LogBuildCategoryRulesCountReturns = "BuildCategoryRules.Count returns";
+
     /// <summary>
     ///     The number for a new category: one above the highest listed number (not "All"); "All" itself is jumped over.
     /// </summary>
@@ -40,9 +43,9 @@ internal static class BuildCategoryRules
     internal static int Slots(IReadOnlyList<int> listed, int all)
     {
         int slots = Highest(listed, all) + 1;
-        if (CoreLog.Due("BuildCategoryRules.Slots", 5d))
+        if (CoreLog.Due("BuildCategoryRules.Slots", CoreLog.Normal))
         {
-            CoreLog.Every("BuildCategoryRules.Slots", 5d,
+            CoreLog.Every("BuildCategoryRules.Slots", CoreLog.Normal,
                 $"BuildCategoryRules.Slots: {Count(listed)} listed, all={all} -> {slots}");
         }
 
@@ -68,9 +71,9 @@ internal static class BuildCategoryRules
             }
         }
 
-        if (CoreLog.Due("BuildCategoryRules.MissingValues", 5d))
+        if (CoreLog.Due("BuildCategoryRules.MissingValues", CoreLog.Normal))
         {
-            CoreLog.Every("BuildCategoryRules.MissingValues", 5d,
+            CoreLog.Every("BuildCategoryRules.MissingValues", CoreLog.Normal,
                 $"BuildCategoryRules.MissingValues: {Count(own)} own, {missing.Count} missing");
         }
 
@@ -96,9 +99,9 @@ internal static class BuildCategoryRules
             }
         }
 
-        if (CoreLog.Due("BuildCategoryRules.MissingNames", 5d))
+        if (CoreLog.Due("BuildCategoryRules.MissingNames", CoreLog.Normal))
         {
-            CoreLog.Every("BuildCategoryRules.MissingNames", 5d,
+            CoreLog.Every("BuildCategoryRules.MissingNames", CoreLog.Normal,
                 $"BuildCategoryRules.MissingNames: {(own == null ? 0 : own.Count)} own, {missing.Count} missing");
         }
 
@@ -120,9 +123,9 @@ internal static class BuildCategoryRules
             }
         }
 
-        if (CoreLog.Due("BuildCategoryRules.Highest", 5d))
+        if (CoreLog.Due("BuildCategoryRules.Highest", CoreLog.Normal))
         {
-            CoreLog.Every("BuildCategoryRules.Highest", 5d,
+            CoreLog.Every("BuildCategoryRules.Highest", CoreLog.Normal,
                 $"BuildCategoryRules.Highest: {Count(listed)} listed, all={all} -> {highest}");
         }
 
@@ -131,7 +134,7 @@ internal static class BuildCategoryRules
 
     private static int Count(IReadOnlyList<int> list)
     {
-        CoreLog.Every("BuildCategoryRules.Count:132", 2d, "BuildCategoryRules.Count returns");
+        CoreLog.Every(LogBuildCategoryRulesCount132, CoreLog.Brief, LogBuildCategoryRulesCountReturns);
         return list == null ? 0 : list.Count;
     }
 }

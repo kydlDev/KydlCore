@@ -12,11 +12,22 @@ namespace KydlCore.Presentation.Hub.Pages;
 
 internal static partial class KyPageView
 {
+    private const string LogKyPageViewLine = "KyPageView.Line";
+    private const string LogKyPageViewLine2 = "KyPageView.Line()";
+    private const string LogKyPageViewColWidth353 = "KyPageView.ColWidth:353";
+    private const string LogKyPageViewColWidthReturns = "KyPageView.ColWidth returns";
+    private const string LogKyPageViewTrack359 = "KyPageView.Track:359";
+    private const string LogKyPageViewTrackReturns = "KyPageView.Track returns";
+    private const string LogKyPageViewDropCell455 = "KyPageView.DropCell:455";
+    private const string LogKyPageViewDropCellReturns = "KyPageView.DropCell returns";
+    private const string LogKyPageViewSized526 = "KyPageView.Sized:526";
+    private const string LogKyPageViewSizedReturns = "KyPageView.Sized returns";
+
     private static void AddTable(VisualElement host, KyTableRow table, Action rebuild, List<Label> live)
     {
-        if (CoreLog.Due("KyPageView.AddTable", 2d))
+        if (CoreLog.Due("KyPageView.AddTable", CoreLog.Brief))
         {
-            ModLog.Every("KyPageView.AddTable", 2d,
+            ModLog.Every("KyPageView.AddTable", CoreLog.Brief,
                 $"KyPageView.AddTable(host={CoreLog.Shown(host)}, table={CoreLog.Shown(table)}, " +
                 $"rebuild={CoreLog.Shown(rebuild)}, live={CoreLog.Shown(live)})");
         }
@@ -46,9 +57,9 @@ internal static partial class KyPageView
 
     private static VisualElement Line()
     {
-        if (CoreLog.Due("KyPageView.Line", 2d))
+        if (CoreLog.Due("KyPageView.Line", CoreLog.Brief))
         {
-            ModLog.Every("KyPageView.Line", 2d, "KyPageView.Line()");
+            ModLog.Every(LogKyPageViewLine, CoreLog.Brief, LogKyPageViewLine2);
         }
 
         var r = new VisualElement();
@@ -59,9 +70,9 @@ internal static partial class KyPageView
         r.style.marginBottom = 3;
         {
             VisualElement lineResult = r;
-            if (CoreLog.Due("KyPageView.Line:124", 2d))
+            if (CoreLog.Due("KyPageView.Line:124", CoreLog.Brief))
             {
-                ModLog.Every("KyPageView.Line:124", 2d,
+                ModLog.Every("KyPageView.Line:124", CoreLog.Brief,
                     $"KyPageView.Line: returns {CoreLog.Shown(lineResult)} (line 124)");
             }
 
@@ -71,22 +82,22 @@ internal static partial class KyPageView
 
     private static float ColWidth(int column)
     {
-        ModLog.Every("KyPageView.ColWidth:353", 2d, "KyPageView.ColWidth returns");
+        ModLog.Every(LogKyPageViewColWidth353, CoreLog.Brief, LogKyPageViewColWidthReturns);
         return column == 0 ? 170f : 100f;
     }
 
     private static Label Track(Label l, List<Label> live)
     {
         live.Add(l);
-        ModLog.Every("KyPageView.Track:359", 2d, "KyPageView.Track returns");
+        ModLog.Every(LogKyPageViewTrack359, CoreLog.Brief, LogKyPageViewTrackReturns);
         return l;
     }
 
     private static VisualElement CellElement(KyCell c, int column, Action rebuild, List<Label> live)
     {
-        if (CoreLog.Due("KyPageView.CellElement", 2d))
+        if (CoreLog.Due("KyPageView.CellElement", CoreLog.Brief))
         {
-            ModLog.Every("KyPageView.CellElement", 2d,
+            ModLog.Every("KyPageView.CellElement", CoreLog.Brief,
                 $"KyPageView.CellElement(c={CoreLog.Shown(c)}, column={CoreLog.Shown(column)}, " +
                 $"rebuild={CoreLog.Shown(rebuild)}, live={CoreLog.Shown(live)})");
         }
@@ -95,9 +106,9 @@ internal static partial class KyPageView
         {
             {
                 VisualElement textCell = TextCell(c, column, live);
-                if (CoreLog.Due("KyPageView.CellElement:138", 2d))
+                if (CoreLog.Due("KyPageView.CellElement:138", CoreLog.Brief))
                 {
-                    ModLog.Every("KyPageView.CellElement:138", 2d,
+                    ModLog.Every("KyPageView.CellElement:138", CoreLog.Brief,
                         $"KyPageView.CellElement: returns {CoreLog.Shown(textCell)} (line 138)");
                 }
 
@@ -110,9 +121,9 @@ internal static partial class KyPageView
             VisualElement drop = DropCell(c, rebuild);
             {
                 VisualElement cellElement = drop;
-                if (CoreLog.Due("KyPageView.CellElement:147", 2d))
+                if (CoreLog.Due("KyPageView.CellElement:147", CoreLog.Brief))
                 {
-                    ModLog.Every("KyPageView.CellElement:147", 2d,
+                    ModLog.Every("KyPageView.CellElement:147", CoreLog.Brief,
                         $"KyPageView.CellElement: returns {CoreLog.Shown(cellElement)} (line 147)");
                 }
 
@@ -123,9 +134,9 @@ internal static partial class KyPageView
         VisualElement box = ButtonCell(c, rebuild);
         {
             VisualElement cellElementResult = box;
-            if (CoreLog.Due("KyPageView.CellElement:167", 2d))
+            if (CoreLog.Due("KyPageView.CellElement:167", CoreLog.Brief))
             {
-                ModLog.Every("KyPageView.CellElement:167", 2d,
+                ModLog.Every("KyPageView.CellElement:167", CoreLog.Brief,
                     $"KyPageView.CellElement: returns {CoreLog.Shown(cellElementResult)} (line 167)");
             }
 
@@ -175,7 +186,7 @@ internal static partial class KyPageView
         Button drop = UiControls.Dropdown(ids, selected, id =>
         {
             string t;
-            ModLog.Every("KyPageView.DropCell:455", 2d, "KyPageView.DropCell returns");
+            ModLog.Every(LogKyPageViewDropCell455, CoreLog.Brief, LogKyPageViewDropCellReturns);
             return text.TryGetValue(id, out t) ? t : id;
         }, id =>
         {
@@ -247,7 +258,7 @@ internal static partial class KyPageView
         b.style.width = 90f;
         b.style.flexShrink = 0;
         b.style.marginRight = 4;
-        ModLog.Every("KyPageView.Sized:526", 2d, "KyPageView.Sized returns");
+        ModLog.Every(LogKyPageViewSized526, CoreLog.Brief, LogKyPageViewSizedReturns);
         return b;
     }
 }

@@ -24,6 +24,9 @@ namespace KydlCore.Common;
 /// </summary>
 public sealed class KyPadCombo
 {
+    private const string LogKyPadComboKyPadCombo36 = "KyPadCombo.KyPadCombo:36";
+    private const string LogKyPadComboKyPadCombo = "KyPadCombo.KyPadCombo";
+
     private static readonly List<KyPadCombo> All = new();
 
     private readonly ModContext _ctx;
@@ -36,7 +39,7 @@ public sealed class KyPadCombo
 
     private KyPadCombo(ModContext ctx, ConfigEntry<string> setting, string id)
     {
-        ModLog.Every("KyPadCombo.KyPadCombo:36", 2d, "KyPadCombo.KyPadCombo");
+        ModLog.Every(LogKyPadComboKyPadCombo36, CoreLog.Brief, LogKyPadComboKyPadCombo);
         _ctx = ctx;
         Setting = setting;
         Id = id;
@@ -99,7 +102,7 @@ public sealed class KyPadCombo
         {
             if (CoreLog.On)
             {
-                ModLog.Every("KyPadCombo.Down:cached", 2d, $"KyPadCombo.Down: {Id} returns {_down} (same frame)");
+                ModLog.Every("KyPadCombo.Down:cached", CoreLog.Brief, $"KyPadCombo.Down: {Id} returns {_down} (same frame)");
             }
 
             return _down;
@@ -119,7 +122,7 @@ public sealed class KyPadCombo
         {
             if (CoreLog.On)
             {
-                ModLog.Every("KyPadCombo.Down:off", 2d, $"KyPadCombo.Down: {Id} returns false (no combo: {Shown})");
+                ModLog.Every("KyPadCombo.Down:off", CoreLog.Brief, $"KyPadCombo.Down: {Id} returns false (no combo: {Shown})");
             }
 
             return _down;
@@ -133,7 +136,7 @@ public sealed class KyPadCombo
         }
         else if (CoreLog.On)
         {
-            ModLog.Every("KyPadCombo.Down:" + Id, 2d, $"KyPadCombo.Down: {Id} returns false ({Shown} not pressed)");
+            ModLog.Every("KyPadCombo.Down:" + Id, CoreLog.Brief, $"KyPadCombo.Down: {Id} returns false ({Shown} not pressed)");
         }
 
         return _down;
@@ -148,7 +151,7 @@ public sealed class KyPadCombo
         bool all = Parse() && KyPadMask.RealHeld(_press) && HeldNow();
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadCombo.Held:" + Id, 2d, $"KyPadCombo.Held: {Id} returns {all}");
+            ModLog.Every("KyPadCombo.Held:" + Id, CoreLog.Brief, $"KyPadCombo.Held: {Id} returns {all}");
         }
 
         return all;
@@ -165,7 +168,7 @@ public sealed class KyPadCombo
             string shown = Shown;
             if (CoreLog.On)
             {
-                ModLog.Every("KyPadCombo.Glyphs:text", 2d,
+                ModLog.Every("KyPadCombo.Glyphs:text", CoreLog.Brief,
                     $"KyPadCombo.Glyphs: {Id} returns '{shown}' (no combo or no localization)");
             }
 
@@ -182,7 +185,7 @@ public sealed class KyPadCombo
 
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadCombo.Glyphs:" + Id, 2d, $"KyPadCombo.Glyphs: {Id} returns '{text}'");
+            ModLog.Every("KyPadCombo.Glyphs:" + Id, CoreLog.Brief, $"KyPadCombo.Glyphs: {Id} returns '{text}'");
         }
 
         return text;
@@ -202,7 +205,7 @@ public sealed class KyPadCombo
 
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadCombo.HeldNow:" + Id, 2d, $"KyPadCombo.HeldNow: {Id} returns {all}");
+            ModLog.Every("KyPadCombo.HeldNow:" + Id, CoreLog.Brief, $"KyPadCombo.HeldNow: {Id} returns {all}");
         }
 
         return all;
@@ -225,7 +228,7 @@ public sealed class KyPadCombo
         bool ok = _press != null;
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadCombo.Parse:" + Id, 5d, $"KyPadCombo.Parse: {Id} returns {ok}");
+            ModLog.Every("KyPadCombo.Parse:" + Id, CoreLog.Normal, $"KyPadCombo.Parse: {Id} returns {ok}");
         }
 
         return ok;
@@ -267,7 +270,7 @@ public sealed class KyPadCombo
 
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadCombo.List", 2d, $"KyPadCombo.List: returns '{text}'");
+            ModLog.Every("KyPadCombo.List", CoreLog.Brief, $"KyPadCombo.List: returns '{text}'");
         }
 
         return text;
@@ -296,7 +299,7 @@ public sealed class KyPadCombo
 
         if (CoreLog.On)
         {
-            ModLog.Every("KyPadCombo.WarnClashes", 2d,
+            ModLog.Every("KyPadCombo.WarnClashes", CoreLog.Brief,
                 $"KyPadCombo.WarnClashes: returns {clashes.Count} ({pairs.Count} combo(s))");
         }
 

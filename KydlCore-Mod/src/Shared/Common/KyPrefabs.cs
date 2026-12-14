@@ -20,6 +20,14 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyPrefabs
 {
+    private const string LogKyPrefabsWhenVanillaAvailableNoActionGiven = "KyPrefabs.WhenVanillaAvailable: no action given - returns false";
+    private const string LogKyPrefabsWhenVanillaAvailableVanillaPrefabsNot = "KyPrefabs.WhenVanillaAvailable: vanilla prefabs not loaded yet - runs on the next ObjectDB copy ";
+    private const string LogKyPrefabsWhenVanillaAvailableVanillaPrefabsAlready = "KyPrefabs.WhenVanillaAvailable: vanilla prefabs already available - ran now (returns true)";
+    private const string LogKyPrefabsClone110 = "KyPrefabs.Clone:110";
+    private const string LogKyPrefabsCloneReturns = "KyPrefabs.Clone returns";
+    private const string LogKyPrefabsClone127 = "KyPrefabs.Clone:127";
+    private const string LogKyPrefabsAddNullPrefabIgnored = "KyPrefabs.Add: null prefab ignored";
+
     private static readonly Dictionary<int, GameObject> Added = new();
     private static readonly Dictionary<Type, Dictionary<string, Object>> AssetCache = new();
     private static GameObject _holder;
@@ -64,7 +72,7 @@ public static class KyPrefabs
     {
         if (action == null)
         {
-            ModLog.Warn("KyPrefabs.WhenVanillaAvailable: no action given - returns false");
+            ModLog.Warn(LogKyPrefabsWhenVanillaAvailableNoActionGiven);
             return false;
         }
 
@@ -72,7 +80,7 @@ public static class KyPrefabs
         if (!VanillaAvailable)
         {
             ModLog.Verbose(
-                "KyPrefabs.WhenVanillaAvailable: vanilla prefabs not loaded yet - runs on the next ObjectDB copy " +
+                LogKyPrefabsWhenVanillaAvailableVanillaPrefabsNot +
                 "(returns false)");
             return false;
         }
@@ -88,7 +96,7 @@ public static class KyPrefabs
             return false;
         }
 
-        ModLog.Verbose("KyPrefabs.WhenVanillaAvailable: vanilla prefabs already available - ran now (returns true)");
+        ModLog.Verbose(LogKyPrefabsWhenVanillaAvailableVanillaPrefabsAlready);
         return true;
     }
 
@@ -109,7 +117,7 @@ public static class KyPrefabs
             return null;
         }
 
-        ModLog.Every("KyPrefabs.Clone:110", 2d, "KyPrefabs.Clone returns");
+        ModLog.Every(LogKyPrefabsClone110, CoreLog.Brief, LogKyPrefabsCloneReturns);
         return CloneOf(ctx, name, source);
     }
 
@@ -127,7 +135,7 @@ public static class KyPrefabs
             return null;
         }
 
-        ModLog.Every("KyPrefabs.Clone:127", 2d, "KyPrefabs.Clone returns");
+        ModLog.Every(LogKyPrefabsClone127, CoreLog.Brief, LogKyPrefabsCloneReturns);
         return CloneOf(ctx, name, source);
     }
 
@@ -171,7 +179,7 @@ public static class KyPrefabs
         ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
         if (prefab == null)
         {
-            ModLog.Warn(ctx, "KyPrefabs.Add: null prefab ignored");
+            ModLog.Warn(ctx, LogKyPrefabsAddNullPrefabIgnored);
             return false;
         }
 

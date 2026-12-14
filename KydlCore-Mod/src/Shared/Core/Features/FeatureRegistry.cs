@@ -14,6 +14,9 @@ namespace KydlCore.Core;
 /// </summary>
 public sealed class FeatureRegistry
 {
+    private const string LogFeatureRegistryFeatureRegistryTraceNone = "FeatureRegistry.FeatureRegistry(): trace=<none>";
+    private const string LogFeatureRegistryStopAll = "FeatureRegistry.StopAll()";
+
     private const bool BrokenGateIsOn = false;
     private const bool ThrownMeansFinished = false;
     private readonly List<IFeature> _features = new();
@@ -25,7 +28,7 @@ public sealed class FeatureRegistry
     {
         if (CoreLog.On)
         {
-            CoreLog.Verbose("FeatureRegistry.FeatureRegistry(): trace=<none>");
+            CoreLog.Verbose(LogFeatureRegistryFeatureRegistryTraceNone);
         }
     }
 
@@ -45,7 +48,7 @@ public sealed class FeatureRegistry
     public bool IsRunning(string id)
     {
         bool running = id != null && _running.Contains(id);
-        if (CoreLog.Due("FeatureRegistry.IsRunning", 2d))
+        if (CoreLog.Due("FeatureRegistry.IsRunning", CoreLog.Brief))
         {
             CoreLog.Verbose($"FeatureRegistry.IsRunning (one in 2 s, D-147): id={id ?? "<none>"} -> {running}");
         }
@@ -57,17 +60,17 @@ public sealed class FeatureRegistry
     /// duplicate id.
     public OperationResponse<int> Add(IFeature feature)
     {
-        if (CoreLog.Due("FeatureRegistry.Add", 2d))
+        if (CoreLog.Due("FeatureRegistry.Add", CoreLog.Brief))
         {
-            CoreLog.Every("FeatureRegistry.Add", 2d, $"FeatureRegistry.Add(feature={CoreLog.Shown(feature)})");
+            CoreLog.Every("FeatureRegistry.Add", CoreLog.Brief, $"FeatureRegistry.Add(feature={CoreLog.Shown(feature)})");
         }
 
         if (feature == null)
         {
             var rejected = OperationResponse<int>.Rejected("null feature");
-            if (CoreLog.Due("FeatureRegistry.Add:31", 2d))
+            if (CoreLog.Due("FeatureRegistry.Add:31", CoreLog.Brief))
             {
-                CoreLog.Every("FeatureRegistry.Add:31", 2d,
+                CoreLog.Every("FeatureRegistry.Add:31", CoreLog.Brief,
                     $"FeatureRegistry.Add: returns {CoreLog.Shown(rejected)} (line 31)");
             }
 
@@ -77,9 +80,9 @@ public sealed class FeatureRegistry
         if (string.IsNullOrEmpty(feature.Id))
         {
             var add = OperationResponse<int>.Rejected("feature without an id");
-            if (CoreLog.Due("FeatureRegistry.Add:32", 2d))
+            if (CoreLog.Due("FeatureRegistry.Add:32", CoreLog.Brief))
             {
-                CoreLog.Every("FeatureRegistry.Add:32", 2d,
+                CoreLog.Every("FeatureRegistry.Add:32", CoreLog.Brief,
                     $"FeatureRegistry.Add: returns {CoreLog.Shown(add)} (line 32)");
             }
 
@@ -91,9 +94,9 @@ public sealed class FeatureRegistry
             if (string.Equals(f.Id, feature.Id, StringComparison.OrdinalIgnoreCase))
             {
                 var addResult = OperationResponse<int>.Rejected($"duplicate feature id '{feature.Id}'");
-                if (CoreLog.Due("FeatureRegistry.Add:34", 2d))
+                if (CoreLog.Due("FeatureRegistry.Add:34", CoreLog.Brief))
                 {
-                    CoreLog.Every("FeatureRegistry.Add:34", 2d,
+                    CoreLog.Every("FeatureRegistry.Add:34", CoreLog.Brief,
                         $"FeatureRegistry.Add: returns {CoreLog.Shown(addResult)} (line 34)");
                 }
 
@@ -105,9 +108,9 @@ public sealed class FeatureRegistry
         Trace($"FeatureRegistry: added '{feature.Id}' ({_features.Count} features)");
         {
             var success = OperationResponse<int>.Success(_features.Count);
-            if (CoreLog.Due("FeatureRegistry.Add:37", 2d))
+            if (CoreLog.Due("FeatureRegistry.Add:37", CoreLog.Brief))
             {
-                CoreLog.Every("FeatureRegistry.Add:37", 2d,
+                CoreLog.Every("FeatureRegistry.Add:37", CoreLog.Brief,
                     $"FeatureRegistry.Add: returns {CoreLog.Shown(success)} (line 37)");
             }
 
@@ -120,9 +123,9 @@ public sealed class FeatureRegistry
     /// them).
     public OperationResponse<int> Refresh()
     {
-        if (CoreLog.Due("FeatureRegistry.Refresh", 2d))
+        if (CoreLog.Due("FeatureRegistry.Refresh", CoreLog.Brief))
         {
-            CoreLog.Every("FeatureRegistry.Refresh", 2d, $"FeatureRegistry.Refresh(features={_features.Count})");
+            CoreLog.Every("FeatureRegistry.Refresh", CoreLog.Brief, $"FeatureRegistry.Refresh(features={_features.Count})");
         }
 
         int changed = 0;
@@ -148,9 +151,9 @@ public sealed class FeatureRegistry
         OperationResponse<int> response = failed != null
             ? OperationResponse<int>.Failed($"could not switch: {failed}")
             : OperationResponse<int>.Success(changed, done);
-        if (CoreLog.Due("FeatureRegistry.Refresh:returns", 2d))
+        if (CoreLog.Due("FeatureRegistry.Refresh:returns", CoreLog.Brief))
         {
-            CoreLog.Every("FeatureRegistry.Refresh:returns", 2d,
+            CoreLog.Every("FeatureRegistry.Refresh:returns", CoreLog.Brief,
                 $"FeatureRegistry.Refresh: returns {CoreLog.Shown(response)}");
         }
 
@@ -187,7 +190,7 @@ public sealed class FeatureRegistry
             result = Switched.Changed;
         }
 
-        if (CoreLog.Due("FeatureRegistry.SwitchIfChanged", 2d))
+        if (CoreLog.Due("FeatureRegistry.SwitchIfChanged", CoreLog.Brief))
         {
             CoreLog.Verbose(
                 $"FeatureRegistry.SwitchIfChanged (one in 2 s, D-147): id={f.Id}, want={want}, running={running} " +
@@ -203,7 +206,7 @@ public sealed class FeatureRegistry
     {
         if (CoreLog.On)
         {
-            CoreLog.Verbose("FeatureRegistry.StopAll()");
+            CoreLog.Verbose(LogFeatureRegistryStopAll);
         }
 
         int stopped = 0;
@@ -249,9 +252,9 @@ public sealed class FeatureRegistry
 
     private bool SafeGate(IFeature f)
     {
-        if (CoreLog.Due("FeatureRegistry.SafeGate", 2d))
+        if (CoreLog.Due("FeatureRegistry.SafeGate", CoreLog.Brief))
         {
-            CoreLog.Every("FeatureRegistry.SafeGate", 2d, $"FeatureRegistry.SafeGate(f={CoreLog.Shown(f)})");
+            CoreLog.Every("FeatureRegistry.SafeGate", CoreLog.Brief, $"FeatureRegistry.SafeGate(f={CoreLog.Shown(f)})");
         }
 
         bool on;
@@ -267,9 +270,9 @@ public sealed class FeatureRegistry
 
         {
             bool safeGate = on;
-            if (CoreLog.Due("FeatureRegistry.SafeGate:89", 2d))
+            if (CoreLog.Due("FeatureRegistry.SafeGate:89", CoreLog.Brief))
             {
-                CoreLog.Every("FeatureRegistry.SafeGate:89", 2d,
+                CoreLog.Every("FeatureRegistry.SafeGate:89", CoreLog.Brief,
                     $"FeatureRegistry.SafeGate: returns {CoreLog.Shown(safeGate)} (line 89)");
             }
 
@@ -279,9 +282,9 @@ public sealed class FeatureRegistry
 
     private bool Run(IFeature f, bool start)
     {
-        if (CoreLog.Due("FeatureRegistry.Run", 2d))
+        if (CoreLog.Due("FeatureRegistry.Run", CoreLog.Brief))
         {
-            CoreLog.Every("FeatureRegistry.Run", 2d,
+            CoreLog.Every("FeatureRegistry.Run", CoreLog.Brief,
                 $"FeatureRegistry.Run(f={CoreLog.Shown(f)}, start={CoreLog.Shown(start)})");
         }
 
@@ -302,9 +305,9 @@ public sealed class FeatureRegistry
 
         {
             bool run = finished;
-            if (CoreLog.Due("FeatureRegistry.Run:106", 2d))
+            if (CoreLog.Due("FeatureRegistry.Run:106", CoreLog.Brief))
             {
-                CoreLog.Every("FeatureRegistry.Run:106", 2d,
+                CoreLog.Every("FeatureRegistry.Run:106", CoreLog.Brief,
                     $"FeatureRegistry.Run: returns {CoreLog.Shown(run)} (line 106)");
             }
 

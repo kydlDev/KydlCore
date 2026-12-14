@@ -19,6 +19,13 @@ namespace KydlCore.Common;
 /// </summary>
 public sealed class Tunable<T>
 {
+    private const string LogTunableTunable30 = "Tunable.Tunable:30";
+    private const string LogTunableTunable = "Tunable.Tunable";
+    private const string LogTunableReset175 = "Tunable.Reset:175";
+    private const string LogTunableResetReturns = "Tunable.Reset returns";
+    private const string LogTunableToString182 = "Tunable.ToString:182";
+    private const string LogTunableToStringReturns = "Tunable.ToString returns";
+
     private readonly ModContext _ctx; // the mod that declared this setting: its debug lines carry that mod's name
     private T _value;
 
@@ -30,7 +37,7 @@ public sealed class Tunable<T>
 
     private Tunable(ModContext ctx, string section, string name, T value, string description)
     {
-        ModLog.Every("Tunable.Tunable:30", 2d, "Tunable.Tunable");
+        ModLog.Every(LogTunableTunable30, CoreLog.Brief, LogTunableTunable);
         _ctx = ctx;
         Section = section;
         Name = name;
@@ -110,18 +117,18 @@ public sealed class Tunable<T>
 
     private T Clamp(T v)
     {
-        if (CoreLog.Due("Tunable.Clamp", 2d))
+        if (CoreLog.Due("Tunable.Clamp", CoreLog.Brief))
         {
-            ModLog.Every("Tunable.Clamp", 2d, $"Tunable.Clamp(v={CoreLog.Shown(v)})");
+            ModLog.Every("Tunable.Clamp", CoreLog.Brief, $"Tunable.Clamp(v={CoreLog.Shown(v)})");
         }
 
         // Stryker disable once Logical : Min and Max are always both set or both unset (constructors)
         if (Min == null || Max == null)
         {
             T clamp = v;
-            if (CoreLog.Due("Tunable.Clamp:62", 2d))
+            if (CoreLog.Due("Tunable.Clamp:62", CoreLog.Brief))
             {
-                ModLog.Every("Tunable.Clamp:62", 2d, $"Tunable.Clamp: returns {CoreLog.Shown(clamp)} (line 62)");
+                ModLog.Every("Tunable.Clamp:62", CoreLog.Brief, $"Tunable.Clamp: returns {CoreLog.Shown(clamp)} (line 62)");
             }
 
             return clamp;
@@ -132,9 +139,9 @@ public sealed class Tunable<T>
         if (c.Compare(v, (T)Min) < 0)
         {
             var clampResult = (T)Min;
-            if (CoreLog.Due("Tunable.Clamp:65", 2d))
+            if (CoreLog.Due("Tunable.Clamp:65", CoreLog.Brief))
             {
-                ModLog.Every("Tunable.Clamp:65", 2d, $"Tunable.Clamp: returns {CoreLog.Shown(clampResult)} (line 65)");
+                ModLog.Every("Tunable.Clamp:65", CoreLog.Brief, $"Tunable.Clamp: returns {CoreLog.Shown(clampResult)} (line 65)");
             }
 
             return clampResult;
@@ -143,9 +150,9 @@ public sealed class Tunable<T>
         if (c.Compare(v, (T)Max) > 0)
         {
             var clampValue = (T)Max;
-            if (CoreLog.Due("Tunable.Clamp:66", 2d))
+            if (CoreLog.Due("Tunable.Clamp:66", CoreLog.Brief))
             {
-                ModLog.Every("Tunable.Clamp:66", 2d, $"Tunable.Clamp: returns {CoreLog.Shown(clampValue)} (line 66)");
+                ModLog.Every("Tunable.Clamp:66", CoreLog.Brief, $"Tunable.Clamp: returns {CoreLog.Shown(clampValue)} (line 66)");
             }
 
             return clampValue;
@@ -154,9 +161,9 @@ public sealed class Tunable<T>
         // Stryker restore Equality
         {
             T vResult = v;
-            if (CoreLog.Due("Tunable.Clamp:68", 2d))
+            if (CoreLog.Due("Tunable.Clamp:68", CoreLog.Brief))
             {
-                ModLog.Every("Tunable.Clamp:68", 2d, $"Tunable.Clamp: returns {CoreLog.Shown(vResult)} (line 68)");
+                ModLog.Every("Tunable.Clamp:68", CoreLog.Brief, $"Tunable.Clamp: returns {CoreLog.Shown(vResult)} (line 68)");
             }
 
             return vResult;
@@ -175,7 +182,7 @@ public sealed class Tunable<T>
     public bool Reset()
     {
         Value = Default;
-        ModLog.Every("Tunable.Reset:175", 2d, "Tunable.Reset returns");
+        ModLog.Every(LogTunableReset175, CoreLog.Brief, LogTunableResetReturns);
         return Equals(_value, Default);
     }
 
@@ -183,7 +190,7 @@ public sealed class Tunable<T>
 
     public override string ToString()
     {
-        ModLog.Every("Tunable.ToString:182", 2d, "Tunable.ToString returns");
+        ModLog.Every(LogTunableToString182, CoreLog.Brief, LogTunableToStringReturns);
         return $"{Section}.{Name} = {_value}";
     }
 }

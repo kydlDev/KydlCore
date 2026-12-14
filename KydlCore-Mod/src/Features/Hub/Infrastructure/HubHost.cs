@@ -25,6 +25,23 @@ namespace KydlCore.Features.Hub.Infrastructure;
 /// </summary>
 internal static class HubHost
 {
+    private const string LogHubHostTickTheHubIs = "HubHost.Tick: the hub is closed, the key decides";
+    private const string LogHubHostTick43 = "HubHost.Tick:43";
+    private const string LogHubHostTickReturnsFalseLine = "HubHost.Tick: returns false (line 43)";
+    private const string LogHubHostKeyPressedWhileChat = "HubHost: key pressed while chat / console / game menu is open - not opened";
+    private const string LogHubHostAlreadyOpenSelectionChanged = "HubHost: already open, selection changed";
+    private const string LogHubHostUIToolkitIsNot = "HubHost: UI Toolkit is not available, the hub cannot open";
+    private const string LogHubHostOpenFor194 = "HubHost.OpenFor:194";
+    private const string LogHubHostOpenForReturns = "HubHost.OpenFor returns";
+    private const string LogHubHostClose91 = "HubHost.Close:91";
+    private const string LogHubHostCloseReturnsLine91 = "HubHost.Close: returns (line 91)";
+    private const string LogHubHostGroupPageReturnsNullLine = "HubHost.GroupPage: returns null (line 149)";
+    private const string LogHubHostGroupPageReturnsNullLine2 = "HubHost.GroupPage: returns null (line 151)";
+    private const string LogHubHostDisposeConfig = "HubHost.DisposeConfig";
+    private const string LogHubHostDisposeConfig2 = "HubHost.DisposeConfig()";
+    private const string LogHubHostDisposeConfig225 = "HubHost.DisposeConfig:225";
+    private const string LogHubHostDisposeConfigReturnsLine225 = "HubHost.DisposeConfig: returns (line 225)";
+
     private const string WindowId = KyWindowId.Hub;
 
     private const long EnforceTextMs = 200;
@@ -60,9 +77,9 @@ internal static class HubHost
         if (KeyCapture.Blocks)
         {
             bool isOpen = IsOpen;
-            if (CoreLog.Due("HubHost.Tick:36", 2d))
+            if (CoreLog.Due("HubHost.Tick:36", CoreLog.Brief))
             {
-                ModLog.Every("HubHost.Tick:39", 2d, $"HubHost.Tick: returns {CoreLog.Shown(isOpen)} (line 39)");
+                ModLog.Every("HubHost.Tick:39", CoreLog.Brief, $"HubHost.Tick: returns {CoreLog.Shown(isOpen)} (line 39)");
             }
 
             return isOpen;
@@ -73,7 +90,7 @@ internal static class HubHost
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("HubHost.Tick: the hub is closed, the key decides");
+                ModLog.Verbose(LogHubHostTickTheHubIs);
             }
 
             return OpenOnKey(key);
@@ -86,9 +103,9 @@ internal static class HubHost
 
         {
             bool tick = IsOpen;
-            if (CoreLog.Due("HubHost.Tick:50", 2d))
+            if (CoreLog.Due("HubHost.Tick:50", CoreLog.Brief))
             {
-                ModLog.Every("HubHost.Tick:53", 2d, $"HubHost.Tick: returns {CoreLog.Shown(tick)} (line 53)");
+                ModLog.Every("HubHost.Tick:53", CoreLog.Brief, $"HubHost.Tick: returns {CoreLog.Shown(tick)} (line 53)");
             }
 
             return tick;
@@ -99,9 +116,9 @@ internal static class HubHost
     {
         if (key == KeyCode.None || !ZInput.GetKeyDown(key))
         {
-            if (CoreLog.Due("HubHost.Tick:40", 2d))
+            if (CoreLog.Due("HubHost.Tick:40", CoreLog.Brief))
             {
-                ModLog.Every("HubHost.Tick:43", 2d, "HubHost.Tick: returns false (line 43)");
+                ModLog.Every(LogHubHostTick43, CoreLog.Brief, LogHubHostTickReturnsFalseLine);
             }
 
             return false;
@@ -109,16 +126,16 @@ internal static class HubHost
 
         if ((Chat.instance != null && Chat.instance.HasFocus()) || Console.IsVisible() || Menu.IsVisible())
         {
-            ModLog.Verbose("HubHost: key pressed while chat / console / game menu is open - not opened");
+            ModLog.Verbose(LogHubHostKeyPressedWhileChat);
             return false;
         }
 
         Open(null, null);
         {
             bool isOpen = IsOpen;
-            if (CoreLog.Due("HubHost.Tick:47", 2d))
+            if (CoreLog.Due("HubHost.Tick:47", CoreLog.Brief))
             {
-                ModLog.Every("HubHost.Tick:50", 2d, $"HubHost.Tick: returns {CoreLog.Shown(isOpen)} (line 50)");
+                ModLog.Every("HubHost.Tick:50", CoreLog.Brief, $"HubHost.Tick: returns {CoreLog.Shown(isOpen)} (line 50)");
             }
 
             return isOpen;
@@ -138,7 +155,7 @@ internal static class HubHost
                 bool isOpen = IsOpen;
                 if (CoreLog.On)
                 {
-                    ModLog.Every("HubHost.Toggle:59", 2d, $"HubHost.Toggle: returns {isOpen} (line 59)");
+                    ModLog.Every("HubHost.Toggle:59", CoreLog.Brief, $"HubHost.Toggle: returns {isOpen} (line 59)");
                 }
 
                 return isOpen;
@@ -170,14 +187,14 @@ internal static class HubHost
         if (IsOpen)
         {
             Stack.BringToFront(WindowId);
-            ModLog.Verbose("HubHost: already open, selection changed");
+            ModLog.Verbose(LogHubHostAlreadyOpenSelectionChanged);
             return;
         }
 
         VisualElement root = UiKit.Root;
         if (root == null)
         {
-            ModLog.Warn("HubHost: UI Toolkit is not available, the hub cannot open");
+            ModLog.Warn(LogHubHostUIToolkitIsNot);
             return;
         }
 
@@ -193,7 +210,7 @@ internal static class HubHost
 
     private static string OpenFor()
     {
-        ModLog.Every("HubHost.OpenFor:194", 2d, "HubHost.OpenFor returns");
+        ModLog.Every(LogHubHostOpenFor194, CoreLog.Brief, LogHubHostOpenForReturns);
         return (Time.time - _openedAt).ToString("F1");
     } // own method: Time.time cannot be compiled outside Unity, so Close() with nothing open stays unit-testable
 
@@ -201,9 +218,9 @@ internal static class HubHost
     {
         if (_view == null)
         {
-            if (CoreLog.Due("HubHost.Close:74", 2d))
+            if (CoreLog.Due("HubHost.Close:74", CoreLog.Brief))
             {
-                ModLog.Every("HubHost.Close:91", 2d, "HubHost.Close: returns (line 91)");
+                ModLog.Every(LogHubHostClose91, CoreLog.Brief, LogHubHostCloseReturnsLine91);
             }
 
             return;
@@ -220,9 +237,9 @@ internal static class HubHost
     /// <summary>KyTab.Refresh: build the page again when it is the one on screen.</summary>
     internal static void Refresh(string mod, string tab)
     {
-        if (CoreLog.Due("HubHost.Refresh", 2d))
+        if (CoreLog.Due("HubHost.Refresh", CoreLog.Brief))
         {
-            ModLog.Every("HubHost.Refresh", 2d, $"HubHost.Refresh(mod={CoreLog.Shown(mod)}, tab={CoreLog.Shown(tab)})");
+            ModLog.Every("HubHost.Refresh", CoreLog.Brief, $"HubHost.Refresh(mod={CoreLog.Shown(mod)}, tab={CoreLog.Shown(tab)})");
         }
 
         if (_view != null && KyHub.Model.SelectedMod == mod && KyHub.Model.SelectedTab == tab)
@@ -296,7 +313,7 @@ internal static class HubHost
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("HubHost.GroupPage: returns null (line 149)");
+                ModLog.Verbose(LogHubHostGroupPageReturnsNullLine);
             }
 
             return null;
@@ -307,7 +324,7 @@ internal static class HubHost
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("HubHost.GroupPage: returns null (line 151)");
+                ModLog.Verbose(LogHubHostGroupPageReturnsNullLine2);
             }
 
             return null;
@@ -473,16 +490,16 @@ internal static class HubHost
 
     private static void DisposeConfig()
     {
-        if (CoreLog.Due("HubHost.DisposeConfig", 2d))
+        if (CoreLog.Due("HubHost.DisposeConfig", CoreLog.Brief))
         {
-            ModLog.Every("HubHost.DisposeConfig", 2d, "HubHost.DisposeConfig()");
+            ModLog.Every(LogHubHostDisposeConfig, CoreLog.Brief, LogHubHostDisposeConfig2);
         }
 
         if (_config == null)
         {
-            if (CoreLog.Due("HubHost.DisposeConfig:208", 2d))
+            if (CoreLog.Due("HubHost.DisposeConfig:208", CoreLog.Brief))
             {
-                ModLog.Every("HubHost.DisposeConfig:225", 2d, "HubHost.DisposeConfig: returns (line 225)");
+                ModLog.Every(LogHubHostDisposeConfig225, CoreLog.Brief, LogHubHostDisposeConfigReturnsLine225);
             }
 
             return;

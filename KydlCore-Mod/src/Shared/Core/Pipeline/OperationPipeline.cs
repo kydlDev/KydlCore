@@ -76,9 +76,9 @@ public sealed class OperationPipeline<TInput, TOutput>
     /// goes to the trace only: no allocation), else the deciding step's response.
     public OperationResponse<TOutput> Run(TInput input)
     {
-        if (CoreLog.Due("OperationPipeline.Run", 2d))
+        if (CoreLog.Due("OperationPipeline.Run", CoreLog.Brief))
         {
-            CoreLog.Every("OperationPipeline.Run", 2d, $"OperationPipeline.Run(input={CoreLog.Shown(input)})");
+            CoreLog.Every("OperationPipeline.Run", CoreLog.Brief, $"OperationPipeline.Run(input={CoreLog.Shown(input)})");
         }
 
         for (int i = 0; i < _checks.Count; i++)
@@ -97,9 +97,9 @@ public sealed class OperationPipeline<TInput, TOutput>
 
             {
                 OperationResponse<TOutput> runResult = stop;
-                if (CoreLog.Due("OperationPipeline.Run:53", 2d))
+                if (CoreLog.Due("OperationPipeline.Run:53", CoreLog.Brief))
                 {
-                    CoreLog.Every("OperationPipeline.Run:53", 2d,
+                    CoreLog.Every("OperationPipeline.Run:53", CoreLog.Brief,
                         $"OperationPipeline.Run: returns {CoreLog.Shown(runResult)} (line 53)");
                 }
 
@@ -115,9 +115,9 @@ public sealed class OperationPipeline<TInput, TOutput>
 
         {
             OperationResponse<TOutput> rResult = r;
-            if (CoreLog.Due("OperationPipeline.Run:57", 2d))
+            if (CoreLog.Due("OperationPipeline.Run:57", CoreLog.Brief))
             {
-                CoreLog.Every("OperationPipeline.Run:57", 2d,
+                CoreLog.Every("OperationPipeline.Run:57", CoreLog.Brief,
                     $"OperationPipeline.Run: returns {CoreLog.Shown(rResult)} (line 57)");
             }
 

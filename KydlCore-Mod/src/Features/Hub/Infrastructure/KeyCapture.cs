@@ -17,6 +17,22 @@ namespace KydlCore.Features.Hub.Infrastructure;
 /// </summary>
 internal static class KeyCapture
 {
+    private const string LogKeyCaptureCancel49 = "KeyCapture.Cancel:49";
+    private const string LogKeyCaptureCancelReturnsTrueLine = "KeyCapture.Cancel: returns true (line 49)";
+    private const string LogKeyCaptureTick60 = "KeyCapture.Tick:60";
+    private const string LogKeyCaptureTickReturnsFalseLine = "KeyCapture.Tick: returns false (line 60)";
+    private const string LogKeyCaptureTick65 = "KeyCapture.Tick:65";
+    private const string LogKeyCaptureTickReturnsFalseLine2 = "KeyCapture.Tick: returns false (line 65)";
+    private const string LogKeyCaptureTick73 = "KeyCapture.Tick:73";
+    private const string LogKeyCaptureTickReturnsFalseLine3 = "KeyCapture.Tick: returns false (line 73)";
+    private const string LogKeyCaptureTick87 = "KeyCapture.Tick:87";
+    private const string LogKeyCaptureTickReturnsTrueLine = "KeyCapture.Tick: returns true (line 87)";
+    private const string LogKeyCaptureReadPressed = "KeyCapture.ReadPressed";
+    private const string LogKeyCaptureReadHeld = "KeyCapture.ReadHeld";
+    private const string LogKeyCaptureEscapeTheSettingStays = "KeyCapture: Escape - the setting stays";
+    private const string LogKeyCaptureClear = "KeyCapture.Clear";
+    private const string LogKeyCaptureClear2 = "KeyCapture.Clear()";
+
     private static readonly KeyCode[] AllKeys = (KeyCode[])Enum.GetValues(typeof(KeyCode));
     private static readonly List<KeyCode> Pressed = new(8);
     private static readonly List<KeyCode> Held = new(6);
@@ -63,9 +79,9 @@ internal static class KeyCapture
     {
         if (!Active)
         {
-            if (CoreLog.Due("KeyCapture.Cancel:49", 2d))
+            if (CoreLog.Due("KeyCapture.Cancel:49", CoreLog.Brief))
             {
-                ModLog.Every("KeyCapture.Cancel:49", 2d, "KeyCapture.Cancel: returns true (line 49)");
+                ModLog.Every(LogKeyCaptureCancel49, CoreLog.Brief, LogKeyCaptureCancelReturnsTrueLine);
             }
 
             return true;
@@ -81,9 +97,9 @@ internal static class KeyCapture
 
         {
             bool cancel = !Active;
-            if (CoreLog.Due("KeyCapture.Cancel:54", 2d))
+            if (CoreLog.Due("KeyCapture.Cancel:54", CoreLog.Brief))
             {
-                ModLog.Every("KeyCapture.Cancel:54", 2d,
+                ModLog.Every("KeyCapture.Cancel:54", CoreLog.Brief,
                     $"KeyCapture.Cancel: returns {CoreLog.Shown(cancel)} (line 54)");
             }
 
@@ -96,9 +112,9 @@ internal static class KeyCapture
     {
         if (!Active || Time.frameCount == _startFrame)
         {
-            if (CoreLog.Due("KeyCapture.Tick:60", 2d))
+            if (CoreLog.Due("KeyCapture.Tick:60", CoreLog.Brief))
             {
-                ModLog.Every("KeyCapture.Tick:60", 2d, "KeyCapture.Tick: returns false (line 60)");
+                ModLog.Every(LogKeyCaptureTick60, CoreLog.Brief, LogKeyCaptureTickReturnsFalseLine);
             }
 
             return false;
@@ -110,9 +126,9 @@ internal static class KeyCapture
         ReadPressed(pressed);
         if (pressed.Count == 0)
         {
-            if (CoreLog.Due("KeyCapture.Tick:65", 2d))
+            if (CoreLog.Due("KeyCapture.Tick:65", CoreLog.Brief))
             {
-                ModLog.Every("KeyCapture.Tick:65", 2d, "KeyCapture.Tick: returns false (line 65)");
+                ModLog.Every(LogKeyCaptureTick65, CoreLog.Brief, LogKeyCaptureTickReturnsFalseLine2);
             }
 
             return false;
@@ -126,9 +142,9 @@ internal static class KeyCapture
         CaptureStep step = KeyCaptureRules.Decide(pressed, held, _withModifiers, out main, out mods);
         if (step == CaptureStep.Waiting)
         {
-            if (CoreLog.Due("KeyCapture.Tick:73", 2d))
+            if (CoreLog.Due("KeyCapture.Tick:73", CoreLog.Brief))
             {
-                ModLog.Every("KeyCapture.Tick:73", 2d, "KeyCapture.Tick: returns false (line 73)");
+                ModLog.Every(LogKeyCaptureTick73, CoreLog.Brief, LogKeyCaptureTickReturnsFalseLine3);
             }
 
             return false;
@@ -136,9 +152,9 @@ internal static class KeyCapture
 
         Finish(step, main, mods);
         {
-            if (CoreLog.Due("KeyCapture.Tick:87", 2d))
+            if (CoreLog.Due("KeyCapture.Tick:87", CoreLog.Brief))
             {
-                ModLog.Every("KeyCapture.Tick:87", 2d, "KeyCapture.Tick: returns true (line 87)");
+                ModLog.Every(LogKeyCaptureTick87, CoreLog.Brief, LogKeyCaptureTickReturnsTrueLine);
             }
 
             return true;
@@ -147,9 +163,9 @@ internal static class KeyCapture
 
     private static void ReadPressed(List<KeyCode> pressed)
     {
-        if (CoreLog.Due("KeyCapture.ReadPressed", 2d))
+        if (CoreLog.Due("KeyCapture.ReadPressed", CoreLog.Brief))
         {
-            ModLog.Every("KeyCapture.ReadPressed", 2d, "KeyCapture.ReadPressed");
+            ModLog.Every(LogKeyCaptureReadPressed, CoreLog.Brief, LogKeyCaptureReadPressed);
         }
 
         pressed.Clear();
@@ -164,9 +180,9 @@ internal static class KeyCapture
 
     private static void ReadHeld(List<KeyCode> held)
     {
-        if (CoreLog.Due("KeyCapture.ReadHeld", 2d))
+        if (CoreLog.Due("KeyCapture.ReadHeld", CoreLog.Brief))
         {
-            ModLog.Every("KeyCapture.ReadHeld", 2d, "KeyCapture.ReadHeld");
+            ModLog.Every(LogKeyCaptureReadHeld, CoreLog.Brief, LogKeyCaptureReadHeld);
         }
 
         held.Clear();
@@ -188,7 +204,7 @@ internal static class KeyCapture
         Clear();
         if (step == CaptureStep.Cancelled)
         {
-            ModLog.Verbose("KeyCapture: Escape - the setting stays");
+            ModLog.Verbose(LogKeyCaptureEscapeTheSettingStays);
             if (cancelled != null)
             {
                 cancelled();
@@ -206,9 +222,9 @@ internal static class KeyCapture
 
     private static void Clear()
     {
-        if (CoreLog.Due("KeyCapture.Clear", 2d))
+        if (CoreLog.Due("KeyCapture.Clear", CoreLog.Brief))
         {
-            ModLog.Every("KeyCapture.Clear", 2d, "KeyCapture.Clear()");
+            ModLog.Every(LogKeyCaptureClear, CoreLog.Brief, LogKeyCaptureClear2);
         }
 
         _done = null;

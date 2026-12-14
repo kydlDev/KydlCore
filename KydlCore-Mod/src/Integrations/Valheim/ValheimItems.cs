@@ -43,9 +43,9 @@ internal sealed class ValheimItems : IKyGameSide
         get
         {
             Piece.PieceCategory? cat = KyBuildCategory.Find(KyItems.CategoryName);
-            if (CoreLog.Due("ValheimItems.Category", 5d))
+            if (CoreLog.Due("ValheimItems.Category", CoreLog.Normal))
             {
-                ModLog.Every("ValheimItems.Category", 5d,
+                ModLog.Every("ValheimItems.Category", CoreLog.Normal,
                     $"ValheimItems.Category: '{KyItems.CategoryName}' " +
                     $"= {(cat.HasValue ? ((int)cat.Value).ToString() : "<none>")}");
             }
@@ -308,9 +308,9 @@ internal sealed class ValheimItems : IKyGameSide
         GameObject hammer = ObjectDB.instance == null ? null : ObjectDB.instance.GetItemPrefab("Hammer");
         ItemDrop drop = hammer == null ? null : hammer.GetComponent<ItemDrop>();
         PieceTable table = drop == null ? null : drop.m_itemData.m_shared.m_buildPieces;
-        if (CoreLog.Due("ValheimItems.Hammer", 5d))
+        if (CoreLog.Due("ValheimItems.Hammer", CoreLog.Normal))
         {
-            ModLog.Every("ValheimItems.Hammer", 5d,
+            ModLog.Every("ValheimItems.Hammer", CoreLog.Normal,
                 $"ValheimItems.Hammer: hammer={hammer != null}, table={(table == null ? "<none>" : table.name)}");
         }
 

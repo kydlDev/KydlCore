@@ -14,22 +14,22 @@ namespace KydlCore.Common;
 public sealed class KyDrop
 {
     /// <summary>The creature prefab ("Boar", "Troll").</summary>
-    public string Creature = "";
+    public string Creature { get; set; } = "";
 
     /// <summary>The item prefab that drops.</summary>
-    public string Item = "";
+    public string Item { get; set; } = "";
 
     /// <summary>The chance of a drop, 0 to 1.</summary>
-    public float Chance = 1f;
+    public float Chance { get; set; } = 1f;
 
     /// <summary>The lowest amount.</summary>
-    public int Min = 1;
+    public int Min { get; set; } = 1;
 
     /// <summary>The highest amount.</summary>
-    public int Max = 1;
+    public int Max { get; set; } = 1;
 
     /// <summary>True = a higher-star creature drops more.</summary>
-    public bool LevelMultiplier = true;
+    public bool LevelMultiplier { get; set; } = true;
 
     internal CharacterDrop AppliedTo;
     internal CharacterDrop.Drop Applied;
@@ -84,6 +84,7 @@ public static class KyDrops
                 new ConfigDescription("The highest amount.", new AcceptableValueRange<int>(0, 999))));
             void Take()
             {
+                ModLog.Verbose("KyDrops.Take: drop settings applied");
                 drop.Chance = chance.Value;
                 drop.Min = min.Value;
                 drop.Max = max.Value;

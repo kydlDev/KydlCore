@@ -44,6 +44,7 @@ public static class KyRecipeConfig
                 "The ingredients: item prefab, amount, optional amount per quality level - 'Wood:10, Stone:5'."));
             void Apply()
             {
+                ModLog.Verbose("KyRecipeConfig.Apply: recipe refreshed from the settings");
                 ApplyTo(recipe, station.Value, level.Value, amount.Value, resources.Value);
                 KyItems.RefreshRecipe(contribution);
             }

@@ -81,7 +81,7 @@ internal static class PadComboRules
             : null;
         if (CoreLog.On)
         {
-            CoreLog.Every("PadComboRules.Key", 2d, $"PadComboRules.Key('{text}'): returns {CoreLog.Shown(result)}");
+            CoreLog.Every("PadComboRules.Key", CoreLog.Brief, $"PadComboRules.Key('{text}'): returns {CoreLog.Shown(result)}");
         }
 
         return result;
@@ -133,7 +133,7 @@ internal static class PadComboRules
             : Off;
         if (CoreLog.On)
         {
-            CoreLog.Every("PadComboRules.Shown", 2d, $"PadComboRules.Shown('{text}'): returns '{result}'");
+            CoreLog.Every("PadComboRules.Shown", CoreLog.Brief, $"PadComboRules.Shown('{text}'): returns '{result}'");
         }
 
         return result;
@@ -148,7 +148,7 @@ internal static class PadComboRules
         string result = glyphs == null ? "" : string.Join(" + ", glyphs.Where(g => !string.IsNullOrEmpty(g)));
         if (CoreLog.On)
         {
-            CoreLog.Every("PadComboRules.JoinGlyphs", 2d,
+            CoreLog.Every("PadComboRules.JoinGlyphs", CoreLog.Brief,
                 $"PadComboRules.JoinGlyphs: {(glyphs == null ? 0 : glyphs.Count)} glyph(s) -> '{result}'");
         }
 

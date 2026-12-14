@@ -20,6 +20,9 @@ namespace KydlCore.Features.Hub.Contracts;
 /// </summary>
 public static class KyUi
 {
+    private const string LogKyUiClose88 = "KyUi.Close:88";
+    private const string LogKyUiCloseReturns = "KyUi.Close returns";
+
     /// <summary>The one UI root of the game's KydlDev UI (null while the UI is not available yet).</summary>
     public static VisualElement Root => UiKit.Root;
 
@@ -36,18 +39,18 @@ public static class KyUi
     /// </summary>
     public static KyWindow Open(string modGuid, string id, VisualElement window, Action onClosed = null)
     {
-        if (CoreLog.Due("KyUi.Open", 2d))
+        if (CoreLog.Due("KyUi.Open", CoreLog.Brief))
         {
-            ModLog.Every("KyUi.Open", 2d,
+            ModLog.Every("KyUi.Open", CoreLog.Brief,
                 $"KyUi.Open(modGuid={CoreLog.Shown(modGuid)}, id={CoreLog.Shown(id)}, " +
                 $"window={CoreLog.Shown(window)}, onClosed={CoreLog.Shown(onClosed)})");
         }
 
         {
             KyWindow add = KyWindows.Add(modGuid, id, window, onClosed);
-            if (CoreLog.Due("KyUi.Open:32", 2d))
+            if (CoreLog.Due("KyUi.Open:32", CoreLog.Brief))
             {
-                ModLog.Every("KyUi.Open:32", 2d, $"KyUi.Open: returns {CoreLog.Shown(add)} (line 32)");
+                ModLog.Every("KyUi.Open:32", CoreLog.Brief, $"KyUi.Open: returns {CoreLog.Shown(add)} (line 32)");
             }
 
             return add;
@@ -87,24 +90,24 @@ public static class KyUi
     /// <summary>Closes a window of a mod (its `onClosed` runs). False when it was not open.</summary>
     public static bool Close(string modGuid, string id)
     {
-        ModLog.Every("KyUi.Close:88", 2d, "KyUi.Close returns");
+        ModLog.Every(LogKyUiClose88, CoreLog.Brief, LogKyUiCloseReturns);
         return KyWindows.Remove(KyWindowId.Make(modGuid, id), "Close");
     }
 
     /// <summary>Is the window of this mod and id open?</summary>
     public static bool IsOpen(string modGuid, string id)
     {
-        if (CoreLog.Due("KyUi.IsOpen", 2d))
+        if (CoreLog.Due("KyUi.IsOpen", CoreLog.Brief))
         {
-            ModLog.Every("KyUi.IsOpen", 2d, $"KyUi.IsOpen(modGuid={CoreLog.Shown(modGuid)}, id={CoreLog.Shown(id)})");
+            ModLog.Every("KyUi.IsOpen", CoreLog.Brief, $"KyUi.IsOpen(modGuid={CoreLog.Shown(modGuid)}, id={CoreLog.Shown(id)})");
         }
 
         string full = KyWindowId.Make(modGuid, id);
         {
             bool isOpen = full != null && KyWindows.Stack.IsOpen(full);
-            if (CoreLog.Due("KyUi.IsOpen:59", 2d))
+            if (CoreLog.Due("KyUi.IsOpen:59", CoreLog.Brief))
             {
-                ModLog.Every("KyUi.IsOpen:59", 2d, $"KyUi.IsOpen: returns {CoreLog.Shown(isOpen)} (line 59)");
+                ModLog.Every("KyUi.IsOpen:59", CoreLog.Brief, $"KyUi.IsOpen: returns {CoreLog.Shown(isOpen)} (line 59)");
             }
 
             return isOpen;

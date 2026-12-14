@@ -21,6 +21,8 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyConfigText
 {
+    private const string LogKyConfigTextTableReturns0Text = "KyConfigText.Table: returns 0 text(s), no config file";
+
 
     /// <summary>
     ///     Reads the English texts of every shown entry of <paramref name="file" /> and registers them for the calling
@@ -50,7 +52,7 @@ public static class KyConfigText
         var table = new Dictionary<string, string>();
         if (file == null)
         {
-            ModLog.Verbose("KyConfigText.Table: returns 0 text(s), no config file");
+            ModLog.Verbose(LogKyConfigTextTableReturns0Text);
             return table;
         }
 

@@ -22,6 +22,12 @@ namespace KydlCore.Features.Diagnostics.Infrastructure;
 /// </summary>
 internal static class FlightSampler
 {
+    private const string LogFlightSamplerSimulation = "FlightSampler.Simulation";
+    private const string LogFlightSamplerSimulation2 = "FlightSampler.Simulation()";
+    private const string LogFlightSamplerSimulationReturnsLine46 = "FlightSampler.Simulation: returns \"-\" (line 46)";
+    private const string LogFlightSamplerModFacts123 = "FlightSampler.ModFacts:123";
+    private const string LogFlightSamplerModFactsReturnsLine123 = "FlightSampler.ModFacts: returns \"\" (line 123)";
+
     // MonsterAI keeps its target private (STT reads it the same way, TrollGuard)
     private static readonly AccessTools.FieldRef<MonsterAI, Character> TargetOf =
         AccessTools.FieldRefAccess<MonsterAI, Character>("m_targetCreature");
@@ -29,9 +35,9 @@ internal static class FlightSampler
     /// <summary>One environment line: "fps 78 | sim near 2 total 4 | quality 3 High | player (-21, 51, 69)".</summary>
     internal static string Environment(double fps, int tracked)
     {
-        if (CoreLog.Due("FlightSampler.Environment", 2d))
+        if (CoreLog.Due("FlightSampler.Environment", CoreLog.Brief))
         {
-            ModLog.Every("FlightSampler.Environment", 2d,
+            ModLog.Every("FlightSampler.Environment", CoreLog.Brief,
                 $"FlightSampler.Environment(fps={CoreLog.Shown(fps)}, tracked={CoreLog.Shown(tracked)})");
         }
 
@@ -46,9 +52,9 @@ internal static class FlightSampler
         sb.Append(" | tracked ").Append(tracked);
         {
             string toString = sb.ToString();
-            if (CoreLog.Due("FlightSampler.Environment:37", 2d))
+            if (CoreLog.Due("FlightSampler.Environment:37", CoreLog.Brief))
             {
-                ModLog.Every("FlightSampler.Environment:37", 2d,
+                ModLog.Every("FlightSampler.Environment:37", CoreLog.Brief,
                     $"FlightSampler.Environment: returns {CoreLog.Shown(toString)} (line 37)");
             }
 
@@ -59,18 +65,18 @@ internal static class FlightSampler
     /// <summary>The game's simulation area in zones ("near 2 total 4"), or "-" before the network is up.</summary>
     internal static string Simulation()
     {
-        if (CoreLog.Due("FlightSampler.Simulation", 2d))
+        if (CoreLog.Due("FlightSampler.Simulation", CoreLog.Brief))
         {
-            ModLog.Every("FlightSampler.Simulation", 2d, "FlightSampler.Simulation()");
+            ModLog.Every(LogFlightSamplerSimulation, CoreLog.Brief, LogFlightSamplerSimulation2);
         }
 
         if (ZNet.instance == null)
         {
             {
-                if (CoreLog.Due("FlightSampler.Simulation:46", 2d))
+                if (CoreLog.Due("FlightSampler.Simulation:46", CoreLog.Brief))
                 {
-                    ModLog.Every("FlightSampler.Simulation:46", 2d,
-                        "FlightSampler.Simulation: returns \"-\" (line 46)");
+                    ModLog.Every("FlightSampler.Simulation:46", CoreLog.Brief,
+                        LogFlightSamplerSimulationReturnsLine46);
                 }
 
                 return "-";
@@ -82,9 +88,9 @@ internal static class FlightSampler
             string simulationResult =
                 $"near {sim.NearSimulationDistance} " +
                 $"total {sim.TotalSimulationDistance}{(sim.IsClassic ? " classic" : "")}";
-            if (CoreLog.Due("FlightSampler.Simulation:50", 2d))
+            if (CoreLog.Due("FlightSampler.Simulation:50", CoreLog.Brief))
             {
-                ModLog.Every("FlightSampler.Simulation:50", 2d,
+                ModLog.Every("FlightSampler.Simulation:50", CoreLog.Brief,
                     $"FlightSampler.Simulation: returns {CoreLog.Shown(simulationResult)} (line 50)");
             }
 
@@ -98,9 +104,9 @@ internal static class FlightSampler
     /// </summary>
     internal static string Facts(Character character, MonsterAI ai, ZNetView view, Vector3 position)
     {
-        if (CoreLog.Due("FlightSampler.Facts", 2d))
+        if (CoreLog.Due("FlightSampler.Facts", CoreLog.Brief))
         {
-            ModLog.Every("FlightSampler.Facts", 2d,
+            ModLog.Every("FlightSampler.Facts", CoreLog.Brief,
                 $"FlightSampler.Facts(character={CoreLog.Shown(character)}, ai={CoreLog.Shown(ai)}, " +
                 $"view={CoreLog.Shown(view)}, position={CoreLog.Shown(position)})");
         }
@@ -134,9 +140,9 @@ internal static class FlightSampler
 
         {
             string appendWhere = AppendWhere(sb, position).ToString();
-            if (CoreLog.Due("FlightSampler.Facts:83", 2d))
+            if (CoreLog.Due("FlightSampler.Facts:83", CoreLog.Brief))
             {
-                ModLog.Every("FlightSampler.Facts:83", 2d,
+                ModLog.Every("FlightSampler.Facts:83", CoreLog.Brief,
                     $"FlightSampler.Facts: returns {CoreLog.Shown(appendWhere)} (line 83)");
             }
 
@@ -147,9 +153,9 @@ internal static class FlightSampler
     /// <summary>The facts of an object that is not loaded: only its saved data (ZDO) is left.</summary>
     internal static string UnloadedFacts(ZDO zdo, Vector3 position)
     {
-        if (CoreLog.Due("FlightSampler.UnloadedFacts", 2d))
+        if (CoreLog.Due("FlightSampler.UnloadedFacts", CoreLog.Brief))
         {
-            ModLog.Every("FlightSampler.UnloadedFacts", 2d,
+            ModLog.Every("FlightSampler.UnloadedFacts", CoreLog.Brief,
                 $"FlightSampler.UnloadedFacts(zdo={CoreLog.Shown(zdo)}, position={CoreLog.Shown(position)})");
         }
 
@@ -158,9 +164,9 @@ internal static class FlightSampler
             .Append(zdo.GetOwner() == 0L ? "nobody" : zdo.GetOwner().ToString(CultureInfo.InvariantCulture));
         {
             string appendWhere = AppendWhere(sb, position).ToString();
-            if (CoreLog.Due("FlightSampler.UnloadedFacts:92", 2d))
+            if (CoreLog.Due("FlightSampler.UnloadedFacts:92", CoreLog.Brief))
             {
-                ModLog.Every("FlightSampler.UnloadedFacts:92", 2d,
+                ModLog.Every("FlightSampler.UnloadedFacts:92", CoreLog.Brief,
                     $"FlightSampler.UnloadedFacts: returns {CoreLog.Shown(appendWhere)} (line 92)");
             }
 
@@ -170,9 +176,9 @@ internal static class FlightSampler
 
     private static StringBuilder AppendWhere(StringBuilder sb, Vector3 position)
     {
-        if (CoreLog.Due("FlightSampler.AppendWhere", 2d))
+        if (CoreLog.Due("FlightSampler.AppendWhere", CoreLog.Brief))
         {
-            ModLog.Every("FlightSampler.AppendWhere", 2d,
+            ModLog.Every("FlightSampler.AppendWhere", CoreLog.Brief,
                 $"FlightSampler.AppendWhere(sb={CoreLog.Shown(sb)}, position={CoreLog.Shown(position)})");
         }
 
@@ -190,9 +196,9 @@ internal static class FlightSampler
 
         {
             StringBuilder appendWhere = sb;
-            if (CoreLog.Due("FlightSampler.AppendWhere:109", 2d))
+            if (CoreLog.Due("FlightSampler.AppendWhere:109", CoreLog.Brief))
             {
-                ModLog.Every("FlightSampler.AppendWhere:109", 2d,
+                ModLog.Every("FlightSampler.AppendWhere:109", CoreLog.Brief,
                     $"FlightSampler.AppendWhere: returns {CoreLog.Shown(appendWhere)} (line 109)");
             }
 
@@ -219,17 +225,17 @@ internal static class FlightSampler
             "cover the whole chain, and the failure is logged")]
     internal static string ModFacts(Func<string> facts)
     {
-        if (CoreLog.Due("FlightSampler.ModFacts", 2d))
+        if (CoreLog.Due("FlightSampler.ModFacts", CoreLog.Brief))
         {
-            ModLog.Every("FlightSampler.ModFacts", 2d, $"FlightSampler.ModFacts(facts={CoreLog.Shown(facts)})");
+            ModLog.Every("FlightSampler.ModFacts", CoreLog.Brief, $"FlightSampler.ModFacts(facts={CoreLog.Shown(facts)})");
         }
 
         if (facts == null)
         {
             {
-                if (CoreLog.Due("FlightSampler.ModFacts:123", 2d))
+                if (CoreLog.Due("FlightSampler.ModFacts:123", CoreLog.Brief))
                 {
-                    ModLog.Every("FlightSampler.ModFacts:123", 2d, "FlightSampler.ModFacts: returns \"\" (line 123)");
+                    ModLog.Every(LogFlightSamplerModFacts123, CoreLog.Brief, LogFlightSamplerModFactsReturnsLine123);
                 }
 
                 return "";
@@ -241,9 +247,9 @@ internal static class FlightSampler
             string s = facts();
             {
                 string modFacts = string.IsNullOrEmpty(s) ? "" : $" | {s}";
-                if (CoreLog.Due("FlightSampler.ModFacts:129", 2d))
+                if (CoreLog.Due("FlightSampler.ModFacts:129", CoreLog.Brief))
                 {
-                    ModLog.Every("FlightSampler.ModFacts:129", 2d,
+                    ModLog.Every("FlightSampler.ModFacts:129", CoreLog.Brief,
                         $"FlightSampler.ModFacts: returns {CoreLog.Shown(modFacts)} (line 129)");
                 }
 
@@ -254,9 +260,9 @@ internal static class FlightSampler
         {
             {
                 string modFactsResult = $" | (the mod's facts failed: {e.Message})";
-                if (CoreLog.Due("FlightSampler.ModFacts:133", 2d))
+                if (CoreLog.Due("FlightSampler.ModFacts:133", CoreLog.Brief))
                 {
-                    ModLog.Every("FlightSampler.ModFacts:133", 2d,
+                    ModLog.Every("FlightSampler.ModFacts:133", CoreLog.Brief,
                         $"FlightSampler.ModFacts: returns {CoreLog.Shown(modFactsResult)} (line 133)");
                 }
 
@@ -267,9 +273,9 @@ internal static class FlightSampler
         {
             {
                 string modFactsValue = $" | (the mod's facts failed: {e.GetType().Name}: {e.Message})";
-                if (CoreLog.Due("FlightSampler.ModFacts:137", 2d))
+                if (CoreLog.Due("FlightSampler.ModFacts:137", CoreLog.Brief))
                 {
-                    ModLog.Every("FlightSampler.ModFacts:137", 2d,
+                    ModLog.Every("FlightSampler.ModFacts:137", CoreLog.Brief,
                         $"FlightSampler.ModFacts: returns {CoreLog.Shown(modFactsValue)} (line 137)");
                 }
 

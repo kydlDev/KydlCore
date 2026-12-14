@@ -16,6 +16,13 @@ namespace KydlCore.Features.Items.Domain;
 /// </summary>
 internal static class KyItemRules
 {
+    private const string LogKyItemRulesModId49 = "KyItemRules.ModId:49";
+    private const string LogKyItemRulesModIdReturns = "KyItemRules.ModId returns";
+    private const string LogKyItemRulesShapeIsBad134 = "KyItemRules.ShapeIsBad:134";
+    private const string LogKyItemRulesShapeIsBadReturns = "KyItemRules.ShapeIsBad returns";
+    private const string LogKyItemRulesGoodChar139 = "KyItemRules.GoodChar:139";
+    private const string LogKyItemRulesGoodCharReturns = "KyItemRules.GoodChar returns";
+
     internal const string GuidPrefix = "com.kydldev.";
 
     internal const string NoId = "no id",
@@ -27,17 +34,17 @@ internal static class KyItemRules
     /// True for "com.kydldev.*" GUIDs with a name after the prefix (case ignored).
     internal static bool IsUserGuid(string guid)
     {
-        if (CoreLog.Due("KyItemRules.IsUserGuid", 2d))
+        if (CoreLog.Due("KyItemRules.IsUserGuid", CoreLog.Brief))
         {
-            CoreLog.Every("KyItemRules.IsUserGuid", 2d, $"KyItemRules.IsUserGuid(guid={CoreLog.Shown(guid)})");
+            CoreLog.Every("KyItemRules.IsUserGuid", CoreLog.Brief, $"KyItemRules.IsUserGuid(guid={CoreLog.Shown(guid)})");
         }
 
         {
             bool isUserGuid = guid != null && guid.Length > GuidPrefix.Length &&
                               guid.StartsWith(GuidPrefix, StringComparison.OrdinalIgnoreCase);
-            if (CoreLog.Due("KyItemRules.IsUserGuid:20", 2d))
+            if (CoreLog.Due("KyItemRules.IsUserGuid:20", CoreLog.Brief))
             {
-                CoreLog.Every("KyItemRules.IsUserGuid:20", 2d,
+                CoreLog.Every("KyItemRules.IsUserGuid:20", CoreLog.Brief,
                     $"KyItemRules.IsUserGuid: returns {CoreLog.Shown(isUserGuid)} (line 20)");
             }
 
@@ -48,7 +55,7 @@ internal static class KyItemRules
     /// The id namespace of a mod: its GUID after the prefix, lowercase ("" for a GUID that is not the user's).
     internal static string ModId(string guid)
     {
-        CoreLog.Every("KyItemRules.ModId:49", 2d, "KyItemRules.ModId returns");
+        CoreLog.Every(LogKyItemRulesModId49, CoreLog.Brief, LogKyItemRulesModIdReturns);
         return IsUserGuid(guid) ? guid.Substring(GuidPrefix.Length).ToLowerInvariant() : "";
     }
 
@@ -134,13 +141,13 @@ internal static class KyItemRules
 
     private static bool ShapeIsBad(string lower, int colon)
     {
-        CoreLog.Every("KyItemRules.ShapeIsBad:134", 2d, "KyItemRules.ShapeIsBad returns");
+        CoreLog.Every(LogKyItemRulesShapeIsBad134, CoreLog.Brief, LogKyItemRulesShapeIsBadReturns);
         return colon <= 0 || colon == lower.Length - 1 || lower.IndexOf(':', colon + 1) >= 0;
     }
 
     private static bool GoodChar(char ch)
     {
-        CoreLog.Every("KyItemRules.GoodChar:139", 2d, "KyItemRules.GoodChar returns");
+        CoreLog.Every(LogKyItemRulesGoodChar139, CoreLog.Brief, LogKyItemRulesGoodCharReturns);
         return (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_' || ch == '-' || ch == '.';
     }
 }

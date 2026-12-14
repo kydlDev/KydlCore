@@ -32,9 +32,9 @@ internal static class KeyHintsUpdate
     private static bool Prefix(KeyHints __instance)
     {
         bool runGame = KeyHintPanels.Update(__instance);
-        if (CoreLog.Due("KeyHintsUpdate", 5d))
+        if (CoreLog.Due("KeyHintsUpdate", CoreLog.Normal))
         {
-            ModLog.Every("KeyHintsUpdate", 5d, $"KeyHintsUpdate: game hints run={runGame}");
+            ModLog.Every("KeyHintsUpdate", CoreLog.Normal, $"KeyHintsUpdate: game hints run={runGame}");
         }
 
         return runGame;

@@ -109,9 +109,9 @@ internal static class TriggerRules
     /// </summary>
     internal static string Slug(string reason, int max = 40)
     {
-        if (CoreLog.Due("TriggerRules.Slug", 2d))
+        if (CoreLog.Due("TriggerRules.Slug", CoreLog.Brief))
         {
-            CoreLog.Every("TriggerRules.Slug", 2d,
+            CoreLog.Every("TriggerRules.Slug", CoreLog.Brief,
                 $"TriggerRules.Slug(reason={CoreLog.Shown(reason)}, max={CoreLog.Shown(max)})");
         }
 
@@ -139,9 +139,9 @@ internal static class TriggerRules
         string slug = sb.ToString().Trim('-');
         {
             string slugResult = slug.Length == 0 ? "dump" : slug;
-            if (CoreLog.Due("TriggerRules.Slug:88", 2d))
+            if (CoreLog.Due("TriggerRules.Slug:88", CoreLog.Brief))
             {
-                CoreLog.Every("TriggerRules.Slug:88", 2d,
+                CoreLog.Every("TriggerRules.Slug:88", CoreLog.Brief,
                     $"TriggerRules.Slug: returns {CoreLog.Shown(slugResult)} (line 88)");
             }
 

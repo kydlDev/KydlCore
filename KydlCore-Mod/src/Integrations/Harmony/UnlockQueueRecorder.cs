@@ -9,6 +9,7 @@ using System.Reflection;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
+using KydlCore.Core;
 
 namespace KydlCore.Integrations.Harmony;
 
@@ -61,7 +62,7 @@ internal static class UnlockQueueRecorder
 
     private static bool Prefix(string description)
     {
-        ModLog.Every("UnlockQueueRecorder.Prefix", 2d, "UnlockQueueRecorder.Prefix: " + description);
+        ModLog.Every("UnlockQueueRecorder.Prefix", CoreLog.Brief, "UnlockQueueRecorder.Prefix: " + description);
         bool pass;
         lock (Seen)
         {
@@ -73,18 +74,18 @@ internal static class UnlockQueueRecorder
             VanillaHidden++;
         }
 
-        ModLog.Every("UnlockQueueRecorder.Prefix.Return", 2d, "UnlockQueueRecorder.Prefix returns " + pass);
+        ModLog.Every("UnlockQueueRecorder.Prefix.Return", CoreLog.Brief, "UnlockQueueRecorder.Prefix returns " + pass);
         return pass;
     }
 
     private static void Postfix(string topic, string description, bool __runOriginal)
     {
-        ModLog.Every("UnlockQueueRecorder.Postfix", 2d, "UnlockQueueRecorder.Postfix: " + description);
+        ModLog.Every("UnlockQueueRecorder.Postfix", CoreLog.Brief, "UnlockQueueRecorder.Postfix: " + description);
         lock (Seen)
         {
             if (only != null && !only.Contains(description))
             {
-                ModLog.Every("UnlockQueueRecorder.Postfix.Skip", 2d,
+                ModLog.Every("UnlockQueueRecorder.Postfix.Skip", CoreLog.Brief,
                     "UnlockQueueRecorder.Postfix skips " + description);
                 return;
             }

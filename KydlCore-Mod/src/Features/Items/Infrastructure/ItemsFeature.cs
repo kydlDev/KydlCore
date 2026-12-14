@@ -12,6 +12,10 @@ namespace KydlCore.Features.Items.Infrastructure;
 /// </summary>
 internal sealed class ItemsFeature : IFeature
 {
+    private const string LogItemsFeatureIsEnabled20 = "ItemsFeature.IsEnabled:20";
+    private const string LogItemsFeatureIsEnabledReturns = "ItemsFeature.IsEnabled returns";
+    private const string LogItemsFeatureStoppedTheRegistryKeeps = "ItemsFeature: stopped (the registry keeps its entries until the game exits)";
+
     internal const string FeatureId = "ky-items";
     private const bool AlwaysOn = true;
 
@@ -19,7 +23,7 @@ internal sealed class ItemsFeature : IFeature
 
     public bool IsEnabled()
     {
-        ModLog.Every("ItemsFeature.IsEnabled:20", 2d, "ItemsFeature.IsEnabled returns");
+        ModLog.Every(LogItemsFeatureIsEnabled20, CoreLog.Brief, LogItemsFeatureIsEnabledReturns);
         return AlwaysOn;
     }
 
@@ -32,7 +36,7 @@ internal sealed class ItemsFeature : IFeature
 
     public bool Stop()
     {
-        ModLog.Verbose("ItemsFeature: stopped (the registry keeps its entries until the game exits)");
+        ModLog.Verbose(LogItemsFeatureStoppedTheRegistryKeeps);
         return KyItems.All != null;
     }
 }

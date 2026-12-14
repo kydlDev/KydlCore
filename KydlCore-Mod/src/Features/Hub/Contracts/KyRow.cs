@@ -1,15 +1,19 @@
 // KyRow.cs - One row of a 
 
 using KydlCore.Common;
+using KydlCore.Core;
 
 namespace KydlCore.Features.Hub.Contracts;
 
 /// <summary>One row of a <see cref="KySection" />.</summary>
 public abstract class KyRow
 {
+    private const string LogKyRowKyRow7 = "KyRow.KyRow:7";
+    private const string LogKyRowKyRow = "KyRow.KyRow";
+
     private protected KyRow(string label)
     {
-        ModLog.Every("KyRow.KyRow:7", 2d, "KyRow.KyRow");
+        ModLog.Every(LogKyRowKyRow7, CoreLog.Brief, LogKyRowKyRow);
         Label = label ?? "";
     }
 

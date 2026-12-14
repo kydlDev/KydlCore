@@ -23,6 +23,10 @@ namespace KydlCore.Common;
 /// </summary>
 public static class TestArena
 {
+    private const string LogTestArenaMovePlayerReturnsNoPlayer = "TestArena.MovePlayer: returns \"no player\" (line 40)";
+    private const string LogTestArenaFlat177 = "TestArena.Flat:177";
+    private const string LogTestArenaFlatReturns = "TestArena.Flat returns";
+
     public const float ArenaMetres = 70f, AreaHalf = 20f, MaxWater = 0.1f;
 
     /// Spawn creatures / objects at least this far from the player, in front of it (lessons: a creature next to /
@@ -62,7 +66,7 @@ public static class TestArena
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("TestArena.MovePlayer: returns \"no player\" (line 40)");
+                ModLog.Verbose(LogTestArenaMovePlayerReturnsNoPlayer);
             }
 
             return "no player";
@@ -176,7 +180,7 @@ public static class TestArena
     private static float Flat(Vector3 v)
     {
         v.y = 0f;
-        ModLog.Every("TestArena.Flat:177", 2d, "TestArena.Flat returns");
+        ModLog.Every(LogTestArenaFlat177, CoreLog.Brief, LogTestArenaFlatReturns);
         return v.magnitude;
     }
 

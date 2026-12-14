@@ -27,6 +27,11 @@ namespace KydlCore.Presentation.Hub.Registration;
         "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 internal static class KyItemsTab
 {
+    private const string LogKyItemsTabSync = "KyItemsTab.Sync";
+    private const string LogKyItemsTabSync2 = "KyItemsTab.Sync()";
+    private const string LogKyItemsTabToggleView92 = "KyItemsTab.ToggleView:92";
+    private const string LogKyItemsTabToggleViewReturnsFalseLine = "KyItemsTab.ToggleView: returns false (line 92)";
+
     internal const string SettingsId = "settings", ItemsId = "ky-items", MaterialsId = "ky-materials";
     private const int ItemsOrder = 10, MaterialsOrder = 11;
 
@@ -59,9 +64,9 @@ internal static class KyItemsTab
 
     private static void Sync()
     {
-        if (CoreLog.Due("KyItemsTab.Sync", 2d))
+        if (CoreLog.Due("KyItemsTab.Sync", CoreLog.Brief))
         {
-            ModLog.Every("KyItemsTab.Sync", 2d, "KyItemsTab.Sync()");
+            ModLog.Every(LogKyItemsTabSync, CoreLog.Brief, LogKyItemsTabSync2);
         }
 
         SyncTab(ItemsId, "KY-Items", ItemsOrder, e => e.Kind != KyKind.Material);
@@ -152,9 +157,9 @@ internal static class KyItemsTab
     {
         if (ModSettings.KyItemsView == null)
         {
-            if (CoreLog.Due("KyItemsTab.ToggleView:92", 2d))
+            if (CoreLog.Due("KyItemsTab.ToggleView:92", CoreLog.Brief))
             {
-                ModLog.Every("KyItemsTab.ToggleView:92", 2d, "KyItemsTab.ToggleView: returns false (line 92)");
+                ModLog.Every(LogKyItemsTabToggleView92, CoreLog.Brief, LogKyItemsTabToggleViewReturnsFalseLine);
             }
 
             return false;
@@ -166,9 +171,9 @@ internal static class KyItemsTab
         HubHost.Refresh(Plugin.ModGuid, MaterialsId);
         {
             bool toggleView = Grid;
-            if (CoreLog.Due("KyItemsTab.ToggleView:97", 2d))
+            if (CoreLog.Due("KyItemsTab.ToggleView:97", CoreLog.Brief))
             {
-                ModLog.Every("KyItemsTab.ToggleView:97", 2d,
+                ModLog.Every("KyItemsTab.ToggleView:97", CoreLog.Brief,
                     $"KyItemsTab.ToggleView: returns {CoreLog.Shown(toggleView)} (line 97)");
             }
 
@@ -179,9 +184,9 @@ internal static class KyItemsTab
     // the note on the left, the view switch on the right (top right of the page, user 2026-11-19)
     private static VisualElement Header(VisualElement note, bool grid, string id)
     {
-        if (CoreLog.Due("KyItemsTab.Header", 2d))
+        if (CoreLog.Due("KyItemsTab.Header", CoreLog.Brief))
         {
-            ModLog.Every("KyItemsTab.Header", 2d,
+            ModLog.Every("KyItemsTab.Header", CoreLog.Brief,
                 $"KyItemsTab.Header(note={CoreLog.Shown(note)}, grid={CoreLog.Shown(grid)}, id={CoreLog.Shown(id)})");
         }
 
@@ -199,9 +204,9 @@ internal static class KyItemsTab
         row.Add(toggle);
         {
             VisualElement headerResult = row;
-            if (CoreLog.Due("KyItemsTab.Header:112", 2d))
+            if (CoreLog.Due("KyItemsTab.Header:112", CoreLog.Brief))
             {
-                ModLog.Every("KyItemsTab.Header:112", 2d,
+                ModLog.Every("KyItemsTab.Header:112", CoreLog.Brief,
                     $"KyItemsTab.Header: returns {CoreLog.Shown(headerResult)} (line 112)");
             }
 
@@ -229,9 +234,9 @@ internal static class KyItemsTab
 
     private static VisualElement Row(KyEntry entry)
     {
-        if (CoreLog.Due("KyItemsTab.Row", 2d))
+        if (CoreLog.Due("KyItemsTab.Row", CoreLog.Brief))
         {
-            ModLog.Every("KyItemsTab.Row", 2d, $"KyItemsTab.Row(entry={CoreLog.Shown(entry)})");
+            ModLog.Every("KyItemsTab.Row", CoreLog.Brief, $"KyItemsTab.Row(entry={CoreLog.Shown(entry)})");
         }
 
         var r = new VisualElement();
@@ -259,9 +264,9 @@ internal static class KyItemsTab
             UiKit.SmallSize, UiKit.TextDim));
         {
             VisualElement rowResult = r;
-            if (CoreLog.Due("KyItemsTab.Row:134", 2d))
+            if (CoreLog.Due("KyItemsTab.Row:134", CoreLog.Brief))
             {
-                ModLog.Every("KyItemsTab.Row:134", 2d,
+                ModLog.Every("KyItemsTab.Row:134", CoreLog.Brief,
                     $"KyItemsTab.Row: returns {CoreLog.Shown(rowResult)} (line 134)");
             }
 

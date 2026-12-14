@@ -46,9 +46,9 @@ internal static class LocalizeMissingWord
             __result = replaced;
         }
 
-        if (known || CoreLog.Due("LocalizeMissingWord", 10d))
+        if (known || CoreLog.Due("LocalizeMissingWord", CoreLog.Slow))
         {
-            ModLog.Every("LocalizeMissingWord", 10d,
+            ModLog.Every("LocalizeMissingWord", CoreLog.Slow,
                 $"LocalizeMissingWord: '{text}' missing={missing}, from the mod's own table={known}");
         }
     }

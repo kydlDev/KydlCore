@@ -13,6 +13,8 @@ namespace KydlCore.Core;
 /// </summary>
 public sealed class CommandDispatcher
 {
+    private const string LogCommandDispatcherCommandDispatcherTraceNone = "CommandDispatcher.CommandDispatcher(): trace=<none>";
+
     private readonly Dictionary<Type, object> _handlers = new();
     private readonly Action<string> _trace;
 
@@ -21,7 +23,7 @@ public sealed class CommandDispatcher
     {
         if (CoreLog.On)
         {
-            CoreLog.Verbose("CommandDispatcher.CommandDispatcher(): trace=<none>");
+            CoreLog.Verbose(LogCommandDispatcherCommandDispatcherTraceNone);
         }
     }
 
@@ -72,7 +74,7 @@ public sealed class CommandDispatcher
     public bool Handles(Type commandType)
     {
         bool handles = commandType != null && _handlers.ContainsKey(commandType);
-        if (CoreLog.Due("CommandDispatcher.Handles", 2d))
+        if (CoreLog.Due("CommandDispatcher.Handles", CoreLog.Brief))
         {
             CoreLog.Verbose(
                 $"CommandDispatcher.Handles (one in 2 s, D-147): type={commandType?.Name ?? "<none>"} -> {handles}");

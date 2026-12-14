@@ -18,7 +18,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
 
     private ValidationResult(ResponseStatus status, string reason)
     {
-        if (CoreLog.Due("ValidationResult.ValidationResult", 2d))
+        if (CoreLog.Due("ValidationResult.ValidationResult", CoreLog.Brief))
         {
             CoreLog.Verbose($"ValidationResult.ValidationResult (one in 2 s, D-147)(status={status}, reason={reason})");
         }
@@ -33,7 +33,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
 
     public static ValidationResult Reject(string reason)
     {
-        if (CoreLog.Due("ValidationResult.Reject", 2d))
+        if (CoreLog.Due("ValidationResult.Reject", CoreLog.Brief))
         {
             CoreLog.Verbose($"ValidationResult.Reject (one in 2 s, D-147): returns Rejected(reason={reason})");
         }
@@ -43,7 +43,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
 
     public static ValidationResult Ignore(string reason)
     {
-        if (CoreLog.Due("ValidationResult.Ignore", 2d))
+        if (CoreLog.Due("ValidationResult.Ignore", CoreLog.Brief))
         {
             CoreLog.Verbose($"ValidationResult.Ignore (one in 2 s, D-147): returns Ignored(reason={reason})");
         }
@@ -54,7 +54,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
     /// Valid when `condition` holds, else Rejected with `reason` (no allocation when the reason is a constant).
     public static ValidationResult RejectUnless(bool condition, string reason)
     {
-        if (CoreLog.Due("ValidationResult.RejectUnless", 2d))
+        if (CoreLog.Due("ValidationResult.RejectUnless", CoreLog.Brief))
         {
             CoreLog.Verbose(
                 $"ValidationResult.RejectUnless (one in 2 s, D-147): condition={condition} -> " +
@@ -67,7 +67,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
     /// Valid when `condition` holds, else Ignored with `reason`.
     public static ValidationResult IgnoreUnless(bool condition, string reason)
     {
-        if (CoreLog.Due("ValidationResult.IgnoreUnless", 2d))
+        if (CoreLog.Due("ValidationResult.IgnoreUnless", CoreLog.Brief))
         {
             CoreLog.Verbose(
                 $"ValidationResult.IgnoreUnless (one in 2 s, D-147): condition={condition} -> " +
@@ -80,7 +80,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
     public override string ToString()
     {
         // the fields themselves, never CoreLog.Shown(this): Shown calls ToString and would loop
-        if (CoreLog.Due("ValidationResult.ToString", 2d))
+        if (CoreLog.Due("ValidationResult.ToString", CoreLog.Brief))
         {
             CoreLog.Verbose($"ValidationResult.ToString (one in 2 s, D-147): status={Status}, reason={Reason}");
         }
@@ -93,7 +93,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
     public bool Equals(ValidationResult other)
     {
         bool same = (Status, Reason).Equals((other.Status, other.Reason));
-        if (CoreLog.Due("ValidationResult.Equals", 2d))
+        if (CoreLog.Due("ValidationResult.Equals", CoreLog.Brief))
         {
             CoreLog.Verbose($"ValidationResult.Equals (one in 2 s, D-147): returns {same}");
         }
@@ -104,7 +104,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
     public override bool Equals(object obj)
     {
         bool same = obj is ValidationResult other && Equals(other);
-        if (CoreLog.Due("ValidationResult.Equals(object)", 2d))
+        if (CoreLog.Due("ValidationResult.Equals(object)", CoreLog.Brief))
         {
             CoreLog.Verbose($"ValidationResult.Equals(object) (one in 2 s, D-147): returns {same}");
         }
@@ -115,7 +115,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
     public override int GetHashCode()
     {
         int hash = (Status, Reason).GetHashCode();
-        if (CoreLog.Due("ValidationResult.GetHashCode", 2d))
+        if (CoreLog.Due("ValidationResult.GetHashCode", CoreLog.Brief))
         {
             CoreLog.Verbose($"ValidationResult.GetHashCode (one in 2 s, D-147): returns {hash}");
         }
@@ -126,7 +126,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
     public static bool operator ==(ValidationResult left, ValidationResult right)
     {
         bool same = left.Equals(right);
-        if (CoreLog.Due("ValidationResult.operator==", 2d))
+        if (CoreLog.Due("ValidationResult.operator==", CoreLog.Brief))
         {
             CoreLog.Verbose($"ValidationResult.operator== (one in 2 s, D-147): returns {same}");
         }
@@ -137,7 +137,7 @@ public readonly struct ValidationResult : IEquatable<ValidationResult>
     public static bool operator !=(ValidationResult left, ValidationResult right)
     {
         bool differ = !left.Equals(right);
-        if (CoreLog.Due("ValidationResult.operator!=", 2d))
+        if (CoreLog.Due("ValidationResult.operator!=", CoreLog.Brief))
         {
             CoreLog.Verbose($"ValidationResult.operator!= (one in 2 s, D-147): returns {differ}");
         }

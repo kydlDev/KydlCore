@@ -19,6 +19,14 @@ namespace KydlCore.Presentation.Hub.Pages;
 /// </summary>
 internal static partial class KyPageView
 {
+    private const string LogKyPageViewHost45 = "KyPageView.Host:45";
+    private const string LogKyPageViewHostReturns = "KyPageView.Host returns";
+    private const string LogKyPageViewHostReturnsLine35 = "KyPageView.Host: returns (line 35)";
+    private const string LogKyPageViewUpdateTextsReturnsLine91 = "KyPageView.UpdateTexts: returns (line 91)";
+    private const string LogKyPageViewUpdateTextsReturnsLine95 = "KyPageView.UpdateTexts: returns (line 95)";
+    private const string LogKyPageViewChoiceLine664 = "KyPageView.ChoiceLine:664";
+    private const string LogKyPageViewChoiceLineReturns = "KyPageView.ChoiceLine returns";
+
     private const float LabelWidth = 210f, ValueWidth = 140f;
 
     /// <summary>A host element showing what `build` returns, refreshed every `refreshMs`.</summary>
@@ -44,7 +52,7 @@ internal static partial class KyPageView
 
             if (page == null)
             {
-                ModLog.Every("KyPageView.Host:45", 2d, "KyPageView.Host returns");
+                ModLog.Every(LogKyPageViewHost45, CoreLog.Brief, LogKyPageViewHostReturns);
                 return;
             }
 
@@ -54,7 +62,7 @@ internal static partial class KyPageView
                 {
                     if (CoreLog.On)
                     {
-                        ModLog.Verbose("KyPageView.Host: returns (line 35)");
+                        ModLog.Verbose(LogKyPageViewHostReturnsLine35);
                     }
 
                     return;
@@ -266,7 +274,7 @@ internal static partial class KyPageView
         {
             if (CoreLog.On)
             {
-                ModLog.Verbose("KyPageView.UpdateTexts: returns (line 91)");
+                ModLog.Verbose(LogKyPageViewUpdateTextsReturnsLine91);
             }
 
             return;
@@ -279,7 +287,7 @@ internal static partial class KyPageView
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Verbose("KyPageView.UpdateTexts: returns (line 95)");
+                    ModLog.Verbose(LogKyPageViewUpdateTextsReturnsLine95);
                 }
 
                 return;
@@ -296,9 +304,9 @@ internal static partial class KyPageView
 
     private static void AddList(VisualElement host, KyListRow list)
     {
-        if (CoreLog.Due("KyPageView.AddList", 2d))
+        if (CoreLog.Due("KyPageView.AddList", CoreLog.Brief))
         {
-            ModLog.Every("KyPageView.AddList", 2d,
+            ModLog.Every("KyPageView.AddList", CoreLog.Brief,
                 $"KyPageView.AddList(host={CoreLog.Shown(host)}, list={CoreLog.Shown(list)})");
         }
 
@@ -315,9 +323,9 @@ internal static partial class KyPageView
 
     private static VisualElement ColumnsLine(KyColumnsRow row)
     {
-        if (CoreLog.Due("KyPageView.ColumnsLine", 2d))
+        if (CoreLog.Due("KyPageView.ColumnsLine", CoreLog.Brief))
         {
-            ModLog.Every("KyPageView.ColumnsLine", 2d, $"KyPageView.ColumnsLine(row={CoreLog.Shown(row)})");
+            ModLog.Every("KyPageView.ColumnsLine", CoreLog.Brief, $"KyPageView.ColumnsLine(row={CoreLog.Shown(row)})");
         }
 
         var r = new VisualElement();
@@ -331,9 +339,9 @@ internal static partial class KyPageView
         r.Add(Cell(row.MaxValue, ValueWidth, UiKit.TextDim));
         {
             VisualElement columnsLine = r;
-            if (CoreLog.Due("KyPageView.ColumnsLine:188", 2d))
+            if (CoreLog.Due("KyPageView.ColumnsLine:188", CoreLog.Brief))
             {
-                ModLog.Every("KyPageView.ColumnsLine:188", 2d,
+                ModLog.Every("KyPageView.ColumnsLine:188", CoreLog.Brief,
                     $"KyPageView.ColumnsLine: returns {CoreLog.Shown(columnsLine)} (line 188)");
             }
 
@@ -343,9 +351,9 @@ internal static partial class KyPageView
 
     private static VisualElement ValueLine(KyValueRow row)
     {
-        if (CoreLog.Due("KyPageView.ValueLine", 2d))
+        if (CoreLog.Due("KyPageView.ValueLine", CoreLog.Brief))
         {
-            ModLog.Every("KyPageView.ValueLine", 2d, $"KyPageView.ValueLine(row={CoreLog.Shown(row)})");
+            ModLog.Every("KyPageView.ValueLine", CoreLog.Brief, $"KyPageView.ValueLine(row={CoreLog.Shown(row)})");
         }
 
         var r = new VisualElement();
@@ -364,9 +372,9 @@ internal static partial class KyPageView
 
         {
             VisualElement valueLine = r;
-            if (CoreLog.Due("KyPageView.ValueLine:201", 2d))
+            if (CoreLog.Due("KyPageView.ValueLine:201", CoreLog.Brief))
             {
-                ModLog.Every("KyPageView.ValueLine:201", 2d,
+                ModLog.Every("KyPageView.ValueLine:201", CoreLog.Brief,
                     $"KyPageView.ValueLine: returns {CoreLog.Shown(valueLine)} (line 201)");
             }
 
@@ -376,9 +384,9 @@ internal static partial class KyPageView
 
     private static Label Cell(string text, float width, Color color)
     {
-        if (CoreLog.Due("KyPageView.Cell", 2d))
+        if (CoreLog.Due("KyPageView.Cell", CoreLog.Brief))
         {
-            ModLog.Every("KyPageView.Cell", 2d,
+            ModLog.Every("KyPageView.Cell", CoreLog.Brief,
                 $"KyPageView.Cell(text={CoreLog.Shown(text)}, width={CoreLog.Shown(width)}, " +
                 $"color={CoreLog.Shown(color)})");
         }
@@ -398,9 +406,9 @@ internal static partial class KyPageView
 
         {
             Label cell = l;
-            if (CoreLog.Due("KyPageView.Cell:211", 2d))
+            if (CoreLog.Due("KyPageView.Cell:211", CoreLog.Brief))
             {
-                ModLog.Every("KyPageView.Cell:211", 2d,
+                ModLog.Every("KyPageView.Cell:211", CoreLog.Brief,
                     $"KyPageView.Cell: returns {CoreLog.Shown(cell)} (line 211)");
             }
 
@@ -410,9 +418,9 @@ internal static partial class KyPageView
 
     private static VisualElement ChoiceLine(KyChoiceRow row, Action rebuild)
     {
-        if (CoreLog.Due("KyPageView.ChoiceLine", 2d))
+        if (CoreLog.Due("KyPageView.ChoiceLine", CoreLog.Brief))
         {
-            ModLog.Every("KyPageView.ChoiceLine", 2d,
+            ModLog.Every("KyPageView.ChoiceLine", CoreLog.Brief,
                 $"KyPageView.ChoiceLine(row={CoreLog.Shown(row)}, rebuild={CoreLog.Shown(rebuild)})");
         }
 
@@ -429,7 +437,7 @@ internal static partial class KyPageView
         Button drop = UiControls.Dropdown(ids, selected, id =>
         {
             string t;
-            ModLog.Every("KyPageView.ChoiceLine:664", 2d, "KyPageView.ChoiceLine returns");
+            ModLog.Every(LogKyPageViewChoiceLine664, CoreLog.Brief, LogKyPageViewChoiceLineReturns);
             return text.TryGetValue(id, out t) ? t : id;
         }, id =>
         {
@@ -442,9 +450,9 @@ internal static partial class KyPageView
         });
         {
             VisualElement choiceLine = UiControls.Row(row.Label, drop);
-            if (CoreLog.Due("KyPageView.ChoiceLine:222", 2d))
+            if (CoreLog.Due("KyPageView.ChoiceLine:222", CoreLog.Brief))
             {
-                ModLog.Every("KyPageView.ChoiceLine:222", 2d,
+                ModLog.Every("KyPageView.ChoiceLine:222", CoreLog.Brief,
                     $"KyPageView.ChoiceLine: returns {CoreLog.Shown(choiceLine)} (line 222)");
             }
 

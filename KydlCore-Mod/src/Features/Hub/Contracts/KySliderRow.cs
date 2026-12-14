@@ -12,9 +12,9 @@ public sealed class KySliderRow : KyRow
     internal KySliderRow(string label, float min, float max, float value, string format, Action<float> changed) :
         base(label)
     {
-        if (CoreLog.Due("KySliderRow.KySliderRow", 2d))
+        if (CoreLog.Due("KySliderRow.KySliderRow", CoreLog.Brief))
         {
-            ModLog.Every("KySliderRow.KySliderRow", 2d,
+            ModLog.Every("KySliderRow.KySliderRow", CoreLog.Brief,
                 $"KySliderRow.KySliderRow(label={CoreLog.Shown(label)}, min={CoreLog.Shown(min)}, " +
                 $"max={CoreLog.Shown(max)}, value={CoreLog.Shown(value)}, format={CoreLog.Shown(format)})");
         }

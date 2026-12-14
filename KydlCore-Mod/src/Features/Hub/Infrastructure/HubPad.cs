@@ -25,6 +25,18 @@ namespace KydlCore.Features.Hub.Infrastructure;
 /// </summary>
 internal static partial class HubPad
 {
+    private const string LogHubPadShoulders = "HubPad.Shoulders";
+    private const string LogHubPadShoulders2 = "HubPad.Shoulders()";
+    private const string LogHubPadScope = "HubPad.Scope";
+    private const string LogHubPadScope2 = "HubPad.Scope()";
+    private const string LogHubPadFocusText354 = "HubPad.FocusText:354";
+    private const string LogHubPadFocusTextReturns = "HubPad.FocusText returns";
+    private const string LogHubPadBClosedTheOpen = "HubPad: B closed the open list";
+    private const string LogHubPadBack383 = "HubPad.Back:383";
+    private const string LogHubPadBackReturns = "HubPad.Back returns";
+    private const string LogHubPadTabSwitchTheHub = "HubPad: tab switch - the hub is not in front";
+    private const string LogHubPadModSwitchTheHub = "HubPad: mod switch - the hub is not in front";
+
     private const float
         RepeatDelay = 0.35f, RepeatInterval = 0.12f; // a held direction moves again after 0.35 s, then every 0.12 s
 
@@ -63,7 +75,7 @@ internal static partial class HubPad
                 bool tick = combo;
                 if (CoreLog.On)
                 {
-                    ModLog.Every("HubPad.Tick:41", 2d, $"HubPad.Tick: returns {tick} (line 41)");
+                    ModLog.Every("HubPad.Tick:41", CoreLog.Brief, $"HubPad.Tick: returns {tick} (line 41)");
                 }
 
                 return tick;
@@ -99,9 +111,9 @@ internal static partial class HubPad
         }
 
         UiPad.Ring(pad ? _focus : null);
-        if (used && CoreLog.Due("HubPad.Tick", 2d))
+        if (used && CoreLog.Due("HubPad.Tick", CoreLog.Brief))
         {
-            ModLog.Every("HubPad.Tick", 2d, $"HubPad.Tick: gamepad used, focus {UiPad.Describe(_focus)}");
+            ModLog.Every("HubPad.Tick", CoreLog.Brief, $"HubPad.Tick: gamepad used, focus {UiPad.Describe(_focus)}");
         }
 
         return used;
@@ -122,9 +134,9 @@ internal static partial class HubPad
             }
         }
 
-        if (CoreLog.Due("HubPad.Repeats", 2d))
+        if (CoreLog.Due("HubPad.Repeats", CoreLog.Brief))
         {
-            ModLog.Every("HubPad.Repeats", 2d, $"HubPad.Repeats: returns {used}");
+            ModLog.Every("HubPad.Repeats", CoreLog.Brief, $"HubPad.Repeats: returns {used}");
         }
 
         return used;
@@ -134,7 +146,7 @@ internal static partial class HubPad
     {
         if (CoreLog.On)
         {
-            ModLog.Every("HubPad.Pressed", 2d, $"HubPad.Pressed(buttons={buttons})");
+            ModLog.Every("HubPad.Pressed", CoreLog.Brief, $"HubPad.Pressed(buttons={buttons})");
         }
 
         bool any = false;
@@ -147,7 +159,7 @@ internal static partial class HubPad
             bool pressed = any;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.Pressed:67", 2d, $"HubPad.Pressed: returns {pressed} (line 67)");
+                ModLog.Every("HubPad.Pressed:67", CoreLog.Brief, $"HubPad.Pressed: returns {pressed} (line 67)");
             }
 
             return pressed;
@@ -159,7 +171,7 @@ internal static partial class HubPad
     {
         if (CoreLog.On)
         {
-            ModLog.Every("HubPad.Shoulders", 2d, "HubPad.Shoulders()");
+            ModLog.Every(LogHubPadShoulders, CoreLog.Brief, LogHubPadShoulders2);
         }
 
         bool lt = ZInput.GetButton("JoyLTrigger"), lb = ZInput.GetButton("JoyLBumper");
@@ -205,7 +217,7 @@ internal static partial class HubPad
             bool shoulders = used;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.Shoulders:85", 2d, $"HubPad.Shoulders: returns {shoulders} (line 85)");
+                ModLog.Every("HubPad.Shoulders:85", CoreLog.Brief, $"HubPad.Shoulders: returns {shoulders} (line 85)");
             }
 
             return shoulders;
@@ -223,7 +235,7 @@ internal static partial class HubPad
             bool checkCombo = fired;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.CheckCombo:93", 2d, $"HubPad.CheckCombo: returns {checkCombo} (line 93)");
+                ModLog.Every("HubPad.CheckCombo:93", CoreLog.Brief, $"HubPad.CheckCombo: returns {checkCombo} (line 93)");
             }
 
             return checkCombo;
@@ -255,7 +267,7 @@ internal static partial class HubPad
             bool comboPressed = all;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.ComboPressed:115", 2d, $"HubPad.ComboPressed: returns {comboPressed} (line 115)");
+                ModLog.Every("HubPad.ComboPressed:115", CoreLog.Brief, $"HubPad.ComboPressed: returns {comboPressed} (line 115)");
             }
 
             return comboPressed;
@@ -278,7 +290,7 @@ internal static partial class HubPad
     {
         if (CoreLog.On)
         {
-            ModLog.Every("HubPad.Scope", 2d, "HubPad.Scope()");
+            ModLog.Every(LogHubPadScope, CoreLog.Brief, LogHubPadScope2);
         }
 
         VisualElement root = UiKit.Root;
@@ -287,7 +299,7 @@ internal static partial class HubPad
             VisualElement scopeResult = list ?? KyWindows.FrontElement();
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.Scope:133", 2d, $"HubPad.Scope: returns {scopeResult} (line 133)");
+                ModLog.Every("HubPad.Scope:133", CoreLog.Brief, $"HubPad.Scope: returns {scopeResult} (line 133)");
             }
 
             return scopeResult;
@@ -353,7 +365,7 @@ internal static partial class HubPad
     internal static string FocusText()
     {
         Revalidate();
-        ModLog.Every("HubPad.FocusText:354", 2d, "HubPad.FocusText returns");
+        ModLog.Every(LogHubPadFocusText354, CoreLog.Brief, LogHubPadFocusTextReturns);
         return UiPad.Describe(_focus);
     }
 
@@ -361,7 +373,7 @@ internal static partial class HubPad
     {
         if (CoreLog.On)
         {
-            ModLog.Every("HubPad.Move", 2d, $"HubPad.Move(dir={dir})");
+            ModLog.Every("HubPad.Move", CoreLog.Brief, $"HubPad.Move(dir={dir})");
         }
 
         List<VisualElement> targets = UiPad.Targets(Scope());
@@ -381,9 +393,9 @@ internal static partial class HubPad
         if (scope.name == DropdownName)
         {
             scope.RemoveFromHierarchy();
-            ModLog.Verbose("HubPad: B closed the open list");
+            ModLog.Verbose(LogHubPadBClosedTheOpen);
             _focus = null;
-            ModLog.Every("HubPad.Back:383", 2d, "HubPad.Back returns");
+            ModLog.Every(LogHubPadBack383, CoreLog.Brief, LogHubPadBackReturns);
             return;
         }
 
@@ -396,7 +408,7 @@ internal static partial class HubPad
         string mod = KyHub.Model.SelectedMod;
         if (KyWindows.Stack.Top != KyWindowId.Hub || mod == null)
         {
-            ModLog.Verbose("HubPad: tab switch - the hub is not in front");
+            ModLog.Verbose(LogHubPadTabSwitchTheHub);
             return;
         }
 
@@ -413,7 +425,7 @@ internal static partial class HubPad
     {
         if (KyWindows.Stack.Top != KyWindowId.Hub)
         {
-            ModLog.Verbose("HubPad: mod switch - the hub is not in front");
+            ModLog.Verbose(LogHubPadModSwitchTheHub);
             return;
         }
 

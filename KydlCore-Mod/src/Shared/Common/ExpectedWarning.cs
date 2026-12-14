@@ -15,6 +15,10 @@ namespace KydlCore.Common;
 /// </summary>
 public sealed class ExpectedWarning : IDisposable
 {
+    private const string LogExpectedWarningScopeOpened = "ExpectedWarning: scope opened";
+    private const string LogExpectedWarningAWarningWasTaken = "ExpectedWarning: a warning was taken as expected";
+    private const string LogExpectedWarningTheWarningMatchesNo = "ExpectedWarning: the warning matches no open scope, it stays a warning";
+
     private static readonly object Gate = new();
     private static readonly List<ExpectedWarning> Active = new();
 
@@ -53,7 +57,7 @@ public sealed class ExpectedWarning : IDisposable
             Active.Add(scope);
         }
 
-        ModLog.Verbose("ExpectedWarning: scope opened");
+        ModLog.Verbose(LogExpectedWarningScopeOpened);
         return scope;
     }
 
@@ -80,11 +84,11 @@ public sealed class ExpectedWarning : IDisposable
         // Info only (never a warning), so this cannot loop back into Absorb.
         if (taken)
         {
-            ModLog.Verbose("ExpectedWarning: a warning was taken as expected");
+            ModLog.Verbose(LogExpectedWarningAWarningWasTaken);
         }
         else
         {
-            ModLog.Verbose("ExpectedWarning: the warning matches no open scope, it stays a warning");
+            ModLog.Verbose(LogExpectedWarningTheWarningMatchesNo);
         }
 
         return taken;

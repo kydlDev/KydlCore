@@ -9,13 +9,16 @@ namespace KydlCore.Features.Items.Domain;
 /// <summary>One accepted contribution: id, owner, prefab name.</summary>
 internal readonly struct ContributionRecord
 {
+    private const string LogContributionBookContributionRecord15 = "ContributionBook.ContributionRecord:15";
+    private const string LogContributionBookContributionRecord = "ContributionBook.ContributionRecord";
+
     internal string Id { get; }
     internal string ModGuid { get; }
     internal string Prefab { get; }
 
     internal ContributionRecord(string id, string modGuid, string prefab)
     {
-        CoreLog.Every("ContributionBook.ContributionRecord:15", 2d, "ContributionBook.ContributionRecord");
+        CoreLog.Every(LogContributionBookContributionRecord15, CoreLog.Brief, LogContributionBookContributionRecord);
         Id = id ?? "";
         ModGuid = modGuid ?? "";
         Prefab = prefab ?? "";
@@ -28,6 +31,9 @@ internal readonly struct ContributionRecord
 /// </summary>
 internal sealed class ContributionBook
 {
+    private const string LogContributionBookContains36 = "ContributionBook.Contains:36";
+    private const string LogContributionBookContainsReturns = "ContributionBook.Contains returns";
+
     internal const string NoPrefab = "no prefab";
     private readonly Dictionary<string, ContributionRecord> _byId = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, string> _idByPrefab = new(StringComparer.OrdinalIgnoreCase);
@@ -36,7 +42,7 @@ internal sealed class ContributionBook
 
     internal bool Contains(string id)
     {
-        CoreLog.Every("ContributionBook.Contains:36", 2d, "ContributionBook.Contains returns");
+        CoreLog.Every(LogContributionBookContains36, CoreLog.Brief, LogContributionBookContainsReturns);
         return id != null && _byId.ContainsKey(id);
     }
 
@@ -44,17 +50,17 @@ internal sealed class ContributionBook
     /// names the holder).
     internal OperationResponse<int> Add(ContributionRecord record)
     {
-        if (CoreLog.Due("ContributionBook.Add", 2d))
+        if (CoreLog.Due("ContributionBook.Add", CoreLog.Brief))
         {
-            CoreLog.Every("ContributionBook.Add", 2d, $"ContributionBook.Add(record={CoreLog.Shown(record)})");
+            CoreLog.Every("ContributionBook.Add", CoreLog.Brief, $"ContributionBook.Add(record={CoreLog.Shown(record)})");
         }
 
         if (string.IsNullOrEmpty(record.Prefab))
         {
             var add = OperationResponse<int>.Rejected(NoPrefab);
-            if (CoreLog.Due("ContributionBook.Add:33", 2d))
+            if (CoreLog.Due("ContributionBook.Add:33", CoreLog.Brief))
             {
-                CoreLog.Every("ContributionBook.Add:33", 2d,
+                CoreLog.Every("ContributionBook.Add:33", CoreLog.Brief,
                     $"ContributionBook.Add: returns {CoreLog.Shown(add)} (line 33)");
             }
 
@@ -66,9 +72,9 @@ internal sealed class ContributionBook
         {
             var addResult =
                 OperationResponse<int>.Rejected($"the id '{record.Id}' is already registered by {holder.ModGuid}");
-            if (CoreLog.Due("ContributionBook.Add:35", 2d))
+            if (CoreLog.Due("ContributionBook.Add:35", CoreLog.Brief))
             {
-                CoreLog.Every("ContributionBook.Add:35", 2d,
+                CoreLog.Every("ContributionBook.Add:35", CoreLog.Brief,
                     $"ContributionBook.Add: returns {CoreLog.Shown(addResult)} (line 35)");
             }
 
@@ -80,9 +86,9 @@ internal sealed class ContributionBook
         {
             var rejectedResult =
                 OperationResponse<int>.Rejected($"the prefab '{record.Prefab}' is already contributed as '{otherId}'");
-            if (CoreLog.Due("ContributionBook.Add:37", 2d))
+            if (CoreLog.Due("ContributionBook.Add:37", CoreLog.Brief))
             {
-                CoreLog.Every("ContributionBook.Add:37", 2d,
+                CoreLog.Every("ContributionBook.Add:37", CoreLog.Brief,
                     $"ContributionBook.Add: returns {CoreLog.Shown(rejectedResult)} (line 37)");
             }
 
@@ -93,9 +99,9 @@ internal sealed class ContributionBook
         _idByPrefab[record.Prefab] = record.Id;
         {
             var success = OperationResponse<int>.Success(_byId.Count);
-            if (CoreLog.Due("ContributionBook.Add:40", 2d))
+            if (CoreLog.Due("ContributionBook.Add:40", CoreLog.Brief))
             {
-                CoreLog.Every("ContributionBook.Add:40", 2d,
+                CoreLog.Every("ContributionBook.Add:40", CoreLog.Brief,
                     $"ContributionBook.Add: returns {CoreLog.Shown(success)} (line 40)");
             }
 
@@ -106,9 +112,9 @@ internal sealed class ContributionBook
     /// Expected outcome: true when the id is not taken any more (also when it never was).
     internal bool Remove(string id)
     {
-        if (CoreLog.Due("ContributionBook.Remove", 2d))
+        if (CoreLog.Due("ContributionBook.Remove", CoreLog.Brief))
         {
-            CoreLog.Every("ContributionBook.Remove", 2d, $"ContributionBook.Remove(id={CoreLog.Shown(id)})");
+            CoreLog.Every("ContributionBook.Remove", CoreLog.Brief, $"ContributionBook.Remove(id={CoreLog.Shown(id)})");
         }
 
         var
@@ -122,9 +128,9 @@ internal sealed class ContributionBook
 
         {
             bool remove = !Contains(id);
-            if (CoreLog.Due("ContributionBook.Remove:49", 2d))
+            if (CoreLog.Due("ContributionBook.Remove:49", CoreLog.Brief))
             {
-                CoreLog.Every("ContributionBook.Remove:49", 2d,
+                CoreLog.Every("ContributionBook.Remove:49", CoreLog.Brief,
                     $"ContributionBook.Remove: returns {CoreLog.Shown(remove)} (line 49)");
             }
 
@@ -135,9 +141,9 @@ internal sealed class ContributionBook
     /// The record of an id (Prefab "" when unknown).
     internal ContributionRecord Find(string id)
     {
-        if (CoreLog.Due("ContributionBook.Find", 2d))
+        if (CoreLog.Due("ContributionBook.Find", CoreLog.Brief))
         {
-            CoreLog.Every("ContributionBook.Find", 2d, $"ContributionBook.Find(id={CoreLog.Shown(id)})");
+            CoreLog.Every("ContributionBook.Find", CoreLog.Brief, $"ContributionBook.Find(id={CoreLog.Shown(id)})");
         }
 
         var
@@ -146,9 +152,9 @@ internal sealed class ContributionBook
         {
             ContributionRecord find =
                 id != null && _byId.TryGetValue(id, out r) ? r : new ContributionRecord(id, "", "");
-            if (CoreLog.Due("ContributionBook.Find:57", 2d))
+            if (CoreLog.Due("ContributionBook.Find:57", CoreLog.Brief))
             {
-                CoreLog.Every("ContributionBook.Find:57", 2d,
+                CoreLog.Every("ContributionBook.Find:57", CoreLog.Brief,
                     $"ContributionBook.Find: returns {CoreLog.Shown(find)} (line 57)");
             }
 

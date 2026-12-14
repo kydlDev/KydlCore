@@ -20,9 +20,14 @@ internal enum PadDir
 /// </summary>
 internal readonly struct PadBox
 {
+    private const string LogPadRulesPadBox22 = "PadRules.PadBox:22";
+    private const string LogPadRulesPadBox = "PadRules.PadBox";
+    private const string LogPadRulesToString38 = "PadRules.ToString:38";
+    private const string LogPadRulesToStringReturns = "PadRules.ToString returns";
+
     internal PadBox(float x, float y, float w, float h)
     {
-        CoreLog.Every("PadRules.PadBox:22", 2d, "PadRules.PadBox");
+        CoreLog.Every(LogPadRulesPadBox22, CoreLog.Brief, LogPadRulesPadBox);
         X = x;
         Y = y;
         W = w;
@@ -38,7 +43,7 @@ internal readonly struct PadBox
 
     public override string ToString()
     {
-        CoreLog.Every("PadRules.ToString:38", 2d, "PadRules.ToString returns");
+        CoreLog.Every(LogPadRulesToString38, CoreLog.Brief, LogPadRulesToStringReturns);
         return $"({X:0},{Y:0} {W:0}x{H:0})";
     }
 }
@@ -96,7 +101,7 @@ internal static class PadRules
         {
             if (CoreLog.On)
             {
-                CoreLog.Every("PadRules.Next:61", 2d,
+                CoreLog.Every("PadRules.Next:61", CoreLog.Brief,
                     $"PadRules.Next: returns -1 (line 61) - inputs (boxes={boxes}, current={current}, dir={dir})");
             }
 
@@ -108,7 +113,7 @@ internal static class PadRules
             int nextResult = First(boxes);
             if (CoreLog.On)
             {
-                CoreLog.Every("PadRules.Next:62", 2d, $"PadRules.Next: returns {nextResult} (line 62)");
+                CoreLog.Every("PadRules.Next:62", CoreLog.Brief, $"PadRules.Next: returns {nextResult} (line 62)");
             }
 
             return nextResult;
@@ -158,7 +163,7 @@ internal static class PadRules
     {
         if (CoreLog.On)
         {
-            CoreLog.Every("PadRules.Score", 2d, $"PadRules.Score(from={from}, to={to}, dir={dir})");
+            CoreLog.Every("PadRules.Score", CoreLog.Brief, $"PadRules.Score(from={from}, to={to}, dir={dir})");
         }
 
         bool vertical = dir == PadDir.Up || dir == PadDir.Down;
@@ -174,7 +179,7 @@ internal static class PadRules
             float maxValue = float.MaxValue;
             if (CoreLog.On)
             {
-                CoreLog.Every("PadRules.Score:88", 2d, $"PadRules.Score: returns {maxValue} (line 88)");
+                CoreLog.Every("PadRules.Score:88", CoreLog.Brief, $"PadRules.Score: returns {maxValue} (line 88)");
             }
 
             return maxValue;
@@ -189,7 +194,7 @@ internal static class PadRules
             float scoreResult = ahead + side * SideWeight;
             if (CoreLog.On)
             {
-                CoreLog.Every("PadRules.Score:91", 2d, $"PadRules.Score: returns {scoreResult} (line 91)");
+                CoreLog.Every("PadRules.Score:91", CoreLog.Brief, $"PadRules.Score: returns {scoreResult} (line 91)");
             }
 
             return scoreResult;
@@ -206,7 +211,7 @@ internal static class PadRules
         {
             if (CoreLog.On)
             {
-                CoreLog.Every("PadRules.Step:97", 2d,
+                CoreLog.Every("PadRules.Step:97", CoreLog.Brief,
                     $"PadRules.Step: returns null (line 97) - inputs (items={items}, current={current}, step={step})");
             }
 
@@ -276,7 +281,7 @@ internal static class PadRules
     {
         if (CoreLog.On)
         {
-            CoreLog.Every("PadRules.RepeatFires", 2d,
+            CoreLog.Every("PadRules.RepeatFires", CoreLog.Brief,
                 $"PadRules.RepeatFires(heldBefore={heldBefore}, heldNow={heldNow}, delay={delay}, " +
                 $"interval={interval})");
         }
@@ -286,7 +291,7 @@ internal static class PadRules
             bool repeatFires = heldNow > 0f;
             if (CoreLog.On)
             {
-                CoreLog.Every("PadRules.RepeatFires:129", 2d,
+                CoreLog.Every("PadRules.RepeatFires:129", CoreLog.Brief,
                     $"PadRules.RepeatFires: returns {repeatFires} (line 129)");
             }
 
@@ -298,7 +303,7 @@ internal static class PadRules
             bool repeatFiresResult = heldNow > 0f;
             if (CoreLog.On)
             {
-                CoreLog.Every("PadRules.RepeatFires:130", 2d,
+                CoreLog.Every("PadRules.RepeatFires:130", CoreLog.Brief,
                     $"PadRules.RepeatFires: returns {repeatFiresResult} (line 130)");
             }
 
@@ -310,7 +315,7 @@ internal static class PadRules
             bool repeatFiresValue = heldNow < 0f;
             if (CoreLog.On)
             {
-                CoreLog.Every("PadRules.RepeatFires:131", 2d,
+                CoreLog.Every("PadRules.RepeatFires:131", CoreLog.Brief,
                     $"PadRules.RepeatFires: returns {repeatFiresValue} (line 131)");
             }
 
@@ -323,7 +328,7 @@ internal static class PadRules
             bool repeatFires2 = now > before;
             if (CoreLog.On)
             {
-                CoreLog.Every("PadRules.RepeatFires:134", 2d,
+                CoreLog.Every("PadRules.RepeatFires:134", CoreLog.Brief,
                     $"PadRules.RepeatFires: returns {repeatFires2} (line 134)");
             }
 

@@ -17,6 +17,15 @@ namespace KydlCore.Core;
 /// </summary>
 internal static class CoreLog
 {
+    /// <summary>Seconds between two lines of a log call that fires every frame or tick (short).</summary>
+    internal const double Brief = 2d;
+
+    /// <summary>Seconds between two lines of a log call that fires every frame or tick (normal).</summary>
+    internal const double Normal = 5d;
+
+    /// <summary>Seconds between two lines of a log call that fires every frame or tick (slow).</summary>
+    internal const double Slow = 10d;
+
     private static readonly Dictionary<string, long> LastWritten = new();
     private static readonly Stopwatch Clock = Stopwatch.StartNew();
     private static readonly Dictionary<string, long> DueLast = new();

@@ -15,6 +15,11 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyIcons
 {
+    private const string LogKyIconsRender27 = "KyIcons.Render:27";
+    private const string LogKyIconsRenderReturns = "KyIcons.Render returns";
+    private const string LogKyIconsRender36 = "KyIcons.Render:36";
+    private const string LogKyIconsRenderNoTargetNo = "KyIcons.Render: no target - no icon";
+
     private const int Layer = 31;
 
     /// <summary>The isometric icon rotation (23, 51, 25.8 degrees).</summary>
@@ -26,7 +31,7 @@ public static class KyIcons
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Sprite Render(GameObject target)
     {
-        ModLog.Every("KyIcons.Render:27", 2d, "KyIcons.Render returns");
+        ModLog.Every(LogKyIconsRender27, CoreLog.Brief, LogKyIconsRenderReturns);
         return Draw(ModContexts.For(Assembly.GetCallingAssembly()), new KyIconRequest(target));
     }
 
@@ -36,7 +41,7 @@ public static class KyIcons
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Sprite Render(KyIconRequest request)
     {
-        ModLog.Every("KyIcons.Render:36", 2d, "KyIcons.Render returns");
+        ModLog.Every(LogKyIconsRender36, CoreLog.Brief, LogKyIconsRenderReturns);
         return Draw(ModContexts.For(Assembly.GetCallingAssembly()), request);
     }
 
@@ -44,7 +49,7 @@ public static class KyIcons
     {
         if (request == null || request.Target == null)
         {
-            ModLog.Warn(ctx, "KyIcons.Render: no target - no icon");
+            ModLog.Warn(ctx, LogKyIconsRenderNoTargetNo);
             return null;
         }
 
@@ -152,9 +157,9 @@ public static class KyIcons
             CopyNode(child, go.transform, ref meshes);
         }
 
-        if (CoreLog.Due("KyIcons.CopyNode", 5d))
+        if (CoreLog.Due("KyIcons.CopyNode", CoreLog.Normal))
         {
-            ModLog.Every("KyIcons.CopyNode", 5d,
+            ModLog.Every("KyIcons.CopyNode", CoreLog.Normal,
                 $"KyIcons.CopyNode: '{from.name}' mesh={mesh != null}, meshes so far {meshes}");
         }
 

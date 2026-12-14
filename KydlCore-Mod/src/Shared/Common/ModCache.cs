@@ -15,21 +15,24 @@ namespace KydlCore.Common;
 /// </summary>
 public static class ModCache
 {
+    private const string LogModCacheFile41 = "ModCache.File:41";
+    private const string LogModCacheFileReturns = "ModCache.File returns";
+
     /// Expected outcome: the full path of BepInEx/cache/&lt;modName&gt;/; the folder exists after the call.
     public static string Dir(string modName)
     {
-        if (CoreLog.Due("ModCache.Dir", 2d))
+        if (CoreLog.Due("ModCache.Dir", CoreLog.Brief))
         {
-            ModLog.Every("ModCache.Dir", 2d, $"ModCache.Dir(modName={CoreLog.Shown(modName)})");
+            ModLog.Every("ModCache.Dir", CoreLog.Brief, $"ModCache.Dir(modName={CoreLog.Shown(modName)})");
         }
 
         string dir = Path.Combine(Paths.CachePath, modName);
         Directory.CreateDirectory(dir);
         {
             string dirResult = dir;
-            if (CoreLog.Due("ModCache.Dir:19", 2d))
+            if (CoreLog.Due("ModCache.Dir:19", CoreLog.Brief))
             {
-                ModLog.Every("ModCache.Dir:19", 2d, $"ModCache.Dir: returns {CoreLog.Shown(dirResult)} (line 19)");
+                ModLog.Every("ModCache.Dir:19", CoreLog.Brief, $"ModCache.Dir: returns {CoreLog.Shown(dirResult)} (line 19)");
             }
 
             return dirResult;
@@ -40,7 +43,7 @@ public static class ModCache
     /// touched).
     public static string File(string modName, string fileName)
     {
-        ModLog.Every("ModCache.File:41", 2d, "ModCache.File returns");
+        ModLog.Every(LogModCacheFile41, CoreLog.Brief, LogModCacheFileReturns);
         return Path.Combine(Dir(modName), fileName);
     }
 }

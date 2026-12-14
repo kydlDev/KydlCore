@@ -17,6 +17,9 @@ namespace KydlCore.Features.Hub.Contracts;
 /// </summary>
 internal static class ConfigGroups
 {
+    private const string LogGroupMove76 = "Group.Move:76";
+    private const string LogGroupMoveReturnsLine76 = "Group.Move: returns (line 76)";
+
     internal const string Separator = " - ", First = "General", Last = "DebugLog";
 
     /// <summary>
@@ -25,17 +28,17 @@ internal static class ConfigGroups
     /// </summary>
     internal static string NameOf(string section)
     {
-        if (CoreLog.Due("Group.NameOf", 2d))
+        if (CoreLog.Due("Group.NameOf", CoreLog.Brief))
         {
-            ModLog.Every("Group.NameOf", 2d, $"Group.NameOf(section={CoreLog.Shown(section)})");
+            ModLog.Every("Group.NameOf", CoreLog.Brief, $"Group.NameOf(section={CoreLog.Shown(section)})");
         }
 
         if (string.IsNullOrEmpty(section))
         {
             string nameOf = section;
-            if (CoreLog.Due("Group.NameOf:30", 2d))
+            if (CoreLog.Due("Group.NameOf:30", CoreLog.Brief))
             {
-                ModLog.Every("Group.NameOf:30", 2d, $"Group.NameOf: returns {CoreLog.Shown(nameOf)} (line 30)");
+                ModLog.Every("Group.NameOf:30", CoreLog.Brief, $"Group.NameOf: returns {CoreLog.Shown(nameOf)} (line 30)");
             }
 
             return nameOf;
@@ -44,9 +47,9 @@ internal static class ConfigGroups
         int cut = section.IndexOf(Separator, StringComparison.Ordinal);
         {
             string nameOfResult = cut > 0 ? section.Substring(0, cut) : section;
-            if (CoreLog.Due("Group.NameOf:32", 2d))
+            if (CoreLog.Due("Group.NameOf:32", CoreLog.Brief))
             {
-                ModLog.Every("Group.NameOf:32", 2d, $"Group.NameOf: returns {CoreLog.Shown(nameOfResult)} (line 32)");
+                ModLog.Every("Group.NameOf:32", CoreLog.Brief, $"Group.NameOf: returns {CoreLog.Shown(nameOfResult)} (line 32)");
             }
 
             return nameOfResult;
@@ -61,18 +64,18 @@ internal static class ConfigGroups
     /// </summary>
     internal static List<Group> Of(IEnumerable<string> sections)
     {
-        if (CoreLog.Due("Group.Of", 2d))
+        if (CoreLog.Due("Group.Of", CoreLog.Brief))
         {
-            ModLog.Every("Group.Of", 2d, $"Group.Of(sections={CoreLog.Shown(sections)})");
+            ModLog.Every("Group.Of", CoreLog.Brief, $"Group.Of(sections={CoreLog.Shown(sections)})");
         }
 
         var groups = new List<Group>();
         if (sections == null)
         {
             List<Group> ofResult = groups;
-            if (CoreLog.Due("Group.Of:43", 2d))
+            if (CoreLog.Due("Group.Of:43", CoreLog.Brief))
             {
-                ModLog.Every("Group.Of:43", 2d, $"Group.Of: returns {CoreLog.Shown(ofResult)} (line 43)");
+                ModLog.Every("Group.Of:43", CoreLog.Brief, $"Group.Of: returns {CoreLog.Shown(ofResult)} (line 43)");
             }
 
             return ofResult;
@@ -103,9 +106,9 @@ internal static class ConfigGroups
         Move(groups, Last, groups.Count - 1);
         {
             List<Group> groupsResult = groups;
-            if (CoreLog.Due("Group.Of:55", 2d))
+            if (CoreLog.Due("Group.Of:55", CoreLog.Brief))
             {
-                ModLog.Every("Group.Of:55", 2d, $"Group.Of: returns {CoreLog.Shown(groupsResult)} (line 55)");
+                ModLog.Every("Group.Of:55", CoreLog.Brief, $"Group.Of: returns {CoreLog.Shown(groupsResult)} (line 55)");
             }
 
             return groupsResult;
@@ -157,18 +160,18 @@ internal static class ConfigGroups
 
     private static void Move(List<Group> groups, string name, int to)
     {
-        if (CoreLog.Due("Group.Move", 2d))
+        if (CoreLog.Due("Group.Move", CoreLog.Brief))
         {
-            ModLog.Every("Group.Move", 2d,
+            ModLog.Every("Group.Move", CoreLog.Brief,
                 $"Group.Move(groups={CoreLog.Shown(groups)}, name={CoreLog.Shown(name)}, to={CoreLog.Shown(to)})");
         }
 
         Group group = groups.Find(g => g.Name == name);
         if (group == null)
         {
-            if (CoreLog.Due("Group.Move:76", 2d))
+            if (CoreLog.Due("Group.Move:76", CoreLog.Brief))
             {
-                ModLog.Every("Group.Move:76", 2d, "Group.Move: returns (line 76)");
+                ModLog.Every(LogGroupMove76, CoreLog.Brief, LogGroupMoveReturnsLine76);
             }
 
             return;
@@ -181,9 +184,12 @@ internal static class ConfigGroups
     /// <summary>One tab: its name and the config sections it shows (in the mod's order).</summary>
     internal sealed class Group
     {
+        private const string LogConfigGroupsGroup183 = "ConfigGroups.Group:183";
+        private const string LogConfigGroupsGroup = "ConfigGroups.Group";
+
         internal Group(string name)
         {
-            ModLog.Every("ConfigGroups.Group:183", 2d, "ConfigGroups.Group");
+            ModLog.Every(LogConfigGroupsGroup183, CoreLog.Brief, LogConfigGroupsGroup);
             Name = name;
         }
 

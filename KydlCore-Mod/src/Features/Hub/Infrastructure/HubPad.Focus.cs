@@ -12,13 +12,25 @@ namespace KydlCore.Features.Hub.Infrastructure;
 
 internal static partial class HubPad
 {
+    private const string LogHubPadRevalidate = "HubPad.Revalidate";
+    private const string LogHubPadRevalidate2 = "HubPad.Revalidate()";
+    private const string LogHubPadRevalidate213 = "HubPad.Revalidate:213";
+    private const string LogHubPadRevalidateReturnsLine213 = "HubPad.Revalidate: returns (line 213)";
+    private const string LogHubPadRevalidate215 = "HubPad.Revalidate:215";
+    private const string LogHubPadRevalidateReturnsLine215 = "HubPad.Revalidate: returns (line 215)";
+    private const string LogHubPadRevalidate216 = "HubPad.Revalidate:216";
+    private const string LogHubPadRevalidateReturnsLine216 = "HubPad.Revalidate: returns (line 216)";
+    private const string LogHubPadForget246 = "HubPad.Forget:246";
+    private const string LogHubPadForgetReturnsLine246 = "HubPad.Forget: returns (line 246)";
+    private const string LogHubPadNoKydlCoreWindowOpen = "HubPad: no KydlCore window open - gamepad focus cleared";
+
     // the focus must be a control on screen in the front window; else the one nearest to where it was (a rebuilt page),
     // else the first
     private static void Revalidate()
     {
         if (CoreLog.On)
         {
-            ModLog.Every("HubPad.Revalidate", 2d, "HubPad.Revalidate()");
+            ModLog.Every(LogHubPadRevalidate, CoreLog.Brief, LogHubPadRevalidate2);
         }
 
         VisualElement scope = Scope();
@@ -28,7 +40,7 @@ internal static partial class HubPad
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Every("HubPad.Revalidate:213", 2d, "HubPad.Revalidate: returns (line 213)");
+                    ModLog.Every(LogHubPadRevalidate213, CoreLog.Brief, LogHubPadRevalidateReturnsLine213);
                 }
 
                 return;
@@ -42,7 +54,7 @@ internal static partial class HubPad
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Every("HubPad.Revalidate:215", 2d, "HubPad.Revalidate: returns (line 215)");
+                    ModLog.Every(LogHubPadRevalidate215, CoreLog.Brief, LogHubPadRevalidateReturnsLine215);
                 }
 
                 return;
@@ -55,7 +67,7 @@ internal static partial class HubPad
             {
                 if (CoreLog.On)
                 {
-                    ModLog.Every("HubPad.Revalidate:216", 2d, "HubPad.Revalidate: returns (line 216)");
+                    ModLog.Every(LogHubPadRevalidate216, CoreLog.Brief, LogHubPadRevalidateReturnsLine216);
                 }
 
                 return;
@@ -77,7 +89,7 @@ internal static partial class HubPad
     {
         if (CoreLog.On)
         {
-            ModLog.Every("HubPad.Nearest", 2d, $"HubPad.Nearest(boxes={boxes}, at={at})");
+            ModLog.Every("HubPad.Nearest", CoreLog.Brief, $"HubPad.Nearest(boxes={boxes}, at={at})");
         }
 
         int best = 0;
@@ -96,7 +108,7 @@ internal static partial class HubPad
             int nearestResult = best;
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.Nearest:233", 2d, $"HubPad.Nearest: returns {nearestResult} (line 233)");
+                ModLog.Every("HubPad.Nearest:233", CoreLog.Brief, $"HubPad.Nearest: returns {nearestResult} (line 233)");
             }
 
             return nearestResult;
@@ -109,7 +121,7 @@ internal static partial class HubPad
         {
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.SetFocus:238", 2d,
+                ModLog.Every("HubPad.SetFocus:238", CoreLog.Brief,
                     $"HubPad.SetFocus: returns (line 238) - inputs (target={target}, why={why})");
             }
 
@@ -132,7 +144,7 @@ internal static partial class HubPad
         {
             if (CoreLog.On)
             {
-                ModLog.Every("HubPad.Forget:246", 2d, "HubPad.Forget: returns (line 246)");
+                ModLog.Every(LogHubPadForget246, CoreLog.Brief, LogHubPadForgetReturnsLine246);
             }
 
             return;
@@ -146,6 +158,6 @@ internal static partial class HubPad
         }
 
         UiPad.Ring(null);
-        ModLog.Verbose("HubPad: no KydlCore window open - gamepad focus cleared");
+        ModLog.Verbose(LogHubPadNoKydlCoreWindowOpen);
     }
 }

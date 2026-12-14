@@ -11,6 +11,8 @@ namespace KydlCore.Ui;
 /// </summary>
 public static partial class UiKit
 {
+    private const string LogX = "X";
+
     // --- window
     // ---------------------------------------------------------------------------------------------------------------
     /// A movable window (drag the title bar): fixed 70% of the screen high (the KydlCore build: 80%, D-048; taller
@@ -48,7 +50,7 @@ public static partial class UiKit
         Label t = Label(title, TitleSize, TabColor, true); // the mod name as written (PascalCase), red (D-048)
         t.style.letterSpacing = 2f;
         head.Add(t);
-        head.Add(UiControls.Button("X", onClose));
+        head.Add(UiControls.Button(LogX, onClose));
         w.Add(head);
         Drag(head, w);
 

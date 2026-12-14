@@ -15,6 +15,9 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyKeyHints
 {
+    private const string LogKyKeyHintsRedraw76 = "KyKeyHints.Redraw:76";
+    private const string LogKyKeyHintsRedrawReturns = "KyKeyHints.Redraw returns";
+
     private static readonly Dictionary<string, Panel> Panels = new();
 
     /// <summary>
@@ -60,9 +63,9 @@ public static class KyKeyHints
     internal static Panel For(string itemPrefab)
     {
         Panels.TryGetValue(itemPrefab ?? "", out Panel panel);
-        if (CoreLog.Due("KyKeyHints.For", 5d))
+        if (CoreLog.Due("KyKeyHints.For", CoreLog.Normal))
         {
-            ModLog.Every("KyKeyHints.For", 5d,
+            ModLog.Every("KyKeyHints.For", CoreLog.Normal,
                 $"KyKeyHints.For: '{itemPrefab}' -> {(panel == null ? "<none>" : $"{panel.Hints.Length} row(s)")}");
         }
 
@@ -75,7 +78,7 @@ public static class KyKeyHints
     /// </summary>
     public static int Redraw()
     {
-        ModLog.Every("KyKeyHints.Redraw:76", 2d, "KyKeyHints.Redraw returns");
+        ModLog.Every(LogKyKeyHintsRedraw76, CoreLog.Brief, LogKyKeyHintsRedrawReturns);
         return MarkAllDirty();
     }
 
