@@ -9,7 +9,7 @@ using KydlCore.Core;
 namespace KydlCore.Features.Items.Domain;
 
 /// <summary>One ingredient as the text form holds it: the item, how many one craft takes, how many more per quality level.</summary>
-internal readonly struct RecipeIngredient
+internal readonly struct RecipeIngredient : IEquatable<RecipeIngredient>
 {
     internal RecipeIngredient(string item, int amount, int amountPerLevel)
     {
@@ -26,6 +26,17 @@ internal readonly struct RecipeIngredient
     internal string Item { get; }
     internal int Amount { get; }
     internal int AmountPerLevel { get; }
+
+    /// <summary>Value equality (S3898).</summary>
+    bool IEquatable<RecipeIngredient>.Equals(RecipeIngredient other)
+        => object.Equals(Item, other.Item) && Amount == other.Amount && AmountPerLevel == other.AmountPerLevel;
+
+    /// <inheritdoc />
+    public override bool Equals(object obj)
+        => obj is RecipeIngredient other && ((IEquatable<RecipeIngredient>)this).Equals(other);
+
+    /// <inheritdoc />
+    public override int GetHashCode() => unchecked((((Item?.GetHashCode() ?? 0) * 397) ^ Amount.GetHashCode() * 397) ^ AmountPerLevel.GetHashCode());
 }
 
 /// <summary>

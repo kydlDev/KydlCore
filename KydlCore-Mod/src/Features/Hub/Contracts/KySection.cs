@@ -158,7 +158,7 @@ public sealed class KySection
     ///     <see cref="KyCell" />). Texts may change between builds without the State changing (they are updated in
     ///     place); the rows and cell kinds may not.
     /// </summary>
-    public KySection Table(IList<string> headers, IList<IList<KyCell>> rows)
+    public KySection Table(IList<string> headers, IList<KyCell[]> rows)
     {
         if (CoreLog.On)
         {

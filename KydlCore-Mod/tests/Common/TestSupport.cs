@@ -120,7 +120,7 @@ internal static class ModAssembly
             return _asm = Assembly.Load(new AssemblyName(Path.GetFileNameWithoutExtension(TestPaths.ModDll)));
         }
 
-        return _asm = Assembly.LoadFrom(TestPaths.ModDll);
+        return _asm = Assembly.Load(AssemblyName.GetAssemblyName(TestPaths.ModDll));
     }
 
     public static Type Type(string fullName)

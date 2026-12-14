@@ -176,7 +176,8 @@ internal static partial class ItemLookTestHooks
                 continue;
             }
 
-            Object.Instantiate(prefab, p.transform.position + p.transform.right * (Right3 + Plus3 * n++), Quaternion.identity);
+            Object.Instantiate(prefab, p.transform.position + p.transform.right * (Right3 + Plus3 * n), Quaternion.identity);
+            n++;
             spawned.Append(spawned.Length > 0 ? ", " : "").Append(st);
         }
 

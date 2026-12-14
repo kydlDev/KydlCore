@@ -13,7 +13,7 @@ namespace KydlCore.Common;
 ///     </c>
 ///     .
 /// </summary>
-public struct ConfigurationManagerAttributes
+public struct ConfigurationManagerAttributes : IEquatable<ConfigurationManagerAttributes>
 {
     /// <summary>False hides the entry from the manager and from the KY hub.</summary>
     public bool? Browsable;
@@ -67,4 +67,15 @@ public struct ConfigurationManagerAttributes
 
     /// <summary>Text to value for the manager's text box.</summary>
     public Func<string, object> StrToObj;
+
+    /// <summary>Value equality (S3898).</summary>
+    bool IEquatable<ConfigurationManagerAttributes>.Equals(ConfigurationManagerAttributes other)
+        => object.Equals(Browsable, other.Browsable) && object.Equals(Category, other.Category) && object.Equals(CustomDrawer, other.CustomDrawer) && object.Equals(DefaultValue, other.DefaultValue) && object.Equals(Description, other.Description) && object.Equals(DispName, other.DispName) && object.Equals(HideDefaultButton, other.HideDefaultButton) && object.Equals(HideSettingName, other.HideSettingName) && object.Equals(IsAdminOnly, other.IsAdminOnly) && object.Equals(IsAdvanced, other.IsAdvanced) && object.Equals(ObjToStr, other.ObjToStr) && object.Equals(Order, other.Order) && object.Equals(ReadOnly, other.ReadOnly) && object.Equals(ShowRangeAsPercent, other.ShowRangeAsPercent) && object.Equals(StrToObj, other.StrToObj);
+
+    /// <inheritdoc />
+    public override bool Equals(object obj)
+        => obj is ConfigurationManagerAttributes other && ((IEquatable<ConfigurationManagerAttributes>)this).Equals(other);
+
+    /// <inheritdoc />
+    public override int GetHashCode() => unchecked((((((((((((((((Browsable?.GetHashCode() ?? 0) * 397) ^ (Category?.GetHashCode() ?? 0) * 397) ^ (CustomDrawer?.GetHashCode() ?? 0) * 397) ^ (DefaultValue?.GetHashCode() ?? 0) * 397) ^ (Description?.GetHashCode() ?? 0) * 397) ^ (DispName?.GetHashCode() ?? 0) * 397) ^ (HideDefaultButton?.GetHashCode() ?? 0) * 397) ^ (HideSettingName?.GetHashCode() ?? 0) * 397) ^ (IsAdminOnly?.GetHashCode() ?? 0) * 397) ^ (IsAdvanced?.GetHashCode() ?? 0) * 397) ^ (ObjToStr?.GetHashCode() ?? 0) * 397) ^ (Order?.GetHashCode() ?? 0) * 397) ^ (ReadOnly?.GetHashCode() ?? 0) * 397) ^ (ShowRangeAsPercent?.GetHashCode() ?? 0) * 397) ^ (StrToObj?.GetHashCode() ?? 0));
 }

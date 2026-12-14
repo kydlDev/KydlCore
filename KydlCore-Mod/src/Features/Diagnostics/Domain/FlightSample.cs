@@ -1,5 +1,6 @@
 // FlightSample.cs - One sample of one tracked object: when (seconds on the recorder's clock), where (metres), how fast it moved si
 
+using System;
 using KydlCore.Core;
 
 namespace KydlCore.Features.Diagnostics.Domain;
@@ -9,7 +10,7 @@ namespace KydlCore.Features.Diagnostics.Domain;
 ///     since the sample before (metres per second) and the facts read at that moment (for example "hp 900/900, target
 ///     Greyling, owner me"). Pure data.
 /// </summary>
-internal readonly struct FlightSample
+internal readonly struct FlightSample : IEquatable<FlightSample>
 {
     /// <summary>Creates a sample.</summary>
     internal FlightSample(double time, double x, double y, double z, double speed, string facts)
@@ -46,4 +47,15 @@ internal readonly struct FlightSample
 
     /// <summary>What was read about the object at that moment; never null.</summary>
     internal string Facts { get; }
+
+    /// <summary>Value equality (S3898).</summary>
+    bool IEquatable<FlightSample>.Equals(FlightSample other)
+        => Time == other.Time && X == other.X && Y == other.Y && Z == other.Z && Speed == other.Speed && object.Equals(Facts, other.Facts);
+
+    /// <inheritdoc />
+    public override bool Equals(object obj)
+        => obj is FlightSample other && ((IEquatable<FlightSample>)this).Equals(other);
+
+    /// <inheritdoc />
+    public override int GetHashCode() => unchecked((((((Time.GetHashCode() * 397) ^ X.GetHashCode() * 397) ^ Y.GetHashCode() * 397) ^ Z.GetHashCode() * 397) ^ Speed.GetHashCode() * 397) ^ (Facts?.GetHashCode() ?? 0));
 }

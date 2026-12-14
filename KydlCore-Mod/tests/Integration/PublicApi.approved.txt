@@ -1,5 +1,6 @@
 class KydlCore.Bootstrap.Plugin
   method System.Void KydlCore.Bootstrap.Plugin::.ctor()
+  method System.Void KydlCore.Bootstrap.Plugin::Dispose()
 static class KydlCore.Common.ConfigManagerRefresh
   method System.Boolean KydlCore.Common.ConfigManagerRefresh::Rebuild()
   method System.String[] KydlCore.Common.ConfigManagerRefresh::KnownGuids()
@@ -35,6 +36,8 @@ struct KydlCore.Common.ConfigurationManagerAttributes
   field KydlCore.Common.ConfigurationManagerAttributes::ReadOnly : System.Nullable`1<System.Boolean>
   field KydlCore.Common.ConfigurationManagerAttributes::ShowRangeAsPercent : System.Nullable`1<System.Boolean>
   field KydlCore.Common.ConfigurationManagerAttributes::StrToObj : System.Func`2<System.String,System.Object>
+  method System.Boolean KydlCore.Common.ConfigurationManagerAttributes::Equals(System.Object)
+  method System.Int32 KydlCore.Common.ConfigurationManagerAttributes::GetHashCode()
 sealed class KydlCore.Common.ExpectedWarning
   method System.Int32 KydlCore.Common.ExpectedWarning::get_Count()
   method System.String KydlCore.Common.ExpectedWarning::get_Text()
@@ -430,12 +433,15 @@ enum KydlCore.Core.CleanupKind
   field KydlCore.Core.CleanupKind::Stump : KydlCore.Core.CleanupKind = 4
   field KydlCore.Core.CleanupKind::value__ : System.Int32
 sealed class KydlCore.Core.CommandDispatcher
-  method KydlCore.Core.OperationResponse`1<TResult> KydlCore.Core.CommandDispatcher::Dispatch(KydlCore.Core.ICommand`1<TResult>)
+  method KydlCore.Core.OperationResponse`1<TResult> KydlCore.Core.CommandDispatcher::Dispatch(KydlCore.Core.Command`1<TResult>)
   method System.Boolean KydlCore.Core.CommandDispatcher::Handles(System.Type)
   method System.Boolean KydlCore.Core.CommandDispatcher::Register(KydlCore.Core.ICommandHandler`2<TCommand,TResult>)
   method System.Int32 KydlCore.Core.CommandDispatcher::get_Count()
   method System.Void KydlCore.Core.CommandDispatcher::.ctor()
   method System.Void KydlCore.Core.CommandDispatcher::.ctor(System.Action`1<System.String>)
+abstract class KydlCore.Core.Command`1
+  method System.Type KydlCore.Core.Command`1::get_ResultType()
+  method System.Void KydlCore.Core.Command`1::.ctor()
 sealed class KydlCore.Core.FeatureRegistry
   method KydlCore.Core.OperationResponse`1<System.Int32> KydlCore.Core.FeatureRegistry::Add(KydlCore.Core.IFeature)
   method KydlCore.Core.OperationResponse`1<System.Int32> KydlCore.Core.FeatureRegistry::Refresh()
@@ -451,8 +457,6 @@ interface KydlCore.Core.IClock
   method System.Single KydlCore.Core.IClock::get_Now()
 interface KydlCore.Core.ICommandHandler`2
   method KydlCore.Core.OperationResponse`1<TResult> KydlCore.Core.ICommandHandler`2::Handle(TCommand)
-interface KydlCore.Core.ICommand`1
-  method System.Type KydlCore.Core.ICommand`1::get_ResultType()
 interface KydlCore.Core.IFeature
   method System.Boolean KydlCore.Core.IFeature::IsEnabled()
   method System.Boolean KydlCore.Core.IFeature::Start()
@@ -694,7 +698,7 @@ sealed class KydlCore.Features.Hub.Contracts.KySection
   method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::List(System.String,System.Collections.Generic.IList`1<System.String>)
   method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::Note(System.String)
   method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::Slider(System.String,System.Single,System.Single,System.Single,System.String,System.Action`1<System.Single>)
-  method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::Table(System.Collections.Generic.IList`1<System.String>,System.Collections.Generic.IList`1<System.Collections.Generic.IList`1<KydlCore.Features.Hub.Contracts.KyCell>>)
+  method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::Table(System.Collections.Generic.IList`1<System.String>,System.Collections.Generic.IList`1<KydlCore.Features.Hub.Contracts.KyCell[]>)
   method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::TextBox(System.String,System.String,System.Int32,System.Action`1<System.String>)
   method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::Toggle(System.String,System.Boolean,System.Action`1<System.Boolean>)
   method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KySection::Value(System.String,System.String)
@@ -715,7 +719,7 @@ sealed class KydlCore.Features.Hub.Contracts.KyTab
   method System.Void KydlCore.Features.Hub.Contracts.KyTab::.ctor()
   method System.Void KydlCore.Features.Hub.Contracts.KyTab::Refresh()
 sealed class KydlCore.Features.Hub.Contracts.KyTableRow
-  method System.Collections.Generic.IList`1<System.Collections.Generic.IList`1<KydlCore.Features.Hub.Contracts.KyCell>> KydlCore.Features.Hub.Contracts.KyTableRow::get_Cells()
+  method System.Collections.Generic.IList`1<KydlCore.Features.Hub.Contracts.KyCell[]> KydlCore.Features.Hub.Contracts.KyTableRow::get_Cells()
   method System.Collections.Generic.IList`1<System.String> KydlCore.Features.Hub.Contracts.KyTableRow::get_Headers()
 sealed class KydlCore.Features.Hub.Contracts.KyTextRow
   method System.Action`1<System.String> KydlCore.Features.Hub.Contracts.KyTextRow::get_Changed()

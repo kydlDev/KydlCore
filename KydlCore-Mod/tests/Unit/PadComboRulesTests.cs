@@ -48,7 +48,7 @@ public class PadComboRulesTests
             pairs.Add(new KeyValuePair<string, string>(ownerCombo[i], ownerCombo[i + 1]));
         }
 
-        return (List<string>)Rules.GetMethod("Clashes", Any).Invoke(null, new object[] { pairs });
+        return (List<string>)Rules.GetMethod("Clashes", Any).Invoke(null, new object[] { pairs.ToArray() });
     }
 
     [Test]

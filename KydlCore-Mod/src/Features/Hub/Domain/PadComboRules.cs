@@ -91,11 +91,11 @@ internal static class PadComboRules
     ///     Every pair of owners whose combos are the same (one line each, "A and B both use X"), in the order of
     ///     <paramref name="combos" />. Owners with no combo never clash. An empty list = no clash.
     /// </summary>
-    internal static List<string> Clashes(IReadOnlyList<KeyValuePair<string, string>> combos)
+    internal static List<string> Clashes(KeyValuePair<string, string>[] combos)
     {
         var lines = new List<string>();
         var firstOwner = new Dictionary<string, string>(StringComparer.Ordinal);
-        for (int i = 0; combos != null && i < combos.Count; i++)
+        for (int i = 0; combos != null && i < combos.Length; i++)
         {
             string key = Key(combos[i].Value);
             if (key == null)
@@ -116,7 +116,7 @@ internal static class PadComboRules
         if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
-                $"PadComboRules.Clashes: {(combos == null ? 0 : combos.Count)} combo(s) -> {lines.Count} clash(es)");
+                $"PadComboRules.Clashes: {(combos == null ? 0 : combos.Length)} combo(s) -> {lines.Count} clash(es)");
         }
 
         return lines;

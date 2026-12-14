@@ -7,7 +7,7 @@ using KydlCore.Core;
 namespace KydlCore.Features.Items.Domain;
 
 /// <summary>One accepted contribution: id, owner, prefab name.</summary>
-internal readonly struct ContributionRecord
+internal readonly struct ContributionRecord : IEquatable<ContributionRecord>
 {
     internal string Id { get; }
     internal string ModGuid { get; }
@@ -20,6 +20,17 @@ internal readonly struct ContributionRecord
         ModGuid = modGuid ?? "";
         Prefab = prefab ?? "";
     }
+
+    /// <summary>Value equality (S3898).</summary>
+    bool IEquatable<ContributionRecord>.Equals(ContributionRecord other)
+        => object.Equals(Id, other.Id) && object.Equals(ModGuid, other.ModGuid) && object.Equals(Prefab, other.Prefab);
+
+    /// <inheritdoc />
+    public override bool Equals(object obj)
+        => obj is ContributionRecord other && ((IEquatable<ContributionRecord>)this).Equals(other);
+
+    /// <inheritdoc />
+    public override int GetHashCode() => unchecked((((Id?.GetHashCode() ?? 0) * 397) ^ (ModGuid?.GetHashCode() ?? 0) * 397) ^ (Prefab?.GetHashCode() ?? 0));
 }
 
 /// <summary>

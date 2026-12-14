@@ -9,7 +9,7 @@ namespace KydlCore.Features.Hub.Contracts;
 /// <summary>A table (made by <see cref="KySection.Table" />).</summary>
 public sealed class KyTableRow : KyRow
 {
-    internal KyTableRow(IList<string> headers, IList<IList<KyCell>> cells) : base("")
+    internal KyTableRow(IList<string> headers, IList<KyCell[]> cells) : base("")
     {
         if (CoreLog.On)
         {
@@ -17,12 +17,12 @@ public sealed class KyTableRow : KyRow
         }
 
         Headers = headers ?? new List<string>();
-        Cells = cells ?? new List<IList<KyCell>>();
+        Cells = cells ?? new List<KyCell[]>();
     }
 
     /// <summary>The header texts.</summary>
     public IList<string> Headers { get; private set; }
 
     /// <summary>The rows of cells.</summary>
-    public IList<IList<KyCell>> Cells { get; private set; }
+    public IList<KyCell[]> Cells { get; private set; }
 }

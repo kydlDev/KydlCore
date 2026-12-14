@@ -62,26 +62,13 @@ public class WindowStackTests
             return (string)Call("CloseTop");
         }
 
-        private readonly System.Collections.Generic.Dictionary<Action<bool>, Delegate> _handlers = new();
-
-        public event Action<bool> AnyOpenChanged
+        /// Hooks the handler to the real stack's AnyOpenChanged event (EventHandler of KyValueEventArgs of bool).
+        public void Subscribe(Action<bool> handler)
         {
-            add
-            {
-                EventInfo ev = T.GetEvent("AnyOpenChanged");
-                Delegate d = EventTools.Handler(ev.EventHandlerType,
-                    a => value((bool)a[1].GetType().GetProperty("Value").GetValue(a[1])));
-                _handlers[value] = d;
-                ev.AddEventHandler(_o, d);
-            }
-            remove
-            {
-                if (_handlers.TryGetValue(value, out Delegate d))
-                {
-                    T.GetEvent("AnyOpenChanged").RemoveEventHandler(_o, d);
-                    _handlers.Remove(value);
-                }
-            }
+            EventInfo ev = T.GetEvent("AnyOpenChanged");
+            Delegate d = EventTools.Handler(ev.EventHandlerType,
+                a => handler((bool)a[1].GetType().GetProperty("Value").GetValue(a[1])));
+            ev.AddEventHandler(_o, d);
         }
 
         private object Call(string name, params object[] args)
@@ -105,7 +92,7 @@ public class WindowStackTests
 
         public Watched()
         {
-            Stack.AnyOpenChanged += open => Events.Add(open);
+            Stack.Subscribe(open => Events.Add(open));
         }
 
         public Watched With(params string[] ids)
@@ -368,7 +355,7 @@ public class WindowStackTests
     public void AHandlerThatThrows_ReachesTheCaller_AndTheStackKeepsItsNewState()
     {
         var s = new WindowStack();
-        s.AnyOpenChanged += open => { throw new InvalidOperationException("handler"); };
+        s.Subscribe(open => { throw new InvalidOperationException("handler"); });
         Assert.Throws<InvalidOperationException>(() => s.Open("a"));
         using (Assert.EnterMultipleScope())
         {
@@ -387,7 +374,7 @@ public class WindowStackTests
         {
             var s = new WindowStack();
             var events = new List<bool>();
-            s.AnyOpenChanged += open => events.Add(open);
+            s.Subscribe(open => events.Add(open));
             var model = new List<string>();
             var expectedEvents = new List<bool>();
             foreach (int c in cmds)

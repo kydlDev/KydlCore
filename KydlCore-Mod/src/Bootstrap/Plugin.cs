@@ -1,5 +1,6 @@
 // Plugin.cs - KydlCore: Shared runtime for all KydlDev mods: one UI root and theme, the KY hub window (F6; the one menu of e
 
+using System;
 using System.IO;
 using System.Reflection;
 using BepInEx;
@@ -28,7 +29,7 @@ namespace KydlCore.Bootstrap;
 ///     the config (player settings), then text, then everything that uses them.
 /// </summary>
 [BepInPlugin(ModGuid, ModName, ModVersion)]
-public class Plugin : BaseUnityPlugin
+public class Plugin : BaseUnityPlugin, IDisposable
 {
     // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG
     // heading (tests check it).
@@ -153,14 +154,20 @@ public class Plugin : BaseUnityPlugin
         HubPad.Tick(); // D-176: the gamepad combo opens the hub; the gamepad drives the front window
     }
 
-    private void OnDestroy()
+    /// <summary>Stops the config watcher (S2931). Expected outcome: the watcher is gone.</summary>
+    public void Dispose()
     {
+        ModLog.Verbose($"Plugin.Dispose: watcher {(_cfgWatcher != null ? "stopped" : "was not running")}");
         if (_cfgWatcher != null)
         {
             _cfgWatcher.Dispose();
             _cfgWatcher = null;
         }
+    }
 
+    private void OnDestroy()
+    {
+        Dispose();
         if (_installer != null)
         {
             _installer.Uninstall();

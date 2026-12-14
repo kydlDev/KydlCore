@@ -55,9 +55,8 @@ internal static class F6ShotsTestHooks
         else
         {
             _mod = mod ?? "";
-            _outDir = string.IsNullOrEmpty(outDir)
-                ? Path.Combine(Paths.BepInExRootPath, "f6shots", _mod.Length > 0 ? _mod : "all")
-                : outDir;
+            string folder = _mod.Length > 0 ? _mod : "all";
+            _outDir = string.IsNullOrEmpty(outDir) ? Path.Combine(Paths.BepInExRootPath, "f6shots", folder) : outDir;
             Directory.CreateDirectory(_outDir);
             _status = "running 0";
             Plugin.Instance.StartCoroutine(RunAll());

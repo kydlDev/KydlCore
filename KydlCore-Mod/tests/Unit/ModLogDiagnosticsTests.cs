@@ -12,7 +12,7 @@ namespace KydlCore.Tests.Unit;
 ///     their return values, and the throttle of Every. Reached by reflection in the built DLL, like ModLogTests.
 /// </summary>
 [TestFixture]
-public class ModLogDiagnosticsTests
+public class ModLogDiagnosticsTests : IDisposable
 {
     [SetUp]
     public void SetUp()
@@ -34,6 +34,12 @@ public class ModLogDiagnosticsTests
         _source.Dispose();
         _listener.Dispose();
         ModAssembly.Call(ContextsType, "ResetAllForTests");
+    }
+
+    public void Dispose()
+    {
+        _source?.Dispose();
+        _listener?.Dispose();
     }
 
     private const string LogType = "KydlCore.Common.ModLog";

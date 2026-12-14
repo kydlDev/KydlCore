@@ -1,5 +1,7 @@
 // KyWorldRules.cs - pure part of KyTrade / KyDrops: names and number ranges.
 
+using System;
+
 namespace KydlCore.Core;
 
 /// <summary>The pure part of KyTrade and KyDrops (unit-tested).</summary>
@@ -42,7 +44,7 @@ public static class KyWorldRules
     /// </summary>
     public static float Chance(float chance)
     {
-        float cut = chance < 0f ? 0f : chance > 1f ? 1f : chance;
+        float cut = Math.Max(0f, Math.Min(1f, chance));
         if (CoreLog.On)
         {
             CoreLog.Verbose($"KyWorldRules.Chance: {chance} -> {cut}");

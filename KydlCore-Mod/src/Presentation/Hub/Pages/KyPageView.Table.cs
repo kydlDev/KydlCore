@@ -39,10 +39,10 @@ internal static partial class KyPageView
             host.Add(head);
         }
 
-        foreach (IList<KyCell> cells in table.Cells)
+        foreach (KyCell[] cells in table.Cells)
         {
             VisualElement line = Line();
-            for (int i = 0; i < cells.Count; i++)
+            for (int i = 0; i < cells.Length; i++)
             {
                 line.Add(CellElement(cells[i], i, rebuild, live));
             }
