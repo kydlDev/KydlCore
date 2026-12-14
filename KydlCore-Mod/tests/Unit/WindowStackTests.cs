@@ -382,39 +382,7 @@ public class WindowStackTests
                 int op = c / 4;
                 string id = "w" + c % 4;
                 bool wasOpen = model.Count > 0;
-                bool ok = true;
-                if (op == 0)
-                {
-                    model.Remove(id);
-                    model.Add(id);
-                    ok = s.Open(id);
-                }
-                else if (op == 1)
-                {
-                    bool contains = model.Contains(id);
-                    if (contains)
-                    {
-                        model.Remove(id);
-                        model.Add(id);
-                    }
-
-                    ok = s.BringToFront(id) == contains;
-                }
-                else if (op == 2)
-                {
-                    bool contains = model.Remove(id);
-                    ok = s.Close(id) == contains;
-                }
-                else
-                {
-                    string expectedTop = model.Count == 0 ? null : model[model.Count - 1];
-                    if (expectedTop != null)
-                    {
-                        model.RemoveAt(model.Count - 1);
-                    }
-
-                    ok = s.CloseTop() == expectedTop;
-                }
+                bool ok = Step(s, model, op, id);
 
                 if (wasOpen != model.Count > 0)
                 {
@@ -432,5 +400,36 @@ public class WindowStackTests
 
             return events.SequenceEqual(expectedEvents);
         }));
+    }
+
+    // one command on the stack and on the plain list model; false when the stack answered differently
+    private static bool Step(WindowStack s, List<string> model, int op, string id)
+    {
+        switch (op)
+        {
+            case 0:
+                model.Remove(id);
+                model.Add(id);
+                return s.Open(id);
+            case 1:
+                bool contains = model.Contains(id);
+                if (contains)
+                {
+                    model.Remove(id);
+                    model.Add(id);
+                }
+
+                return s.BringToFront(id) == contains;
+            case 2:
+                return s.Close(id) == model.Remove(id);
+            default:
+                string expectedTop = model.Count == 0 ? null : model[model.Count - 1];
+                if (expectedTop != null)
+                {
+                    model.RemoveAt(model.Count - 1);
+                }
+
+                return s.CloseTop() == expectedTop;
+        }
     }
 }

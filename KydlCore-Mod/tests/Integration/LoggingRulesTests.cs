@@ -171,33 +171,38 @@ public class LoggingRulesTests
                 continue;
             }
 
-            string[] lines = File.ReadAllLines(f);
-            for (int i = 0; i < lines.Length; i++)
-            {
-                string head = Code(lines[i]);
-                if (!Regex.IsMatch(head, @"^\s*catch\b"))
-                {
-                    continue;
-                }
-
-                if (!head.Contains(")") && i + 1 < lines.Length)
-                {
-                    head += " " + Code(lines[i + 1]).Trim(); // the declaration wraps onto the next line
-                }
-
-                Match v = Regex.Match(head, @"catch\s*\(\s*[\w.]+\s+(\w+)\s*\)");
-                string body = CatchBody(lines, i);
-                bool throws = Regex.IsMatch(body, @"\bthrow\b");
-                bool uses = v.Success && Regex.IsMatch(body, @"\b" + v.Groups[1].Value + @"\b");
-                if (!throws && !uses)
-                {
-                    silent.Add(Path.GetFileName(f) + ":" + (i + 1));
-                }
-            }
+            silent.AddRange(SilentCatches(f));
         }
 
         Assert.That(silent, Is.Empty,
             "catch blocks that do not log the exact exception (type + message): use the variable or CaughtLog.Report");
+    }
+
+    private static IEnumerable<string> SilentCatches(string f)
+    {
+        string[] lines = File.ReadAllLines(f);
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string head = Code(lines[i]);
+            if (!Regex.IsMatch(head, @"^\s*catch\b"))
+            {
+                continue;
+            }
+
+            if (!head.Contains(")") && i + 1 < lines.Length)
+            {
+                head += " " + Code(lines[i + 1]).Trim(); // the declaration wraps onto the next line
+            }
+
+            Match v = Regex.Match(head, @"catch\s*\(\s*[\w.]+\s+(\w+)\s*\)");
+            string body = CatchBody(lines, i);
+            bool throws = Regex.IsMatch(body, @"\bthrow\b");
+            bool uses = v.Success && Regex.IsMatch(body, @"\b" + v.Groups[1].Value + @"\b");
+            if (!throws && !uses)
+            {
+                yield return Path.GetFileName(f) + ":" + (i + 1);
+            }
+        }
     }
 
     private static string CatchBody(string[] lines, int catchLine)
