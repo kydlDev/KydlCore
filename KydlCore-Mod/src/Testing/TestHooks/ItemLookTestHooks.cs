@@ -38,73 +38,73 @@ internal static partial class ItemLookTestHooks
     [TestHook("kc.itemsLook")]
     private static string ItemsLook(string mod)
     {
-        int entries = 0, badName = 0, badDesc = 0, badIcon = 0, sharedIcon = 0;
+        var tally = new LookTally();
         var seenIcons = new HashSet<string>();
-        Localization loc = Localization.instance;
         foreach (KyEntry e in KyItems.ByMod(mod).Where(x => x.Kind != KyKind.Material))
         {
-            entries++;
-            string token = "", desc = "";
-            GameObject go = e.PrefabObject;
-            ItemDrop drop = go != null ? go.GetComponent<ItemDrop>() : null;
-            Piece piece = go != null ? go.GetComponent<Piece>() : null;
-            if (drop != null)
-            {
-                token = drop.m_itemData.m_shared.m_name;
-                desc = drop.m_itemData.m_shared.m_description;
-            }
-            else if (piece != null)
-            {
-                token = piece.m_name;
-                desc = piece.m_description;
-            }
-            else
-            {
-                token = e.NameToken;
-            }
-
-            string shown = loc != null ? loc.Localize(token ?? "") : token;
-            string shownDesc = loc != null ? loc.Localize(desc ?? "") : desc;
-            bool nameBad = BadText(shown, token);
-            bool descBad = !string.IsNullOrEmpty(desc) && BadText(shownDesc, desc);
-            Sprite icon = e.Icon;
-            string tex = icon != null && icon.texture != null ? icon.texture.name : "";
-            float w = icon != null ? icon.rect.width : 0f, h = icon != null ? icon.rect.height : 0f;
-            string lower = (tex + " " + (icon != null ? icon.name : "")).ToLowerInvariant();
-            bool iconBad = icon == null || Math.Min(w, h) < 64f || NamedLikeALogo(lower, tex);
-            if (nameBad)
-            {
-                badName++;
-            }
-
-            if (descBad)
-            {
-                badDesc++;
-            }
-
-            if (iconBad)
-            {
-                badIcon++;
-            }
-
-            // two items of one mod drawn with the same picture (user, 2026-11-30: whips and crops all alike)
-            bool iconShared = icon != null && !seenIcons.Add(icon.name);
-            if (iconShared)
-            {
-                sharedIcon++;
-            }
-
-            ModLog.Info(
-                $"ItemLook: {e.Prefab} [{e.Kind}] name='{shown}' (token {token}){(nameBad ? " BAD-NAME" : "")} " +
-                $"desc='{Trim(shownDesc)}'{(descBad ? " BAD-DESC" : "")} " +
-                $"icon={(icon != null ? icon.name : "none")} " +
-                $"texture='{tex}'" +
-                $" {w:0}x{h:0}{(iconBad ? " BAD-ICON" : "")}{(iconShared ? " SHARED-ICON" : "")}");
+            LookAt(e, seenIcons, tally);
         }
 
         return
-            $"entries {entries}, names bad {badName}, descriptions bad {badDesc}, icons bad {badIcon}, icons " +
-            $"shared {sharedIcon}";
+            $"entries {tally.Entries}, names bad {tally.BadName}, descriptions bad {tally.BadDesc}, icons bad " +
+            $"{tally.BadIcon}, icons shared {tally.SharedIcon}";
+    }
+
+    private sealed class LookTally
+    {
+        internal int Entries { get; set; }
+
+        internal int BadName { get; set; }
+
+        internal int BadDesc { get; set; }
+
+        internal int BadIcon { get; set; }
+
+        internal int SharedIcon { get; set; }
+    }
+
+    // the name token and the description of an entry: from its item, else from its piece, else the entry's own token
+    private static (string Token, string Desc) TextOf(KyEntry e)
+    {
+        GameObject go = e.PrefabObject;
+        ItemDrop drop = go != null ? go.GetComponent<ItemDrop>() : null;
+        Piece piece = go != null ? go.GetComponent<Piece>() : null;
+        if (drop != null)
+        {
+            return (drop.m_itemData.m_shared.m_name, drop.m_itemData.m_shared.m_description);
+        }
+
+        return piece != null ? (piece.m_name, piece.m_description) : (e.NameToken, "");
+    }
+
+    private static void LookAt(KyEntry e, HashSet<string> seenIcons, LookTally tally)
+    {
+        tally.Entries++;
+        (string token, string desc) = TextOf(e);
+        Localization loc = Localization.instance;
+        string shown = loc != null ? loc.Localize(token ?? "") : token;
+        string shownDesc = loc != null ? loc.Localize(desc ?? "") : desc;
+        bool nameBad = BadText(shown, token);
+        bool descBad = !string.IsNullOrEmpty(desc) && BadText(shownDesc, desc);
+        Sprite icon = e.Icon;
+        string tex = icon != null && icon.texture != null ? icon.texture.name : "";
+        float w = icon != null ? icon.rect.width : 0f, h = icon != null ? icon.rect.height : 0f;
+        string lower = (tex + " " + (icon != null ? icon.name : "")).ToLowerInvariant();
+        bool iconBad = icon == null || Math.Min(w, h) < 64f || NamedLikeALogo(lower, tex);
+        tally.BadName += nameBad ? 1 : 0;
+        tally.BadDesc += descBad ? 1 : 0;
+        tally.BadIcon += iconBad ? 1 : 0;
+
+        // two items of one mod drawn with the same picture (user, 2026-11-30: whips and crops all alike)
+        bool iconShared = icon != null && !seenIcons.Add(icon.name);
+        tally.SharedIcon += iconShared ? 1 : 0;
+
+        ModLog.Info(
+            $"ItemLook: {e.Prefab} [{e.Kind}] name='{shown}' (token {token}){(nameBad ? " BAD-NAME" : "")} " +
+            $"desc='{Trim(shownDesc)}'{(descBad ? " BAD-DESC" : "")} " +
+            $"icon={(icon != null ? icon.name : "none")} " +
+            $"texture='{tex}'" +
+            $" {w:0}x{h:0}{(iconBad ? " BAD-ICON" : "")}{(iconShared ? " SHARED-ICON" : "")}");
     }
 
     private static bool BadText(string shown, string token)

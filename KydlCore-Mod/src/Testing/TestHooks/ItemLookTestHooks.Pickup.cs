@@ -37,101 +37,17 @@ internal static partial class ItemLookTestHooks
             return "no local player";
         }
 
-        FieldInfo noCost = AccessTools.Field(typeof(Player), "m_noPlacementCost");
-        if (noCost != null)
-        {
-            noCost.SetValue(p, false);
-        }
+        AccessTools.Field(typeof(Player), "m_noPlacementCost")?.SetValue(p, false);
 
-        var entries = KyItems.ByMod(mod).Where(x => x.Kind != KyKind.Material).ToList();
-        var ingredients = new Dictionary<string, int>();
-        var stations = new HashSet<string>();
-        var levels = new Dictionary<string, int>();
-        var ours = new HashSet<string>();
-
-        void Need(Piece.Requirement[] resources, CraftingStation station, int minLevel = 1)
-        {
-            if (station != null)
-            {
-                stations.Add(station.gameObject.name);
-                levels[station.m_name] = Math.Max(minLevel, levels.TryGetValue(station.m_name, out int lv) ? lv : 1);
-            }
-
-            if (resources == null)
-            {
-                return;
-            }
-
-            foreach (Piece.Requirement r in resources)
-            {
-                if (r != null && r.m_resItem != null)
-                {
-                    ingredients[r.m_resItem.gameObject.name] = Math.Max(r.m_amount,
-                        ingredients.TryGetValue(r.m_resItem.gameObject.name, out int have) ? have : 1);
-                }
-            }
-        }
-
-        foreach (Recipe r in ObjectDB.instance.m_recipes)
-        {
-            if (r != null && r.m_item != null && entries.Any(e => e.PrefabObject == r.m_item.gameObject))
-            {
-                Need(r.m_resources, r.m_craftingStation, r.m_minStationLevel);
-            }
-        }
-
-        foreach (KyEntry e in entries)
-        {
-            Piece piece = e.PrefabObject != null ? e.PrefabObject.GetComponent<Piece>() : null;
-            if (piece != null)
-            {
-                Need(piece.m_resources, piece.m_craftingStation);
-            }
-
-            ItemDrop drop = e.PrefabObject != null ? e.PrefabObject.GetComponent<ItemDrop>() : null;
-            string pieceKey = piece != null ? piece.m_name : null;
-            string key = drop != null ? drop.m_itemData.m_shared.m_name : pieceKey;
-            if (key != null)
-            {
-                ours.Add(key);
-            }
-        }
-
-        // a player who owns the stations has built them (and their extensions) before: the game's known stations carry
-        // the levels the recipes need
-        var known = AccessTools.Field(typeof(Player), "m_knownStations")?.GetValue(p) as Dictionary<string, int>;
-        if (known != null)
-        {
-            foreach (KeyValuePair<string, int> kv in levels)
-            {
-                known[kv.Key] = Math.Max(kv.Value, known.TryGetValue(kv.Key, out int cur) ? cur : 0);
-            }
-        }
+        var needs = new PickupNeeds(KyItems.ByMod(mod).Where(x => x.Kind != KyKind.Material).ToList());
+        LearnStations(p, needs.Levels);
 
         // a fresh character: no learned recipes, materials, stations or pieces (user, 2026-12-01)
         p.ResetCharacterKnownItems();
-        if (known != null)
-        {
-            foreach (KeyValuePair<string, int> kv in levels)
-            {
-                known[kv.Key] = kv.Value;
-            }
-        }
+        SetStations(p, needs.Levels);
 
-        UnlockQueueRecorder.OnlyShow(ours);
-        // DrakesTestLab hides the unlock popups while it runs (TestRules.HideUnlockPopups, on by default); this test is
-        // about seeing them
-        Type rules = AppDomain.CurrentDomain.GetAssemblies()
-            .Select(a => a.GetType("DrakesTestLab.Bootstrap.TestRules", false)).FirstOrDefault(x => x != null);
-        FieldInfo hide = rules != null
-            ? AccessTools.Field(rules, "HideUnlockPopups")
-            : null;
-        if (hide != null)
-        {
-            hide.SetValue(null, false);
-        }
-
-        ModLog.Info("PickupFor: DrakesTestLab HideUnlockPopups " + (hide != null ? "set to false" : "not found"));
+        UnlockQueueRecorder.OnlyShow(needs.Ours);
+        ShowUnlockPopups();
 
         MethodInfo pickup = AccessTools.Method(typeof(Player), "Pickup",
             new[] { typeof(GameObject), typeof(bool), typeof(bool) });
@@ -140,6 +56,57 @@ internal static partial class ItemLookTestHooks
             return "Player.Pickup not found";
         }
 
+        (int picked, string names) = PickUpIngredients(p, pickup, needs.Ingredients);
+        string spawned = SpawnStations(p, needs.Stations);
+        string result = $"nocost off, picked up {picked}: {names}, stations: {(spawned.Length > 0 ? spawned : "none")}";
+        ModLog.Info("PickupFor: " + mod + " - " + result);
+        return result;
+    }
+
+    // a player who owns the stations has built them (and their extensions) before: the game's known stations carry
+    // the levels the recipes need
+    private static void LearnStations(Player p, Dictionary<string, int> levels)
+    {
+        var known = AccessTools.Field(typeof(Player), "m_knownStations")?.GetValue(p) as Dictionary<string, int>;
+        if (known == null)
+        {
+            return;
+        }
+
+        foreach (KeyValuePair<string, int> kv in levels)
+        {
+            known[kv.Key] = Math.Max(kv.Value, known.TryGetValue(kv.Key, out int cur) ? cur : 0);
+        }
+    }
+
+    private static void SetStations(Player p, Dictionary<string, int> levels)
+    {
+        var known = AccessTools.Field(typeof(Player), "m_knownStations")?.GetValue(p) as Dictionary<string, int>;
+        if (known == null)
+        {
+            return;
+        }
+
+        foreach (KeyValuePair<string, int> kv in levels)
+        {
+            known[kv.Key] = kv.Value;
+        }
+    }
+
+    // DrakesTestLab hides the unlock popups while it runs (TestRules.HideUnlockPopups, on by default); this test is
+    // about seeing them
+    private static void ShowUnlockPopups()
+    {
+        Type rules = AppDomain.CurrentDomain.GetAssemblies()
+            .Select(a => a.GetType("DrakesTestLab.Bootstrap.TestRules", false)).FirstOrDefault(x => x != null);
+        FieldInfo hide = rules != null ? AccessTools.Field(rules, "HideUnlockPopups") : null;
+        hide?.SetValue(null, false);
+        ModLog.Info("PickupFor: DrakesTestLab HideUnlockPopups " + (hide != null ? "set to false" : "not found"));
+    }
+
+    private static (int Picked, string Names) PickUpIngredients(Player p, MethodInfo pickup,
+        Dictionary<string, int> ingredients)
+    {
         Vector3 at = p.transform.position + p.transform.forward * 1.5f + Vector3.up * 0.5f;
         int picked = 0;
         var names = new StringBuilder();
@@ -166,6 +133,11 @@ internal static partial class ItemLookTestHooks
             }
         }
 
+        return (picked, names.ToString());
+    }
+
+    private static string SpawnStations(Player p, IEnumerable<string> stations)
+    {
         var spawned = new StringBuilder();
         int n = 0;
         foreach (string st in stations)
@@ -181,10 +153,70 @@ internal static partial class ItemLookTestHooks
             spawned.Append(spawned.Length > 0 ? ", " : "").Append(st);
         }
 
-        string result =
-            $"nocost off, picked up {picked}: {names}, stations: {(spawned.Length > 0 ? spawned.ToString() : "none")}";
-        ModLog.Info("PickupFor: " + mod + " - " + result);
-        return result;
+        return spawned.ToString();
+    }
+
+    // what the recipes and pieces of one mod's entries need, and the game's names of the entries themselves
+    private sealed class PickupNeeds
+    {
+        internal PickupNeeds(List<KyEntry> entries)
+        {
+            foreach (Recipe r in ObjectDB.instance.m_recipes)
+            {
+                if (r != null && r.m_item != null && entries.Any(e => e.PrefabObject == r.m_item.gameObject))
+                {
+                    Need(r.m_resources, r.m_craftingStation, r.m_minStationLevel);
+                }
+            }
+
+            foreach (KyEntry e in entries)
+            {
+                AddEntry(e);
+            }
+        }
+
+        internal Dictionary<string, int> Ingredients { get; } = new();
+
+        internal HashSet<string> Stations { get; } = new();
+
+        internal Dictionary<string, int> Levels { get; } = new();
+
+        internal HashSet<string> Ours { get; } = new();
+
+        private void AddEntry(KyEntry e)
+        {
+            Piece piece = e.PrefabObject != null ? e.PrefabObject.GetComponent<Piece>() : null;
+            if (piece != null)
+            {
+                Need(piece.m_resources, piece.m_craftingStation);
+            }
+
+            ItemDrop drop = e.PrefabObject != null ? e.PrefabObject.GetComponent<ItemDrop>() : null;
+            string pieceKey = piece != null ? piece.m_name : null;
+            string key = drop != null ? drop.m_itemData.m_shared.m_name : pieceKey;
+            if (key != null)
+            {
+                Ours.Add(key);
+            }
+        }
+
+        private void Need(Piece.Requirement[] resources, CraftingStation station, int minLevel = 1)
+        {
+            if (station != null)
+            {
+                Stations.Add(station.gameObject.name);
+                Levels[station.m_name] = Math.Max(minLevel, Levels.TryGetValue(station.m_name, out int lv) ? lv : 1);
+            }
+
+            foreach (Piece.Requirement r in resources ?? Array.Empty<Piece.Requirement>())
+            {
+                if (r != null && r.m_resItem != null)
+                {
+                    Ingredients[r.m_resItem.gameObject.name] = Math.Max(r.m_amount,
+                        Ingredients.TryGetValue(r.m_resItem.gameObject.name, out int have) ? have : 1);
+                }
+            }
+        }
     }
 
     /// <summary>
