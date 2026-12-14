@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using HarmonyLib;
 using KydlCore.Core;
@@ -18,10 +17,6 @@ namespace KydlCore.Common;
 ///     earlier tests are gone and the template's own levelling stays. Called by <see cref="TestWorldCleanup.Run" />.
 ///     Game code (compiled into every mod; only test hooks call it).
 /// </summary>
-[SuppressMessage("Major Code Smell", "S3776:Cognitive Complexity of methods should not be too high",
-    Justification =
-        "Test-only hook: one lab scenario read top to bottom, called only by the TestLab; splitting it would scatter " +
-        "the scenario")]
 public static class TestTerrainRestore
 {
     /// <summary>

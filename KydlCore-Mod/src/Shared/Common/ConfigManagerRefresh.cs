@@ -1,6 +1,5 @@
 // ConfigManagerRefresh.cs - SHARED: makes the F1 configuration manager (BepInEx ConfigurationManager, the Valheim build, shudnal's) list a
 
-using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx;
@@ -16,20 +15,12 @@ namespace KydlCore.Common;
 ///     is closed and opened again. Call <see cref="Rebuild" /> from the main thread, on a frame of your own (Update),
 ///     NOT from inside the manager's OnGUI. The F6 hub page already refreshes itself.
 /// </summary>
-[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
-    Justification =
-        "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is " +
-        "null-checked and logged")]
 public static class ConfigManagerRefresh
 {
     private static readonly string[] Guids =
         { "com.bepis.bepinex.configurationmanager", "_shudnal.ConfigurationManager" };
 
     /// <summary>The plugin GUIDs of the managers this helper knows.</summary>
-    [SuppressMessage("Major Code Smell", "S2365:Properties should not make collection or array copies",
-        Justification =
-            "Public API since 1.2.0 (approved in PublicApi.approved.txt); the copy keeps the private list safe from " +
-            "callers")]
     public static string[] KnownGuids => (string[])Guids.Clone();
 
     /// <summary>

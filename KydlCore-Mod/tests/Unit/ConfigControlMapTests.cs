@@ -58,17 +58,17 @@ public class ConfigControlMapTests
         return (bool)Call("IsAdminOnly", new List<object>(tags));
     }
 
-    private static bool ReadOnly(params object[] tags)
+    private static bool ReadOnlyOf(params object[] tags)
     {
         return (bool)Call("IsReadOnly", new List<object>(tags));
     }
 
-    private sealed class ReadOnlyFieldTag
+    internal sealed class ReadOnlyFieldTag
     {
         public bool? ReadOnly = false;
     } // like ServerSync's ConfigurationManagerAttributes
 
-    private sealed class ReadOnlyPropertyTag
+    internal sealed class ReadOnlyPropertyTag
     {
         public bool ReadOnly { get; set; }
     }
@@ -78,7 +78,7 @@ public class ConfigControlMapTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(ReadOnly(), Is.False);
+            Assert.That(ReadOnlyOf(), Is.False);
             Assert.That(Call("IsReadOnly", new object[] { null }), Is.False);
         }
     }
@@ -86,31 +86,31 @@ public class ConfigControlMapTests
     [Test]
     public void ReadOnly_TrueField_IsTrue()
     {
-        Assert.That(ReadOnly(new ReadOnlyFieldTag { ReadOnly = true }), Is.True);
+        Assert.That(ReadOnlyOf(new ReadOnlyFieldTag { ReadOnly = true }), Is.True);
     }
 
     [Test]
     public void ReadOnly_FalseField_IsFalse()
     {
-        Assert.That(ReadOnly(new ReadOnlyFieldTag { ReadOnly = false }), Is.False);
+        Assert.That(ReadOnlyOf(new ReadOnlyFieldTag { ReadOnly = false }), Is.False);
     }
 
     [Test]
     public void ReadOnly_NullField_IsFalse()
     {
-        Assert.That(ReadOnly(new ReadOnlyFieldTag { ReadOnly = null }), Is.False);
+        Assert.That(ReadOnlyOf(new ReadOnlyFieldTag { ReadOnly = null }), Is.False);
     }
 
     [Test]
     public void ReadOnly_TrueProperty_IsTrue()
     {
-        Assert.That(ReadOnly(new ReadOnlyPropertyTag { ReadOnly = true }), Is.True);
+        Assert.That(ReadOnlyOf(new ReadOnlyPropertyTag { ReadOnly = true }), Is.True);
     }
 
     [Test]
     public void ReadOnly_UnrelatedAndNullTags_AreIgnored()
     {
-        Assert.That(ReadOnly(null, new UnrelatedTag(), new ReadOnlyFieldTag { ReadOnly = true }), Is.True);
+        Assert.That(ReadOnlyOf(null, new UnrelatedTag(), new ReadOnlyFieldTag { ReadOnly = true }), Is.True);
     }
 
     [Test]
@@ -126,25 +126,25 @@ public class ConfigControlMapTests
 
     // fake ConfigurationManagerAttributes classes: a public field, a public property, a private field, a bool? field, a
     // wrong-typed member
-    private sealed class FieldTag
+    internal sealed class FieldTag
     {
         public bool Browsable = true;
         public bool IsAdminOnly;
     }
 
-    private sealed class PropertyTag
+    internal sealed class PropertyTag
     {
         public bool Browsable { get; set; }
         public bool IsAdminOnly { get; set; }
     }
 
-    private sealed class NullableTag
+    internal sealed class NullableTag
     {
         public bool? Browsable;
         public bool? IsAdminOnly;
     }
 
-    private sealed class PrivateTag
+    internal sealed class PrivateTag
     {
         private readonly bool Browsable = false;
         private readonly bool IsAdminOnly = true;
@@ -155,18 +155,18 @@ public class ConfigControlMapTests
         }
     }
 
-    private sealed class WrongTypeTag
+    internal sealed class WrongTypeTag
     {
         public string Browsable = "false";
         public int IsAdminOnly = 1;
     }
 
-    private sealed class IndexerTag
+    internal sealed class IndexerTag
     {
         public bool this[int i] => false;
     }
 
-    private sealed class UnrelatedTag
+    internal sealed class UnrelatedTag
     {
         public int Order = 3;
     }

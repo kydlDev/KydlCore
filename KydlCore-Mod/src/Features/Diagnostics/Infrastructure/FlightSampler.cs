@@ -1,7 +1,6 @@
 // FlightSampler.cs - The game side of the flight recorder: reads what a sample needs from the running game (main thread only)
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text;
 using HarmonyLib;
@@ -213,10 +212,6 @@ internal static class FlightSampler
     }
 
     /// <summary>A mod's own facts (its function may throw: that is written into the sample, never thrown on).</summary>
-    [SuppressMessage("Major Code Smell", "S1696:NullReferenceException should not be caught",
-        Justification =
-            "The value comes from a game or config object that can go away while it is read; one null check cannot " +
-            "cover the whole chain, and the failure is logged")]
     internal static string ModFacts(Func<string> facts)
     {
         if (CoreLog.Due("FlightSampler.ModFacts", CoreLog.Brief))

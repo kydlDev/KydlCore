@@ -341,11 +341,11 @@ public class ModLogTests
             _levels = levels;
         }
 
-        public void LogEvent(object sender, LogEventArgs e)
+        public void LogEvent(object sender, LogEventArgs eventArgs)
         {
-            if (Convert.ToString(e.Data).EndsWith(" - careful"))
+            if (Convert.ToString(eventArgs.Data).EndsWith(" - careful"))
             {
-                _levels.Add(e.Level);
+                _levels.Add(eventArgs.Level);
             }
         }
 
@@ -373,9 +373,9 @@ public class ModLogTests
             _lines = lines;
         }
 
-        public void LogEvent(object sender, LogEventArgs e)
+        public void LogEvent(object sender, LogEventArgs eventArgs)
         {
-            _lines.Add(e.Source.SourceName + "|" + Convert.ToString(e.Data));
+            _lines.Add(eventArgs.Source.SourceName + "|" + Convert.ToString(eventArgs.Data));
         }
 
         public void Dispose()

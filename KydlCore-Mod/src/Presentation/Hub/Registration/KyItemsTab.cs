@@ -1,7 +1,6 @@
 // KyItemsTab.cs - KydlCore's own tabs in the KY hub (PLAN T-041, DESIGN 6, open question U1): "Settings" (its own config, the sa
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using KydlCore.Bootstrap;
 using KydlCore.Common;
@@ -22,9 +21,6 @@ namespace KydlCore.Presentation.Hub.Registration;
 ///     user's items / pieces found by <see cref="KyItems" />). The KY-Items tab exists only while the registry has
 ///     entries (user: shown only when one of his mods with items is installed). Game / UI code: tested in game.
 /// </summary>
-[SuppressMessage("Major Code Smell", "S2223:Non-constant static fields should not be visible",
-    Justification =
-        "Set once while the plugin starts (or swapped by tests); the other mods read them, so they cannot be readonly")]
 internal static class KyItemsTab
 {
     private const int MarginLeft12 = 12;

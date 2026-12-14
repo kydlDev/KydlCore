@@ -194,28 +194,28 @@ internal sealed class ValheimItems : IKyGameSide
                        $"{recipe.m_minStationLevel}, {recipe.m_resources.Length} requirement(s)");
     }
 
-    public bool RefreshRecipe(KyContribution c, string id)
+    public bool RefreshRecipe(KyContribution contribution, string id)
     {
         bool updated = false;
-        if (c != null && c.Recipe != null && c.Prefab != null)
+        if (contribution != null && contribution.Recipe != null && contribution.Prefab != null)
         {
-            if (c.Kind == KyKind.Piece)
+            if (contribution.Kind == KyKind.Piece)
             {
-                Piece piece = c.Prefab.GetComponent<Piece>();
+                Piece piece = contribution.Prefab.GetComponent<Piece>();
                 if (piece != null)
                 {
-                    piece.m_craftingStation = Station(c.Recipe.CraftingStation);
-                    piece.m_resources = Requirements(c.Recipe, id);
+                    piece.m_craftingStation = Station(contribution.Recipe.CraftingStation);
+                    piece.m_resources = Requirements(contribution.Recipe, id);
                     updated = true;
                 }
             }
             else if (ObjectDB.instance != null)
             {
-                string name = $"Recipe_{c.Prefab.name}";
+                string name = $"Recipe_{contribution.Prefab.name}";
                 Recipe recipe = ObjectDB.instance.m_recipes.Find(r => r != null && r.name == name);
                 if (recipe != null)
                 {
-                    FillRecipe(recipe, c, id);
+                    FillRecipe(recipe, contribution, id);
                     updated = true;
                 }
             }

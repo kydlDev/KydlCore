@@ -49,7 +49,7 @@ public sealed class CommandDispatcher
 
         if (handler == null)
         {
-            throw new ArgumentNullException("handler");
+            throw new ArgumentNullException(nameof(handler));
         }
 
         Func<ICommand<TResult>, OperationResponse<TResult>> route = c => handler.Handle((TCommand)c);

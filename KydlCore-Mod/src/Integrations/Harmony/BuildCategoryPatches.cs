@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
@@ -85,8 +84,6 @@ internal static class BuildCategoryPatchInfo
     }
 }
 
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class EnumGetValuesCategories
 {
     private static void Postfix(Type enumType, ref Array __result)
@@ -104,8 +101,6 @@ internal static class EnumGetValuesCategories
     }
 }
 
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class EnumGetNamesCategories
 {
     private static void Postfix(Type enumType, ref string[] __result)
@@ -123,8 +118,6 @@ internal static class EnumGetNamesCategories
     }
 }
 
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class PieceTableUpdateAvailableCategories
 {
     private static void Prefix(PieceTable __instance)
@@ -173,8 +166,6 @@ internal static class PieceTableUpdateAvailableCategories
     }
 }
 
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class ByUsageUpdateTags
 {
     private static void Postfix(ByUsagePieceList __instance, PieceTable pieceTable)
@@ -187,8 +178,6 @@ internal static class ByUsageUpdateTags
     }
 }
 
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class ByUsageTagName
 {
     private static bool Prefix(ByUsagePieceList __instance, int index, ref string __result)
@@ -210,8 +199,6 @@ internal static class ByUsageTagName
     }
 }
 
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class ByUsagePiecesWithTag
 {
     private static void Postfix(ByUsagePieceList __instance, int tagId, PieceTable pieceTable, IList<Piece> resultOut)
@@ -247,8 +234,6 @@ internal static class ByUsagePiecesWithTag
     }
 }
 
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class ByUsageGetTagById
 {
     private static bool Prefix(ByUsagePieceList __instance, int id, ref Piece.UsageTagFlags __result)
@@ -268,8 +253,6 @@ internal static class ByUsageGetTagById
     }
 }
 
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the patch methods by name through reflection")]
 internal static class HudCategoryRefresh
 {
     internal static IEnumerable<MethodBase> Targets()

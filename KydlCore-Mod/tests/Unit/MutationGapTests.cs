@@ -164,10 +164,10 @@ public class MutationGapTests
         public readonly List<LogLevel> Levels = new();
         public readonly List<string> Lines = new();
 
-        public void LogEvent(object sender, LogEventArgs e)
+        public void LogEvent(object sender, LogEventArgs eventArgs)
         {
-            Lines.Add(Convert.ToString(e.Data));
-            Levels.Add(e.Level);
+            Lines.Add(Convert.ToString(eventArgs.Data));
+            Levels.Add(eventArgs.Level);
         }
 
         public void Dispose()

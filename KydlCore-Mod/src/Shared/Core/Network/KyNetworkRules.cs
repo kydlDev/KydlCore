@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Reflection;
 
@@ -12,10 +11,6 @@ namespace KydlCore.Core;
 ///     The pure decisions of KyNetwork (unit-tested): which level needs the mod on every player, which config tag means
 ///     admin-only.
 /// </summary>
-[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
-    Justification =
-        "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is " +
-        "null-checked and logged")]
 public static class KyNetworkRules
 {
     private const string AdminOnlyField = "IsAdminOnly";

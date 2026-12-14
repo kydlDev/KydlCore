@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using KydlCore.Common;
 using KydlCore.Core;
@@ -49,10 +48,6 @@ internal enum ControlKind
 ///     <c>ConfigEntryBase.BoxedValue</c>. Tags are read by member NAME, because the mods each ship their own
 ///     <c>ConfigurationManagerAttributes</c> class.
 /// </summary>
-[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
-    Justification =
-        "The game and BepInEx keep these members private and offer no public way to reach them; every lookup is " +
-        "null-checked and logged")]
 internal static partial class ConfigControlMap
 {
     private const string BrowsableName = "Browsable",
