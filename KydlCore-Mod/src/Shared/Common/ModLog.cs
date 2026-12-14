@@ -31,6 +31,7 @@ public static partial class ModLog
     }
 
     // ---- look of a log line: edit here and nowhere else ------------------------------------------------------------
+    private const int MaxOkSeen = 500;
     private const string TimeFormat = "yyyy-MM-dd HH:mm:ss.fff";
     private const string LineFormat = "{0} - {1}"; // {0} = date & time, {1} = the message
 
@@ -260,7 +261,7 @@ public static partial class ModLog
             return;
         }
 
-        if (OkSeen.Count > 500)
+        if (OkSeen.Count > MaxOkSeen)
         {
             OkSeen.Clear();
         }

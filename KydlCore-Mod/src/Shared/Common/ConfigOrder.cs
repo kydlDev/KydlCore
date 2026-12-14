@@ -12,11 +12,12 @@ namespace KydlCore.Common;
 /// </summary>
 public static class ConfigOrder
 {
+    private const int LastOrderValue = -1000;
     /// <summary>The Order value of the first entry of a category.</summary>
     public static int FirstOrder { get; } = 1000;
 
     /// <summary>The Order value of the last entry of a category.</summary>
-    public static int LastOrder { get; } = -1000;
+    public static int LastOrder { get; } = LastOrderValue;
 
     /// <summary>Same as the full overload; range take their default values (null).</summary>
     public static ConfigDescription First(string description)

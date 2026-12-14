@@ -14,6 +14,12 @@ namespace KydlCore.Ui;
 /// </summary>
 public static partial class UiControls
 {
+    private const float PercentScale = 100f;
+    private const int PadSide10 = 10;
+    private const int PadTop5 = 5;
+    private const int RowSide8 = 8;
+    private const int KnobOn = 24;
+    private const int PadTop6 = 6;
     private const int B4 = 4;
     private const int B14 = 14;
     private const int MarginLeft3 = 3;
@@ -87,7 +93,7 @@ public static partial class UiControls
         b.style.fontSize = UiKit.ButtonSize;
         UiKit.Borders(b, 1, UiKit.Border);
         UiKit.Radius(b, B4);
-        UiKit.Pad(b, 6, B14);
+        UiKit.Pad(b, PadTop6, B14);
         b.style.flexShrink = 0;
         b.style.marginLeft = MarginLeft3;
         b.style.marginRight = MarginRight3;
@@ -117,7 +123,7 @@ public static partial class UiControls
             pressed = true;
             show();
             UiLog.Verbose(
-                $"Ui: button '{text}' down, dimmed {(PressDim * 100f).ToString("0")}% for at least {PressFeedbackMs} " +
+                $"Ui: button '{text}' down, dimmed {(PressDim * PercentScale).ToString("0")}% for at least {PressFeedbackMs} " +
                 $"ms");
         });
         b.RegisterCallback<PointerUpEvent>(e => b.schedule.Execute(() =>
@@ -151,7 +157,7 @@ public static partial class UiControls
         b.style.fontSize = UiKit.FontSize;
         UiKit.Borders(b, 1, UiKit.Border);
         UiKit.Radius(b, B4);
-        UiKit.Pad(b, B5, 10);
+        UiKit.Pad(b, B5, PadSide10);
         b.style.unityTextAlign = TextAnchor.MiddleLeft;
         b.style.flexShrink = 0;
         b.style.marginLeft = 0;
@@ -330,7 +336,7 @@ public static partial class UiControls
         input.style.fontSize = size;
         UiKit.Borders(input, 1, UiKit.Border);
         UiKit.Radius(input, Input4);
-        UiKit.Pad(input, 5, Input8);
+        UiKit.Pad(input, PadTop5, Input8);
         input.style.unityTextAlign = TextAnchor.MiddleLeft;
         f.RegisterCallback<FocusInEvent>(e => UiKit.Borders(input, 1, UiKit.Gold));
         f.RegisterCallback<FocusOutEvent>(e => UiKit.Borders(input, 1, UiKit.Border));
@@ -362,7 +368,7 @@ public static partial class UiControls
         row.style.flexDirection = FlexDirection.Row;
         row.style.alignItems = Align.Center;
         row.style.flexShrink = 0;
-        UiKit.Pad(row, Row5, 8);
+        UiKit.Pad(row, Row5, RowSide8);
         UiKit.Radius(row, Row4);
         row.style.marginRight = MarginRight6;
         UiKit.Fade(row, "background-color");
@@ -439,7 +445,7 @@ public static partial class UiControls
         }
 
         sw.style.backgroundColor = state ? UiKit.GoldDim : UiKit.Track;
-        knob.style.left = state ? 24 : State2;
+        knob.style.left = state ? KnobOn :  State2;
         knob.style.backgroundColor = state ? UiKit.Gold : UiKit.TextDim;
     }
 }

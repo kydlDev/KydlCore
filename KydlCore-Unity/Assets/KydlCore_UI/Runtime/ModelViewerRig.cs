@@ -19,6 +19,10 @@ namespace KydlCore.Ui;
 /// </summary>
 internal sealed class ModelViewerRig : IModelScene
 {
+    private const float NearRadiusFactor = 1.2f;
+    private const float MaxNearClip = 0.5f;
+    private const float AmbientBlue = 0.9f;
+    private const float FillYaw = 45f;
     private const int Layer31 = 31;
     private const float NearClipPlane0_02 = 0.02f;
     private const float FarClipPlane200 = 200f;
@@ -93,7 +97,7 @@ internal sealed class ModelViewerRig : IModelScene
 
         AddLight(camGo.transform, "KeyLight", new Vector3(25f, 30f, 0f),
             _settings.KeyLight); // from up-left behind the camera
-        AddLight(camGo.transform, "FillLight", new Vector3(-Vector310, -45f, 0f),
+        AddLight(camGo.transform, "FillLight", new Vector3(-Vector310, -FillYaw, 0f),
             _settings.FillLight); // softer from the right
         Log("ModelViewerRig: made at " + V(Park) + ", layer " + _layer + ", fov " + FieldOfView + " deg, background " +
             background + ", " + _settings);
@@ -243,7 +247,7 @@ internal sealed class ModelViewerRig : IModelScene
         _camera.transform.position = target + new Vector3(x, y, z);
         _camera.transform.LookAt(target, Vector3.up);
         // the nearest model point is at least this far from the camera; the near plane stays just in front of it
-        _camera.nearClipPlane = Mathf.Clamp(distance - pan.magnitude - _radius * 1.2f, F0_01, 0.5f);
+        _camera.nearClipPlane = Mathf.Clamp(distance - pan.magnitude - _radius * NearRadiusFactor, F0_01, MaxNearClip);
         RenderLit();
         _renders++;
         float now = Time.realtimeSinceStartup;
@@ -387,7 +391,7 @@ internal sealed class ModelViewerRig : IModelScene
 
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight =
-                new Color(_settings.Ambient, _settings.Ambient * Ambient0_95, _settings.Ambient * 0.9f); // slightly warm grey
+                new Color(_settings.Ambient, _settings.Ambient * Ambient0_95, _settings.Ambient * AmbientBlue); // slightly warm grey
             RenderSettings.ambientIntensity = 1f;
             RenderSettings.fog = false;
             _camera.Render();

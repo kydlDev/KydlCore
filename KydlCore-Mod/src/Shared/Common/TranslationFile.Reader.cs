@@ -10,6 +10,7 @@ namespace KydlCore.Common;
 /// <summary>The reading and quoting side of the translation files (split from TranslationFile, class size).</summary>
 internal static partial class TranslationFile
 {
+    private const int FirstPrintable = 0x20;
     private const int I4 = 4;
 
     /// <summary>
@@ -189,7 +190,7 @@ internal static partial class TranslationFile
                     sb.Append("\\t");
                     break;
                 default:
-                    if (c < 0x20)
+                    if (c < FirstPrintable)
                     {
                         sb.Append("\\u").Append(((int)c).ToString("x4"));
                     }

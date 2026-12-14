@@ -15,6 +15,9 @@ namespace KydlCore.Ui;
 /// </summary>
 public sealed class UiColorPicker
 {
+    private const float Percent = 100f;
+    private const float Half = 0.5f;
+    private const float ThreeQuarters = 0.75f;
     private const int Height26 = 26;
     private const int _preview4 = 4;
     private const int MarginTop8 = 8;
@@ -132,7 +135,7 @@ public sealed class UiColorPicker
         Root.Add(UiControls.Row("Blue", _b.Root));
         if (brightness)
         {
-            _bright = new UiSlider(0, 100, v * 100f, "0", OnBrightness, new[] { 0f, F0_25, 0.5f, 0.75f, 1f });
+            _bright = new UiSlider(0, Percent, v * Percent, "0", OnBrightness, new[] { 0f, F0_25, Half, ThreeQuarters, 1f });
             Root.Add(UiControls.Row("Brightness", _bright.Root));
         }
 

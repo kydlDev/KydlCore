@@ -11,6 +11,8 @@ namespace KydlCore.Ui;
 /// </summary>
 public static partial class UiKit
 {
+    private const int HeadPad12 = 12;
+    private const int BodyPad18 = 18;
     private const int Width760 = 760;
     private const int Percent60 = 60;
     private const int Percent5 = 5;
@@ -54,7 +56,7 @@ public static partial class UiKit
         head.style.justifyContent = Justify.SpaceBetween;
         head.style.alignItems = Align.Center;
         head.style.flexShrink = 0;
-        Pad(head, 12, Head18);
+        Pad(head, HeadPad12, Head18);
         head.style.borderBottomWidth = 1;
         head.style.borderBottomColor = Border;
         Label t = Label(title, TitleSize, TabColor, true); // the mod name as written (PascalCase), red (D-048)
@@ -65,7 +67,7 @@ public static partial class UiKit
         Drag(head, w);
 
         var body = new UiScroll(title);
-        Pad(body.Content, Content14, 18);
+        Pad(body.Content, Content14, BodyPad18);
         w.Add(body.Root);
 
         Label foot = Label(footer ?? "", SmallSize, TextDim);

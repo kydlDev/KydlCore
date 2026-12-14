@@ -13,6 +13,7 @@ namespace KydlCore.Ui;
 internal sealed class ViewerSettings
 {
     // Ranges: the Tunables in ModSettings use these same numbers.
+    private const float Epsilon = 1e-6f;
     internal const float
         RotateSpeedMin = 0.05f, RotateSpeedMax = 2f, RotateSpeedDefault = 0.4f; // degrees per UI pixel dragged
 
@@ -127,7 +128,7 @@ internal sealed class ViewerSettings
     private static float Fix(string name, float v, float min, float max, float def, ref int changed, Action<string> log)
     {
         float r = float.IsNaN(v) || float.IsInfinity(v) ? def : Math.Max(min, Math.Min(max, v));
-        if (!(Math.Abs(r - v) <= 1e-6f)) // changed (a NaN or infinite value always counts as changed)
+        if (!(Math.Abs(r - v) <= Epsilon)) // changed (a NaN or infinite value always counts as changed)
         {
             changed++;
             if (log != null)

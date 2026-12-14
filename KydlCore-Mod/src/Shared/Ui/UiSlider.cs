@@ -16,6 +16,8 @@ namespace KydlCore.Ui;
 /// </summary>
 public sealed class UiSlider
 {
+    private const int InnerPad5 = 5;
+    private const float PercentScale = 100f;
     private const int MinHeight34 = 34;
     private const int MarginRight10 = 10;
     private const int Height24 = 24;
@@ -138,7 +140,7 @@ public sealed class UiSlider
         inner.style.fontSize = UiKit.SmallSize + 1;
         UiKit.Borders(inner, 1, UiKit.Border);
         UiKit.Radius(inner, Inner4);
-        UiKit.Pad(inner, 5, Inner8);
+        UiKit.Pad(inner, InnerPad5, Inner8);
         _input.RegisterCallback<FocusInEvent>(e =>
         {
             _editing = true;
@@ -288,7 +290,7 @@ public sealed class UiSlider
             }
 
             e.StopPropagation();
-            UiLog.Verbose($"UiSlider: mark {(fraction * 100f).ToString("0", CultureInfo.InvariantCulture)}% clicked");
+            UiLog.Verbose($"UiSlider: mark {(fraction * PercentScale).ToString("0", CultureInfo.InvariantCulture)}% clicked");
             Set(Mathf.Lerp(Min, Max, fraction));
         });
         _marks.Add(hit);

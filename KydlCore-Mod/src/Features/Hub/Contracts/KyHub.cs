@@ -24,6 +24,7 @@ namespace KydlCore.Features.Hub.Contracts;
 /// </summary>
 public static class KyHub
 {
+    private const int DefaultRefreshSeconds = 2;
     private const int Times1000 = 1000;
 
     internal static readonly HubModel Model = new();
@@ -85,14 +86,14 @@ public static class KyHub
     public static KyTab AddPage(string modGuid, string id, string title, Func<KyPage> build)
     {
         ModLog.Verbose("KyHub.AddPage: overload without order, refreshSeconds (defaults used)");
-        return AddPage(modGuid, id, title, build, 0, 2);
+        return AddPage(modGuid, id, title, build, 0, DefaultRefreshSeconds);
     }
 
     /// <summary>Same as the full overload; refreshSeconds take their default values (2).</summary>
     public static KyTab AddPage(string modGuid, string id, string title, Func<KyPage> build, int order)
     {
         ModLog.Verbose("KyHub.AddPage: overload without refreshSeconds (defaults used)");
-        return AddPage(modGuid, id, title, build, order, 2);
+        return AddPage(modGuid, id, title, build, order, DefaultRefreshSeconds);
     }
 
     /// <summary>
@@ -172,14 +173,14 @@ public static class KyHub
     public static bool SetGroupPage(string modGuid, string group, Func<KyPage> build)
     {
         ModLog.Verbose("KyHub.SetGroupPage: overload without atTop, refreshSeconds (defaults used)");
-        return SetGroupPage(modGuid, group, build, true, 2);
+        return SetGroupPage(modGuid, group, build, true, DefaultRefreshSeconds);
     }
 
     /// <summary>Same as the full overload; refreshSeconds take their default values (2).</summary>
     public static bool SetGroupPage(string modGuid, string group, Func<KyPage> build, bool atTop)
     {
         ModLog.Verbose("KyHub.SetGroupPage: overload without refreshSeconds (defaults used)");
-        return SetGroupPage(modGuid, group, build, atTop, 2);
+        return SetGroupPage(modGuid, group, build, atTop, DefaultRefreshSeconds);
     }
 
     /// <summary>

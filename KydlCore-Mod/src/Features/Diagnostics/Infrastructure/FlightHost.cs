@@ -27,6 +27,9 @@ namespace KydlCore.Features.Diagnostics.Infrastructure;
 /// </summary>
 internal static partial class FlightHost
 {
+    private const double MaxSampleSeconds = 10.0;
+    private const int MaxWindowSeconds = 600;
+    private const int MinSamples = 2;
     private const double Max0_25 = 0.25;
     private const int Max30 = 30;
     private const int Min2400 = 2400;
@@ -72,17 +75,17 @@ internal static partial class FlightHost
 
     private static double Interval()
     {
-        return Math.Max(Max0_25, Math.Min(10.0, ModSettings.FlightSampleSeconds.Value));
+        return Math.Max(Max0_25, Math.Min(MaxSampleSeconds, ModSettings.FlightSampleSeconds.Value));
     }
 
     private static double Window()
     {
-        return Math.Max(Max30, Math.Min(600, ModSettings.FlightWindowSeconds.Value));
+        return Math.Max(Max30, Math.Min(MaxWindowSeconds, ModSettings.FlightWindowSeconds.Value));
     }
 
     private static int Capacity()
     {
-        return Math.Max(2, Math.Min(Min2400, (int)Math.Ceiling(Window() / Interval()) + 1));
+        return Math.Max(MinSamples, Math.Min(Min2400, (int)Math.Ceiling(Window() / Interval()) + 1));
     }
 
     // ---- start / stop (DiagnosticsFeature)
