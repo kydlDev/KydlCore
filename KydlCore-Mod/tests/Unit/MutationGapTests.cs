@@ -65,6 +65,27 @@ public sealed class MutationGapTests : IDisposable
     }
 
     [Test]
+    public void ContributionRecord_Equals_NeedsEveryPartToMatch()
+    {
+        var r = new ContributionRecord("a", "g", "p");
+        Assert.That(r.Equals((object)new ContributionRecord("a", "g", "p")), Is.True);
+        Assert.That(r.Equals((object)new ContributionRecord("b", "g", "p")), Is.False);
+        Assert.That(r.Equals((object)new ContributionRecord("a", "h", "p")), Is.False);
+        Assert.That(r.Equals((object)new ContributionRecord("a", "g", "q")), Is.False);
+        Assert.That(r.Equals("a"), Is.False);
+    }
+
+    [Test]
+    public void ContributionRecord_HashCode_MixesEveryPart()
+    {
+        var r = new ContributionRecord("a", "g", "p");
+        int expected = unchecked((("a".GetHashCode() * 397) ^ ("g".GetHashCode() * 397)) ^ "p".GetHashCode());
+        Assert.That(r.GetHashCode(), Is.EqualTo(expected));
+        Assert.That(default(ContributionRecord).GetHashCode(), Is.EqualTo(0));
+        Assert.That(new ContributionRecord("a", "g", "q").GetHashCode(), Is.Not.EqualTo(r.GetHashCode()));
+    }
+
+    [Test]
     public void ContributionBook_Refusals_NameTheIdThePrefabAndTheHolder()
     {
         var b = new ContributionBook();
