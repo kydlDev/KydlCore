@@ -44,12 +44,13 @@ public class LoggingRulesTests
     // as blocks (same loop risk as the listeners, see IsLogListener)
     // /Harmony/ServerSync/ is the vendored third-party ServerSync library (blaxxun/Tykea, kept identical to upstream);
     // user decision 2026-11-25: exempt from rule 8, like Sonar
+    private static readonly string[] ExcludedFolders =
+        { "/src/Testing/", "/Harmony/ServerSync/", "/src/Features/Diagnostics/" };
+
     private static IEnumerable<string> SourceFiles()
     {
         return Directory.GetFiles(TestPaths.Src, "*.cs", SearchOption.AllDirectories)
-            .Where(f => !IsLogListener(f) && !f.Replace('\\', '/').Contains("/src/Testing/") &&
-                        !f.Replace('\\', '/').Contains("/Harmony/ServerSync/") &&
-                        !f.Replace('\\', '/').Contains("/src/Features/Diagnostics/") &&
+            .Where(f => !IsLogListener(f) && !ExcludedFolders.Any(x => f.Replace('\\', '/').Contains(x)) &&
                         !LoggerFiles.Contains(Path.GetFileName(f)));
     }
 
@@ -84,8 +85,9 @@ public class LoggingRulesTests
         for (int i = 0; i + 1 < lines.Length; i++)
         {
             Match m = Signature.Match(lines[i]);
-            if (!m.Success || lines[i + 1].Trim() != "{" || NotMethods.Contains(m.Groups[2].Value) ||
-                NotMethods.Contains(m.Groups[1].Value) || m.Groups[1].Value.Contains("="))
+            bool notMethod = NotMethods.Contains(m.Groups[2].Value) || NotMethods.Contains(m.Groups[1].Value) ||
+                             m.Groups[1].Value.Contains("=");
+            if (!m.Success || lines[i + 1].Trim() != "{" || notMethod)
             {
                 continue;
             }

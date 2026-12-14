@@ -28,6 +28,12 @@ internal enum CaptureStep
 /// </summary>
 internal static class KeyCaptureRules
 {
+    private static readonly HashSet<KeyCode> Modifiers = new()
+    {
+        KeyCode.LeftShift, KeyCode.RightShift, KeyCode.LeftControl, KeyCode.RightControl, KeyCode.LeftAlt,
+        KeyCode.RightAlt
+    };
+
     /// <summary>Shift, Control and Alt (left or right) are the modifiers of a shortcut.</summary>
     internal static bool IsModifier(KeyCode key)
     {
@@ -36,9 +42,7 @@ internal static class KeyCaptureRules
             ModLog.Every("KeyCaptureRules.IsModifier", CoreLog.Brief, $"KeyCaptureRules.IsModifier(key={CoreLog.Shown(key)})");
         }
 
-        return key == KeyCode.LeftShift || key == KeyCode.RightShift || key == KeyCode.LeftControl ||
-               key == KeyCode.RightControl ||
-               key == KeyCode.LeftAlt || key == KeyCode.RightAlt;
+        return Modifiers.Contains(key);
     }
 
     /// <summary>

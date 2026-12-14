@@ -22,6 +22,9 @@ namespace KydlCore.Testing.TestHooks;
 /// </summary>
 internal static partial class ItemLookTestHooks
 {
+    private static bool NamedLikeALogo(string lower, string tex)
+        => lower.Contains("logo") || lower.Contains("banner") || tex.Equals("icon", StringComparison.OrdinalIgnoreCase);
+
     private const int Length60 = 60;
     private const int Substring60 = 60;
 
@@ -68,8 +71,7 @@ internal static partial class ItemLookTestHooks
             string tex = icon != null && icon.texture != null ? icon.texture.name : "";
             float w = icon != null ? icon.rect.width : 0f, h = icon != null ? icon.rect.height : 0f;
             string lower = (tex + " " + (icon != null ? icon.name : "")).ToLowerInvariant();
-            bool iconBad = icon == null || Math.Min(w, h) < 64f || lower.Contains("logo") || lower.Contains("banner") ||
-                           tex.Equals("icon", StringComparison.OrdinalIgnoreCase);
+            bool iconBad = icon == null || Math.Min(w, h) < 64f || NamedLikeALogo(lower, tex);
             if (nameBad)
             {
                 badName++;

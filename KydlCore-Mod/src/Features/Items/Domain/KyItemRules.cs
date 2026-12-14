@@ -145,6 +145,10 @@ internal static class KyItemRules
     private static bool GoodChar(char ch)
     {
         CoreLog.Every("KyItemRules.GoodChar:139", CoreLog.Brief, "KyItemRules.GoodChar returns");
-        return (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_' || ch == '-' || ch == '.';
+        return IsLowerOrDigit(ch) || IsNameSeparator(ch);
     }
+
+    private static bool IsLowerOrDigit(char ch) => (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9');
+
+    private static bool IsNameSeparator(char ch) => ch == '_' || ch == '-' || ch == '.';
 }
