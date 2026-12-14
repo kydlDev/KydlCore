@@ -80,21 +80,9 @@ public static partial class UiControls
             }
 
             sliders.Clear();
-            sliders.Add(Row("Red", Slider(0, Slider255, c.r * Times255, "0", v =>
-            {
-                c.r = v / DivideBy255;
-                Apply(false);
-            })));
-            sliders.Add(Row("Green", Slider(0, Slider255, c.g * Times255, "0", v =>
-            {
-                c.g = v / DivideBy255;
-                Apply(false);
-            })));
-            sliders.Add(Row("Blue", Slider(0, Slider255, c.b * Times255, "0", v =>
-            {
-                c.b = v / DivideBy255;
-                Apply(false);
-            })));
+            sliders.Add(ChannelRow("Red", c.r, v => { c.r = v / DivideBy255; Apply(false); }));
+            sliders.Add(ChannelRow("Green", c.g, v => { c.g = v / DivideBy255; Apply(false); }));
+            sliders.Add(ChannelRow("Blue", c.b, v => { c.b = v / DivideBy255; Apply(false); }));
         }
 
         foreach (string p in Palette)
@@ -120,9 +108,7 @@ public static partial class UiControls
         });
         field.style.width = Width130;
         field.style.flexGrow = 0;
-        VisualElement hexRow = Row("Hex", field);
-        field.style.flexGrow = 0;
-        box.Add(hexRow);
+        box.Add(Row("Hex", field));
         RebuildSliders();
         preview.style.backgroundColor = c;
         Action<string> set = h =>
@@ -145,6 +131,12 @@ public static partial class UiControls
 
             return (colorPicker, set);
         }
+    }
+
+    private static VisualElement ChannelRow(string name, float value, Action<float> changed)
+    {
+        UiLog.Verbose($"UiControls.ChannelRow({name})");
+        return Row(name, Slider(0, Slider255, value * Times255, "0", changed));
     }
 
     private static Color ParsedOrWhite(string hex)

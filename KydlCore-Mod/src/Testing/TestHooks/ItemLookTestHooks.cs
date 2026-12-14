@@ -111,14 +111,24 @@ internal static partial class ItemLookTestHooks
         tally.Add(nameBad, descBad, iconBad, iconShared);
 
         ModLog.Info(
-            $"ItemLook: {e.Prefab} [{e.Kind}] name='{shown}' (token {token}){Flag(nameBad, " BAD-NAME")} " +
-            $"desc='{Trim(shownDesc)}'{Flag(descBad, " BAD-DESC")} " +
+            $"ItemLook: {e.Prefab} [{e.Kind}] name='{shown}' (token {token}){Flag(nameBad, Mark.Name)} " +
+            $"desc='{Trim(shownDesc)}'{Flag(descBad, Mark.Desc)} " +
             $"icon={(icon != null ? icon.name : "none")} " +
             $"texture='{tex}'" +
-            $" {w:0}x{h:0}{Flag(iconBad, " BAD-ICON")}{Flag(iconShared, " SHARED-ICON")}");
+            $" {w:0}x{h:0}{Flag(iconBad, Mark.Icon)}{Flag(iconShared, Mark.Shared)}");
     }
 
-    private static string Flag(bool on, string text) => on ? text : "";
+    private enum Mark
+    {
+        Name,
+        Desc,
+        Icon,
+        Shared
+    }
+
+    private static readonly string[] Marks = { " BAD-NAME", " BAD-DESC", " BAD-ICON", " SHARED-ICON" };
+
+    private static string Flag(bool on, Mark mark) => on ? Marks[(int)mark] : "";
 
     private static bool BadText(string shown, string token)
     {
