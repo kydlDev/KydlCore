@@ -12,6 +12,7 @@ namespace KydlCore.Common;
 /// <summary>Helpers the per-mod Testing/TestHooks.cs files share (KydlCore D-084).</summary>
 public static class TestLabSupport
 {
+    private const int SelfTestShown = 200;
     private const int Length600 = 600;
     private const int Length160 = 160;
     private const int Substring160 = 160;
@@ -87,7 +88,7 @@ public static class TestLabSupport
                 }
             }
 
-            ModLog.Info(ctx, $"TestLab self-test {m.Name} -> {(r.Length > 200 ? r.Substring(0, 200) : r)}");
+            ModLog.Info(ctx, $"TestLab self-test {m.Name} -> {(r.Length > SelfTestShown ? r.Substring(0, SelfTestShown) : r)}");
         }
 
         if (pass + skip + fail == 0)

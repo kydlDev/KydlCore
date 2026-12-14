@@ -23,6 +23,7 @@ namespace KydlCore.Ui;
 /// </summary>
 public static partial class UiKit
 {
+    private const int NameExtra = 2;
     private const int SortingOrder500 = 500;
     private const float TimeValue0_12 = 0.12f;
 
@@ -44,7 +45,7 @@ public static partial class UiKit
     ///     Text size of the NAMES (setting and switch names). KydlCore build: a little bigger than normal text instead
     ///     of bold (D-043); the others = FontSize.
     /// </summary>
-    public static int NameSize { get; } = FontSize + 2;
+    public static int NameSize { get; } = FontSize + NameExtra;
 
     // window height and top edge in % of the screen (the window is centred up and down); KydlCore build: 80% high
     // (D-048), the others 70%

@@ -15,6 +15,7 @@ namespace KydlCore.Common;
 /// </summary>
 public static class KyIcons
 {
+    private const float LightTilt = 5f;
     private const float FarClipPlane100000 = 100000f;
     private const float F180 = 180f;
     private const float DivideBy2 = 2f;
@@ -79,7 +80,7 @@ public static class KyIcons
                 size / Mathf.Tan(request.FieldOfView * Mathf.Deg2Rad) * request.DistanceMultiplier);
             light.type = LightType.Directional;
             light.cullingMask = 1 << Layer;
-            light.transform.rotation = Quaternion.Euler(5f, F180, 5f);
+            light.transform.rotation = Quaternion.Euler(LightTilt, F180, LightTilt);
             var target = RenderTexture.GetTemporary(request.Width, request.Height, 24, RenderTextureFormat.ARGB32);
             RenderTexture before = RenderTexture.active;
             cam.targetTexture = target;

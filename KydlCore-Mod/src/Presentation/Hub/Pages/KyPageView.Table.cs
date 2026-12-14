@@ -12,6 +12,7 @@ namespace KydlCore.Presentation.Hub.Pages;
 
 internal static partial class KyPageView
 {
+    private const float FirstColumnWidth = 170f;
     private const int MarginTop3 = 3;
     private const int MarginBottom3 = 3;
     private const float F100 = 100f;
@@ -79,7 +80,7 @@ internal static partial class KyPageView
     private static float ColWidth(int column)
     {
         ModLog.Every("KyPageView.ColWidth:353", CoreLog.Brief, "KyPageView.ColWidth returns");
-        return column == 0 ? 170f : F100;
+        return column == 0 ? FirstColumnWidth : F100;
     }
 
     private static Label Track(Label l, List<Label> live)

@@ -11,6 +11,8 @@ namespace KydlCore.Ui;
 /// </summary>
 internal static class ViewerMath
 {
+    private const double HalfTurn = 180.0;
+    private const double FullTurn = 360.0;
     private const float VerticalFovDeg179 = 179f;
     private const float VerticalFovDeg30 = 30f;
     private const float Aspect0_01 = 0.01f;
@@ -84,14 +86,14 @@ internal static class ViewerMath
         }
 
         double y = yaw % 360.0;
-        if (y > 180.0)
+        if (y > HalfTurn)
         {
-            y -= 360.0;
+            y -= FullTurn;
         }
 
-        if (y <= -180.0)
+        if (y <= -HalfTurn)
         {
-            y += 360.0;
+            y += FullTurn;
         }
 
         return (float)y;

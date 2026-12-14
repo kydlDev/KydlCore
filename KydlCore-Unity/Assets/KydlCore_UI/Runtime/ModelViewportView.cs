@@ -15,6 +15,7 @@ namespace KydlCore.Ui;
 /// </summary>
 internal static class ModelViewportView
 {
+    private const float MinUiScale = 0.25f;
     private const int MarginTop10 = 10;
     private const int Frame4 = 4;
 
@@ -263,7 +264,7 @@ internal static class ModelViewportView
             }
 
             float height = s.targetTexture != null ? s.targetTexture.height : Screen.height;
-            return Mathf.Clamp(height / s.referenceResolution.y, 0.25f, F8);
+            return Mathf.Clamp(height / s.referenceResolution.y, MinUiScale, F8);
         }
 
         private void Changed(bool changed, string why)

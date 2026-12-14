@@ -17,6 +17,7 @@ namespace KydlCore.Common;
 /// </summary>
 public static partial class KySkills
 {
+    private const int DefaultLossPercent = 5;
     private sealed class SkillSettings
     {
         internal float Factor = 1f;
@@ -34,7 +35,7 @@ public static partial class KySkills
     public static bool Configure(ConfigFile config, ConfigSync sync, Skills.SkillType type, string section)
     {
         ModLog.Verbose("KySkills.Configure: overload without defaultLossPercent (defaults used)");
-        return ConfigureCore(ModContexts.For(Assembly.GetCallingAssembly()), config, sync, type, section, 5);
+        return ConfigureCore(ModContexts.For(Assembly.GetCallingAssembly()), config, sync, type, section, DefaultLossPercent);
     }
 
     /// <summary>

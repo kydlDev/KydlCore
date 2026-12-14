@@ -14,6 +14,7 @@ namespace KydlCore.Ui;
 /// </summary>
 internal sealed class TabBar
 {
+    private const int PadSide22 = 22;
     private const int MarginTop8 = 8;
     private const int MarginRight4 = 4;
     private const int BorderBottomWidth3 = 3;
@@ -46,7 +47,7 @@ internal sealed class TabBar
             b.style.marginRight = MarginRight4;
             b.style.marginTop = 0;
             b.style.marginBottom = 0;
-            UiKit.Pad(b, MarginTop8, 22);
+            UiKit.Pad(b, MarginTop8, PadSide22);
             b.style.borderTopWidth = 0;
             b.style.borderLeftWidth = 0;
             b.style.borderRightWidth = 0;

@@ -17,6 +17,7 @@ namespace KydlCore.ServerSync;
 
 public partial class ConfigSync
 {
+    private const double CacheSeconds = 60;
     private void RPC_FromServerConfigSync(ZRpc rpc, ZPackage package)
     {
         lockedConfigChanged += serverLockedSettingChanged;
@@ -72,7 +73,7 @@ public partial class ConfigSync
                 {
                     dataFragments = new SortedDictionary<int, byte[]>();
                     configValueCache[cacheKey] = dataFragments;
-                    cacheExpirations.Add(new KeyValuePair<long, string>(KyClock.Now.AddSeconds(60).Ticks,
+                    cacheExpirations.Add(new KeyValuePair<long, string>(KyClock.Now.AddSeconds(CacheSeconds).Ticks,
                         cacheKey));
                 }
 

@@ -16,6 +16,9 @@ namespace KydlCore.Features.Diagnostics.Infrastructure;
 /// </summary>
 internal static partial class FlightHost
 {
+    private const int ErrorShortLength = 400;
+    private const int ReasonShortLength = 200;
+    private const double ManualGapSeconds = 5;
     private const int Why400 = 400;
     private const int Ordinal60 = 60;
     private const int Plus10 = 10;
@@ -54,7 +57,7 @@ internal static partial class FlightHost
             if (failed)
             {
                 PendingDumps.Enqueue(new KeyValuePair<string, string>("testlab",
-                    $"TestLab failed: {test} - {TriggerRules.Short(why, 200)}"));
+                    $"TestLab failed: {test} - {TriggerRules.Short(why, ReasonShortLength)}"));
             }
         }
     }
@@ -110,9 +113,9 @@ internal static partial class FlightHost
                 return;
             }
 
-            _book.Note(new FlightNote(Now, source, $"ERROR {TriggerRules.Short(text, 400)}"));
+            _book.Note(new FlightNote(Now, source, $"ERROR {TriggerRules.Short(text, ErrorShortLength)}"));
             PendingDumps.Enqueue(new KeyValuePair<string, string>($"error:{source}",
-                $"error in {source}: {TriggerRules.Short(text, 200)}"));
+                $"error in {source}: {TriggerRules.Short(text, ReasonShortLength)}"));
         }
     }
 
@@ -139,7 +142,7 @@ internal static partial class FlightHost
 
             _book.Note(new FlightNote(Now, c.Name, $"CHECK OFF: {text}"));
             PendingDumps.Enqueue(new KeyValuePair<string, string>($"check-off:{c.Name}",
-                $"CHECK OFF in {c.Name}: {TriggerRules.Short(text, 200)}"));
+                $"CHECK OFF in {c.Name}: {TriggerRules.Short(text, ReasonShortLength)}"));
         }
     }
 
@@ -303,7 +306,7 @@ internal static partial class FlightHost
 
     private static double ManualGap(string kind)
     {
-        return kind.StartsWith("manual", StringComparison.Ordinal) ? 5 : Ordinal60;
+        return kind.StartsWith("manual", StringComparison.Ordinal) ? ManualGapSeconds : Ordinal60;
     }
 
     private static void WarnSoon(string text)
