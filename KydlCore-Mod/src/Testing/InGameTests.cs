@@ -238,27 +238,23 @@ internal static class InGameTests
         bool openAfter = KyUi.IsOpen(guid, id) && KyUi.AnyOpen;
         KyWindow second = KyUi.Open(guid, id, new VisualElement(), () => closed++);
         bool replaced = closed == 1 && KyUi.IsOpen(guid, id);
-        bool refused;
-        // the blank id is refused with a warning ON PURPOSE: written as Info, counted here
-        using (ExpectedWarning expected = ModLog.ExpectWarning("KyUi.Open: refused"))
-        {
-            refused = KyUi.Open(guid, " ", new VisualElement()) == null && expected.Count == 1;
-        }
-
+        bool refused = BlankIdRefused(guid);
         second.Close();
         second.Close();
         bool done = !KyUi.IsOpen(guid, id) && closed == 2 && KyUi.AnyOpen == wasOpen;
         ModLog.Check("KC-05 KyUi window", closed, Closed2, 0, "onClosed calls");
-        if (openAfter && replaced && refused && done)
-        {
-            return
-                $"PASS: window opened, replaced by the same id, closed once; onClosed ran 2 times, any-open back " +
-                $"to {wasOpen}";
-        }
+        return openAfter && replaced && refused && done
+            ? $"PASS: window opened, replaced by the same id, closed once; onClosed ran 2 times, any-open back " +
+              $"to {wasOpen}"
+            : $"FAIL: openAfter {openAfter}, replaced {replaced}, blankIdRefused {refused}, closedClean {done} " +
+              $"(onClosed {closed})";
+    }
 
-        return
-            $"FAIL: openAfter {openAfter}, replaced {replaced}, blankIdRefused {refused}, closedClean {done} " +
-            $"(onClosed {closed})";
+    // the blank id is refused with a warning ON PURPOSE: written as Info, counted here
+    private static bool BlankIdRefused(string guid)
+    {
+        using ExpectedWarning expected = ModLog.ExpectWarning("KyUi.Open: refused");
+        return KyUi.Open(guid, " ", new VisualElement()) == null && expected.Count == 1;
     }
 
     private static string CountNoIcon()

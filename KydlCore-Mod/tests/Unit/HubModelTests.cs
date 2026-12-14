@@ -665,58 +665,9 @@ public class HubModelTests
             {
                 int op = c % 7, m = c / 7 % 4, t = c / 28 % 4, ti = c / 112 % 5;
                 string mod = mods[m], tab = tabs[t];
-                switch (op)
+                if (!Apply(h, model, present, op, (mod, tab, titles[ti], ti)))
                 {
-                    case 0:
-                        if (!h.AddMod(mod, titles[ti]))
-                        {
-                            return false;
-                        }
-
-                        present.Add(mod);
-                        break;
-                    case 1:
-                        if (h.RemoveMod(mod) != present.Remove(mod))
-                        {
-                            return false;
-                        }
-
-                        break;
-                    case 2:
-                        if (!h.AddTab(mod, tab, titles[ti], ti - 2))
-                        {
-                            return false;
-                        }
-
-                        HashSet<string> set;
-                        if (!model.TryGetValue(mod, out set))
-                        {
-                            model[mod] = set = new HashSet<string>();
-                        }
-
-                        set.Add(tab);
-                        break;
-                    case 3:
-                        bool had = model.ContainsKey(mod) && model[mod].Remove(tab);
-                        if (h.RemoveTab(mod, tab) != had)
-                        {
-                            return false;
-                        }
-
-                        break;
-                    case 4:
-                        if (h.SelectMod(mod) != present.Contains(mod))
-                        {
-                            return false;
-                        }
-
-                        break;
-                    case 5:
-                        h.SelectTab(tab);
-                        break;
-                    default:
-                        h.Select(mod, tab);
-                        break;
+                    return false;
                 }
 
                 if (!Invariants(h, present, model, mods))
@@ -729,8 +680,74 @@ public class HubModelTests
         }));
     }
 
+    // one random command on the hub and on the plain model; false when the hub answered differently from the model
+    private static bool Apply(Hub h, TabModel model, HashSet<string> present, int op,
+        (string Mod, string Tab, string Title, int Index) c)
+    {
+        switch (op)
+        {
+            case 0:
+                present.Add(c.Mod);
+                return h.AddMod(c.Mod, c.Title);
+            case 1:
+                return h.RemoveMod(c.Mod) == present.Remove(c.Mod);
+            case 2:
+                return AddTabLike(h, model, c);
+            case 3:
+                bool had = model.ContainsKey(c.Mod) && model[c.Mod].Remove(c.Tab);
+                return h.RemoveTab(c.Mod, c.Tab) == had;
+            case 4:
+                return h.SelectMod(c.Mod) == present.Contains(c.Mod);
+            case 5:
+                h.SelectTab(c.Tab);
+                return true;
+            default:
+                h.Select(c.Mod, c.Tab);
+                return true;
+        }
+    }
+
+    private static bool AddTabLike(Hub h, TabModel model, (string Mod, string Tab, string Title, int Index) c)
+    {
+        if (!h.AddTab(c.Mod, c.Tab, c.Title, c.Index - 2))
+        {
+            return false;
+        }
+
+        if (!model.TryGetValue(c.Mod, out HashSet<string> set))
+        {
+            model[c.Mod] = set = new HashSet<string>();
+        }
+
+        set.Add(c.Tab);
+        return true;
+    }
+
     private sealed class TabModel : Dictionary<string, HashSet<string>>
     {
+    }
+
+    private static bool IsTitleOrdered(Hub h, string[] row1)
+    {
+        string[] titleOrder = row1.Select(g => h.ModTitle(g)).ToArray();
+        for (int i = 1; i < row1.Length; i++)
+        {
+            int cmp = string.Compare(titleOrder[i - 1], titleOrder[i], StringComparison.OrdinalIgnoreCase);
+            if (cmp > 0 || (cmp == 0 && string.CompareOrdinal(row1[i - 1], row1[i]) > 0))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool TabsAreRight(Hub h, TabModel model, string g)
+    {
+        int registered = model.ContainsKey(g) ? model[g].Count : 0;
+        string[] ids = h.TabIds(g);
+        return ids.Length == Math.Max(1, registered) && ids.Distinct().Count() == ids.Length &&
+               h.IsAutoTab(g) == (registered == 0) && ids.All(id => h.TabTitle(g, id) != null);
     }
 
     private static bool Invariants(Hub h, HashSet<string> present, TabModel model,
@@ -743,34 +760,9 @@ public class HubModelTests
             return false;
         }
 
-        string[] titleOrder = row1.Select(g => h.ModTitle(g)).ToArray();
-        for (int i = 1; i < row1.Length; i++)
+        if (!IsTitleOrdered(h, row1) || !allMods.All(g => TabsAreRight(h, model, g)))
         {
-            int cmp = string.Compare(titleOrder[i - 1], titleOrder[i], StringComparison.OrdinalIgnoreCase);
-            if (cmp > 0 || (cmp == 0 && string.CompareOrdinal(row1[i - 1], row1[i]) > 0))
-            {
-                return false;
-            }
-        }
-
-        foreach (string g in allMods)
-        {
-            int registered = model.ContainsKey(g) ? model[g].Count : 0;
-            string[] ids = h.TabIds(g);
-            if (ids.Length != Math.Max(1, registered) || ids.Distinct().Count() != ids.Length)
-            {
-                return false;
-            }
-
-            if (h.IsAutoTab(g) != (registered == 0))
-            {
-                return false;
-            }
-
-            if (ids.Any(id => h.TabTitle(g, id) == null))
-            {
-                return false;
-            }
+            return false;
         }
 
         if (row1.Length == 0)
