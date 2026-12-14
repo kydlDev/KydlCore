@@ -48,8 +48,8 @@ public sealed class UiSlider
     private readonly Action<float> _changed;
     private readonly string _format;
 
-    private readonly VisualElement _hit, _fill, _handle, _marks;
-    private readonly TextField _input;
+    private VisualElement _hit, _fill, _handle, _marks;
+    private TextField _input;
     private bool _editing, _enabled = true;
 
     /// <summary>Same as the full constructor; marks take their default values (null).</summary>
@@ -80,6 +80,29 @@ public sealed class UiSlider
         Root.style.flexShrink = 0;
         Root.style.minHeight = MinHeight34;
 
+        BuildTrack(marks);
+        BuildInput();
+
+        _hit.RegisterCallback<PointerDownEvent>(Press);
+        _hit.RegisterCallback<PointerMoveEvent>(e =>
+        {
+            if (_hit.HasPointerCapture(e.pointerId))
+            {
+                FromX(e.localPosition.x);
+            }
+        });
+        _hit.RegisterCallback<PointerUpEvent>(Release);
+        Value = Mathf.Clamp(value, Min, Max);
+        // KydlCore D-176: on a gamepad A types a value, left / right step it (a 20th of the range, the range may change
+        // later)
+        UiPad.Mark(Root, () => FocusInput(), d => PadBy(d),
+            () => $"Slider {Text(Value)}{(_enabled ? "" : " (disabled)")}");
+        Show();
+    }
+
+    private void BuildTrack(IList<float> marks)
+    {
+        UiLog.Verbose($"UiSlider.BuildTrack({(marks == null ? 0 : marks.Count)} mark(s))");
         var left = new VisualElement();
         left.style.flexGrow = 1;
         left.style.marginRight = MarginRight10;
@@ -126,7 +149,11 @@ public sealed class UiSlider
                 AddMark(Mathf.Clamp01(f));
             }
         }
+    }
 
+    private void BuildInput()
+    {
+        UiLog.Verbose("UiSlider.BuildInput");
         _input = new TextField { maxLength = MaxLength8 };
         _input.style.width = Width90;
         _input.style.flexShrink = 0;
@@ -163,22 +190,6 @@ public sealed class UiSlider
             }
         });
         Root.Add(_input);
-
-        _hit.RegisterCallback<PointerDownEvent>(Press);
-        _hit.RegisterCallback<PointerMoveEvent>(e =>
-        {
-            if (_hit.HasPointerCapture(e.pointerId))
-            {
-                FromX(e.localPosition.x);
-            }
-        });
-        _hit.RegisterCallback<PointerUpEvent>(Release);
-        Value = Mathf.Clamp(value, Min, Max);
-        // KydlCore D-176: on a gamepad A types a value, left / right step it (a 20th of the range, the range may change
-        // later)
-        UiPad.Mark(Root, () => FocusInput(), d => PadBy(d),
-            () => $"Slider {Text(Value)}{(_enabled ? "" : " (disabled)")}");
-        Show();
     }
 
     /// <summary>The current value.</summary>

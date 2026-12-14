@@ -21,30 +21,38 @@ public static partial class UiControls
     private const int S4 = 4;
     private const int S2 = 2;
 
-    /// FollowPlayer's colour editor: preview bar, preset swatches, Red / Green / Blue sliders, hex box. `changed` gets
-    /// "#RRGGBB".
-    public static (VisualElement Root, Action<string> Set) ColorPicker(string hex, Action<string> changed)
+    private static VisualElement ColorFrame(out VisualElement preview, out VisualElement pal, out VisualElement sliders)
     {
-        changed = UiLog.Wrap(changed);
         var box = new VisualElement();
         box.style.flexShrink = 0;
-        Color c = ParsedOrWhite(hex ?? "#FFFFFF");
-        var preview = new VisualElement();
+        preview = new VisualElement();
         preview.style.height = Height26;
         UiKit.Radius(preview, Preview4);
         UiKit.Borders(preview, 1, UiKit.Border);
         box.Add(preview);
 
-        var pal = new VisualElement();
+        pal = new VisualElement();
         pal.style.flexDirection = FlexDirection.Row;
         pal.style.flexWrap = Wrap.Wrap;
         pal.style.flexShrink = 0;
         pal.style.marginTop = MarginTop8;
         pal.style.marginBottom = MarginBottom4;
         box.Add(pal);
-        var sliders = new VisualElement();
+        sliders = new VisualElement();
         sliders.style.flexShrink = 0;
         box.Add(sliders);
+
+        UiLog.Verbose("UiControls.ColorFrame");
+        return box;
+    }
+
+    /// FollowPlayer's colour editor: preview bar, preset swatches, Red / Green / Blue sliders, hex box. `changed` gets
+    /// "#RRGGBB".
+    public static (VisualElement Root, Action<string> Set) ColorPicker(string hex, Action<string> changed)
+    {
+        changed = UiLog.Wrap(changed);
+        VisualElement box = ColorFrame(out VisualElement preview, out VisualElement pal, out VisualElement sliders);
+        Color c = ParsedOrWhite(hex ?? "#FFFFFF");
         TextField field = null;
 
         void Apply(bool fromField)
