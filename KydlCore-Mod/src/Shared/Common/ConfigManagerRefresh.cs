@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using BepInEx;
 using BepInEx.Bootstrap;
 using KydlCore.Core;
+using HarmonyLib;
 
 namespace KydlCore.Common;
 
@@ -71,8 +72,7 @@ public static class ConfigManagerRefresh
 
     private static bool Invoke(ModContext ctx, string guid, object manager)
     {
-        MethodInfo build = manager.GetType().GetMethod("BuildSettingList",
-            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        MethodInfo build = AccessTools.Method(manager.GetType(), "BuildSettingList");
         if (build == null)
         {
             ModLog.Warn(ctx, $"ConfigManagerRefresh: {guid} has no BuildSettingList method, its list is not refreshed");

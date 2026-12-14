@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using KydlCore.Common;
 using KydlCore.Core;
+using HarmonyLib;
 
 namespace KydlCore.Integrations.Valheim;
 
@@ -16,7 +17,6 @@ namespace KydlCore.Integrations.Valheim;
 /// </summary>
 internal static class GameText
 {
-    private const BindingFlags Inst = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
     private static MethodInfo _addWord;
     private static FieldInfo _cache;
 
@@ -46,7 +46,7 @@ internal static class GameText
     /// </summary>
     internal static int AddIfLoaded(Dictionary<string, string> table)
     {
-        FieldInfo inst = typeof(Localization).GetField("m_instance", BindingFlags.Static | BindingFlags.NonPublic);
+        FieldInfo inst = AccessTools.Field(typeof(Localization), "m_instance");
         Localization loc = inst == null ? null : inst.GetValue(null) as Localization;
         int added = loc == null ? 0 : Add(loc, table) + AddOverlays(loc);
         ModLog.Verbose(
@@ -89,8 +89,8 @@ internal static class GameText
         }
 
         _addWord ??=
-            typeof(Localization).GetMethod("AddWord", Inst, null, new[] { typeof(string), typeof(string) }, null);
-        _cache ??= typeof(Localization).GetField("m_cache", Inst);
+            AccessTools.Method(typeof(Localization), "AddWord", new[] { typeof(string), typeof(string) });
+        _cache ??= AccessTools.Field(typeof(Localization), "m_cache");
         if (_addWord == null)
         {
             ModLog.Warn("GameText: Localization.AddWord(string, string) not found - mod texts show as [key]");
@@ -127,7 +127,7 @@ internal static class GameText
     {
         object cache = _cache == null ? null : _cache.GetValue(localization);
         MethodInfo evict =
-            cache == null ? null : cache.GetType().GetMethod("EvictAll", Inst, null, Type.EmptyTypes, null);
+            cache == null ? null : AccessTools.Method(cache.GetType(), "EvictAll", Type.EmptyTypes);
         if (evict != null)
         {
             evict.Invoke(cache, null);

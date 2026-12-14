@@ -11,6 +11,7 @@ using KydlCore.Features.Items.Contracts;
 using KydlCore.Features.Items.Infrastructure;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using HarmonyLib;
 
 namespace KydlCore.Testing.TestHooks;
 
@@ -23,9 +24,6 @@ internal static partial class ItemLookTestHooks
 {
     private const int Length60 = 60;
     private const int Substring60 = 60;
-
-    private const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public |
-                                     BindingFlags.NonPublic;
 
     /// <summary>
     ///     For every non-material KY-Items entry of one mod: the displayed name and description (Localization.Localize
@@ -159,9 +157,9 @@ internal static partial class ItemLookTestHooks
             return "no InventoryGui";
         }
 
-        typeof(Player).GetMethod("SetCraftingStation", Any)?.Invoke(player, new object[] { best });
-        typeof(InventoryGui).GetMethod("Show", Any)?.Invoke(gui, new object[] { null, 0 });
-        MethodInfo update = typeof(InventoryGui).GetMethod("UpdateCraftingPanel", Any);
+        AccessTools.Method(typeof(Player), "SetCraftingStation")?.Invoke(player, new object[] { best });
+        AccessTools.Method(typeof(InventoryGui), "Show")?.Invoke(gui, new object[] { null, 0 });
+        MethodInfo update = AccessTools.Method(typeof(InventoryGui), "UpdateCraftingPanel");
         if (update != null)
         {
             update.Invoke(gui, update.GetParameters().Length == 1 ? new object[] { true } : new object[0]);
@@ -199,7 +197,7 @@ internal static partial class ItemLookTestHooks
                 continue;
             }
 
-            MethodInfo set = typeof(InventoryGui).GetMethod("SetRecipe", Any);
+            MethodInfo set = AccessTools.Method(typeof(InventoryGui), "SetRecipe");
             if (set == null)
             {
                 return "InventoryGui.SetRecipe not found";
@@ -235,7 +233,7 @@ internal static partial class ItemLookTestHooks
             return "no local player";
         }
 
-        FieldInfo field = typeof(Player).GetField("m_knownRecipes", Any);
+        FieldInfo field = AccessTools.Field(typeof(Player), "m_knownRecipes");
         HashSet<string> known = field != null ? field.GetValue(p) as HashSet<string> : null;
         if (known == null)
         {
@@ -292,8 +290,8 @@ internal static partial class ItemLookTestHooks
             return "";
         }
 
-        var stations = typeof(Player).GetField("m_knownStations", Any)?.GetValue(p) as Dictionary<string, int>;
-        var mats = typeof(Player).GetField("m_knownMaterial", Any)?.GetValue(p) as HashSet<string>;
+        var stations = AccessTools.Field(typeof(Player), "m_knownStations")?.GetValue(p) as Dictionary<string, int>;
+        var mats = AccessTools.Field(typeof(Player), "m_knownMaterial")?.GetValue(p) as HashSet<string>;
         string station = "none";
         if (recipe.m_craftingStation != null)
         {
@@ -378,7 +376,7 @@ internal static partial class ItemLookTestHooks
 
     private static IList Recipes(InventoryGui gui)
     {
-        FieldInfo field = typeof(InventoryGui).GetField("m_availableRecipes", Any);
+        FieldInfo field = AccessTools.Field(typeof(InventoryGui), "m_availableRecipes");
         return field != null ? field.GetValue(gui) as IList : null;
     }
 

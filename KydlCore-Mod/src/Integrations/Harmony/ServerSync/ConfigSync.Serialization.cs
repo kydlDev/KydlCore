@@ -10,6 +10,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
 using BepInEx.Configuration;
+using KydlCore.Core;
 using HarmonyLib;
 
 namespace KydlCore.ServerSync;
@@ -66,6 +67,20 @@ public partial class ConfigSync
         AddValueToZPackage(package, entry.value);
     }
 
+    // Every instance field of the type and of its base types, private ones too (AccessTools reads them; the same code
+    // runs on both sides of the wire, so the order only has to be stable).
+    private static FieldInfo[] InstanceFields(Type type)
+    {
+        var fields = new List<FieldInfo>();
+        for (Type t = type; t != null && t != typeof(object); t = t.BaseType)
+        {
+            fields.AddRange(AccessTools.GetDeclaredFields(t).Where(f => !f.IsStatic));
+        }
+
+        CoreLog.Verbose($"ConfigSync.InstanceFields: {type.Name} has {fields.Count} instance field(s)");
+        return fields.ToArray();
+    }
+
     private static string GetZPackageTypeString(Type type)
     {
         return type.AssemblyQualifiedName!;
@@ -90,7 +105,7 @@ public partial class ConfigSync
         }
         else if (type is { IsValueType: true, IsPrimitive: false })
         {
-            FieldInfo[] fields = type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            FieldInfo[] fields = InstanceFields(type);
             package.Write(fields.Length);
             foreach (FieldInfo field in fields)
             {
@@ -112,7 +127,7 @@ public partial class ConfigSync
     {
         if (type is { IsValueType: true, IsPrimitive: false, IsEnum: false })
         {
-            FieldInfo[] fields = type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            FieldInfo[] fields = InstanceFields(type);
             int fieldCount = package.ReadInt();
             if (fieldCount != fields.Length)
             {
@@ -146,8 +161,8 @@ public partial class ConfigSync
             int entriesCount = package.ReadInt();
             var dict = (IDictionary)Activator.CreateInstance(type);
             Type kvType = typeof(KeyValuePair<,>).MakeGenericType(type.GenericTypeArguments);
-            FieldInfo keyField = kvType.GetField("key", BindingFlags.NonPublic | BindingFlags.Instance)!;
-            FieldInfo valueField = kvType.GetField("value", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            FieldInfo keyField = AccessTools.Field(kvType, "key")!;
+            FieldInfo valueField = AccessTools.Field(kvType, "value")!;
             for (int i = 0; i < entriesCount; ++i)
             {
                 object kv = ReadValueWithTypeFromZPackage(package, kvType);

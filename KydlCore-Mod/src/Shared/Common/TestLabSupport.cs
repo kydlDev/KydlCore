@@ -1,9 +1,11 @@
 // TestLabSupport.cs - Helpers the per-mod Testing/TestHooks.cs files share (KydlCore D-084)
 
 using System;
+using System.Linq;
 using System.Reflection;
 using System.Text;
 using KydlCore.Core;
+using HarmonyLib;
 
 namespace KydlCore.Common;
 
@@ -42,7 +44,7 @@ public static class TestLabSupport
         ModContext ctx = ModContexts.For(tests);
         int pass = 0, skip = 0, fail = 0;
         var bad = new StringBuilder();
-        foreach (MethodInfo m in tests.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
+        foreach (MethodInfo m in AccessTools.GetDeclaredMethods(tests).Where(x => x.IsStatic))
         {
             bool startup = m.Name.StartsWith("Startup_", StringComparison.Ordinal),
                 world = m.Name.StartsWith("World_", StringComparison.Ordinal);

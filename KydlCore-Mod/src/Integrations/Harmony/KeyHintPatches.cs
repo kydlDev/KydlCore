@@ -14,7 +14,7 @@ namespace KydlCore.Integrations.Harmony;
 [HarmonyPatch(typeof(KeyHints), "Start")]
 internal static class KeyHintsStart
 {
-    private static void Postfix(KeyHints __instance)
+    internal static void Postfix(KeyHints __instance)
     {
         bool ready = KeyHintPanels.Start(__instance);
         ModLog.Verbose($"KeyHintsStart: KyKeyHints template ready={ready}");
@@ -24,7 +24,7 @@ internal static class KeyHintsStart
 [HarmonyPatch(typeof(KeyHints), "UpdateHints")]
 internal static class KeyHintsUpdate
 {
-    private static bool Prefix(KeyHints __instance)
+    internal static bool Prefix(KeyHints __instance)
     {
         bool runGame = KeyHintPanels.Update(__instance);
         if (CoreLog.Due("KeyHintsUpdate", CoreLog.Normal))
@@ -39,7 +39,7 @@ internal static class KeyHintsUpdate
 [HarmonyPatch(typeof(ZInput), nameof(ZInput.Save))]
 internal static class ZInputSaveKeyHints
 {
-    private static void Postfix()
+    internal static void Postfix()
     {
         int marked = KyKeyHints.MarkAllDirty();
         ModLog.Verbose($"ZInputSaveKeyHints: key bindings saved - {marked} KyKeyHints panel(s) redrawn");

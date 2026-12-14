@@ -14,7 +14,7 @@ namespace KydlCore.Integrations.Harmony;
 [HarmonyPatch(typeof(Skills), "IsSkillValid")]
 internal static class SkillsIsValid
 {
-    private static void Postfix(Skills.SkillType type, ref bool __result)
+    internal static void Postfix(Skills.SkillType type, ref bool __result)
     {
         if (!__result && KySkills.IsCustom(type))
         {
@@ -34,7 +34,7 @@ internal static class SkillsIsValid
 [HarmonyPatch(typeof(Skills), "GetSkillDef")]
 internal static class SkillsGetDef
 {
-    private static void Postfix(Skills.SkillType type, ref Skills.SkillDef __result)
+    internal static void Postfix(Skills.SkillType type, ref Skills.SkillDef __result)
     {
         if (__result == null)
         {
@@ -56,7 +56,7 @@ internal static class SkillsGetDef
 [HarmonyPatch(typeof(Localization), nameof(Localization.Localize), typeof(string))]
 internal static class LocalizeSkillNumbers
 {
-    private static void Prefix(ref string text)
+    internal static void Prefix(ref string text)
     {
         if (text == null || text.IndexOf("$skill_-", StringComparison.Ordinal) < 0)
         {

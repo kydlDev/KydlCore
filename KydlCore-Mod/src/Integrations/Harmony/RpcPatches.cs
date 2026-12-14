@@ -12,7 +12,7 @@ namespace KydlCore.Integrations.Harmony;
 [HarmonyPatch(typeof(ZNet), "Awake")]
 internal static class ZNetAwakeRpcs
 {
-    private static void Postfix()
+    internal static void Postfix()
     {
         int done = KyRpc.RegisterAll();
         ModLog.Verbose(

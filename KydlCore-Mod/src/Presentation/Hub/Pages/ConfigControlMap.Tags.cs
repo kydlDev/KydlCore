@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using KydlCore.Common;
 using KydlCore.Core;
+using HarmonyLib;
 
 namespace KydlCore.Presentation.Hub.Pages;
 
@@ -66,9 +67,8 @@ internal static partial class ConfigControlMap
                 $"ConfigControlMap.MemberFlag(tag={CoreLog.Shown(tag)}, name={CoreLog.Shown(name)})");
         }
 
-        const BindingFlags all = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         Type t = tag.GetType();
-        FieldInfo f = t.GetField(name, all);
+        FieldInfo f = AccessTools.Field(t, name);
         if (f != null)
         {
             bool? memberFlag = f.GetValue(tag) as bool?;
@@ -81,7 +81,7 @@ internal static partial class ConfigControlMap
             return memberFlag;
         }
 
-        PropertyInfo p = t.GetProperty(name, all);
+        PropertyInfo p = AccessTools.Property(t, name);
         {
             bool? memberFlagResult =
                 p != null && p.GetIndexParameters().Length == 0 ? p.GetValue(tag, null) as bool? : null;

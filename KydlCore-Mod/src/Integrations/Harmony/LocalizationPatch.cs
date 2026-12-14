@@ -14,7 +14,7 @@ namespace KydlCore.Integrations.Harmony;
 [HarmonyPatch(typeof(Localization), nameof(Localization.SetupLanguage))]
 internal static class LocalizationPatch
 {
-    private static void Postfix(Localization __instance, string language, bool __result)
+    internal static void Postfix(Localization __instance, string language, bool __result)
     {
         int added = GameText.AddAll(__instance);
         ModLog.Verbose(
@@ -30,7 +30,7 @@ internal static class LocalizationPatch
 [HarmonyPatch(typeof(Localization), nameof(Localization.Localize), typeof(string))]
 internal static class LocalizeMissingWord
 {
-    private static void Postfix(string text, ref string __result)
+    internal static void Postfix(string text, ref string __result)
     {
         bool missing = __result != null && __result.IndexOf('[') >= 0 && __result.IndexOf(']') > 0;
         string replaced = missing ? ModContexts.ReplaceMissing(__result) : __result;

@@ -3,6 +3,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
+using HarmonyLib;
 
 namespace KydlCore.Common;
 
@@ -13,7 +14,7 @@ namespace KydlCore.Common;
 internal static class KyPrefabsScene
 {
     private static readonly FieldInfo NamedField =
-        typeof(ZNetScene).GetField("m_namedPrefabs", BindingFlags.Instance | BindingFlags.NonPublic);
+        AccessTools.Field(typeof(ZNetScene), "m_namedPrefabs");
 
     /// <summary>
     ///     The scene's name-hash map. Expected outcome: the map, null when the field is gone (game update).
