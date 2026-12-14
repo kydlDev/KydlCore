@@ -43,6 +43,8 @@ internal static partial class TranslationFile
         return problem;
     }
 
+    private static bool At(string s, int i, char c) => i < s.Length && s[i] == c;
+
     /// <summary>
     ///     The entries after the opening brace up to the closing one. Expected outcome: null when the closing brace is
     ///     there, else the problem.
@@ -60,8 +62,8 @@ internal static partial class TranslationFile
         {
             problem = ReadEntry(s, ref i, table, out string key);
             Skip(s, ref i);
-            bool comma = problem == null && i < s.Length && s[i] == ',';
-            bool close = problem == null && i < s.Length && s[i] == '}';
+            bool comma = problem == null && At(s, i, ',');
+            bool close = problem == null && At(s, i, '}');
             if (comma)
             {
                 i++;

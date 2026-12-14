@@ -125,14 +125,8 @@ public static class KyIcons
         return root;
     }
 
-    private static GameObject CopyNode(Transform from, Transform parent, ref int meshes)
+    private static (Mesh Mesh, Material[] Materials) ReadMesh(Transform from)
     {
-        var go = new GameObject(from.name) { layer = Layer };
-        go.transform.SetParent(parent, false);
-        go.transform.localPosition = parent == null ? Vector3.zero : from.localPosition;
-        go.transform.localRotation = parent == null ? Quaternion.identity : from.localRotation;
-        go.transform.localScale = from.localScale;
-        go.SetActive(from.gameObject.activeSelf || parent == null);
         MeshFilter filter = from.GetComponent<MeshFilter>();
         MeshRenderer mr = from.GetComponent<MeshRenderer>();
         SkinnedMeshRenderer skinned = from.GetComponent<SkinnedMeshRenderer>();
@@ -145,6 +139,19 @@ public static class KyIcons
             mats = skinned.sharedMaterials;
         }
 
+        ModLog.Every("KyIcons.ReadMesh", CoreLog.Normal, $"KyIcons.ReadMesh('{from.name}'): returns mesh={mesh != null}");
+        return (mesh, mats);
+    }
+
+    private static GameObject CopyNode(Transform from, Transform parent, ref int meshes)
+    {
+        var go = new GameObject(from.name) { layer = Layer };
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = parent == null ? Vector3.zero : from.localPosition;
+        go.transform.localRotation = parent == null ? Quaternion.identity : from.localRotation;
+        go.transform.localScale = from.localScale;
+        go.SetActive(from.gameObject.activeSelf || parent == null);
+        (Mesh mesh, Material[] mats) = ReadMesh(from);
         if (mesh != null)
         {
             go.AddComponent<MeshFilter>().sharedMesh = mesh;

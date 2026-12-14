@@ -11,6 +11,21 @@ public static partial class UiKit
 {
     private const int Emoji32 = 32;
 
+    private static void ChooseBodyFont(Font norse, Font any)
+    {
+        UiLog.Verbose($"UiKit.ChooseBodyFont: body font {(_bodyFont != null ? "loaded" : "missing")}");
+        if (_bodyFont != null)
+        {
+            UiLog.Verbose("UiKit.ChooseBodyFont: returns, the body font is loaded");
+            return;
+        }
+
+        _bodyFont = norse != null ? norse : any;
+        UiLog.Warn(
+            $"UiKit: font '{TextFontName}' is not loaded; " +
+            $"using {(_bodyFont != null ? $"'{_bodyFont.name}'" : "no font (engine default)")}");
+    }
+
     private static string LoadFonts()
     {
         Font emoji = null, norse = null, any = null;
@@ -45,13 +60,7 @@ public static partial class UiKit
             }
         }
 
-        if (_bodyFont == null)
-        {
-            _bodyFont = norse != null ? norse : any;
-            UiLog.Warn(
-                $"UiKit: font '{TextFontName}' is not loaded; " +
-                $"using {(_bodyFont != null ? $"'{_bodyFont.name}'" : "no font (engine default)")}");
-        }
+        ChooseBodyFont(norse, any);
 
         _titleFont = _bodyFont;
         {

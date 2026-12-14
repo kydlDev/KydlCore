@@ -14,67 +14,22 @@ public static partial class UiKit
             UiLog.Verbose($"UiKit.SizeOf(role={UiLog.Shown(role)})");
         }
 
-        switch (role)
+        int size = SizeOfRole(role);
+        if (UiLog.On)
         {
-            case TextRole.Section:
-            case TextRole.SectionMuted:
-            {
-                if (UiLog.On)
-                {
-                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(SectionSize)} (line 224)");
-                }
-
-                return SectionSize;
-            }
-            case TextRole.Name:
-            {
-                if (UiLog.On)
-                {
-                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(NameSize)} (line 225)");
-                }
-
-                return NameSize;
-            }
-            case TextRole.Button:
-            {
-                if (UiLog.On)
-                {
-                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(ButtonSize)} (line 226)");
-                }
-
-                return ButtonSize;
-            }
-            case TextRole.Small:
-            case TextRole.SmallNote:
-            {
-                if (UiLog.On)
-                {
-                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(SmallSize)} (line 227)");
-                }
-
-                return SmallSize;
-            }
-            case TextRole.Chip:
-            {
-                const int chipSize = ChipSize;
-                if (UiLog.On)
-                {
-                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(chipSize)} (line 228)");
-                }
-
-                return chipSize;
-            }
-            default:
-            {
-                if (UiLog.On)
-                {
-                    UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(FontSize)} (line 229)");
-                }
-
-                return FontSize;
-            }
+            UiLog.Verbose($"UiKit.SizeOf: returns {UiLog.Shown(size)}");
         }
+
+        return size;
     }
+
+    private static int SizeOfRole(TextRole role)
+        => role is TextRole.Section or TextRole.SectionMuted ? SectionSize
+            : role == TextRole.Name ? NameSize
+            : role == TextRole.Button ? ButtonSize
+            : role is TextRole.Small or TextRole.SmallNote ? SmallSize
+            : role == TextRole.Chip ? ChipSize
+            : FontSize;
 
     /// <summary>The text colour of a role.</summary>
     public static Color ColorOf(TextRole role)
@@ -84,71 +39,20 @@ public static partial class UiKit
             UiLog.Verbose($"UiKit.ColorOf(role={UiLog.Shown(role)})");
         }
 
-        switch (role)
+        Color color = ColorOfRole(role);
+        if (UiLog.On)
         {
-            case TextRole.Name:
-            {
-                Color nameColor = NameColor;
-                if (UiLog.On)
-                {
-                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(nameColor)} (line 239)");
-                }
-
-                return nameColor;
-            }
-            case TextRole.Value:
-            case TextRole.Section:
-            {
-                Color valueColor = ValueColor;
-                if (UiLog.On)
-                {
-                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(valueColor)} (line 240)");
-                }
-
-                return valueColor;
-            }
-            case TextRole.Note:
-            case TextRole.SmallNote:
-            case TextRole.SectionMuted:
-            {
-                Color textDim = TextDim;
-                if (UiLog.On)
-                {
-                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(textDim)} (line 241)");
-                }
-
-                return textDim;
-            }
-            case TextRole.Good:
-            {
-                Color good = Good;
-                if (UiLog.On)
-                {
-                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(good)} (line 242)");
-                }
-
-                return good;
-            }
-            case TextRole.Bad:
-            {
-                Color bad = Bad;
-                if (UiLog.On)
-                {
-                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(bad)} (line 243)");
-                }
-
-                return bad;
-            }
-            default:
-            {
-                Color colorOf = Text;
-                if (UiLog.On)
-                {
-                    UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(colorOf)} (line 244)");
-                }
-
-                return colorOf;
-            }
+            UiLog.Verbose($"UiKit.ColorOf: returns {UiLog.Shown(color)}");
         }
+
+        return color;
     }
+
+    private static Color ColorOfRole(TextRole role)
+        => role == TextRole.Name ? NameColor
+            : role is TextRole.Value or TextRole.Section ? ValueColor
+            : role is TextRole.Note or TextRole.SmallNote or TextRole.SectionMuted ? TextDim
+            : role == TextRole.Good ? Good
+            : role == TextRole.Bad ? Bad
+            : Text;
 }
