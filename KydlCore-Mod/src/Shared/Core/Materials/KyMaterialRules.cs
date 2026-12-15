@@ -55,6 +55,31 @@ public static class KyMaterialRules
         return name;
     }
 
+    /// <summary>
+    ///     Where the mask map of an HDRP material goes on the new shader. Expected outcome: Scalars when the mask is
+    ///     not wanted or missing or the shader has no slot for it; else the piece slot, else the Standard slot.
+    /// </summary>
+    public static KyMaskTarget MaskTargetFor(bool useMask, bool hasMask, bool hasMetallicTex, bool hasGlossMap)
+    {
+        KyMaskTarget target = KyMaskTarget.Scalars;
+        if (useMask && hasMask && hasMetallicTex)
+        {
+            target = KyMaskTarget.PieceTexture;
+        }
+        else if (useMask && hasMask && hasGlossMap)
+        {
+            target = KyMaskTarget.StandardTexture;
+        }
+
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KyMaterialRules.MaskTargetFor: use={useMask} mask={hasMask} piece={hasMetallicTex} " +
+                            $"standard={hasGlossMap} -> {target}");
+        }
+
+        return target;
+    }
+
     /// <summary>Expected outcome: the name of the game's shader for <paramref name="kind" />.</summary>
     public static string ShaderName(KyShaderKind kind)
     {
