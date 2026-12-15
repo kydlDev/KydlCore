@@ -153,6 +153,10 @@ sealed class KydlCore.Common.KyEffectSetting
   method System.Void KydlCore.Common.KyEffectSetting::set_Key(System.String)
   method System.Void KydlCore.Common.KyEffectSetting::set_Max(System.Single)
   method System.Void KydlCore.Common.KyEffectSetting::set_Min(System.Single)
+sealed class KydlCore.Common.KyHdrpOptions
+  method System.Boolean KydlCore.Common.KyHdrpOptions::get_UseMaskMap()
+  method System.Void KydlCore.Common.KyHdrpOptions::.ctor()
+  method System.Void KydlCore.Common.KyHdrpOptions::set_UseMaskMap(System.Boolean)
 sealed class KydlCore.Common.KyIconRequest
   method System.Int32 KydlCore.Common.KyIconRequest::get_Height()
   method System.Int32 KydlCore.Common.KyIconRequest::get_Width()
@@ -232,6 +236,8 @@ static class KydlCore.Common.KyLocations
   method System.Boolean KydlCore.Common.KyLocations::Add(KydlCore.Common.KyLocation)
   method System.Boolean KydlCore.Common.KyLocations::Bind(BepInEx.Configuration.ConfigFile,KydlCore.ServerSync.ConfigSync,KydlCore.Common.KyLocation,System.String)
 static class KydlCore.Common.KyMaterials
+  method System.Boolean KydlCore.Common.KyMaterials::ConvertHdrp(UnityEngine.GameObject,KydlCore.Core.KyShaderKind,KydlCore.Common.KyHdrpOptions)
+  method System.Boolean KydlCore.Common.KyMaterials::ConvertHdrp(UnityEngine.Material,UnityEngine.Shader,KydlCore.Common.KyHdrpOptions)
   method System.Boolean KydlCore.Common.KyMaterials::SwapMaterials(UnityEngine.GameObject)
   method System.Boolean KydlCore.Common.KyMaterials::SwapMaterials(UnityEngine.GameObject,System.Boolean)
   method System.Boolean KydlCore.Common.KyMaterials::SwapShaders(UnityEngine.GameObject,KydlCore.Core.KyShaderKind)
@@ -497,7 +503,13 @@ enum KydlCore.Core.KyMapIcon
   field KydlCore.Core.KyMapIcon::Explored : KydlCore.Core.KyMapIcon = 2
   field KydlCore.Core.KyMapIcon::Never : KydlCore.Core.KyMapIcon = 0
   field KydlCore.Core.KyMapIcon::value__ : System.Int32
+enum KydlCore.Core.KyMaskTarget
+  field KydlCore.Core.KyMaskTarget::PieceTexture : KydlCore.Core.KyMaskTarget = 1
+  field KydlCore.Core.KyMaskTarget::Scalars : KydlCore.Core.KyMaskTarget = 0
+  field KydlCore.Core.KyMaskTarget::StandardTexture : KydlCore.Core.KyMaskTarget = 2
+  field KydlCore.Core.KyMaskTarget::value__ : System.Int32
 static class KydlCore.Core.KyMaterialRules
+  method KydlCore.Core.KyMaskTarget KydlCore.Core.KyMaterialRules::MaskTargetFor(System.Boolean,System.Boolean,System.Boolean,System.Boolean)
   method System.Boolean KydlCore.Core.KyMaterialRules::IsPlaceholder(System.String,System.Boolean)
   method System.String KydlCore.Core.KyMaterialRules::GameMaterialName(System.String,System.Boolean)
   method System.String KydlCore.Core.KyMaterialRules::ShaderName(KydlCore.Core.KyShaderKind)

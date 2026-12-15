@@ -15,13 +15,16 @@ namespace KydlCore.Common;
 ///     hold the game's own materials and shaders: it names a placeholder material <c>_REPLACE_&lt;game material&gt;</c>
 ///     and
 ///     <see cref="SwapMaterials" /> puts the game's real material in its place once the game has loaded;
-///     <see cref="SwapShaders" /> gives every material of the prefab one of the game's shaders. Register in Awake; a
-///     prefab registered after the swap ran is swapped at once.
+///     <see cref="SwapShaders" /> gives every material of the prefab one of the game's shaders;
+///     <see cref="ConvertHdrp(GameObject, KyShaderKind, KyHdrpOptions)" /> converts materials made for HDRP/Lit (wrong
+///     textures and shader in Valheim) to one of the game's shaders. Register in Awake; a prefab registered after the
+///     swap ran is swapped at once.
 /// </summary>
 public static class KyMaterials
 {
     private static readonly List<MaterialJob> MaterialJobs = new();
     private static readonly List<ShaderJob> ShaderJobs = new();
+    private static readonly List<HdrpJob> HdrpJobs = new();
     private static readonly Dictionary<string, Material> GameMaterials = new();
     private static readonly Dictionary<string, Shader> GameShaders = new();
 
@@ -94,6 +97,46 @@ public static class KyMaterials
     }
 
     /// <summary>
+    ///     Converts every material of <paramref name="prefab" /> made for HDRP/Lit to the game's shader of
+    ///     <paramref name="kind" />: colour, normal map and mask map moved to the slots of that shader, the white HDRP
+    ///     emission removed. Expected outcome: true when the prefab is registered (or converted at once).
+    /// </summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool ConvertHdrp(GameObject prefab, KyShaderKind kind, KyHdrpOptions options)
+    {
+        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        bool taken = prefab != null;
+        if (taken)
+        {
+            var job = new HdrpJob { Prefab = prefab, Kind = kind, Options = options, Context = ctx };
+            HdrpJobs.Add(job);
+            if (Applied)
+            {
+                ConvertOneHdrpJob(job);
+            }
+        }
+
+        ModLog.Verbose(ctx,
+            $"KyMaterials.ConvertHdrp: '{(prefab == null ? "<none>" : prefab.name)}' kind={kind} - " +
+            $"registered={taken}, converted at once={taken && Applied}");
+        return taken;
+    }
+
+    /// <summary>
+    ///     Converts one material made for HDRP/Lit to <paramref name="shader" /> now (a shader the mod found itself,
+    ///     for example from its own setting). Expected outcome: true when the material was converted (false for a
+    ///     missing material or shader, or one that already uses the shader).
+    /// </summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool ConvertHdrp(Material material, Shader shader, KyHdrpOptions options)
+    {
+        bool converted = KyHdrpConversion.Convert(material, shader, options);
+        ModLog.Verbose(ModContexts.For(Assembly.GetCallingAssembly()),
+            $"KyMaterials.ConvertHdrp: '{(material == null ? "<none>" : material.name)}' - converted={converted}");
+        return converted;
+    }
+
+    /// <summary>
     ///     Called once when the game's ZoneSystem started (MaterialPatches). Runs every registered job. Expected
     ///     outcome: the number of jobs run (0 on a server without a graphics device).
     /// </summary>
@@ -118,10 +161,16 @@ public static class KyMaterials
             SwapOneShaderJob(job);
         }
 
+        foreach (HdrpJob job in HdrpJobs)
+        {
+            ConvertOneHdrpJob(job);
+        }
+
         Applied = true;
-        int ran = MaterialJobs.Count + ShaderJobs.Count;
+        int ran = MaterialJobs.Count + ShaderJobs.Count + HdrpJobs.Count;
         ModLog.Info(
-            $"KyMaterials.Apply: {MaterialJobs.Count} material job(s) and {ShaderJobs.Count} shader job(s) done " +
+            $"KyMaterials.Apply: {MaterialJobs.Count} material, {ShaderJobs.Count} shader and {HdrpJobs.Count} " +
+            $"HDRP job(s) done " +
             $"({GameMaterials.Count} game materials, {GameShaders.Count} shaders known)");
         return ran;
     }
@@ -253,6 +302,41 @@ public static class KyMaterials
         ModLog.Verbose(job.Context,
             $"KyMaterials: '{job.Prefab.name}' shader '{wanted}' - found={shader != null}, {changed} material(s) " +
             $"changed");
+    }
+
+    private static void ConvertOneHdrpJob(HdrpJob job)
+    {
+        if (job.Prefab == null)
+        {
+            ModLog.Verbose(job.Context, "KyMaterials.ConvertOneHdrpJob: prefab is gone - skipped");
+            return;
+        }
+
+        string wanted = KyMaterialRules.ShaderName(job.Kind);
+        GameShaders.TryGetValue(wanted, out Shader shader);
+        int converted = 0;
+        if (shader != null)
+        {
+            foreach (Renderer renderer in job.Prefab.GetComponentsInChildren<Renderer>(true))
+            {
+                foreach (Material material in renderer.sharedMaterials)
+                {
+                    converted += KyHdrpConversion.Convert(material, shader, job.Options) ? 1 : 0;
+                }
+            }
+        }
+
+        ModLog.Verbose(job.Context,
+            $"KyMaterials: '{job.Prefab.name}' HDRP to '{wanted}' - found={shader != null}, {converted} " +
+            $"material(s) converted");
+    }
+
+    private sealed class HdrpJob
+    {
+        internal ModContext Context;
+        internal KyShaderKind Kind;
+        internal KyHdrpOptions Options;
+        internal GameObject Prefab;
     }
 
     private sealed class MaterialJob

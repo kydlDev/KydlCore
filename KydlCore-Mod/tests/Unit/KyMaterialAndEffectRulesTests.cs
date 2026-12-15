@@ -31,6 +31,17 @@ public class KyMaterialRulesTests
         }
     }
 
+    [TestCase(true, true, true, true, KyMaskTarget.PieceTexture)]
+    [TestCase(true, true, false, true, KyMaskTarget.StandardTexture)]
+    [TestCase(true, true, false, false, KyMaskTarget.Scalars)]
+    [TestCase(false, true, true, true, KyMaskTarget.Scalars)]
+    [TestCase(true, false, true, true, KyMaskTarget.Scalars)]
+    public void MaskTargetFor_UsesTheFirstSlotTheShaderHas(bool use, bool mask, bool piece, bool standard,
+        KyMaskTarget expected)
+    {
+        Assert.That(KyMaterialRules.MaskTargetFor(use, mask, piece, standard), Is.EqualTo(expected));
+    }
+
     [TestCase(KyShaderKind.Piece, "Custom/Piece")]
     [TestCase(KyShaderKind.Vegetation, "Custom/Vegetation")]
     [TestCase(KyShaderKind.StaticRock, "Custom/StaticRock")]
