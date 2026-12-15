@@ -1,0 +1,206 @@
+{
+  "name": "config-text-localized",
+  "description": "KydlCore's own config and tab texts are all in its text table (English.json), and a translation in the game's localization is what the F6 page and the hub tabs show (section, setting name, description, tab title); the .cfg file is never touched",
+  "timeout": 90,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "kc.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextCountAtLeast",
+      "args": {
+        "min": 10
+      },
+      "expect": true,
+      "label": "config texts are registered"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextMissing",
+      "expect": 0,
+      "label": "every config text and tab title is in English.json"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextShown",
+      "args": {
+        "section": "General",
+        "key": "HubKey",
+        "kind": "desc"
+      },
+      "contains": "Opens / closes the KY hub",
+      "label": "description in English before a translation"
+    },
+    {
+      "do": "hook",
+      "name": "kc.tabLabel",
+      "args": {
+        "mod": "com.kydldev.KydlCore",
+        "title": "Settings"
+      },
+      "expect": "Settings",
+      "label": "tab title in English before a translation"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextWord",
+      "args": {
+        "key": "cfg_tab_kydlcore_settings",
+        "text": "Einstellungen"
+      },
+      "expect": true,
+      "label": "translate the Settings tab"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextWord",
+      "args": {
+        "key": "cfg_kydlcore_general",
+        "text": "Allgemein"
+      },
+      "expect": true,
+      "label": "translate the General section"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextWord",
+      "args": {
+        "key": "cfg_kydlcore_general__hubkey",
+        "text": "Menue-Taste"
+      },
+      "expect": true,
+      "label": "translate the HubKey name"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextWord",
+      "args": {
+        "key": "cfg_kydlcore_general__hubkey_desc",
+        "text": "Oeffnet das Menue"
+      },
+      "expect": true,
+      "label": "translate the HubKey description"
+    },
+    {
+      "do": "hook",
+      "name": "kc.tabLabel",
+      "args": {
+        "mod": "com.kydldev.KydlCore",
+        "title": "Settings"
+      },
+      "expect": "Einstellungen",
+      "label": "the Settings tab shows the translation"
+    },
+    {
+      "do": "hook",
+      "name": "kc.tabLabel",
+      "args": {
+        "mod": "com.kydldev.KydlCore",
+        "title": "General"
+      },
+      "expect": "Allgemein",
+      "label": "the General tab (a section) shows the translation"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextShown",
+      "args": {
+        "section": "General",
+        "key": "HubKey",
+        "kind": "section"
+      },
+      "expect": "Allgemein",
+      "label": "the section heading shows the translation"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextShown",
+      "args": {
+        "section": "General",
+        "key": "HubKey",
+        "kind": "name"
+      },
+      "expect": "Menue-Taste",
+      "label": "the setting name shows the translation"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextShown",
+      "args": {
+        "section": "General",
+        "key": "HubKey",
+        "kind": "desc"
+      },
+      "expect": "Oeffnet das Menue",
+      "label": "the description shows the translation"
+    },
+    {
+      "do": "hook",
+      "name": "kc.tabLabel",
+      "args": {
+        "mod": "com.kydldev.KydlCore",
+        "title": "DebugLog"
+      },
+      "expect": "DebugLog",
+      "label": "a tab with no translation stays English"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextWord",
+      "args": {
+        "key": "cfg_tab_kydlcore_settings",
+        "text": "Settings"
+      },
+      "expect": true,
+      "label": "back to English: Settings"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextWord",
+      "args": {
+        "key": "cfg_kydlcore_general",
+        "text": "General"
+      },
+      "expect": true,
+      "label": "back to English: General"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextWord",
+      "args": {
+        "key": "cfg_kydlcore_general__hubkey",
+        "text": "HubKey"
+      },
+      "expect": true,
+      "label": "back to English: HubKey"
+    },
+    {
+      "do": "hook",
+      "name": "kc.cfgTextWord",
+      "args": {
+        "key": "cfg_kydlcore_general__hubkey_desc",
+        "text": "Opens / closes the KY hub, the one menu of every KydlDev mod."
+      },
+      "expect": true,
+      "label": "back to English: description"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "KydlCore"
+    }
+  ]
+}

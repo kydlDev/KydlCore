@@ -51,6 +51,7 @@ internal static class KyItemsTab
     /// Expected outcome: true when the Settings tab is registered.
     internal static bool Init()
     {
+        KyConfigText.RegisterTabs("Settings", "KY-Items", "Materials");
         KyTab settings = KyHub.AddTab(Plugin.ModGuid, SettingsId, "Settings",
             () => KyHub.ConfigEntries(Plugin.Instance.Config));
         KyItems.Changed -= OnItemsChanged;

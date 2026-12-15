@@ -4,6 +4,7 @@ using KydlCore.Common;
 using KydlCore.Core;
 using KydlCore.Features.Hub.Contracts;
 using KydlCore.Presentation.Hub.Registration;
+using KydlCore.Ui;
 
 namespace KydlCore.Features.Hub.Infrastructure;
 
@@ -27,6 +28,7 @@ internal sealed class HubFeature : IFeature
 
     public bool Start()
     {
+        HubView.DefaultTitleLabel = HubTabText.Label; // tab names in the player's language
         bool tabs = KyItemsTab.Init();
         ModLog.Verbose($"HubFeature: started (KydlCore tabs {tabs})");
         return tabs;
