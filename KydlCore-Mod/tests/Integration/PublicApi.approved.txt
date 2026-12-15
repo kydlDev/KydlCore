@@ -250,6 +250,13 @@ enum KydlCore.Common.KyNetworkLevel
   field KydlCore.Common.KyNetworkLevel::ClientOnly : KydlCore.Common.KyNetworkLevel = 0
   field KydlCore.Common.KyNetworkLevel::EveryoneMustHave : KydlCore.Common.KyNetworkLevel = 1
   field KydlCore.Common.KyNetworkLevel::value__ : System.Int32
+sealed class KydlCore.Common.KyOutline
+  method KydlCore.Common.KyOutline KydlCore.Common.KyOutline::Show(UnityEngine.GameObject,UnityEngine.Color,System.Single,System.Boolean)
+  method System.Boolean KydlCore.Common.KyOutline::Hide(UnityEngine.GameObject)
+  method System.Boolean KydlCore.Common.KyOutline::get_Visible()
+  method System.Int32 KydlCore.Common.KyOutline::get_RendererCount()
+  method System.Void KydlCore.Common.KyOutline::.ctor()
+  method System.Void KydlCore.Common.KyOutline::set_Visible(System.Boolean)
 sealed class KydlCore.Common.KyPadCombo
   method BepInEx.Configuration.ConfigEntry`1<System.String> KydlCore.Common.KyPadCombo::get_Setting()
   method KydlCore.Common.KyPadCombo KydlCore.Common.KyPadCombo::Bind(BepInEx.Configuration.ConfigFile,System.String,System.String,System.String,System.String)
@@ -519,6 +526,11 @@ static class KydlCore.Core.KyNetworkRules
   method System.Boolean KydlCore.Core.KyNetworkRules::IsAdminOnly(System.Collections.Generic.IEnumerable`1<System.Object>)
   method System.Boolean KydlCore.Core.KyNetworkRules::ModRequired(System.Enum)
   method System.Boolean KydlCore.Core.KyNetworkRules::ModRequired(System.Int32)
+static class KydlCore.Core.KyOutlineRules
+  method System.Boolean KydlCore.Core.KyOutlineRules::IsBodyRenderer(System.Boolean,System.Boolean,System.String)
+  method System.Boolean KydlCore.Core.KyOutlineRules::SameItems(T[],T[])
+  method System.Single KydlCore.Core.KyOutlineRules::ClearWidth(System.Single)
+  method System.String KydlCore.Core.KyOutlineRules::get_ClonePrefix()
 enum KydlCore.Core.KyRotation
   field KydlCore.Core.KyRotation::Fixed : KydlCore.Core.KyRotation = 0
   field KydlCore.Core.KyRotation::Random : KydlCore.Core.KyRotation = 1

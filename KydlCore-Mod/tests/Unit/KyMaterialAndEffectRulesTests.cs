@@ -55,6 +55,43 @@ public class KyMaterialRulesTests
     }
 }
 
+public class KyOutlineRulesTests
+{
+    [TestCase(true, false, "Body", true)]
+    [TestCase(false, false, "Body", false)]
+    [TestCase(true, true, "Body", false)]
+    [TestCase(true, false, "Ky_OutlineHull", false)]
+    [TestCase(true, false, null, true)]
+    public void IsBodyRenderer_SkipsShadowOnlyAndTheOutlinesOwnClones(bool mesh, bool shadowsOnly, string name,
+        bool expected)
+    {
+        Assert.That(KyOutlineRules.IsBodyRenderer(mesh, shadowsOnly, name), Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void SameItems_ComparesOrderAndNulls()
+    {
+        int[] one = new[] { 1, 2, 3 };
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(KyOutlineRules.SameItems(one, one), Is.True);
+            Assert.That(KyOutlineRules.SameItems(one, new[] { 1, 2, 3 }), Is.True);
+            Assert.That(KyOutlineRules.SameItems(one, new[] { 1, 3, 2 }), Is.False);
+            Assert.That(KyOutlineRules.SameItems(one, new[] { 1, 2 }), Is.False);
+            Assert.That(KyOutlineRules.SameItems(one, null), Is.False);
+            Assert.That(KyOutlineRules.SameItems<int>(null, null), Is.True);
+        }
+    }
+
+    [TestCase(2f, 4f)]
+    [TestCase(0f, 2f)]
+    [TestCase(-3f, 2f)]
+    public void ClearWidth_IsTheRingPlusTwoPixels(float width, float expected)
+    {
+        Assert.That(KyOutlineRules.ClearWidth(width), Is.EqualTo(expected));
+    }
+}
+
 public class KyStatusEffectRulesTests
 {
     [TestCase("SE_Drunk", "name", "kyse_se_drunk_name")]
