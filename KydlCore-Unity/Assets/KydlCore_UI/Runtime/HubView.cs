@@ -124,6 +124,17 @@ internal sealed class HubView : IDisposable
     /// <summary>The window; the caller adds it to UiKit.Root.</summary>
     internal VisualElement Root { get; }
 
+    /// <summary>
+    ///     Turns a row-2 tab title (given the mod guid and the English title) into the shown text; null shows the
+    ///     English title. The model keeps the English title (it orders by it and finds the tabs by it).
+    /// </summary>
+    internal Func<string, string, string> TitleLabel { get; set; }
+
+    /// <summary>
+    ///     The tab title translator of every hub window that has no own TitleLabel (set once by the mod).
+    /// </summary>
+    internal static Func<string, string, string> DefaultTitleLabel { get; set; }
+
     /// <summary>Stops listening to the model (call when the window is destroyed).</summary>
     public void Dispose()
     {
@@ -197,7 +208,8 @@ internal sealed class HubView : IDisposable
             foreach (string id in _model.TabIds(mod))
             {
                 string t = id;
-                _row2.Add(Tab(_model.TabTitle(mod, t), t == tab, UiKit.ButtonSize, () => _model.SelectTab(t)),
+                _row2.Add(
+                    Tab(TabLabel(mod, _model.TabTitle(mod, t)), t == tab, UiKit.ButtonSize, () => _model.SelectTab(t)),
                     t == tab);
             }
         }
@@ -212,6 +224,19 @@ internal sealed class HubView : IDisposable
         _shownMod = mod;
         _shownTab = tab;
         ShowPage(mod, tab);
+    }
+
+    private string TabLabel(string mod, string english)
+    {
+        string shown = english;
+        Func<string, string, string> label = TitleLabel ?? DefaultTitleLabel;
+        if (label != null && english != null)
+        {
+            shown = label(mod, english) ?? english;
+        }
+
+        UiLog.Verbose("HubView.TabLabel: '" + english + "' -> '" + shown + "'");
+        return shown;
     }
 
     // The "Page: mod / tab" line: the size of the tips under each setting, little space above and below.
@@ -232,7 +257,8 @@ internal sealed class HubView : IDisposable
         if (mod != null)
         {
             c.Add(PageLine(
-                string.Format(_text("kydlcore_hub_page_of"), _model.ModTitle(mod), _model.TabTitle(mod, tab))));
+                string.Format(_text("kydlcore_hub_page_of"), _model.ModTitle(mod),
+                    TabLabel(mod, _model.TabTitle(mod, tab)))));
         }
 
         if (page != null)

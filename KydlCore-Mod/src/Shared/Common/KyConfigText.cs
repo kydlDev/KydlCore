@@ -41,6 +41,58 @@ public static class KyConfigText
     }
 
     /// <summary>
+    ///     Registers the titles of the hub tabs the calling mod adds with KyHub.AddTab (a tab that is a config section
+    ///     such as General needs nothing: Register did it). The hub shows the title in the player's language, English
+    ///     when there is no translation. Expected outcome: the number of titles registered.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static int RegisterTabs(params string[] titles)
+    {
+        ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        string slug = ModSlug(ctx);
+        var table = new Dictionary<string, string>();
+        foreach (string title in titles ?? Array.Empty<string>())
+        {
+            if (!string.IsNullOrWhiteSpace(title))
+            {
+                table[KyConfigTextRules.TabKey(slug, title)] = title;
+            }
+        }
+
+        if (table.Count > 0)
+        {
+            Loc.Register(ctx, table);
+        }
+
+        ModLog.Verbose(ctx, $"KyConfigText.RegisterTabs: returns {table.Count} tab title(s) for {ctx.Name}");
+        return table.Count;
+    }
+
+    /// <summary>
+    ///     The title of a hub tab in the player's language: the config section's text when the tab is a section
+    ///     (General, DebugLog), else the tab title registered with RegisterTabs, else the English title. Expected
+    ///     outcome: never null (the English title for no mod).
+    /// </summary>
+    internal static string TabTitle(ModContext ctx, string title)
+    {
+        if (ctx == null)
+        {
+            ModLog.Verbose($"KyConfigText.TabTitle: returns '{title}', no mod context");
+            return title;
+        }
+
+        string slug = ModSlug(ctx);
+        string text = Loc.TextFor(ctx, KyConfigTextRules.SectionKey(slug, title), title);
+        if (text == title)
+        {
+            text = Loc.TextFor(ctx, KyConfigTextRules.TabKey(slug, title), title);
+        }
+
+        ModLog.Verbose(ctx, $"KyConfigText.TabTitle: returns '{text}' for '{title}'");
+        return text;
+    }
+
+    /// <summary>
     ///     The English table of a config file: key to English text. Hidden entries (Browsable = false) are left out.
     ///     Expected outcome: an empty table for no file.
     /// </summary>

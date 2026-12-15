@@ -37,6 +37,19 @@ public class KyConfigTextRulesTests
     }
 
     [Test]
+    public void TabKey_IsBuiltFromModAndTitle_AndDiffersFromSectionKeys()
+    {
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(KyConfigTextRules.TabKey("mymod", "KY-Items"), Is.EqualTo("cfg_tab_mymod_ky_items"));
+            Assert.That(KyConfigTextRules.TabKey("mymod", "Settings"),
+                Is.Not.EqualTo(KyConfigTextRules.SectionKey("mymod", "Settings")));
+            Assert.That(KyConfigTextRules.TabKey("a", "b"), Is.Not.EqualTo(KyConfigTextRules.TabKey("a", "c")));
+            Assert.That(KyConfigTextRules.TabKey("a", "b"), Is.Not.EqualTo(KyConfigTextRules.TabKey("c", "b")));
+        }
+    }
+
+    [Test]
     public void Keys_OfDifferentSettingsNeverCollide()
     {
         using (Assert.EnterMultipleScope())

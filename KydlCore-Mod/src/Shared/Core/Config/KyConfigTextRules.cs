@@ -109,6 +109,21 @@ public static class KyConfigTextRules
         return key;
     }
 
+    /// <summary>
+    ///     Expected outcome: the key of a hub tab's title, e.g. cfg_tab_mymod_settings. A tab that is also a config
+    ///     section (General, DebugLog) uses the section's key instead.
+    /// </summary>
+    public static string TabKey(string modSlug, string title)
+    {
+        string key = Prefix + "tab_" + modSlug + "_" + Slug(title);
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KyConfigTextRules.TabKey: '{modSlug}' / '{title}' -> {key}");
+        }
+
+        return key;
+    }
+
     /// <summary>Expected outcome: the key of a setting's name, e.g. cfg_mymod_general__enable_mod.</summary>
     public static string NameKey(string modSlug, string section, string key)
     {

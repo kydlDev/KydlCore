@@ -63,6 +63,7 @@ static class KydlCore.Common.KyCommands
   method System.String KydlCore.Common.KyCommands::get_KydlToolsGuid()
 static class KydlCore.Common.KyConfigText
   method System.Int32 KydlCore.Common.KyConfigText::Register(BepInEx.Configuration.ConfigFile)
+  method System.Int32 KydlCore.Common.KyConfigText::RegisterTabs(System.String[])
 sealed class KydlCore.Common.KyConversion
   method System.String KydlCore.Common.KyConversion::get_Input()
   method System.String KydlCore.Common.KyConversion::get_Output()
@@ -472,6 +473,7 @@ static class KydlCore.Core.KyConfigTextRules
   method System.String KydlCore.Core.KyConfigTextRules::NameKey(System.String,System.String,System.String)
   method System.String KydlCore.Core.KyConfigTextRules::SectionKey(System.String,System.String)
   method System.String KydlCore.Core.KyConfigTextRules::Slug(System.String)
+  method System.String KydlCore.Core.KyConfigTextRules::TabKey(System.String,System.String)
   method System.String KydlCore.Core.KyConfigTextRules::ValueKey(System.String,System.String,System.String,System.String)
   method System.String KydlCore.Core.KyConfigTextRules::get_DescriptionSuffix()
   method System.String KydlCore.Core.KyConfigTextRules::get_PartSeparator()

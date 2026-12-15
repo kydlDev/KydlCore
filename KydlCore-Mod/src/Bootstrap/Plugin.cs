@@ -83,6 +83,10 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         Loc.Register(UiText
             .En); // Ui. = KydlCore.Ui (no using: its sort position depends on the mod name, dotnet format IMPORTS)
 
+        // 1.3.0 (user 2026-12-15): the section names, setting names, descriptions and drop-down values of KydlCore's
+        // own config are in its English.json too, so a player can translate the F6 page
+        KyConfigText.Register(Config);
+
         WireBundle();
         // the features (hub, KY-Items) start through the FeatureRegistry (MIGRATION_DECISIONS A4); KydlCore's are
         // always on (B12)
