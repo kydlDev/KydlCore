@@ -77,7 +77,10 @@ public sealed class UiScroll
         _offset = Mathf.Clamp(_offset, 0f, max);
         Content.style.top = -_offset;
         bool needed = max > 0.5f;
-        _bar.style.display = needed ? DisplayStyle.Flex : DisplayStyle.None;
+        // hidden, not display:none: the bar keeps its width, so showing or hiding it never changes the width of the
+        // content (a grid of square icons grows and shrinks with that width - the bar flipping on and off every
+        // frame made the layout loop: "Layout update is struggling", hundreds of errors per run)
+        _bar.style.visibility = needed ? Visibility.Visible : Visibility.Hidden;
         if (!needed) { if (UiLog.On) UiLog.Verbose("UiScroll.Clamp: returns (line 82)"); return; }
         float track = _bar.layout.height;
         if (float.IsNaN(track) || track <= 0f) { if (UiLog.On) UiLog.Verbose("UiScroll.Clamp: returns (line 84)"); return; }
