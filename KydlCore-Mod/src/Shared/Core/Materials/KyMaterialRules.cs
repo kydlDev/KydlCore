@@ -70,6 +70,10 @@ public static class KyMaterialRules
         {
             target = KyMaskTarget.StandardTexture;
         }
+        else
+        {
+            // the mask is not wanted, missing, or the shader has no slot for it: it stays on the scalars
+        }
 
         if (CoreLog.On)
         {
