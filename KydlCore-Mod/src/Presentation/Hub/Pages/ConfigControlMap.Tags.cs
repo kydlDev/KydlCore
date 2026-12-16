@@ -4,7 +4,6 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
 
@@ -12,6 +11,9 @@ namespace KydlCore.Presentation.Hub.Pages;
 
 internal static partial class ConfigControlMap
 {
+    private const BindingFlags MemberFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic |
+                                             BindingFlags.FlattenHierarchy;
+
     /// <summary>
     ///     The first tag member called `name` (public or not, field or property) of type bool / bool?; null when no tag
     ///     has one or it is null.
@@ -71,7 +73,9 @@ internal static partial class ConfigControlMap
         }
 
         Type t = tag.GetType();
-        FieldInfo f = AccessTools.Field(t, name);
+        // plain reflection, not AccessTools: AccessTools writes a HarmonyX warning for every member that is missing,
+        // and most tags (the mods' own attribute classes, KydlCore's synced entries) lack most of these names
+        FieldInfo f = t.GetField(name, MemberFlags);
         if (f != null)
         {
             bool? memberFlag = f.GetValue(tag) as bool?;
@@ -84,7 +88,7 @@ internal static partial class ConfigControlMap
             return memberFlag;
         }
 
-        PropertyInfo p = AccessTools.Property(t, name);
+        PropertyInfo p = t.GetProperty(name, MemberFlags);
         {
             bool? memberFlagResult =
                 p != null && p.GetIndexParameters().Length == 0 ? p.GetValue(tag, null) as bool? : null;

@@ -7,6 +7,8 @@
 - The tab names of the hub (General, DebugLog, Settings, KY-Items, Materials and a mod's own tabs, registered with `KyConfigText.RegisterTabs`) are translated the same way.
 - For mod authors: new shared helpers so a mod needs less own code: `KyMaterials`, `KyConversions`, `KyDrops`, `KyTrade`, `KyCreatures`, `KyLocations`, `KyVegetation`, recipe, skill and status-effect config (`KyRecipeConfig`, skill and status-effect settings) and `KyClock`, a clock a test can set (built on the `TimeProvider` package, embedded in KydlCore.dll).
 - Every caught exception is written to the log with its exact error (type and message), so a failure can be found from the log alone.
+- `KyMaterials.ConvertHdrp` puts a model's HDRP/Lit materials (colour, normal and mask maps) onto one of the game's own shaders, so a model made in Unity's HDRP shows with the right textures in Valheim. `KyHdrpOptions` chooses whether the mask map is used.
+- `KyOutline` draws a coloured ring around a creature (through walls or not), follows it while it moves and can be switched on and off. It uses the first asset bundle of KydlCore (the `KydlCore/Outline` shader). FocusFollowedPlayer's glow and SteveTheTroll's rage ring use it instead of two copies of the same code.
 
 ### Changed
 - For mod authors: public fields of the shared types are properties, public events use `EventHandler<T>`, public constants are properties where possible, optional parameters are overloads, `ICommand<T>` is the `Command<T>` base class and some `out` parameters are tuple returns. Every KydlDev mod is rebuilt against 1.3.0.
@@ -14,7 +16,7 @@
 - The shared code was cleaned and split into smaller classes with no change for players.
 
 ### Testing
-- Unit tests: 752 passed.
+- Unit tests: 766 passed.
 - Integration tests: 49 passed.
 - Mutation tests (Stryker): 93.5%, every testable file at 80% or more.
 - Visual tests: 2 (the F6 pages KydlCore General and DebugLog, photographed by GameProbe and looked at; no icon changed).

@@ -20,7 +20,7 @@ namespace KydlCore.Common;
 /// </summary>
 public sealed class KyOutline : MonoBehaviour
 {
-    private const string ShaderAsset = "Assets/KydlCore_Outline/KydlCoreOutline.shader";
+    private const string ShaderName = "KydlCore/Outline";
     private const float RescanSeconds = 0.5f;
     private static readonly int ColorId = Shader.PropertyToID("_Color");
     private static readonly int WidthId = Shader.PropertyToID("_Width");
@@ -210,15 +210,37 @@ public sealed class KyOutline : MonoBehaviour
         if (!_shaderTried)
         {
             _shaderTried = true;
-            _shader = Plugin.Bundle != null ? Plugin.Bundle.LoadAsset<Shader>(ShaderAsset) : null;
+            _shader = FindShader();
             if (_shader == null)
             {
-                ModLog.Warn("KyOutline: the shader " + ShaderAsset + " is not in KydlCore's bundle, no outlines");
+                ModLog.Warn("KyOutline: the shader " + ShaderName + " is not in KydlCore's bundle, no outlines");
             }
         }
 
         ModLog.Verbose($"KyOutline.LoadShader: found={_shader != null}");
         return _shader;
+    }
+
+    // by its name, not by the asset path: the path inside a bundle depends on the Unity project that built it
+    private static Shader FindShader()
+    {
+        if (Plugin.Bundle == null)
+        {
+            ModLog.Verbose("KyOutline.FindShader: returns null (no bundle)");
+            return null;
+        }
+
+        foreach (Shader candidate in Plugin.Bundle.LoadAllAssets<Shader>())
+        {
+            if (candidate != null && candidate.name == ShaderName)
+            {
+                ModLog.Verbose($"KyOutline.FindShader: returns {candidate.name}");
+                return candidate;
+            }
+        }
+
+        ModLog.Verbose("KyOutline.FindShader: returns null (shader not in the bundle)");
+        return null;
     }
 
     private bool EnsureMaterials()
