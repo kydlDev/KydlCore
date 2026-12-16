@@ -48,13 +48,13 @@ public static class KyRecipeConfig
         {
             KyRecipe recipe = contribution.Recipe;
             string group = string.IsNullOrEmpty(section) ? NameOf(contribution) : section;
-            ConfigEntry<string> station = KyNetwork.Share(sync, config.Bind(group, "Crafting station",
+            ConfigEntry<string> station = Shared(sync, config.Bind(group, "Crafting station",
                 recipe.CraftingStation, "The crafting station prefab ('piece_workbench'); empty = no station."));
-            ConfigEntry<int> level = KyNetwork.Share(sync, config.Bind(group, "Station level", recipe.MinStationLevel,
+            ConfigEntry<int> level = Shared(sync, config.Bind(group, "Station level", recipe.MinStationLevel,
                 new ConfigDescription("The station level the recipe needs.", new AcceptableValueRange<int>(1, 10))));
-            ConfigEntry<int> amount = KyNetwork.Share(sync, config.Bind(group, "Amount", recipe.Amount,
+            ConfigEntry<int> amount = Shared(sync, config.Bind(group, "Amount", recipe.Amount,
                 new ConfigDescription("How many one craft makes (items).", new AcceptableValueRange<int>(1, 999))));
-            ConfigEntry<string> resources = KyNetwork.Share(sync, config.Bind(group, "Resources",
+            ConfigEntry<string> resources = Shared(sync, config.Bind(group, "Resources",
                 KyRecipeTextRules.Format(IngredientsOf(recipe.Resources)),
                 "The ingredients: item prefab, amount, optional amount per quality level - 'Wood:10, Stone:5'."));
 
@@ -74,10 +74,24 @@ public static class KyRecipeConfig
 
         ModLog.Verbose(ctx,
             $"KyRecipeConfig.Bind: '{(contribution == null ? "<none>" : contribution.Id)}' - bound={bound}, server " +
-            $"decides={sync != null}");
+            $"decides={IsServerDecided(sync)}");
         return bound;
     }
 
+
+    /// <summary>
+    ///     True when the server decides the recipe settings: the mod needs every player to have it (an admin changes the
+    ///     values, the other players get the admin's). A client-only mod keeps them local, every player edits his own.
+    /// </summary>
+    private static bool IsServerDecided(ConfigSync sync)
+    {
+        return sync != null && sync.ModRequired;
+    }
+
+    private static ConfigEntry<T> Shared<T>(ConfigSync sync, ConfigEntry<T> entry)
+    {
+        return IsServerDecided(sync) ? KyNetwork.Share(sync, entry) : entry;
+    }
 
     private static void ApplyTo(KyRecipe recipe, string station, int level, int amount, string resources)
     {
