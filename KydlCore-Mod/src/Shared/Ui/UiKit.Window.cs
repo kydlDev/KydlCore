@@ -26,6 +26,9 @@ public static partial class UiKit
     private const int MarginBottom8 = 8;
     private const float Plus80 = 80f;
 
+    // the close button shows a glyph, not a word: nothing to translate, and the shared kit needs no mod's UiText table
+    private const string CloseGlyph = "X";
+
     // --- window
     // ---------------------------------------------------------------------------------------------------------------
     /// A movable window (drag the title bar): fixed 70% of the screen high (the KydlCore build: 80%, D-048; taller
@@ -63,7 +66,7 @@ public static partial class UiKit
         Label t = Label(title, TitleSize, TabColor, true); // the mod name as written (PascalCase), red (D-048)
         t.style.letterSpacing = LetterSpacing2;
         head.Add(t);
-        head.Add(UiControls.Button(UiText.English("kydlcore_close_x"), onClose));
+        head.Add(UiControls.Button(CloseGlyph, onClose));
         w.Add(head);
         Drag(head, w);
 
