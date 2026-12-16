@@ -189,8 +189,8 @@ public sealed class UiScroll
         Content.style.top = -_offset;
         bool needed = max > 0.5f;
         // hidden, not display:none: the bar keeps its width, so showing or hiding it never changes the width of the
-        // content (a grid of square icons grows and shrinks with that width - the bar flipping on and off every
-        // frame made the layout loop: "Layout update is struggling", hundreds of errors per run)
+        // content (a grid of square icons grows and shrinks with that width - the bar flipping on and off every frame
+        // made the layout loop: "Layout update is struggling", hundreds of errors per run)
         _bar.style.visibility = needed ? Visibility.Visible : Visibility.Hidden;
         if (!needed)
         {
