@@ -80,17 +80,26 @@ public static class KyRecipeConfig
 
 
     /// <summary>
-    ///     True when the server decides the recipe settings: the mod needs every player to have it (an admin changes the
-    ///     values, the other players get the admin's). A client-only mod keeps them local, every player edits his own.
+    ///     True when the server decides the recipe settings: the mod needs every player to have it (an admin changes
+    ///     the values, the other players get the admin's). A client-only mod keeps them local, every player edits his
+    ///     own.
     /// </summary>
     private static bool IsServerDecided(ConfigSync sync)
     {
-        return sync != null && sync.ModRequired;
+        bool decided = sync != null && sync.ModRequired;
+        ModLog.Verbose(
+            $"KyRecipeConfig.IsServerDecided: sync={(sync == null ? "<none>" : sync.Name)} -> the server decides: " +
+            $"{decided}");
+        return decided;
     }
 
     private static ConfigEntry<T> Shared<T>(ConfigSync sync, ConfigEntry<T> entry)
     {
-        return IsServerDecided(sync) ? KyNetwork.Share(sync, entry) : entry;
+        bool server = IsServerDecided(sync);
+        ModLog.Verbose(
+            $"KyRecipeConfig.Shared: {(entry == null ? "<none>" : entry.Definition.Key)} is " +
+            $"{(server ? "shared (an admin changes it)" : "local (every player changes it)")}");
+        return server ? KyNetwork.Share(sync, entry) : entry;
     }
 
     private static void ApplyTo(KyRecipe recipe, string station, int level, int amount, string resources)
