@@ -9,8 +9,8 @@ namespace KydlCore.Features.Hub.Domain;
 
 /// <summary>
 ///     KydlCore 1.3.0 (user 2026-12-18): the game-free decisions of <see cref="KydlCore.Common.KyKey" />, unit tested:
-///     how a key and the keys held with it are written for the player, when a key press may act at all, and which
-///     two settings are the same shortcut.
+///     how a key and the keys held with it are written for the player, when a key press may act at all, and which two
+///     settings are the same shortcut.
 /// </summary>
 internal static class KyKeyRules
 {
@@ -100,7 +100,8 @@ internal static class KyKeyRules
 
         if (CoreLog.On)
         {
-            CoreLog.Verbose($"KyKeyRules.Clashes: {(keys == null ? 0 : keys.Length)} key(s) -> {lines.Count} clash(es)");
+            CoreLog.Verbose(
+                $"KyKeyRules.Clashes: {(keys == null ? 0 : keys.Length)} key(s) -> {lines.Count} clash(es)");
         }
 
         return lines;
