@@ -9,6 +9,7 @@
 - Every caught exception is written to the log with its exact error (type and message), so a failure can be found from the log alone.
 - `KyMaterials.ConvertHdrp` puts a model's HDRP/Lit materials (colour, normal and mask maps) onto one of the game's own shaders, so a model made in Unity's HDRP shows with the right textures in Valheim. `KyHdrpOptions` chooses whether the mask map is used.
 - `KyOutline` draws a coloured ring around a creature (through walls or not), follows it while it moves and can be switched on and off. It uses the first asset bundle of KydlCore (the `KydlCore/Outline` shader). FocusFollowedPlayer's glow and SteveTheTroll's rage ring use it instead of two copies of the same code.
+- `KyKey`: one shared way for a mod to read its keyboard key. A mod binds a shortcut setting once (`KyKey.Bind`) and asks `Pressed`, `Held`, `Released` and `Label`; KydlCore reads the key (with the keys held with it), only acts while a player is in the world and the game takes input (not in chat, the console, a menu or a text box), answers once per frame, writes the key as text for hover texts and warns in the log when two keys of KydlDev mods are the same shortcut.
 
 ### Changed
 - For mod authors: public fields of the shared types are properties, public events use `EventHandler<T>`, public constants are properties where possible, optional parameters are overloads, `ICommand<T>` is the `Command<T>` base class and some `out` parameters are tuple returns. Every KydlDev mod is rebuilt against 1.3.0.
