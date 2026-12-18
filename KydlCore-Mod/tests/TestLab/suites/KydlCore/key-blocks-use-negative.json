@@ -1,0 +1,20 @@
+{
+  "name": "key-blocks-use-negative",
+  "description": "Negative twin of key-blocks-use: with the lab key up the door DOES open, so asking for 'door closed' after a Use must fail (proves the door-state hook sees a real change, so the positive test cannot pass by accident).",
+  "timeout": 60,
+  "expectFailure": "door closed",
+  "steps": [
+    { "do": "hook", "name": "kc.arena", "contains": "arena at", "label": "start on the arena spot" },
+    { "do": "hook", "name": "kc.keyBind", "contains": "key KydlCore/Lab/Lab Key (", "label": "the lab key is bound" },
+    { "do": "spawn", "prefab": "wood_door", "dz": 2, "as": "door" },
+    { "do": "wait", "seconds": 2 },
+    { "do": "hook", "name": "kc.doorUse", "args": { "op": "interact" }, "expect": "interact queued", "label": "Use with the key up" },
+    { "do": "wait", "seconds": 1.5 },
+    { "do": "hook", "name": "kc.doorUse", "args": { "op": "state" }, "expect": "door closed", "label": "WRONG on purpose: the door is open now" },
+    { "do": "cleanArena" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "KydlCore" }
+  ]
+}
