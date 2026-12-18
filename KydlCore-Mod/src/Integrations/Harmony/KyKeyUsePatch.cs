@@ -15,6 +15,7 @@ namespace KydlCore.Common;
 [HarmonyPatch(typeof(Player), "Interact")]
 internal static class KyKeyUsePatch
 {
+    [HarmonyPrefix]
     private static bool Prefix(Player __instance)
     {
         bool run = __instance != Player.m_localPlayer || !KyKey.UseBlocked();
