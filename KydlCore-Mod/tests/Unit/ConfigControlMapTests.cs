@@ -749,12 +749,13 @@ public class ConfigControlMapTests
     }
 
     [Test]
-    public void Tags_PrivateMember_IsFound()
+    public void Tags_PrivateMember_IsIgnored()
     {
+        // Sonar S3011: only public members are read, so a private Browsable / IsAdminOnly changes nothing
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(Hidden(new PrivateTag()), Is.True);
-            Assert.That(Admin(new PrivateTag()), Is.True);
+            Assert.That(Hidden(new PrivateTag()), Is.False);
+            Assert.That(Admin(new PrivateTag()), Is.False);
         }
     }
 

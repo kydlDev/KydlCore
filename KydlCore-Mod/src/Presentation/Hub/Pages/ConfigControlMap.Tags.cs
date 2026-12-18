@@ -1,4 +1,4 @@
-// ConfigControlMap.Tags.cs - The first tag member called `name` (public or not, field or property) of type bool /
+// ConfigControlMap.Tags.cs - The first public tag member called `name` (field or property) of type bool /
 // bool?; null when no tag h
 
 using System;
@@ -11,11 +11,11 @@ namespace KydlCore.Presentation.Hub.Pages;
 
 internal static partial class ConfigControlMap
 {
-    private const BindingFlags MemberFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic |
-                                             BindingFlags.FlattenHierarchy;
+    private const BindingFlags MemberFlags =
+        BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy;
 
     /// <summary>
-    ///     The first tag member called `name` (public or not, field or property) of type bool / bool?; null when no tag
+    ///     The first public tag member called `name` (field or property) of type bool / bool?; null when no tag
     ///     has one or it is null.
     /// </summary>
     private static bool? Flag(IEnumerable<object> tags, string name)
