@@ -1,0 +1,36 @@
+{
+  "name": "key-blocks-use",
+  "description": "KydlCore 1.3.0 KyKey.BlockingVanillaUse: while the marked lab key (F8) is held the game's Use (Player.Interact) is skipped, so a door does not toggle; released, Use works again. A positive control opens and closes the door first, so a door that never opens cannot pass this test.",
+  "timeout": 90,
+  "steps": [
+    { "do": "hook", "name": "kc.arena", "contains": "arena at", "label": "start on the arena spot" },
+    { "do": "hook", "name": "kc.keyBind", "contains": "key KydlCore/Lab/Lab Key (", "label": "the lab key is bound" },
+    { "do": "spawn", "prefab": "wood_door", "dz": 2, "as": "door" },
+    { "do": "wait", "seconds": 2 },
+    { "do": "hook", "name": "kc.doorUse", "args": { "op": "state" }, "expect": "door closed", "label": "the door starts closed" },
+    { "do": "hook", "name": "kc.keyHeld", "expect": "held False, useBlocked False", "label": "key up: Use is not blocked" },
+    { "do": "hook", "name": "kc.doorUse", "args": { "op": "interact" }, "expect": "interact queued", "label": "control: Use on the door" },
+    { "do": "wait", "seconds": 1.5 },
+    { "do": "hook", "name": "kc.doorUse", "args": { "op": "state" }, "expect": "door open", "label": "control: the door opened" },
+    { "do": "hook", "name": "kc.doorUse", "args": { "op": "interact" }, "expect": "interact queued", "label": "control: Use again" },
+    { "do": "wait", "seconds": 1.5 },
+    { "do": "hook", "name": "kc.doorUse", "args": { "op": "state" }, "expect": "door closed", "label": "control: the door closed again" },
+    { "do": "holdKey", "key": "F8", "label": "hold the lab key" },
+    { "do": "wait", "seconds": 0.3 },
+    { "do": "hook", "name": "kc.keyHeld", "expect": "held True, useBlocked True", "label": "key down: Use is blocked" },
+    { "do": "hook", "name": "kc.doorUse", "args": { "op": "interact" }, "expect": "interact queued", "label": "Use with the key held" },
+    { "do": "wait", "seconds": 1.5 },
+    { "do": "hook", "name": "kc.doorUse", "args": { "op": "state" }, "expect": "door closed", "label": "the door did NOT open while the key was held" },
+    { "do": "holdKey", "key": "F8", "on": false, "label": "let the lab key go" },
+    { "do": "wait", "seconds": 0.5 },
+    { "do": "hook", "name": "kc.keyHeld", "expect": "held False, useBlocked False", "label": "key released: Use is free again" },
+    { "do": "hook", "name": "kc.doorUse", "args": { "op": "interact" }, "expect": "interact queued", "label": "Use after the key is up" },
+    { "do": "wait", "seconds": 1.5 },
+    { "do": "hook", "name": "kc.doorUse", "args": { "op": "state" }, "expect": "door open", "label": "the door opened again" },
+    { "do": "cleanArena" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "KydlCore" }
+  ]
+}
