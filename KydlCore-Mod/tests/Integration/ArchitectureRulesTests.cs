@@ -151,7 +151,9 @@ public class ArchitectureRulesTests
             // user 2026-12-14: KyClock uses the TimeProvider NuGet package; its DLL is embedded in KydlCore.dll
             "Microsoft.Bcl.TimeProvider",
             // a game assembly (Valheim's soft references, used by KyLocations to load a prefab by name)
-            "SoftReferenceableAssets"
+            "SoftReferenceableAssets",
+            // a game assembly (the platform user id, used by KyAdmin to read the admin list as the server does)
+            "Splatform"
         };
         var refs = Assembly.ReflectionOnlyLoadFrom(TestPaths.ModDll).GetReferencedAssemblies().Select(a => a.Name)
             .ToList();

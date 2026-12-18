@@ -42,6 +42,9 @@ sealed class KydlCore.Common.ExpectedWarning
   method System.Int32 KydlCore.Common.ExpectedWarning::get_Count()
   method System.String KydlCore.Common.ExpectedWarning::get_Text()
   method System.Void KydlCore.Common.ExpectedWarning::Dispose()
+static class KydlCore.Common.KyAdmin
+  method System.Boolean KydlCore.Common.KyAdmin::IsAdmin(System.Int64)
+  method System.Boolean KydlCore.Common.KyAdmin::get_IsLocalAdmin()
 static class KydlCore.Common.KyCategory
   method System.String KydlCore.Common.KyCategory::For(System.String)
   method System.String KydlCore.Common.KyCategory::get_Name()
@@ -491,6 +494,10 @@ interface KydlCore.Core.IOperationStep`2
 interface KydlCore.Core.IOwnership
   method System.Boolean KydlCore.Core.IOwnership::get_IsOwner()
   method System.Int64 KydlCore.Core.IOwnership::get_OwnerId()
+static class KydlCore.Core.KyAdminRules
+  method System.Boolean KydlCore.Core.KyAdminRules::ListNames(System.Collections.Generic.IEnumerable`1<System.String>,System.String)
+  method System.Boolean KydlCore.Core.KyAdminRules::LocalIsAdmin(System.Boolean,System.Nullable`1<System.Boolean>,System.Boolean)
+  method System.String KydlCore.Core.KyAdminRules::FullId(System.String)
 static class KydlCore.Core.KyConfigTextRules
   method System.String KydlCore.Core.KyConfigTextRules::DescriptionKey(System.String,System.String,System.String)
   method System.String KydlCore.Core.KyConfigTextRules::NameKey(System.String,System.String,System.String)

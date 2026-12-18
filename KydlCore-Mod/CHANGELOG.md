@@ -10,6 +10,10 @@
 - `KyMaterials.ConvertHdrp` puts a model's HDRP/Lit materials (colour, normal and mask maps) onto one of the game's own shaders, so a model made in Unity's HDRP shows with the right textures in Valheim. `KyHdrpOptions` chooses whether the mask map is used.
 - `KyOutline` draws a coloured ring around a creature (through walls or not), follows it while it moves and can be switched on and off. It uses the first asset bundle of KydlCore (the `KydlCore/Outline` shader). FocusFollowedPlayer's glow and SteveTheTroll's rage ring use it instead of two copies of the same code.
 - `KyKey`: one shared way for a mod to read its keyboard key. A mod binds a shortcut setting once (`KyKey.Bind`) and asks `Pressed`, `Held`, `Released` and `Label`; KydlCore reads the key (with the keys held with it), only acts while a player is in the world and the game takes input (not in chat, the console, a menu or a text box), answers once per frame, writes the key as text for hover texts and warns in the log when two keys of KydlDev mods are the same shortcut. `KyKey.BlockingVanillaUse()` marks a key that includes the Use key (for example Shift+E): while it is held the game's own interact does not run, so the player does not also sit or open the chest. Not run in game yet.
+- `KyAdmin`: one admin check for every KydlDev mod. `KyAdmin.IsLocalAdmin` tells a mod whether this player may see admin controls, `KyAdmin.IsAdmin(sender)` whether the sender of a mod's network message is an admin (on the server this is the check that counts). The game's own check on a player's PC compares the exact text `Steam_<id>` with the admin list, so an admin written in adminlist.txt as the bare number (the usual form, which the server accepts) was not treated as an admin on the own PC. KydlCore uses the server's own answer (sent at login and when adminlist.txt changes) and reads the list the way the server does. BoatStoolChests and CargoToGo use it.
+
+### Fixed
+- Joining a server with a different version of a KydlDev mod showed only "Incompatible version". The dialog now names the mod and both versions (for example "KydlCore may not be higher than version 1.2.4. You have version 1.3.0."), and says so when no KydlDev mod differs (then the game itself or another mod does). The same text is written to the log.
 
 ### Changed
 - For mod authors: public fields of the shared types are properties, public events use `EventHandler<T>`, public constants are properties where possible, optional parameters are overloads, `ICommand<T>` is the `Command<T>` base class and some `out` parameters are tuple returns. Every KydlDev mod is rebuilt against 1.3.0.
@@ -17,7 +21,7 @@
 - The shared code was cleaned and split into smaller classes with no change for players.
 
 ### Testing
-- Unit tests: 780 passed.
+- Unit tests: 785 passed.
 - Integration tests: 49 passed.
 - Mutation tests (Stryker): 93.1%, every testable file at 80% or more.
 - Visual tests: 2 (the F6 pages KydlCore General and DebugLog, photographed by GameProbe and looked at; no icon changed).

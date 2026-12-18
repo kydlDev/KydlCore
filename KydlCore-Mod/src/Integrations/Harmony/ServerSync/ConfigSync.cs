@@ -17,6 +17,9 @@
 //      version to the server, even though ModRequired is false (so it still joins servers that do not have the mod). A
 //      server with RequireExactVersion refuses every client that did not announce the mod's version or announced a
 //      different one. Search for "RequireExactVersion" to see every change.
+//   5. SetLockExempt also hands the server's answer (is this player an admin) to KyAdmin (KydlCore 1.3.0).
+//   6. KydlCore 1.3.0: SERVERSYNC_CONNECT_ERROR_UI is defined again (Unity.TextMeshPro.dll is in Claude\ref now), so
+//      the connect-failed dialog names the mod and both versions; when no mod differs it says so (change 2 undone).
 // ---------------------------------------------------------------------------
 
 #nullable enable
@@ -412,6 +415,7 @@ public partial class ConfigSync
     private static void SetLockExempt(bool exempt)
     {
         lockExempt = exempt;
+        KydlCore.Common.KyAdmin.ServerSays(exempt); // KydlCore change 5: the server's admin answer for KyAdmin
     }
 
     private static class SnatchCurrentlyHandlingRPC
@@ -945,6 +949,16 @@ public class VersionCheck
                 failedCheck = true;
             }
         }
+
+        if (!failedCheck) // KydlCore change 6: never leave the player with "Incompatible version" alone
+        {
+            __instance.m_connectionFailedError.text +=
+                "\nNo KydlDev mod reports a different version: the game itself or another mod differs from the " +
+                "server. BepInEx/LogOutput.log lists the versions both sides sent.";
+            failedCheck = true;
+        }
+
+        Debug.LogWarning("[KydlCore] Connection refused (version): " + __instance.m_connectionFailedError.text);
 
         if (failedCheck)
         {
