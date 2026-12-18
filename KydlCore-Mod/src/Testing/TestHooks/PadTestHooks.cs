@@ -51,6 +51,26 @@ internal static class PadTestHooks
     }
 
     /// <summary>
+    ///     KydlCore 1.3.0: queues one press of a mod's keyboard key (KyKey; the full id "Mod/Section/Key" or its end
+    ///     "Section/Key"). Returns the full id, or "no key ..." with the known ids.
+    /// </summary>
+    [TestHook("kc.keyPress")]
+    private static string KeyPress(string id)
+    {
+        return KyKey.PressForTests(id);
+    }
+
+    /// <summary>
+    ///     KydlCore 1.3.0: every bound keyboard key of every mod as "id=shown" ("BoatStoolChests/Controls/Stool
+    ///     Key=Shift+E; ...").
+    /// </summary>
+    [TestHook("kc.keys")]
+    private static string Keys()
+    {
+        return KyKey.List();
+    }
+
+    /// <summary>
     ///     The game's own level-up text for a mod skill with a NEGATIVE number (identifier "GunPowdered.Muskets" =
     ///     -2030942280), looked up the way the game does ("$msg_skillup $skill_" + number + ": 1"). Expected outcome: "
     ///     <number>
