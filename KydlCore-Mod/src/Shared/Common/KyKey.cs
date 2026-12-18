@@ -140,13 +140,17 @@ public sealed class KyKey
     private string CompareText()
     {
         KeyboardShortcut shortcut = Setting.Value;
-        return KyKeyRules.Key(shortcut.MainKey.ToString(), shortcut.Modifiers.Select(m => m.ToString()));
+        string text = KyKeyRules.Key(shortcut.MainKey.ToString(), shortcut.Modifiers.Select(m => m.ToString()));
+        ModLog.Every("KyKey.CompareText:" + Id, CoreLog.Brief, $"KyKey.CompareText: {Id} returns '{text}'");
+        return text;
     }
 
     private static bool MayAct()
     {
         Player player = Player.m_localPlayer;
-        return KyKeyRules.MayAct(player != null, player != null && TakesInput(player));
+        bool may = KyKeyRules.MayAct(player != null, player != null && TakesInput(player));
+        ModLog.Every("KyKey.MayAct", CoreLog.Brief, $"KyKey.MayAct: returns {may}");
+        return may;
     }
 
     /// <summary>Logs a warning for every two keys that are the same shortcut. Expected outcome: the number of clashes.</summary>

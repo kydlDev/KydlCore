@@ -56,14 +56,20 @@ internal static class KyKeyRules
     /// </summary>
     internal static string Key(string main, IEnumerable<string> held)
     {
-        if (string.IsNullOrEmpty(main) || main == None)
+        string result = null;
+        if (!string.IsNullOrEmpty(main) && main != None)
         {
-            return null;
+            string[] mods = (held ?? Enumerable.Empty<string>()).Select(Short).OrderBy(m => m, StringComparer.Ordinal)
+                .ToArray();
+            result = string.Join("+", mods.Append(main));
         }
 
-        string[] mods = (held ?? Enumerable.Empty<string>()).Select(Short).OrderBy(m => m, StringComparer.Ordinal)
-            .ToArray();
-        return string.Join("+", mods.Append(main));
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KyKeyRules.Key", CoreLog.Brief, $"KyKeyRules.Key(main={main}): returns '{result}'");
+        }
+
+        return result;
     }
 
     /// <summary>

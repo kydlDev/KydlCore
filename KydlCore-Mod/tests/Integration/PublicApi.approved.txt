@@ -175,6 +175,15 @@ static class KydlCore.Common.KyIcons
   field KydlCore.Common.KyIcons::Isometric : UnityEngine.Quaternion
   method UnityEngine.Sprite KydlCore.Common.KyIcons::Render(KydlCore.Common.KyIconRequest)
   method UnityEngine.Sprite KydlCore.Common.KyIcons::Render(UnityEngine.GameObject)
+sealed class KydlCore.Common.KyKey
+  method BepInEx.Configuration.ConfigEntry`1<BepInEx.Configuration.KeyboardShortcut> KydlCore.Common.KyKey::get_Setting()
+  method KydlCore.Common.KyKey KydlCore.Common.KyKey::Bind(BepInEx.Configuration.ConfigFile,System.String,System.String,BepInEx.Configuration.KeyboardShortcut,System.String)
+  method System.Boolean KydlCore.Common.KyKey::Held()
+  method System.Boolean KydlCore.Common.KyKey::Pressed()
+  method System.Boolean KydlCore.Common.KyKey::Released()
+  method System.String KydlCore.Common.KyKey::Label()
+  method System.String KydlCore.Common.KyKey::get_Id()
+  method System.String KydlCore.Common.KyKey::get_Shown()
 sealed class KydlCore.Common.KyKeyHint
   method BepInEx.Configuration.ConfigEntry`1<UnityEngine.KeyCode> KydlCore.Common.KyKeyHint::get_Key()
   method KydlCore.Common.KyPadCombo KydlCore.Common.KyKeyHint::get_PadCombo()
