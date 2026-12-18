@@ -1,4 +1,5 @@
-// KyKeyUsePatch.cs - KydlCore 1.3.0: the game's own Use (E) does not also run while a KyKey that includes the use key is held
+// KyKeyUsePatch.cs - KydlCore 1.3.0: the game's own Use (E) does not also run while a KyKey that includes the use key
+// is held
 
 using HarmonyLib;
 using KydlCore.Core;
@@ -20,7 +21,8 @@ internal static class KyKeyUsePatch
         if (CoreLog.On)
         {
             ModLog.Every("KyKeyUsePatch.Prefix", CoreLog.Brief,
-                $"KyKeyUsePatch.Prefix: returns run={run} (the game's Use {(run ? "goes on" : "is held back by a key")})");
+                $"KyKeyUsePatch.Prefix: returns run={run} (the game's " +
+                $"Use {(run ? "goes on" : "is held back by a key")})");
         }
 
         return run;

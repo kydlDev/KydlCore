@@ -15,12 +15,11 @@ namespace KydlCore.Common;
 
 /// <summary>
 ///     SHARED (KydlCore 1.3.0; user 2026-12-18: a mod must not decide how its key is read). One keyboard shortcut of a
-///     mod action: a BepInEx <see cref="KeyboardShortcut" /> setting bound once, read with the shortcut's own
-///     IsDown / IsPressed / IsUp (modifiers included), only while a local player exists and the game takes input
-///     (no chat, console, menu or text box), the same answer for every call in one frame, the readable text for hover
-///     texts, and a warning in the log when two keys of any KydlDev mod are the same shortcut. The gamepad way of an
-///     action stays <see cref="KyPadCombo" />.
-///     Not run in game yet: BoatStoolChests moves to it after its key test passes.
+///     mod action: a BepInEx <see cref="KeyboardShortcut" /> setting bound once, read with the shortcut's own IsDown /
+///     IsPressed / IsUp (modifiers included), only while a local player exists and the game takes input (no chat,
+///     console, menu or text box), the same answer for every call in one frame, the readable text for hover texts, and
+///     a warning in the log when two keys of any KydlDev mod are the same shortcut. The gamepad way of an action stays
+///     <see cref="KyPadCombo" />. Not run in game yet: BoatStoolChests moves to it after its key test passes.
 /// </summary>
 public sealed class KyKey
 {
@@ -144,7 +143,9 @@ public sealed class KyKey
         return _down;
     }
 
-    /// <summary>Is the whole shortcut held now? Expected outcome: false for no key or while the game takes no input.</summary>
+    /// <summary>
+    ///     Is the whole shortcut held now? Expected outcome: false for no key or while the game takes no input.
+    /// </summary>
     public bool Held()
     {
         KeyboardShortcut shortcut = Setting.Value;
@@ -262,7 +263,9 @@ public sealed class KyKey
         return this;
     }
 
-    /// <summary>Is a key that blocks the game's Use held now? Expected outcome: false when no such key is held.</summary>
+    /// <summary>
+    ///     Is a key that blocks the game's Use held now? Expected outcome: false when no such key is held.
+    /// </summary>
     internal static bool UseBlocked()
     {
         bool blocked = false;
@@ -282,7 +285,9 @@ public sealed class KyKey
         return blocked;
     }
 
-    /// <summary>Logs a warning for every two keys that are the same shortcut. Expected outcome: the number of clashes.</summary>
+    /// <summary>
+    ///     Logs a warning for every two keys that are the same shortcut. Expected outcome: the number of clashes.
+    /// </summary>
     private static int WarnClashes()
     {
         KeyValuePair<string, string>[] keys;
