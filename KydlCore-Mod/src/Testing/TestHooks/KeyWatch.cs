@@ -1,6 +1,8 @@
 // KeyWatch.cs - KydlCore 1.3.0: lab only, polls a KyKey every frame like a mod's own Update does
 
 using System;
+using System.Reflection;
+using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
 
@@ -16,14 +18,15 @@ namespace KydlCore.Testing.TestHooks;
 internal sealed class KeyWatch : MonoBehaviour
 {
     private static KeyWatch _instance;
+    private static readonly MethodInfo TakeInput = AccessTools.Method(typeof(Player), "TakeInput");
     private static Action _queued;
     private KyKey _key;
 
     /// <summary>Presses seen since the last <see cref="Begin" />.</summary>
     internal static int Presses { get; private set; }
 
-    /// <summary>What the last Update saw: "held X, useBlocked Y".</summary>
-    internal static string Seen { get; private set; } = "held False, useBlocked False";
+    /// <summary>What the last Update saw: "held X, useBlocked Y, takeInput Z".</summary>
+    internal static string Seen { get; private set; } = "held False, useBlocked False, takeInput False";
 
     /// <summary>Starts (or restarts) the watch on <paramref name="key" /> with the count at 0.</summary>
     internal static void Begin(KyKey key)
@@ -46,6 +49,27 @@ internal sealed class KeyWatch : MonoBehaviour
         _queued = action;
     }
 
+    private static string TakesInput()
+    {
+        Player player = Player.m_localPlayer;
+        if (player == null)
+        {
+            return "no player";
+        }
+
+        if ((bool)TakeInput.Invoke(player, null))
+        {
+            return "True";
+        }
+
+        return "False (chat " + (Chat.instance != null && Chat.instance.HasFocus())
+               + ", console " + Console.IsVisible() + ", menu " + Menu.IsVisible()
+               + ", inventory " + InventoryGui.IsVisible() + ", map " + Minimap.IsOpen()
+               + ", store " + StoreGui.IsVisible() + ", pieces " + Hud.IsPieceSelectionVisible()
+               + ", text " + (TextViewer.instance != null && TextViewer.instance.IsVisible())
+               + ", dead " + player.IsDead() + ", teleporting " + player.IsTeleporting() + ")";
+    }
+
     private void Update()
     {
         if (_key == null)
@@ -59,7 +83,7 @@ internal sealed class KeyWatch : MonoBehaviour
             ModLog.Verbose($"KeyWatch.Update: {_key.Id} pressed, presses={Presses}");
         }
 
-        Seen = $"held {_key.Held()}, useBlocked {KyKey.UseBlocked()}";
+        Seen = $"held {_key.Held()}, useBlocked {KyKey.UseBlocked()}, takeInput {TakesInput()}";
         Action action = _queued;
         _queued = null;
         action?.Invoke();
