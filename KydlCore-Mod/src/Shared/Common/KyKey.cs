@@ -31,8 +31,12 @@ public sealed class KyKey
         AccessTools.MethodDelegate<Func<Player, bool>>(AccessTools.Method(typeof(Player), "TakeInput"));
 
     private readonly ModContext _ctx;
+    private bool _blocksUse;
     private bool _down;
     private int _frame = -1;
+    private string _shown;
+    private KeyboardShortcut _shownOf;
+    private int _testPresses;
 
     private KyKey(ModContext ctx, ConfigEntry<KeyboardShortcut> setting, string id)
     {
@@ -49,8 +53,21 @@ public sealed class KyKey
     public ConfigEntry<KeyboardShortcut> Setting { get; }
 
     /// <summary>The shortcut as people read it ("Shift+E"); empty for no key.</summary>
-    public string Shown => KyKeyRules.Label(Setting.Value.MainKey.ToString(),
-        Setting.Value.Modifiers.Select(m => m.ToString()));
+    public string Shown
+    {
+        get
+        {
+            // hover texts ask every frame: the text is built again only when the player changed the shortcut
+            KeyboardShortcut now = Setting.Value;
+            if (_shown == null || !now.Equals(_shownOf))
+            {
+                _shownOf = now;
+                _shown = KyKeyRules.Label(now.MainKey.ToString(), now.Modifiers.Select(m => m.ToString()));
+            }
+
+            return _shown;
+        }
+    }
 
     /// <summary>
     ///     Binds the shortcut setting <paramref name="section" /> / <paramref name="key" /> (default
@@ -90,20 +107,38 @@ public sealed class KyKey
     {
         if (_frame == Time.frameCount)
         {
-            ModLog.Every("KyKey.Pressed:cached", CoreLog.Brief, $"KyKey.Pressed: {Id} returns {_down} (same frame)");
+            if (CoreLog.On)
+            {
+                ModLog.Every("KyKey.Pressed:cached", CoreLog.Brief,
+                    $"KyKey.Pressed: {Id} returns {_down} (same frame)");
+            }
+
             return _down;
         }
 
         _frame = Time.frameCount;
+        if (_testPresses > 0)
+        {
+            _testPresses--;
+            _down = true;
+            ModLog.Info(_ctx, $"KyKey: {Id} pressed (test press, {_testPresses} left)");
+            return _down;
+        }
+
         KeyboardShortcut shortcut = Setting.Value;
         _down = shortcut.MainKey != KeyCode.None && MayAct() && shortcut.IsDown();
         if (_down)
         {
             ModLog.Info(_ctx, $"KyKey: {Id} pressed ({Shown})");
         }
-        else
+        else if (CoreLog.On)
         {
             ModLog.Every("KyKey.Pressed:" + Id, CoreLog.Brief, $"KyKey.Pressed: {Id} returns false ({Shown})");
+        }
+        else
+        {
+            // no other case needs anything here
+            CoreLog.Verbose("KyKey.Pressed: logging is off, nothing to write");
         }
 
         return _down;
@@ -114,7 +149,11 @@ public sealed class KyKey
     {
         KeyboardShortcut shortcut = Setting.Value;
         bool held = shortcut.MainKey != KeyCode.None && MayAct() && shortcut.IsPressed();
-        ModLog.Every("KyKey.Held:" + Id, CoreLog.Brief, $"KyKey.Held: {Id} returns {held}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyKey.Held:" + Id, CoreLog.Brief, $"KyKey.Held: {Id} returns {held}");
+        }
+
         return held;
     }
 
@@ -123,7 +162,11 @@ public sealed class KyKey
     {
         KeyboardShortcut shortcut = Setting.Value;
         bool up = shortcut.MainKey != KeyCode.None && shortcut.IsUp();
-        ModLog.Every("KyKey.Released:" + Id, CoreLog.Brief, $"KyKey.Released: {Id} returns {up}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyKey.Released:" + Id, CoreLog.Brief, $"KyKey.Released: {Id} returns {up}");
+        }
+
         return up;
     }
 
@@ -133,7 +176,11 @@ public sealed class KyKey
     public string Label()
     {
         string label = Shown;
-        ModLog.Every("KyKey.Label:" + Id, CoreLog.Brief, $"KyKey.Label: {Id} returns '{label}'");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyKey.Label:" + Id, CoreLog.Brief, $"KyKey.Label: {Id} returns '{label}'");
+        }
+
         return label;
     }
 
@@ -141,7 +188,11 @@ public sealed class KyKey
     {
         KeyboardShortcut shortcut = Setting.Value;
         string text = KyKeyRules.Key(shortcut.MainKey.ToString(), shortcut.Modifiers.Select(m => m.ToString()));
-        ModLog.Every("KyKey.CompareText:" + Id, CoreLog.Brief, $"KyKey.CompareText: {Id} returns '{text}'");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyKey.CompareText:" + Id, CoreLog.Brief, $"KyKey.CompareText: {Id} returns '{text}'");
+        }
+
         return text;
     }
 
@@ -149,8 +200,86 @@ public sealed class KyKey
     {
         Player player = Player.m_localPlayer;
         bool may = KyKeyRules.MayAct(player != null, player != null && TakesInput(player));
-        ModLog.Every("KyKey.MayAct", CoreLog.Brief, $"KyKey.MayAct: returns {may}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyKey.MayAct", CoreLog.Brief, $"KyKey.MayAct: returns {may}");
+        }
+
         return may;
+    }
+
+    /// <summary>
+    ///     Test hook kc.keyPress: the next <see cref="Pressed" /> of the key whose id is or ends with
+    ///     <paramref name="id" /> is true. Returns the full id, or a "no key" text.
+    /// </summary>
+    internal static string PressForTests(string id)
+    {
+        KyKey found;
+        lock (All)
+        {
+            found = All.FirstOrDefault(k => string.Equals(k.Id, id, StringComparison.OrdinalIgnoreCase))
+                    ?? All.FirstOrDefault(k => k.Id.EndsWith("/" + id, StringComparison.OrdinalIgnoreCase));
+        }
+
+        if (found == null)
+        {
+            string none = $"no key '{id}' (known: {List()})";
+            ModLog.Warn($"KyKey.PressForTests: {none}");
+            return none;
+        }
+
+        found._testPresses++;
+        ModLog.Info(found._ctx, $"KyKey: test press queued for {found.Id} ({found.Shown})");
+        return found.Id;
+    }
+
+    /// <summary>Test hook kc.keys: every bound key as "id=shown", joined with "; ".</summary>
+    internal static string List()
+    {
+        string text;
+        lock (All)
+        {
+            text = string.Join("; ", All.Select(k => $"{k.Id}={k.Shown}"));
+        }
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyKey.List", CoreLog.Brief, $"KyKey.List: returns '{text}'");
+        }
+
+        return text;
+    }
+
+    /// <summary>
+    ///     Marks this key as one that includes the game's Use key (for example Shift+E): while it is held the game's
+    ///     own interact does not run (<c>KyKeyUsePatch</c>), so the player does not also sit, open a chest or switch a
+    ///     door. Expected outcome: the same key.
+    /// </summary>
+    public KyKey BlockingVanillaUse()
+    {
+        _blocksUse = true;
+        ModLog.Verbose(_ctx, $"KyKey.BlockingVanillaUse: {Id} holds back the game's Use while it is held");
+        return this;
+    }
+
+    /// <summary>Is a key that blocks the game's Use held now? Expected outcome: false when no such key is held.</summary>
+    internal static bool UseBlocked()
+    {
+        bool blocked = false;
+        lock (All)
+        {
+            for (int i = 0; i < All.Count && !blocked; i++)
+            {
+                blocked = All[i]._blocksUse && All[i].Held();
+            }
+        }
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyKey.UseBlocked", CoreLog.Brief, $"KyKey.UseBlocked: returns {blocked}");
+        }
+
+        return blocked;
     }
 
     /// <summary>Logs a warning for every two keys that are the same shortcut. Expected outcome: the number of clashes.</summary>

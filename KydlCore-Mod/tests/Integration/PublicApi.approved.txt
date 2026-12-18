@@ -178,6 +178,7 @@ static class KydlCore.Common.KyIcons
 sealed class KydlCore.Common.KyKey
   method BepInEx.Configuration.ConfigEntry`1<BepInEx.Configuration.KeyboardShortcut> KydlCore.Common.KyKey::get_Setting()
   method KydlCore.Common.KyKey KydlCore.Common.KyKey::Bind(BepInEx.Configuration.ConfigFile,System.String,System.String,BepInEx.Configuration.KeyboardShortcut,System.String)
+  method KydlCore.Common.KyKey KydlCore.Common.KyKey::BlockingVanillaUse()
   method System.Boolean KydlCore.Common.KyKey::Held()
   method System.Boolean KydlCore.Common.KyKey::Pressed()
   method System.Boolean KydlCore.Common.KyKey::Released()
