@@ -86,6 +86,18 @@ public class KyKeyRulesTests
     }
 
     [Test]
+    public void Key_WritesTheSortedModifiersThenTheMainKey()
+    {
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Key("E", "RightShift", "LeftControl"), Is.EqualTo("Ctrl+Shift+E"));
+            Assert.That(Key("F", "LeftShift", "LeftAlt"), Is.EqualTo("Alt+Shift+F"));
+            Assert.That(Key("E"), Is.EqualTo("E"));
+            Assert.That(Key("E", (string[])null), Is.EqualTo("E"));
+        }
+    }
+
+    [Test]
     public void Key_IsNullWithoutAKey()
     {
         Assert.That(Key("None"), Is.Null);
