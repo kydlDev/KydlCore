@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace KydlCore.Core;
 
@@ -25,19 +26,7 @@ public static class KyAdminRules
         string full = FullId(userId);
         bool steam = full.StartsWith(SteamPrefix, StringComparison.Ordinal);
         string bare = steam ? full.Substring(SteamPrefix.Length) : null;
-        bool named = false;
-        if (list != null && full.Length > 0)
-        {
-            foreach (string line in list)
-            {
-                string entry = line == null ? "" : line.Trim();
-                if (entry.Length > 0 && (entry == full || (bare != null && bare.Length > 0 && entry == bare)))
-                {
-                    named = true;
-                    break;
-                }
-            }
-        }
+        bool named = list != null && full.Length > 0 && list.Any(line => Names(line, full, bare));
 
         if (CoreLog.On)
         {
@@ -47,6 +36,23 @@ public static class KyAdminRules
         }
 
         return named;
+    }
+
+    /// <summary>
+    ///     True when one line of the admin list is the full id, or (Steam ids) the bare number. Lines are trimmed;
+    ///     an empty line names nobody.
+    /// </summary>
+    private static bool Names(string line, string full, string bare)
+    {
+        string entry = line == null ? "" : line.Trim();
+        bool steamNumber = !string.IsNullOrEmpty(bare) && entry == bare;
+        bool names = entry.Length > 0 && (entry == full || steamNumber);
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KyAdminRules.Names: line '{entry}' -> {names}");
+        }
+
+        return names;
     }
 
     /// <summary>
