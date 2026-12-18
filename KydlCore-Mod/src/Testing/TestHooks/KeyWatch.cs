@@ -84,6 +84,11 @@ internal sealed class KeyWatch : MonoBehaviour
         }
 
         Seen = $"held {_key.Held()}, useBlocked {KyKey.UseBlocked()}, takeInput {TakesInput()}";
+        RunQueued();
+    }
+
+    private static void RunQueued()
+    {
         Action action = _queued;
         _queued = null;
         action?.Invoke();
