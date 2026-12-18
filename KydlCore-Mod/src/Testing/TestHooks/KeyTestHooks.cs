@@ -1,6 +1,7 @@
 // KeyTestHooks.cs - KydlCore 1.3.0: hooks that run KyKey in game (a lab key, real key presses, the Use block)
 
 using System;
+using System.IO;
 using System.Reflection;
 using BepInEx.Configuration;
 using HarmonyLib;
@@ -11,13 +12,13 @@ namespace KydlCore.Testing.TestHooks;
 
 /// <summary>
 ///     KydlCore 1.3.0: hooks for the lab test of <see cref="KyKey" />. KydlCore binds no key of its own, so the lab
-///     binds one (Lab / Lab Key = F8, marked <see cref="KyKey.BlockingVanillaUse" />) in a config file of its own under
+///     binds one (Lab / Lab Key = F14, marked <see cref="KyKey.BlockingVanillaUse" />) in a config file of its own under
 ///     BepInEx\cache\KydlCore, never in a player's cfg. The Use block is proven on a real door: the game's own
 ///     <c>Player.Interact</c> (the method the patch sits on) is called from an Update, with the key held and not held.
 /// </summary>
 internal static class KeyTestHooks
 {
-    private const KeyCode LabKeyCode = KeyCode.F8;
+    private const KeyCode LabKeyCode = KeyCode.F14; // no other mod in the lab profile binds it (F8 toggles things in several)
 
     private static readonly MethodInfo Interact =
         AccessTools.Method(typeof(Player), "Interact", new[] { typeof(GameObject), typeof(bool), typeof(bool) });
@@ -34,7 +35,9 @@ internal static class KeyTestHooks
     {
         if (_labKey == null)
         {
-            _labConfig = new ConfigFile(ModCache.File("KydlCore", "lab-key.cfg"), false);
+            string path = ModCache.File("KydlCore", "lab-key.cfg");
+            File.Delete(path); // the lab's own file: a key saved by an earlier build must not win over the default
+            _labConfig = new ConfigFile(path, false);
             _labKey = KyKey.Bind(_labConfig, "Lab", "Lab Key", new KeyboardShortcut(LabKeyCode),
                 "KydlCore lab test key").BlockingVanillaUse();
         }

@@ -5,6 +5,7 @@
   "expectFailure": "door closed",
   "steps": [
     { "do": "hook", "name": "kc.arena", "contains": "arena at", "label": "start on the arena spot" },
+    { "do": "wait", "seconds": 3 },
     { "do": "hook", "name": "kc.keyBind", "contains": "key KydlCore/Lab/Lab Key (", "label": "the lab key is bound" },
     { "do": "spawn", "prefab": "wood_door", "dz": 2, "as": "door" },
     { "do": "wait", "seconds": 2 },
