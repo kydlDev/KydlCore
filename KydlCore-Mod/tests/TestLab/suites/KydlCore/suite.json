@@ -50,7 +50,10 @@
     "hub-gamepad",
     "key-press-real",
     "key-blocks-use",
-    "key-blocks-use-negative"
+    "key-blocks-use-negative",
+    "key-conflict-window",
+    "key-conflict-window-negative",
+    "hub-key-fallback"
   ],
   "setup": {
     "timeOfDay": 0.5,

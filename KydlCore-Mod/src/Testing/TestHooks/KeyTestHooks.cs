@@ -33,6 +33,22 @@ internal static class KeyTestHooks
     [TestHook("kc.keyBind")]
     private static string KeyBind()
     {
+        EnsureLabKey();
+        KeyWatch.Begin(_labKey);
+        string result = $"key {_labKey.Id} ({_labKey.Label()})";
+        ModLog.Verbose($"KeyTestHooks.KeyBind: returns {result}");
+        return result;
+    }
+
+    /// <summary>The lab key (null until it is bound).</summary>
+    internal static KyKey LabKey => _labKey;
+
+    /// <summary>The lab's own config file (null until the lab key is bound).</summary>
+    internal static ConfigFile LabConfig => _labConfig;
+
+    /// <summary>Binds the lab key once. Expected outcome: the lab key and its config file exist afterwards.</summary>
+    internal static void EnsureLabKey()
+    {
         if (_labKey == null)
         {
             string path = ModCache.File("KydlCore", "lab-key.cfg");
@@ -42,10 +58,7 @@ internal static class KeyTestHooks
                 "KydlCore lab test key").BlockingVanillaUse();
         }
 
-        KeyWatch.Begin(_labKey);
-        string result = $"key {_labKey.Id} ({_labKey.Label()})";
-        ModLog.Verbose($"KeyTestHooks.KeyBind: returns {result}");
-        return result;
+        ModLog.Verbose($"KeyTestHooks.EnsureLabKey: lab key {_labKey.Id}");
     }
 
     /// <summary>How many times the watch saw the lab key go down since kc.keyBind: "presses N".</summary>

@@ -1,0 +1,19 @@
+{
+  "name": "hub-key-fallback",
+  "description": "KydlCore 1.3.0 (user 2026-12-19): the hub key moves F6 -> F8 when another plugin uses F6 (pretended), only once, never when F8 is taken too. The real Apply runs with a pretend taken set and the lab's own marker file.",
+  "timeout": 60,
+  "steps": [
+    { "do": "hook", "name": "kc.arena", "contains": "arena at", "label": "start on the arena spot" },
+    { "do": "wait", "seconds": 3 },
+    { "do": "hook", "name": "kc.hubKeyFallback", "args": { "op": "fresh" }, "expect": "hub key F8", "label": "F6 taken, F8 free, first time: F8" },
+    { "do": "hook", "name": "kc.hubKeyFallback", "args": { "op": "again" }, "expect": "hub key F6", "label": "moved before: never again, F6 stays" },
+    { "do": "hook", "name": "kc.hubKeyFallback", "args": { "op": "bothTaken" }, "expect": "hub key F6", "label": "F6 and F8 taken: F6 stays" },
+    { "do": "hook", "name": "kc.hubKeyFallback", "args": { "op": "restore" }, "expect": "hub key F6", "label": "back to F6" },
+    { "do": "check", "check": "config", "guid": "com.kydldev.KydlCore", "section": "General", "key": "HubKey", "expect": "F6", "label": "the hub key setting is F6 again" },
+    { "do": "cleanArena" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "KydlCore" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "key-conflict-window-negative",
+  "description": "Negative twin of key-conflict-window: with no twin key the scan must find 0 conflicts, so the check 'conflicts 1 F14' has to fail.",
+  "timeout": 60,
+  "expectFailure": "conflicts 1 F14",
+  "steps": [
+    { "do": "hook", "name": "kc.arena", "contains": "arena at", "label": "start on the arena spot" },
+    { "do": "wait", "seconds": 3 },
+    { "do": "hook", "name": "kc.conflictClean", "expect": "clean" },
+    { "do": "hook", "name": "kc.conflictCount", "expect": "conflicts 1 F14", "label": "no twin: this must fail" },
+    { "do": "cleanArena" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "KydlCore" }
+  ]
+}

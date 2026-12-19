@@ -21,6 +21,9 @@ internal static class KeyScan
 {
     private const string OurPrefix = "com.kydldev.";
 
+    /// <summary>Config files that belong to no plugin but are scanned as KydlCore's own (the lab's keys).</summary>
+    internal static readonly List<ConfigFile> TestConfigs = new();
+
     /// <summary>
     ///     Every key setting of every loaded plugin that has a key set. Expected outcome: the list (empty when no
     ///     plugin has a key setting).
@@ -43,6 +46,19 @@ internal static class KeyScan
                 {
                     string id = $"{info.Metadata.Name}/{pair.Key.Section}/{pair.Key.Key}";
                     owners.Add(new KeyOwner(id, info.Metadata.Name, text, ours, pair.Value));
+                }
+            }
+        }
+
+        foreach (ConfigFile config in TestConfigs)
+        {
+            foreach (KeyValuePair<ConfigDefinition, ConfigEntryBase> pair in config)
+            {
+                string text = TextOf(pair.Value);
+                if (text != null)
+                {
+                    owners.Add(new KeyOwner($"KydlCore Lab/{pair.Key.Section}/{pair.Key.Key}", "KydlCore Lab", text,
+                        true, pair.Value));
                 }
             }
         }

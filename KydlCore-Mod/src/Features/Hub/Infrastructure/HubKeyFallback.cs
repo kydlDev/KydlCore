@@ -26,15 +26,22 @@ internal static class HubKeyFallback
     /// </summary>
     internal static KeyCode Apply()
     {
+        return Apply(KeyScan.TakenByOthers(Plugin.ModGuid), ModCache.File(Plugin.ModName, MarkerFile));
+    }
+
+    /// <summary>
+    ///     The same with the keys the other plugins use and the marker file given (the lab passes its own).
+    ///     Expected outcome: the hub key after the call.
+    /// </summary>
+    internal static KeyCode Apply(HashSet<string> taken, string marker)
+    {
         if (ModSettings.HubKey == null)
         {
             ModLog.Warn("HubKeyFallback.Apply: the hub key is not bound yet, nothing checked");
             return KeyCode.None;
         }
 
-        string marker = ModCache.File(Plugin.ModName, MarkerFile);
         bool moved = File.Exists(marker);
-        HashSet<string> taken = KeyScan.TakenByOthers(Plugin.ModGuid);
         string current = ModSettings.HubKey.Value.ToString();
         string chosen = KeyConflictRules.HubKeyFor(current, moved, taken);
         if (chosen != current)

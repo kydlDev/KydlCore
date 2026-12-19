@@ -1,0 +1,32 @@
+{
+  "name": "key-conflict-window",
+  "description": "KydlCore 1.3.0 (user 2026-12-19): two KydlDev keys on the same shortcut (the lab key F14 and a twin) are found by the real scan; the conflict window lists them, the player presses a new key (F13) in the window, the new key is written to the config entry and the conflict is gone.",
+  "timeout": 90,
+  "steps": [
+    { "do": "hook", "name": "kc.arena", "contains": "arena at", "label": "start on the arena spot" },
+    { "do": "wait", "seconds": 3 },
+    { "do": "hook", "name": "kc.keyBind", "contains": "key KydlCore/Lab/Lab Key (", "label": "the lab key is bound" },
+    { "do": "hook", "name": "kc.conflictCount", "expect": "conflicts 0", "label": "no conflict before the twin exists" },
+    { "do": "hook", "name": "kc.conflictMake", "expect": "conflicts 1 F14", "label": "the twin makes one conflict on F14" },
+    { "do": "hook", "name": "kc.conflictOpen", "expect": "window open", "label": "the conflict window opens" },
+    { "do": "wait", "seconds": 1 },
+    { "do": "check", "check": "screenText", "contains": "Key conflicts", "label": "the window title is shown" },
+    { "do": "check", "check": "screenText", "contains": "F14 is used by:", "label": "the window names the shortcut" },
+    { "do": "check", "check": "screenText", "contains": "Lab Key Twin", "label": "the window names the twin key" },
+    { "do": "click", "button": "Change (F14)", "nth": 0, "label": "press the first Change button" },
+    { "do": "wait", "seconds": 0.5 },
+    { "do": "check", "check": "screenText", "contains": "Press a key", "label": "the button waits for a key" },
+    { "do": "pressKey", "key": "F13", "label": "press F13 in the window" },
+    { "do": "wait", "seconds": 1 },
+    { "do": "hook", "name": "kc.conflictCount", "expect": "conflicts 0", "label": "the new key solved the conflict" },
+    { "do": "check", "check": "screenText", "contains": "No key conflicts left", "label": "the window says so" },
+    { "do": "hook", "name": "kc.keys", "contains": "=F13", "label": "one key is now F13 in its config entry" },
+    { "do": "click", "button": "Close", "label": "close the window" },
+    { "do": "hook", "name": "kc.conflictClean", "expect": "clean" },
+    { "do": "cleanArena" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "KydlCore" }
+  ]
+}
