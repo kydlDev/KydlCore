@@ -11,7 +11,7 @@ namespace KydlCore.Features.Hub.Domain;
 /// <summary>One key setting of a loaded plugin (a KeyCode or KeyboardShortcut entry).</summary>
 internal sealed class KeyOwner
 {
-    internal KeyOwner(string id, string modName, string text, bool ours, object handle)
+    internal KeyOwner(string id, string modName, string text, bool ours, object handle, string context = null)
     {
         CoreLog.Every("KeyOwner.KeyOwner", CoreLog.Brief, $"KeyOwner.KeyOwner({id})");
         Id = id;
@@ -19,7 +19,14 @@ internal sealed class KeyOwner
         Text = text;
         Ours = ours;
         Handle = handle;
+        Context = context;
     }
+
+    /// <summary>
+    ///     Where the key acts: null = everywhere, all the time (a global key like the hub key); otherwise the name of
+    ///     the one situation it works in ("riding", "pump"). Two contextual keys only clash in the SAME context.
+    /// </summary>
+    internal string Context { get; }
 
     /// <summary>"Mod/Section/Key": what the log and the window show.</summary>
     internal string Id { get; }
@@ -74,9 +81,10 @@ internal static class KeyConflictRules
                  .Where(o => !string.IsNullOrEmpty(o.Text)).GroupBy(o => o.Text, StringComparer.Ordinal))
         {
             KeyOwner[] list = group.ToArray();
-            if (list.Length > 1 && list.Any(o => o.Ours))
+            KeyOwner[] clashing = list.Where(a => list.Any(b => !ReferenceEquals(a, b) && Clash(a, b))).ToArray();
+            if (clashing.Length > 1)
             {
-                found.Add(new KeyConflict(group.Key, list));
+                found.Add(new KeyConflict(group.Key, clashing));
             }
         }
 
@@ -86,6 +94,47 @@ internal static class KeyConflictRules
         }
 
         return found;
+    }
+
+    /// <summary>
+    ///     Do two settings on the same shortcut get in each other's way? Only when at least one is a KydlDev key AND
+    ///     they act in the same situation: either one works everywhere (no context), or both name the same context.
+    ///     Alt+E for "fill a kiln" and Alt+E at a pump never fire on the same thing, so they do not clash.
+    /// </summary>
+    internal static bool Clash(KeyOwner a, KeyOwner b)
+    {
+        bool clash = (a.Ours || b.Ours) && (a.Context == null || b.Context == null || a.Context == b.Context);
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KeyConflictRules.Clash", CoreLog.Brief,
+                $"KeyConflictRules.Clash({a.Id} [{a.Context ?? "global"}], {b.Id} [{b.Context ?? "global"}]): {clash}");
+        }
+
+        return clash;
+    }
+
+    private static readonly string[] GlobalKeys =
+    {
+        "Insert", "Delete", "Home", "End", "PageUp", "PageDown", "Pause", "ScrollLock", "Print", "Backspace"
+    };
+
+    /// <summary>
+    ///     The context of a key of ANOTHER mod, which says nothing about it. Function keys and the editing block
+    ///     (Insert, Home, ...) are menu / toggle keys that work all the time: null = global. Every other key (letters,
+    ///     digits, arrows, space, mouse) is taken as an action key of its own situation: "other:" + the mod.
+    /// </summary>
+    internal static string ContextForUnknown(string text, string modName)
+    {
+        string main = (text ?? string.Empty).Split('+').Last();
+        bool global = GlobalKeys.Contains(main, StringComparer.Ordinal) ||
+                      (main.Length >= 2 && main[0] == 'F' && int.TryParse(main.Substring(1), out int n) && n >= 1 && n <= 15);
+        string context = global ? null : "other:" + modName;
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KeyConflictRules.ContextForUnknown({text}, {modName}): returns {context ?? "global"}");
+        }
+
+        return context;
     }
 
     /// <summary>

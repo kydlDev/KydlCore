@@ -41,6 +41,7 @@ public sealed class KyKey
     private int _frame = -1;
     private bool _pending;
     private bool _remembers;
+    private string _context;
     private string _shown;
     private KeyboardShortcut _shownOf;
     private int _testPresses;
@@ -257,6 +258,31 @@ public sealed class KyKey
         }
 
         return text;
+    }
+
+    /// <summary>
+    ///     Says where the key acts: only in this one situation ("riding", "pump"). The key conflict window then only
+    ///     warns about another key on the same shortcut that works everywhere or in the SAME situation. A key with
+    ///     no context is taken as working everywhere (the safe default). Expected outcome: the same key.
+    /// </summary>
+    public KyKey Context(string situation)
+    {
+        _context = string.IsNullOrWhiteSpace(situation) ? null : situation.Trim();
+        ModLog.Verbose(_ctx, $"KyKey.Context: {Id} acts in {_context ?? "every situation"}");
+        return this;
+    }
+
+    /// <summary>The situation the key was bound to with <see cref="Context" />; null = everywhere.</summary>
+    internal static string ContextOf(ConfigEntryBase entry)
+    {
+        string context = null;
+        lock (All)
+        {
+            context = All.FirstOrDefault(k => ReferenceEquals(k.Setting, entry))?._context;
+        }
+
+        ModLog.Every("KyKey.ContextOf", CoreLog.Brief, $"KyKey.ContextOf: returns {context ?? "everywhere"}");
+        return context;
     }
 
     /// <summary>

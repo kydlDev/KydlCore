@@ -45,7 +45,10 @@ internal static class KeyScan
                 if (text != null)
                 {
                     string id = $"{info.Metadata.Name}/{pair.Key.Section}/{pair.Key.Key}";
-                    owners.Add(new KeyOwner(id, info.Metadata.Name, text, ours, pair.Value));
+                    string context = ours
+                        ? KyKey.ContextOf(pair.Value)
+                        : KeyConflictRules.ContextForUnknown(text, info.Metadata.Name);
+                    owners.Add(new KeyOwner(id, info.Metadata.Name, text, ours, pair.Value, context));
                 }
             }
         }
@@ -58,7 +61,7 @@ internal static class KeyScan
                 if (text != null)
                 {
                     owners.Add(new KeyOwner($"KydlCore Lab/{pair.Key.Section}/{pair.Key.Key}", "KydlCore Lab", text,
-                        true, pair.Value));
+                        true, pair.Value, KyKey.ContextOf(pair.Value)));
                 }
             }
         }

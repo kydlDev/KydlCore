@@ -47,6 +47,20 @@ internal static class KeyConflictTestHooks
         return result;
     }
 
+    /// <summary>
+    ///     Gives the lab key and its twin a situation each (the twin must exist: kc.conflictMake first). op different:
+    ///     "pump" and "kiln"; op same: both "pump"; op none: both everywhere. Returns what the real scan finds.
+    /// </summary>
+    [TestHook("kc.conflictContext")]
+    private static string ConflictContext(string op)
+    {
+        KeyTestHooks.LabKey.Context(op == "none" ? null : "pump");
+        _twin.Context(op == "none" ? null : op == "same" ? "pump" : "kiln");
+        string result = ConflictCount();
+        ModLog.Verbose($"KeyConflictTestHooks.ConflictContext({op}): returns {result}");
+        return result;
+    }
+
     /// <summary>What the real scan finds now: "conflicts N" and each shortcut, for example "conflicts 1 F14".</summary>
     [TestHook("kc.conflictCount")]
     private static string ConflictCount()
@@ -76,6 +90,8 @@ internal static class KeyConflictTestHooks
     private static string ConflictClean()
     {
         KeyScan.TestConfigs.Clear();
+        KeyTestHooks.LabKey?.Context(null);
+        _twin?.Context(null);
         if (_twin != null)
         {
             _twin.Setting.Value = KeyboardShortcut.Empty; // later tests: the lab key is the only F14

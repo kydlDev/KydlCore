@@ -22,9 +22,14 @@ public class KeyConflictRulesTests
     private static readonly Type Owner = ModAssembly.Type("KydlCore.Features.Hub.Domain.KeyOwner");
     private static readonly Type Conflict = ModAssembly.Type("KydlCore.Features.Hub.Domain.KeyConflict");
 
-    private static object Make(string id, string text, bool ours)
+    private static object Make(string id, string text, bool ours, string context = null)
     {
-        return Activator.CreateInstance(Owner, Any, null, new object[] { id, "Mod", text, ours, null }, null);
+        return Activator.CreateInstance(Owner, Any, null, new object[] { id, "Mod", text, ours, null, context }, null);
+    }
+
+    private static string ContextForUnknown(string text)
+    {
+        return (string)Rules.GetMethod("ContextForUnknown", Any).Invoke(null, new object[] { text, "M" });
     }
 
     private static List<object> Find(params object[] owners)
@@ -64,6 +69,54 @@ public class KeyConflictRulesTests
     public void Find_TwoSettingsWithTheSameKeyAndOneOfOurs_IsAConflict()
     {
         Assert.That(Find(Make("A/x", "F6", true), Make("B/y", "F6", false)), Has.Count.EqualTo(1));
+    }
+
+    [Test]
+    public void Find_SameKeyInDifferentContexts_IsNoConflict()
+    {
+        // ours works only at the pump, the other mod's Alt+E fills a kiln
+        Assert.That(Find(Make("A/pump", "Alt+E", true, "pump"), Make("B/kiln", "Alt+E", false, "other:B")), Is.Empty);
+    }
+
+    [Test]
+    public void Find_SameKeyInTheSameContext_IsAConflict()
+    {
+        Assert.That(Find(Make("A/pump", "Alt+E", true, "pump"), Make("C/pump", "Alt+E", true, "pump")),
+            Has.Count.EqualTo(1));
+    }
+
+    [Test]
+    public void Find_OurGlobalKeyAgainstAContextKey_IsAConflict()
+    {
+        Assert.That(Find(Make("A/hub", "E", true), Make("B/kiln", "E", false, "other:B")), Has.Count.EqualTo(1));
+    }
+
+    [Test]
+    public void Find_OurContextKeyAgainstAnotherModsGlobalKey_IsAConflict()
+    {
+        Assert.That(Find(Make("A/ride", "F6", true, "riding"), Make("B/menu", "F6", false)), Has.Count.EqualTo(1));
+    }
+
+    [Test]
+    public void Find_ThirdKeyInAnotherContext_IsNotListed()
+    {
+        List<object> found = Find(Make("A", "E", true, "pump"), Make("B", "E", true, "pump"),
+            Make("C", "E", false, "other:C"));
+        Assert.That(found, Has.Count.EqualTo(1));
+        Assert.That(((System.Collections.ICollection)Conflict.GetProperty("Owners", Any).GetValue(found[0])).Count,
+            Is.EqualTo(2));
+    }
+
+    [TestCase("F6", null)]
+    [TestCase("Alt+F9", null)]
+    [TestCase("Insert", null)]
+    [TestCase("Alt+E", "other:M")]
+    [TestCase("E", "other:M")]
+    [TestCase("Alpha1", "other:M")]
+    [TestCase("F", "other:M")]
+    public void ContextForUnknown_FunctionAndEditKeysAreGlobal(string text, string expected)
+    {
+        Assert.That(ContextForUnknown(text), Is.EqualTo(expected));
     }
 
     [Test]
