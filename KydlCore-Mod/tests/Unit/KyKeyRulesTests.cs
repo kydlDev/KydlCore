@@ -109,6 +109,27 @@ public class KyKeyRulesTests
         Assert.That(Key(null), Is.Null);
     }
 
+    private static bool Supersedes(string mainA, string[] heldA, string mainB, string[] heldB)
+    {
+        return (bool)Rules.GetMethod("Supersedes", Any).Invoke(null, new object[] { mainA, heldA, mainB, heldB });
+    }
+
+    [Test]
+    public void Supersedes_AltPoverP_ButNotTheOtherWay()
+    {
+        Assert.That(Supersedes("P", new[] { "LeftAlt" }, "P", new string[0]), Is.True);
+        Assert.That(Supersedes("P", new string[0], "P", new[] { "LeftAlt" }), Is.False);
+    }
+
+    [Test]
+    public void Supersedes_SameKeysDifferentKeyOrNoKey_IsFalse()
+    {
+        Assert.That(Supersedes("P", new[] { "LeftAlt" }, "P", new[] { "RightAlt" }), Is.False);
+        Assert.That(Supersedes("P", new[] { "LeftAlt" }, "O", new string[0]), Is.False);
+        Assert.That(Supersedes("None", new[] { "LeftAlt" }, "None", new string[0]), Is.False);
+        Assert.That(Supersedes("P", new[] { "LeftAlt" }, "P", new[] { "LeftShift" }), Is.False);
+    }
+
     [Test]
     public void Clashes_NamesBothOwnersOfTheSameShortcut()
     {

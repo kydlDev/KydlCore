@@ -18,6 +18,7 @@
 - A key observer (on by default) notes when a KydlDev mod and another mod read the same key in the same frame in a situation that can be the same, and stores it in `BepInEx/cache/KydlCore/keys/observed-key-clashes.txt`; those pairs then show up in the conflict window. Create `keys/observer-off.txt` to switch it off. It only sees `Input.GetKeyDown`, so it is a hint.
 - `keys/known-keys.txt` lists keys of other mods that cannot be seen from their config (for example Shift+E of Shift Fill From Storage); players can add lines. All these files live in `BepInEx/cache/KydlCore/keys/`.
 - If the KY hub key (F6, or F8 after the fallback) is also used by another plugin, a warning is logged at start and the key is listed in the conflict window.
+- When two keys of one mod share the main key and one needs more keys held (P and Alt+P), pressing the longer one no longer also presses the shorter one.
 
 ### Fixed
 - Joining a server with a different version of a KydlDev mod showed only "Incompatible version". The dialog now names the mod and both versions (for example "KydlCore may not be higher than version 1.2.4. You have version 1.3.0."), and says so when no KydlDev mod differs (then the game itself or another mod does). The same text is written to the log.

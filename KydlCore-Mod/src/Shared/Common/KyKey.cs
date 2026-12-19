@@ -134,7 +134,7 @@ public sealed class KyKey
         }
 
         KeyboardShortcut shortcut = Setting.Value;
-        _down = shortcut.MainKey != KeyCode.None && MayAct() && shortcut.IsDown();
+        _down = shortcut.MainKey != KeyCode.None && MayAct() && shortcut.IsDown() && !MoreSpecificHeld(shortcut);
         if (_down)
         {
             ModLog.Info(_ctx, $"KyKey: {Id} pressed ({Shown})");
@@ -150,6 +150,38 @@ public sealed class KyKey
         }
 
         return _down;
+    }
+
+    // another key of the same mod on the same key with more keys held (P and Alt+P): the more specific one wins,
+    // pressing Alt+P must not also press P
+    private bool MoreSpecificHeld(KeyboardShortcut mine)
+    {
+        bool found = false;
+        KyKey[] others;
+        lock (All)
+        {
+            others = All.ToArray();
+        }
+
+        foreach (KyKey other in others)
+        {
+            KeyboardShortcut theirs = other.Setting.Value;
+            if (other != this && other._ctx == _ctx && theirs.IsPressed() && KyKeyRules.Supersedes(
+                    theirs.MainKey.ToString(), theirs.Modifiers.Select(m => m.ToString()),
+                    mine.MainKey.ToString(), mine.Modifiers.Select(m => m.ToString())))
+            {
+                found = true;
+                break;
+            }
+        }
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyKey.MoreSpecificHeld:" + Id, CoreLog.Brief,
+                $"KyKey.MoreSpecificHeld: {Id} returns {found}");
+        }
+
+        return found;
     }
 
     /// <summary>

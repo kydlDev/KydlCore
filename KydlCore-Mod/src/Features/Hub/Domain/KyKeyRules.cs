@@ -51,6 +51,30 @@ internal static class KyKeyRules
     }
 
     /// <summary>
+    ///     Is shortcut A more specific than B: the same key, and A is held with every key B is held with plus at least
+    ///     one more (Alt+P over P)? Then a press of A is not also a press of B. Left and right Shift / Ctrl / Alt are
+    ///     the same key.
+    /// </summary>
+    internal static bool Supersedes(string mainA, IEnumerable<string> heldA, string mainB, IEnumerable<string> heldB)
+    {
+        bool result = false;
+        if (!string.IsNullOrEmpty(mainA) && mainA != None && mainA == mainB)
+        {
+            var a = new HashSet<string>((heldA ?? Enumerable.Empty<string>()).Select(Short));
+            var b = new HashSet<string>((heldB ?? Enumerable.Empty<string>()).Select(Short));
+            result = a.Count > b.Count && b.IsSubsetOf(a);
+        }
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KyKeyRules.Supersedes", CoreLog.Brief,
+                $"KyKeyRules.Supersedes(a={mainA}, b={mainB}): returns {result}");
+        }
+
+        return result;
+    }
+
+    /// <summary>
     ///     A shortcut as a compare text: modifiers sorted, left / right the same; null for no key. Two settings with
     ///     the same compare text are the same shortcut.
     /// </summary>
