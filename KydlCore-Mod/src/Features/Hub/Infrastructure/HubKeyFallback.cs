@@ -59,6 +59,14 @@ internal static class HubKeyFallback
             ModLog.Verbose($"HubKeyFallback.Apply: hub key stays {current} (already moved {moved})");
         }
 
+        string finalKey = ModSettings.HubKey.Value.ToString();
+        if (taken != null && taken.Contains(finalKey))
+        {
+            ModLog.Warn($"HubKeyFallback: the KY hub key {finalKey} is also used by another plugin, so one press " +
+                        "does two things. Change it in the key conflict window at world entry or in the KydlCore " +
+                        "settings.");
+        }
+
         return ModSettings.HubKey.Value;
     }
 }

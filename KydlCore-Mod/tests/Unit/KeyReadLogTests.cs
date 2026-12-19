@@ -24,10 +24,10 @@ public class KeyReadLogTests
         return Activator.CreateInstance(Log, true);
     }
 
-    private static int Record(object log, int frame, string key, string mod)
+    private static int Record(object log, int frame, string key, string mod, string context = null, bool ours = true)
     {
-        return ((IEnumerable)Log.GetMethod("Record", Any).Invoke(log, new object[] { frame, key, mod })).Cast<object>()
-            .Count();
+        return ((IEnumerable)Log.GetMethod("Record", Any).Invoke(log, new object[] { frame, key, mod, context, ours }))
+            .Cast<object>().Count();
     }
 
     [Test]
@@ -42,6 +42,32 @@ public class KeyReadLogTests
         object log = NewLog();
         Record(log, 5, "E", "A");
         Assert.That(Record(log, 5, "E", "B"), Is.EqualTo(1));
+    }
+
+    [Test]
+    public void Record_NeitherPluginIsOurs_IsNoPair()
+    {
+        object log = NewLog();
+        Record(log, 5, "E", "A", null, false);
+        Assert.That(Record(log, 5, "E", "B", null, false), Is.EqualTo(0));
+    }
+
+    [Test]
+    public void Record_DifferentSituations_IsNoPair()
+    {
+        object log = NewLog();
+        Record(log, 5, "E", "A", "Smelter");
+        Assert.That(Record(log, 5, "E", "B", "Pump", false), Is.EqualTo(0));
+    }
+
+    [Test]
+    public void Record_SameSituationOrOneUnknown_IsAPair()
+    {
+        object log = NewLog();
+        Record(log, 5, "E", "A", "Smelter");
+        Assert.That(Record(log, 5, "E", "B", "Smelter", false), Is.EqualTo(1));
+        Record(log, 6, "F", "A", "Smelter");
+        Assert.That(Record(log, 6, "F", "C", null, false), Is.EqualTo(1));
     }
 
     [Test]
@@ -74,12 +100,14 @@ public class KeyReadLogTests
     public void Record_AStoredPair_IsNotReportedAgain()
     {
         object log = NewLog();
-        Log.GetMethod("Remember", Any).Invoke(log, new object[] { "E|A|B" });
+        Log.GetMethod("Remember", Any).Invoke(log, new object[] { "E|A|B||" });
         Record(log, 5, "E", "B");
         Assert.That(Record(log, 5, "E", "A"), Is.EqualTo(0));
     }
 
     [TestCase("E|A|B", true)]
+    [TestCase("E|A|B|Smelter|", true)]
+    [TestCase("E|A|B|Smelter|Pump", true)]
     [TestCase("E|A", false)]
     [TestCase("", false)]
     [TestCase("E||B", false)]
@@ -89,7 +117,7 @@ public class KeyReadLogTests
         Assert.That(parsed != null, Is.EqualTo(ok));
         if (ok)
         {
-            Assert.That(Clash.GetProperty("Line", Any).GetValue(parsed), Is.EqualTo(line));
+            Assert.That(Clash.GetProperty("Line", Any).GetValue(parsed), Is.EqualTo(line.Split('|').Length == 3 ? line + "||" : line));
         }
     }
 

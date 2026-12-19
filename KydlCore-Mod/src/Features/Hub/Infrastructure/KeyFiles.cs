@@ -64,9 +64,11 @@ internal static class KeyFiles
                 "known-keys.txt           keys of other mods that are written into their code. You may add lines.",
                 "key-conflicts-dismissed.txt  settings you ticked with 'Do not remind me about these' in the window.",
                 "                         Delete a line (or the file) to be reminded again.",
-                "observed-key-clashes.txt written by the observer: Key|ModA|ModB, two mods that read one key in one frame.",
-                "observe-keys.txt         NOT created by default. Create this empty file to switch the observer on at",
-                "                         the next game start; delete it to switch it off.",
+                "observed-key-clashes.txt filled by the observer (on by default): Key|ModA|ModB|situationA|situationB,",
+                "                         two mods, at least one of ours, that read one key in one frame in a situation",
+                "                         that can be the same. Delete a line to forget it.",
+                "observer-off.txt         NOT created by default. Create this empty file to stop the observer at the",
+                "                         next game start; delete it to run it again.",
                 "hub-key-moved.txt        written once if the hub key moved from F6 to F8. Do not create it by hand:",
                 "                         while it exists the hub key never moves again."
             });

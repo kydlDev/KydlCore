@@ -27,24 +27,25 @@ internal static class KeyObserver
     private const int WalksPerSecond = 30;
     private const int MaxFrames = 8;
 
-    private const string SwitchFile = "observe-keys.txt";
+    private const string OffFile = "observer-off.txt";
+    private const string OurPrefix = "com.kydldev.";
 
     /// <summary>
-    ///     Dev-only switch: the observer runs when the file BepInEx\cache\KydlCore\observe-keys.txt exists at game
-    ///     start (create an empty one; delete it to stop). Not a player setting.
+    ///     On by default. It stops when the file BepInEx\cache\KydlCore\keys\observer-off.txt exists at game start
+    ///     (create an empty one; delete it to start again).
     /// </summary>
     internal static bool Enabled
     {
         get
         {
-            bool on = File.Exists(KeyFiles.Path(SwitchFile));
+            bool on = !File.Exists(KeyFiles.Path(OffFile));
             ModLog.Every("KeyObserver.Enabled", CoreLog.Brief, $"KeyObserver.Enabled: returns {on}");
             return on;
         }
     }
 
     private static readonly KeyReadLog Reads = new();
-    private static Dictionary<Assembly, string> _plugins;
+    private static Dictionary<Assembly, PluginRef> _plugins;
     private static float _windowStart;
     private static int _walks;
 
@@ -63,7 +64,7 @@ internal static class KeyObserver
             live = true;
         }
 
-        ModLog.Verbose($"KeyObserver.Install: returns {live} (switch file {(live ? "found" : "absent")})");
+        ModLog.Verbose($"KeyObserver.Install: returns {live} ({(live ? "running" : "stopped by observer-off.txt")})");
         return live;
     }
 
@@ -104,18 +105,21 @@ internal static class KeyObserver
             return;
         }
 
-        string mod = CallerPlugin();
-        if (mod != null)
+        string context = null;
+        PluginRef plugin = CallerPlugin(out context);
+        if (plugin != null)
         {
-            foreach (ObservedClash clash in Reads.Record(Time.frameCount, key.ToString(), mod))
+            foreach (ObservedClash clash in Reads.Record(Time.frameCount, key.ToString(), plugin.Name, context,
+                         plugin.Ours))
             {
-                ModLog.Warn($"KeyObserver: {clash.ModA} and {clash.ModB} both read {clash.Key} in the same frame");
+                ModLog.Warn($"KeyObserver: {clash.ModA} and {clash.ModB} both read {clash.Key} in the same frame" +
+                            $" ({clash.ContextA ?? "update loop"} / {clash.ContextB ?? "update loop"})");
                 File.AppendAllText(KeyFiles.Path(StoreFile), clash.Line + Environment.NewLine);
             }
         }
 
         ModLog.Every("KeyObserver.OnKeyDown:walk", CoreLog.Brief,
-            $"KeyObserver.OnKeyDown({key}): caller {mod ?? "unknown"}");
+            $"KeyObserver.OnKeyDown({key}): caller {plugin?.Name ?? "unknown"}, situation {context ?? "none"}");
     }
 
     // at most WalksPerSecond stack walks per real second
@@ -142,37 +146,83 @@ internal static class KeyObserver
         return allowed;
     }
 
-    // the first frame above the patch that belongs to a loaded plugin's assembly
-    private static string CallerPlugin()
+    // the first frame above the patch that belongs to a loaded plugin's assembly; the situation is the game class
+    // further up the stack (a Harmony-patched game method shows up as DMD<Class::Method>)
+    private static PluginRef CallerPlugin(out string context)
     {
         _plugins ??= PluginAssemblies();
-        string name = null;
+        PluginRef found = null;
+        context = null;
         StackFrame[] frames = new StackTrace(2, false).GetFrames() ?? new StackFrame[0];
-        for (int i = 0; i < frames.Length && i < MaxFrames && name == null; i++)
+        for (int i = 0; i < frames.Length && i < MaxFrames; i++)
         {
-            Assembly assembly = frames[i].GetMethod()?.DeclaringType?.Assembly;
-            if (assembly != null)
+            MethodBase method = frames[i].GetMethod();
+            Assembly assembly = method?.DeclaringType?.Assembly;
+            if (found == null)
             {
-                _plugins.TryGetValue(assembly, out name);
+                if (assembly != null)
+                {
+                    _plugins.TryGetValue(assembly, out found);
+                }
+            }
+            else if (context == null)
+            {
+                context = SituationOf(method);
             }
         }
 
-        ModLog.Every("KeyObserver.CallerPlugin", CoreLog.Brief, $"KeyObserver.CallerPlugin: returns {name ?? "none"}");
-        return name;
+        ModLog.Every("KeyObserver.CallerPlugin", CoreLog.Brief,
+            $"KeyObserver.CallerPlugin: returns {found?.Name ?? "none"} (situation {context ?? "none"})");
+        return found;
     }
 
-    private static Dictionary<Assembly, string> PluginAssemblies()
+    // "Smelter" for a method of the game's own class or a patched game method (DMD<Smelter::OnAddFuel>)
+    private static string SituationOf(MethodBase method)
     {
-        var map = new Dictionary<Assembly, string>();
+        string name = method?.Name ?? string.Empty;
+        int sep = name.IndexOf("::", StringComparison.Ordinal);
+        string situation = null;
+        if (sep > 0)
+        {
+            int start = Math.Max(name.LastIndexOf('<', sep), name.LastIndexOf(' ', sep)) + 1;
+            situation = name.Substring(start, sep - start);
+        }
+        else if (method?.DeclaringType?.Assembly.GetName().Name == "assembly_valheim")
+        {
+            situation = method.DeclaringType.Name;
+        }
+
+        ModLog.Every("KeyObserver.SituationOf", CoreLog.Brief,
+            $"KeyObserver.SituationOf({name}): returns {situation ?? "none"}");
+        return situation;
+    }
+
+    private static Dictionary<Assembly, PluginRef> PluginAssemblies()
+    {
+        var map = new Dictionary<Assembly, PluginRef>();
         foreach (var info in Chainloader.PluginInfos.Values)
         {
             if (info.Instance != null)
             {
-                map[info.Instance.GetType().Assembly] = info.Metadata.Name;
+                map[info.Instance.GetType().Assembly] = new PluginRef(info.Metadata.Name,
+                    info.Metadata.GUID.StartsWith(OurPrefix, StringComparison.OrdinalIgnoreCase));
             }
         }
 
         ModLog.Verbose($"KeyObserver.PluginAssemblies: returns {map.Count} plugin assembly(ies)");
         return map;
+    }
+
+    private sealed class PluginRef
+    {
+        internal PluginRef(string name, bool ours)
+        {
+            ModLog.Every("KeyObserver.PluginRef", CoreLog.Brief, $"KeyObserver.PluginRef({name}, ours {ours})");
+            Name = name;
+            Ours = ours;
+        }
+
+        internal string Name { get; }
+        internal bool Ours { get; }
     }
 }

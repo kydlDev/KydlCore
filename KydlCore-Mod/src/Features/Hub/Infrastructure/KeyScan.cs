@@ -132,7 +132,7 @@ internal static class KeyScan
             if (mine != null)
             {
                 string other = mine.ModName == clash.ModA ? clash.ModB : clash.ModA;
-                owners.Add(new KeyOwner($"{other}/reads {clash.Key}", other, mine.Text, false, null));
+                owners.Add(new KeyOwner($"{other}/reads {clash.Key}", other, mine.Text, false, null, mine.Context));
                 added++;
             }
         }
