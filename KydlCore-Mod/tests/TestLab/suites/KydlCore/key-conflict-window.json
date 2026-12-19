@@ -8,6 +8,7 @@
     { "do": "hook", "name": "kc.keyBind", "contains": "key KydlCore/Lab/Lab Key (", "label": "the lab key is bound" },
     { "do": "hook", "name": "kc.conflictCount", "expect": "conflicts 0", "label": "no conflict before the twin exists" },
     { "do": "hook", "name": "kc.conflictMake", "expect": "conflicts 1 F14", "label": "the twin makes one conflict on F14" },
+    { "do": "hook", "name": "kc.conflictCount", "expect": "conflicts 1 F14", "label": "the real scan sees the conflict" },
     { "do": "hook", "name": "kc.conflictOpen", "expect": "window open", "label": "the conflict window opens" },
     { "do": "wait", "seconds": 1 },
     { "do": "check", "check": "screenText", "contains": "Key conflicts", "label": "the window title is shown" },

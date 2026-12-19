@@ -36,6 +36,7 @@ internal static class KeyConflictTestHooks
                 "KydlCore lab twin key");
         }
 
+        _twin.Setting.Value = new KeyboardShortcut(KeyCode.F14);
         if (!KeyScan.TestConfigs.Contains(KeyTestHooks.LabConfig))
         {
             KeyScan.TestConfigs.Add(KeyTestHooks.LabConfig);
