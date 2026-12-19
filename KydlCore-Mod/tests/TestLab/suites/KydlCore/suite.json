@@ -53,7 +53,8 @@
     "key-blocks-use-negative",
     "key-conflict-window",
     "key-conflict-window-negative",
-    "hub-key-fallback"
+    "hub-key-fallback",
+    "ui-in-front"
   ],
   "setup": {
     "timeOfDay": 0.5,

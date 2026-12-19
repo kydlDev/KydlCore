@@ -8,6 +8,7 @@ using KydlCore.Configuration;
 using KydlCore.Features.Hub.Domain;
 using KydlCore.Features.Hub.Infrastructure;
 using KydlCore.Presentation.Hub;
+using KydlCore.Ui;
 using UnityEngine;
 
 namespace KydlCore.Testing.TestHooks;
@@ -59,6 +60,35 @@ internal static class KeyConflictTestHooks
         string result = ConflictCount();
         ModLog.Verbose($"KeyConflictTestHooks.ConflictContext({op}): returns {result}");
         return result;
+    }
+
+    /// <summary>
+    ///     Compares the sorting order of the KydlCore UI panel with the highest one of the game's canvases (also the
+    ///     inactive ones). Returns "panel N game M in front true", so the menus draw over the game's own windows.
+    /// </summary>
+    [TestHook("kc.uiInFront")]
+    private static string UiInFront()
+    {
+        VisualElementProbe();
+        int panel = (int)UiKit.Settings.sortingOrder;
+        int game = int.MinValue;
+        foreach (Canvas canvas in Resources.FindObjectsOfTypeAll<Canvas>())
+        {
+            if (canvas.gameObject.scene.IsValid() && canvas.sortingOrder > game)
+            {
+                game = canvas.sortingOrder;
+            }
+        }
+
+        string result = $"panel {panel} game {game} in front {panel > game}";
+        ModLog.Verbose($"KeyConflictTestHooks.UiInFront: returns {result}");
+        return result;
+    }
+
+    // makes sure the panel exists (UiKit builds it on first use)
+    private static void VisualElementProbe()
+    {
+        ModLog.Verbose($"KeyConflictTestHooks.VisualElementProbe: root {(UiKit.Root != null ? "ready" : "missing")}");
     }
 
     /// <summary>What the real scan finds now: "conflicts N" and each shortcut, for example "conflicts 1 F14".</summary>
