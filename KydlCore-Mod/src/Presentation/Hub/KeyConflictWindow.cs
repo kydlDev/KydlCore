@@ -2,6 +2,7 @@
 // with another key, and lets the player press a new key for each of them right there.
 
 using System.Collections.Generic;
+using System.Linq;
 using BepInEx.Configuration;
 using KydlCore.Bootstrap;
 using KydlCore.Common;
@@ -23,29 +24,77 @@ namespace KydlCore.Presentation.Hub;
 internal static class KeyConflictWindow
 {
     private const string WindowId = "key-conflicts";
+    private const int CheckSize = 24;
+    private const float NameShare = 55f;
+    private static readonly HashSet<string> Checked = new();
     private static KyWindow _window;
+    private static Button _dismiss;
 
     /// <summary>Opens the window (an open one is replaced). Expected outcome: the window, null when no UI.</summary>
     internal static KyWindow Open()
     {
-        UiScroll body = null;
+        Checked.Clear();
         (VisualElement root, UiScroll scroll) = UiKit.Window(Loc.T("kydlcore_keyclash_title"),
             Loc.T("kydlcore_keyclash_footer"), () => _window?.Close());
-        body = scroll;
-        Fill(body);
+        scroll.Root.style.flexGrow = 1;
+        scroll.Root.style.flexShrink = 1;
+        root.Insert(root.IndexOf(scroll.Root) + 1, BuildBar());
+        Fill(scroll);
         _window = KyUi.Open(Plugin.ModGuid, WindowId, root, () => KeyCapture.Cancel("conflict window closed"));
         ModLog.Verbose($"KeyConflictWindow.Open: returns {(_window != null ? "the window" : "null")}");
         return _window;
     }
 
+    // the bar under the list: "do not remind me" on the left (only active with a checked setting), Close on the right;
+    // it stays in view however long the list is
+    private static VisualElement BuildBar()
+    {
+        var bar = new VisualElement { name = "kydl-key-conflict-bar" };
+        bar.style.flexDirection = FlexDirection.Row;
+        bar.style.justifyContent = Justify.SpaceBetween;
+        bar.style.alignItems = Align.Center;
+        bar.style.flexShrink = 0;
+        bar.style.borderTopWidth = 1;
+        bar.style.borderTopColor = UiKit.Border;
+        UiKit.Pad(bar, 8, 14);
+        _dismiss = UiControls.Button(Loc.T("kydlcore_keyclash_dismiss"), DismissChecked);
+        _dismiss.SetEnabled(false);
+        _dismiss.style.opacity = 0.4f;
+        bar.Add(_dismiss);
+        bar.Add(UiControls.Button(Loc.T("kydlcore_keyclash_close"), () => _window?.Close(), true));
+        ModLog.Verbose("KeyConflictWindow.BuildBar: do not remind me (left), Close (right)");
+        return bar;
+    }
+
+    private static void DismissChecked()
+    {
+        KeyConflictHost.Dismiss(Checked);
+        ModLog.Info($"KeyConflictWindow: {Checked.Count} setting(s) will not be brought up again");
+        _window?.Close();
+    }
+
+    private static void ShowDismissState()
+    {
+        bool any = Checked.Count > 0;
+        _dismiss?.SetEnabled(any);
+        if (_dismiss != null)
+        {
+            _dismiss.style.opacity = any ? 1f : 0.4f;
+        }
+
+        ModLog.Verbose($"KeyConflictWindow.ShowDismissState: {Checked.Count} setting(s) checked");
+    }
+
     private static void Fill(UiScroll body)
     {
         body.Content.Clear();
-        List<KeyConflict> conflicts = KeyConflictRules.Find(KeyScan.Collect());
+        List<KeyConflict> conflicts = KeyConflictRules.Visible(KeyConflictRules.Find(KeyScan.Collect()),
+            KeyConflictHost.ReadDismissed());
+        Checked.IntersectWith(conflicts.SelectMany(c => c.Owners).Select(KeyConflictRules.DismissKey));
+        ShowDismissState();
         if (conflicts.Count == 0)
         {
             body.Content.Add(UiControls.Note(Loc.T("kydlcore_keyclash_none")));
-            body.Content.Add(UiControls.Button(Loc.T("kydlcore_keyclash_close"), () => _window?.Close(), true));
             ModLog.Verbose("KeyConflictWindow.Fill: no conflict left");
             return;
         }
@@ -56,21 +105,68 @@ internal static class KeyConflictWindow
             body.Content.Add(UiControls.Heading(Loc.T("kydlcore_keyclash_used", conflict.Text)));
             foreach (KeyOwner owner in conflict.Owners)
             {
-                body.Content.Add(owner.Ours
-                    ? UiControls.Row(owner.Id, RebindButton(owner, body))
-                    : UiControls.Row(owner.Id, UiControls.Note(Loc.T("kydlcore_keyclash_other"))));
+                body.Content.Add(OwnerRow(owner, body));
             }
         }
 
-        string signature = KeyConflictRules.Signature(conflicts);
-        body.Content.Add(UiControls.Line(
-            UiControls.Button(Loc.T("kydlcore_keyclash_dismiss"), () =>
-            {
-                KeyConflictHost.Dismiss(signature);
-                _window?.Close();
-            }),
-            UiControls.Button(Loc.T("kydlcore_keyclash_close"), () => _window?.Close(), true)));
         ModLog.Verbose($"KeyConflictWindow.Fill: {conflicts.Count} conflict(s) listed");
+    }
+
+    // check box (KydlDev settings only) | "Mod / Key" (55%, wraps at the spaces) | the key (the rest)
+    private static VisualElement OwnerRow(KeyOwner owner, UiScroll body)
+    {
+        var row = new VisualElement();
+        row.style.flexDirection = FlexDirection.Row;
+        row.style.alignItems = Align.Center;
+        row.style.flexShrink = 0;
+        row.style.marginTop = 4;
+        row.style.marginBottom = 4;
+        row.Add(owner.Ours ? CheckBox(owner) : Spacer());
+        Label name = UiKit.Label(KeyConflictRules.Display(owner), UiKit.NameSize, UiKit.NameColor);
+        name.style.width = Length.Percent(NameShare);
+        name.style.flexShrink = 0;
+        name.style.whiteSpace = WhiteSpace.Normal;
+        row.Add(name);
+        VisualElement key = owner.Ours
+            ? RebindButton(owner, body)
+            : UiKit.Label(owner.Text, UiKit.NameSize, UiKit.TextDim);
+        key.style.flexGrow = 1;
+        key.style.flexShrink = 1;
+        row.Add(key);
+        ModLog.Verbose($"KeyConflictWindow.OwnerRow: returns the row of {owner.Id}");
+        return row;
+    }
+
+    private static VisualElement Spacer()
+    {
+        var space = new VisualElement();
+        space.style.width = CheckSize + 8;
+        space.style.flexShrink = 0;
+        ModLog.Verbose("KeyConflictWindow.Spacer: returns a gap for a setting of another mod");
+        return space;
+    }
+
+    private static VisualElement CheckBox(KeyOwner owner)
+    {
+        string dismissKey = KeyConflictRules.DismissKey(owner);
+        Button box = null;
+        box = UiControls.Button(Checked.Contains(dismissKey) ? "X" : string.Empty, () =>
+        {
+            if (!Checked.Remove(dismissKey))
+            {
+                Checked.Add(dismissKey);
+            }
+
+            box.text = Checked.Contains(dismissKey) ? "X" : string.Empty;
+            ShowDismissState();
+        });
+        box.name = "kydl-key-conflict-check";
+        box.style.width = CheckSize;
+        box.style.height = CheckSize;
+        box.style.flexShrink = 0;
+        box.style.marginRight = 8;
+        ModLog.Verbose($"KeyConflictWindow.CheckBox: returns the box of {owner.Id}");
+        return box;
     }
 
     private static VisualElement RebindButton(KeyOwner owner, UiScroll body)
@@ -78,7 +174,7 @@ internal static class KeyConflictWindow
         var entry = (ConfigEntryBase)owner.Handle;
         bool shortcut = entry.SettingType == typeof(KeyboardShortcut);
         Button button = null;
-        button = UiControls.Button(Loc.T("kydlcore_keyclash_change", owner.Text), () =>
+        button = UiControls.Button(owner.Text, () =>
         {
             button.text = Loc.T("kydlcore_key_press");
             KeyCapture.Begin(shortcut, (main, mods) =>

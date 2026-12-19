@@ -43,26 +43,15 @@ public class KeyConflictRulesTests
         return ((IEnumerable)Rules.GetMethod("Find", Any).Invoke(null, new object[] { list })).Cast<object>().ToList();
     }
 
-    private static string Signature(List<object> conflicts)
-    {
-        var typed = Array.CreateInstance(Conflict, conflicts.Count);
-        for (int i = 0; i < conflicts.Count; i++)
-        {
-            typed.SetValue(conflicts[i], i);
-        }
-
-        return (string)Rules.GetMethod("Signature", Any).Invoke(null, new object[] { typed });
-    }
-
     private static string HubKeyFor(string current, bool moved, params string[] taken)
     {
         return (string)Rules.GetMethod("HubKeyFor", Any)
             .Invoke(null, new object[] { current, moved, new HashSet<string>(taken) });
     }
 
-    private static bool ShouldShow(bool had, bool has, string sig, string dismissed)
+    private static bool ShouldShow(bool had, bool has, int visible)
     {
-        return (bool)Rules.GetMethod("ShouldShow", Any).Invoke(null, new object[] { had, has, sig, dismissed });
+        return (bool)Rules.GetMethod("ShouldShow", Any).Invoke(null, new object[] { had, has, visible });
     }
 
     [Test]
@@ -140,20 +129,50 @@ public class KeyConflictRulesTests
         Assert.That(owners, Has.Count.EqualTo(3));
     }
 
-    [Test]
-    public void Signature_IsTheSameForTheSameConflictsInAnyOrder()
+    private static string Display(object owner)
     {
-        string one = Signature(Find(Make("A", "E", true), Make("B", "E", false), Make("C", "F", true),
-            Make("D", "F", false)));
-        string two = Signature(Find(Make("D", "F", false), Make("C", "F", true), Make("B", "E", false),
-            Make("A", "E", true)));
-        Assert.That(one, Is.EqualTo(two).And.Not.Empty);
+        return (string)Rules.GetMethod("Display", Any).Invoke(null, new[] { owner });
+    }
+
+    private static List<object> Visible(List<object> conflicts, params string[] dismissed)
+    {
+        var typed = Array.CreateInstance(Conflict, conflicts.Count);
+        for (int i = 0; i < conflicts.Count; i++)
+        {
+            typed.SetValue(conflicts[i], i);
+        }
+
+        return ((IEnumerable)Rules.GetMethod("Visible", Any)
+            .Invoke(null, new object[] { typed, new HashSet<string>(dismissed) })).Cast<object>().ToList();
     }
 
     [Test]
-    public void Signature_NoConflict_IsEmpty()
+    public void Display_LeavesTheSectionOut()
     {
-        Assert.That(Signature(new List<object>()), Is.Empty);
+        Assert.That(Display(Make("Kydl.GameProbe/General/ScreenshotKey", "PageUp", false)),
+            Is.EqualTo("Mod / ScreenshotKey"));
+    }
+
+    [Test]
+    public void Visible_DismissedKydlDevSetting_HidesItsConflict()
+    {
+        List<object> found = Find(Make("A/x/Key", "E", true), Make("B/y/Key", "E", false));
+        Assert.That(Visible(found), Has.Count.EqualTo(1));
+        Assert.That(Visible(found, "A/x/Key|E"), Is.Empty);
+    }
+
+    [Test]
+    public void Visible_DismissedForAnotherShortcut_StillShows()
+    {
+        List<object> found = Find(Make("A/x/Key", "F", true), Make("B/y/Key", "F", false));
+        Assert.That(Visible(found, "A/x/Key|E"), Has.Count.EqualTo(1));
+    }
+
+    [Test]
+    public void Visible_OnlyTheOtherModDismissed_StillShows()
+    {
+        List<object> found = Find(Make("A/x/Key", "E", true), Make("B/y/Key", "E", false));
+        Assert.That(Visible(found, "B/y/Key|E"), Has.Count.EqualTo(1));
     }
 
     [Test]
@@ -186,16 +205,12 @@ public class KeyConflictRulesTests
         Assert.That(HubKeyFor("F10", false, "F6", "F10"), Is.EqualTo("F10"));
     }
 
-    [TestCase(false, true, "x", "", true)]
-    [TestCase(true, true, "x", "", false)]
-    [TestCase(false, false, "x", "", false)]
-    [TestCase(false, true, "", "", false)]
-    [TestCase(false, true, null, "", false)]
-    [TestCase(false, true, "x", "x", false)]
-    [TestCase(false, true, "x", "y", true)]
-    public void ShouldShow_OnlyOnWorldEntryWithAnUndismissedConflict(bool had, bool has, string sig, string dismissed,
-        bool expected)
+    [TestCase(false, true, 1, true)]
+    [TestCase(true, true, 1, false)]
+    [TestCase(false, false, 1, false)]
+    [TestCase(false, true, 0, false)]
+    public void ShouldShow_OnlyOnWorldEntryWithAConflictLeft(bool had, bool has, int visible, bool expected)
     {
-        Assert.That(ShouldShow(had, has, sig, dismissed), Is.EqualTo(expected));
+        Assert.That(ShouldShow(had, has, visible), Is.EqualTo(expected));
     }
 }

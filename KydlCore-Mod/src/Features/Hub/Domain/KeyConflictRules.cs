@@ -138,21 +138,47 @@ internal static class KeyConflictRules
     }
 
     /// <summary>
-    ///     A short text that is the same for the same set of conflicts, so "do not remind me" holds until the
-    ///     conflicts change. Empty for no conflict.
+    ///     What the window shows for a setting: "Mod / Key" (the section is left out: "GameProbe / ScreenshotKey").
     /// </summary>
-    internal static string Signature(IEnumerable<KeyConflict> conflicts)
+    internal static string Display(KeyOwner owner)
     {
-        string text = string.Join("|",
-            (conflicts ?? Enumerable.Empty<KeyConflict>())
-            .Select(c => c.Text + "=" + string.Join(",", c.Owners.Select(o => o.Id).OrderBy(i => i, StringComparer.Ordinal)))
-            .OrderBy(t => t, StringComparer.Ordinal));
+        string[] parts = owner.Id.Split('/');
+        string text = parts.Length >= 2 ? $"{owner.ModName} / {parts[parts.Length - 1]}" : owner.Id;
         if (CoreLog.On)
         {
-            CoreLog.Verbose($"KeyConflictRules.Signature: returns '{text}'");
+            CoreLog.Every("KeyConflictRules.Display", CoreLog.Brief, $"KeyConflictRules.Display: returns '{text}'");
         }
 
         return text;
+    }
+
+    /// <summary>What "do not remind me" stores for a KydlDev setting: its id and its shortcut (a new key asks again).</summary>
+    internal static string DismissKey(KeyOwner owner)
+    {
+        string key = owner.Id + "|" + owner.Text;
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KeyConflictRules.DismissKey", CoreLog.Brief, $"KeyConflictRules.DismissKey: returns '{key}'");
+        }
+
+        return key;
+    }
+
+    /// <summary>
+    ///     The conflicts the player still wants to hear about: those with at least one KydlDev setting that is not in
+    ///     <paramref name="dismissed" /> (<see cref="DismissKey" /> texts).
+    /// </summary>
+    internal static List<KeyConflict> Visible(IEnumerable<KeyConflict> conflicts, ISet<string> dismissed)
+    {
+        List<KeyConflict> visible = (conflicts ?? Enumerable.Empty<KeyConflict>())
+            .Where(c => c.Owners.Any(o => o.Ours && (dismissed == null || !dismissed.Contains(DismissKey(o)))))
+            .ToList();
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KeyConflictRules.Visible: {visible.Count} conflict(s) not dismissed");
+        }
+
+        return visible;
     }
 
     /// <summary>
@@ -180,12 +206,12 @@ internal static class KeyConflictRules
     }
 
     /// <summary>
-    ///     Show the window now? Only in the frame a world was entered (no player before, a player now), when there is
-    ///     a conflict and the player did not ask to stop being reminded about exactly these conflicts.
+    ///     Show the window now? Only in the frame a world was entered (no player before, a player now) and when a
+    ///     conflict is left that the player did not dismiss.
     /// </summary>
-    internal static bool ShouldShow(bool hadPlayer, bool hasPlayer, string signature, string dismissedSignature)
+    internal static bool ShouldShow(bool hadPlayer, bool hasPlayer, int visibleConflicts)
     {
-        bool show = !hadPlayer && hasPlayer && !string.IsNullOrEmpty(signature) && signature != dismissedSignature;
+        bool show = !hadPlayer && hasPlayer && visibleConflicts > 0;
         if (CoreLog.On)
         {
             CoreLog.Verbose($"KeyConflictRules.ShouldShow(had={hadPlayer}, has={hasPlayer}): returns {show}");

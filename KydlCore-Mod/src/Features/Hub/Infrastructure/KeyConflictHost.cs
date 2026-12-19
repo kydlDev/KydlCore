@@ -28,9 +28,9 @@ internal static class KeyConflictHost
         bool opened = false;
         if (!_hadPlayer && has)
         {
-            List<KeyConflict> conflicts = KeyConflictRules.Find(KeyScan.Collect());
-            string signature = KeyConflictRules.Signature(conflicts);
-            if (KeyConflictRules.ShouldShow(false, true, signature, ReadDismissed()))
+            List<KeyConflict> conflicts = KeyConflictRules.Visible(KeyConflictRules.Find(KeyScan.Collect()),
+                ReadDismissed());
+            if (KeyConflictRules.ShouldShow(false, true, conflicts.Count))
             {
                 ModLog.Info($"KeyConflictHost: {conflicts.Count} key conflict(s) at world entry, window opened");
                 KeyConflictWindow.Open();
@@ -47,18 +47,25 @@ internal static class KeyConflictHost
         return opened;
     }
 
-    /// <summary>Remembers "do not remind me" for these conflicts. Expected outcome: the signature is stored.</summary>
-    internal static void Dismiss(string signature)
+    /// <summary>
+    ///     Remembers "do not remind me" for these settings (<see cref="KeyConflictRules.DismissKey" /> texts).
+    ///     Expected outcome: they are added to the file.
+    /// </summary>
+    internal static void Dismiss(IEnumerable<string> keys)
     {
-        File.WriteAllText(ModCache.File(Bootstrap.Plugin.ModName, DismissedFile), signature ?? string.Empty);
-        ModLog.Info($"KeyConflictHost.Dismiss: not reminding again about '{signature}'");
+        HashSet<string> all = ReadDismissed();
+        all.UnionWith(keys ?? new string[0]);
+        File.WriteAllLines(ModCache.File(Bootstrap.Plugin.ModName, DismissedFile), all);
+        ModLog.Info($"KeyConflictHost.Dismiss: not reminding again about {all.Count} setting(s)");
     }
 
-    private static string ReadDismissed()
+    /// <summary>The settings the player does not want to hear about. Expected outcome: a set, empty for none.</summary>
+    internal static HashSet<string> ReadDismissed()
     {
         string path = ModCache.File(Bootstrap.Plugin.ModName, DismissedFile);
-        string text = File.Exists(path) ? File.ReadAllText(path) : string.Empty;
-        ModLog.Verbose($"KeyConflictHost.ReadDismissed: returns '{text}'");
-        return text;
+        var set = new HashSet<string>(File.Exists(path) ? File.ReadAllLines(path) : new string[0]);
+        set.Remove(string.Empty);
+        ModLog.Verbose($"KeyConflictHost.ReadDismissed: returns {set.Count} setting(s)");
+        return set;
     }
 }
