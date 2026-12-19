@@ -26,7 +26,10 @@ internal static class HubKeyFallback
     /// </summary>
     internal static KeyCode Apply()
     {
-        return Apply(KeyScan.TakenByOthers(Plugin.ModGuid), ModCache.File(Plugin.ModName, MarkerFile));
+        HashSet<string> taken = KeyScan.TakenByOthers(Plugin.ModGuid);
+        KeyCode result = Apply(taken, ModCache.File(Plugin.ModName, MarkerFile));
+        ModLog.Verbose($"HubKeyFallback.Apply: {taken.Count} key(s) taken by others, returns {result}");
+        return result;
     }
 
     /// <summary>
