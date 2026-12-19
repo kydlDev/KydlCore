@@ -194,6 +194,7 @@ sealed class KydlCore.Common.KyKey
   method System.String KydlCore.Common.KyKey::Label()
   method System.String KydlCore.Common.KyKey::get_Id()
   method System.String KydlCore.Common.KyKey::get_Shown()
+  method System.Void KydlCore.Common.KyKey::DeclareContext(BepInEx.Configuration.ConfigEntry`1<BepInEx.Configuration.KeyboardShortcut>,System.String)
 sealed class KydlCore.Common.KyKeyHint
   method BepInEx.Configuration.ConfigEntry`1<UnityEngine.KeyCode> KydlCore.Common.KyKeyHint::get_Key()
   method KydlCore.Common.KyPadCombo KydlCore.Common.KyKeyHint::get_PadCombo()

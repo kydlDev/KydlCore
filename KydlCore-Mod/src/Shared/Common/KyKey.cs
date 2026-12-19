@@ -24,6 +24,7 @@ namespace KydlCore.Common;
 public sealed class KyKey
 {
     private static readonly List<KyKey> All = new();
+    private static readonly Dictionary<ConfigEntryBase, string> Declared = new();
 
     // Player.TakeInput is protected: false while chat, console, menu or a text box has the input. Built on first
     // use (not in the static constructor): a mod that binds a key in a unit test, outside the game, must not
@@ -304,6 +305,25 @@ public sealed class KyKey
         return this;
     }
 
+    /// <summary>
+    ///     For a mod that reads its own shortcut setting (not a <see cref="KyKey" />): says where the key acts, like
+    ///     <see cref="Context" />, so the key conflict window can tell it from another mod's key on the same shortcut.
+    ///     The mod keeps reading the key its own way. Expected outcome: nothing changes for a null entry.
+    /// </summary>
+    public static void DeclareContext(ConfigEntry<KeyboardShortcut> setting, string situation)
+    {
+        if (setting != null)
+        {
+            lock (Declared)
+            {
+                Declared[setting] = string.IsNullOrWhiteSpace(situation) ? null : situation.Trim();
+            }
+        }
+
+        ModLog.Verbose($"KyKey.DeclareContext: {setting?.Definition.Key ?? "no setting"} acts in " +
+                       $"{situation ?? "every situation"}");
+    }
+
     /// <summary>The situation the key was bound to with <see cref="Context" />; null = everywhere.</summary>
     internal static string ContextOf(ConfigEntryBase entry)
     {
@@ -311,6 +331,14 @@ public sealed class KyKey
         lock (All)
         {
             context = All.FirstOrDefault(k => ReferenceEquals(k.Setting, entry))?._context;
+        }
+
+        if (context == null && entry != null)
+        {
+            lock (Declared)
+            {
+                Declared.TryGetValue(entry, out context);
+            }
         }
 
         ModLog.Every("KyKey.ContextOf", CoreLog.Brief, $"KyKey.ContextOf: returns {context ?? "everywhere"}");

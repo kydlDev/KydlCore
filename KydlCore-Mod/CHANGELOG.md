@@ -19,6 +19,8 @@
 - `keys/known-keys.txt` lists keys of other mods that cannot be seen from their config (for example Shift+E of Shift Fill From Storage); players can add lines. All these files live in `BepInEx/cache/KydlCore/keys/`.
 - If the KY hub key (F6, or F8 after the fallback) is also used by another plugin, a warning is logged at start and the key is listed in the conflict window.
 - When two keys of one mod share the main key and one needs more keys held (P and Alt+P), pressing the longer one no longer also presses the shorter one.
+- The F6 menu and every other window of KydlCore's UI kit now draw in front of the game's own windows (inventory, crafting, map, the Escape menu). Before, they could be hidden behind them.
+- A mod that reads its own shortcut setting (not a `KyKey`) can still tell the conflict window where the key acts: `KyKey.DeclareContext(setting, "situation")`.
 
 ### Fixed
 - Joining a server with a different version of a KydlDev mod showed only "Incompatible version". The dialog now names the mod and both versions (for example "KydlCore may not be higher than version 1.2.4. You have version 1.3.0."), and says so when no KydlDev mod differs (then the game itself or another mod does). The same text is written to the log.
