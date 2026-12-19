@@ -1,0 +1,147 @@
+// KeyConflictRules.cs - KydlCore 1.3.0 (user 2026-12-19): which key settings of the loaded plugins are the same
+// shortcut, which hub key to use when F6 is taken, and when the conflict window is shown. No game types: unit tested.
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using KydlCore.Core;
+
+namespace KydlCore.Features.Hub.Domain;
+
+/// <summary>One key setting of a loaded plugin (a KeyCode or KeyboardShortcut entry).</summary>
+internal sealed class KeyOwner
+{
+    internal KeyOwner(string id, string modName, string text, bool ours, object handle)
+    {
+        CoreLog.Every("KeyOwner.KeyOwner", CoreLog.Brief, $"KeyOwner.KeyOwner({id})");
+        Id = id;
+        ModName = modName;
+        Text = text;
+        Ours = ours;
+        Handle = handle;
+    }
+
+    /// <summary>"Mod/Section/Key": what the log and the window show.</summary>
+    internal string Id { get; }
+
+    /// <summary>The plugin's name.</summary>
+    internal string ModName { get; }
+
+    /// <summary>The shortcut as a compare text (<see cref="KyKeyRules.Key" />); never empty here.</summary>
+    internal string Text { get; }
+
+    /// <summary>True for a KydlDev plugin: its key may be changed in the conflict window.</summary>
+    internal bool Ours { get; }
+
+    /// <summary>The game side's own object for this setting (the config entry); the rules never look at it.</summary>
+    internal object Handle { get; }
+}
+
+/// <summary>Two or more settings that are the same shortcut, at least one of them a KydlDev key.</summary>
+internal sealed class KeyConflict
+{
+    internal KeyConflict(string text, IReadOnlyList<KeyOwner> owners)
+    {
+        CoreLog.Every("KeyConflict.KeyConflict", CoreLog.Brief, $"KeyConflict.KeyConflict({text})");
+        Text = text;
+        Owners = owners;
+    }
+
+    /// <summary>The shared shortcut (compare text).</summary>
+    internal string Text { get; }
+
+    /// <summary>Every setting that uses it, in the order they were found.</summary>
+    internal IReadOnlyList<KeyOwner> Owners { get; }
+}
+
+/// <summary>The game-free decisions of the key conflict window and the hub key fallback.</summary>
+internal static class KeyConflictRules
+{
+    /// <summary>The key the hub starts with (setting default).</summary>
+    internal const string HubDefault = "F6";
+
+    /// <summary>The key the hub moves to when <see cref="HubDefault" /> is taken.</summary>
+    internal const string HubFallback = "F8";
+
+    /// <summary>
+    ///     Every shortcut used by two or more settings where at least one is a KydlDev key. Settings with no key
+    ///     (empty text) are ignored. An empty list = no conflict.
+    /// </summary>
+    internal static List<KeyConflict> Find(IEnumerable<KeyOwner> owners)
+    {
+        var found = new List<KeyConflict>();
+        foreach (IGrouping<string, KeyOwner> group in (owners ?? Enumerable.Empty<KeyOwner>())
+                 .Where(o => !string.IsNullOrEmpty(o.Text)).GroupBy(o => o.Text, StringComparer.Ordinal))
+        {
+            KeyOwner[] list = group.ToArray();
+            if (list.Length > 1 && list.Any(o => o.Ours))
+            {
+                found.Add(new KeyConflict(group.Key, list));
+            }
+        }
+
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KeyConflictRules.Find: {found.Count} conflict(s)");
+        }
+
+        return found;
+    }
+
+    /// <summary>
+    ///     A short text that is the same for the same set of conflicts, so "do not remind me" holds until the
+    ///     conflicts change. Empty for no conflict.
+    /// </summary>
+    internal static string Signature(IEnumerable<KeyConflict> conflicts)
+    {
+        string text = string.Join("|",
+            (conflicts ?? Enumerable.Empty<KeyConflict>())
+            .Select(c => c.Text + "=" + string.Join(",", c.Owners.Select(o => o.Id).OrderBy(i => i, StringComparer.Ordinal)))
+            .OrderBy(t => t, StringComparer.Ordinal));
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KeyConflictRules.Signature: returns '{text}'");
+        }
+
+        return text;
+    }
+
+    /// <summary>
+    ///     The hub key to use. The player's key stays whatever it is, except: still the default, never moved before,
+    ///     another plugin uses it and the fallback is free -> the fallback. <paramref name="taken" /> holds the compare
+    ///     texts of the keys of the OTHER plugins.
+    /// </summary>
+    internal static string HubKeyFor(string current, bool alreadyMoved, ISet<string> taken)
+    {
+        string chosen = current;
+        bool move = !alreadyMoved && current == HubDefault && taken != null && taken.Contains(HubDefault)
+                    && !taken.Contains(HubFallback);
+        if (move)
+        {
+            chosen = HubFallback;
+        }
+
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose(
+                $"KeyConflictRules.HubKeyFor(current={current}, alreadyMoved={alreadyMoved}): returns {chosen}");
+        }
+
+        return chosen;
+    }
+
+    /// <summary>
+    ///     Show the window now? Only in the frame a world was entered (no player before, a player now), when there is
+    ///     a conflict and the player did not ask to stop being reminded about exactly these conflicts.
+    /// </summary>
+    internal static bool ShouldShow(bool hadPlayer, bool hasPlayer, string signature, string dismissedSignature)
+    {
+        bool show = !hadPlayer && hasPlayer && !string.IsNullOrEmpty(signature) && signature != dismissedSignature;
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KeyConflictRules.ShouldShow(had={hadPlayer}, has={hasPlayer}): returns {show}");
+        }
+
+        return show;
+    }
+}

@@ -107,6 +107,13 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
             $"bundle {(Bundle != null ? "loaded" : "none")})");
     }
 
+    private void Start()
+    {
+        // every plugin has loaded and bound its keys now: the hub key leaves F6 when another plugin uses it
+        ModLog.Verbose("Plugin.Start: every plugin is loaded, the hub key is checked");
+        HubKeyFallback.Apply();
+    }
+
     private void Update()
     {
         if (CoreLog.Due("Plugin.Update", CoreLog.Brief))

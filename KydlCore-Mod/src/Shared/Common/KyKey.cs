@@ -36,8 +36,11 @@ public sealed class KyKey
 
     private readonly ModContext _ctx;
     private bool _blocksUse;
+    private Func<bool> _activeWhen;
     private bool _down;
     private int _frame = -1;
+    private bool _pending;
+    private bool _remembers;
     private string _shown;
     private KeyboardShortcut _shownOf;
     private int _testPresses;
@@ -254,6 +257,84 @@ public sealed class KyKey
         }
 
         return text;
+    }
+
+    /// <summary>
+    ///     Is a remembered press waiting to be taken? Expected outcome: false for a key that does not remember.
+    /// </summary>
+    public bool Pending => _pending;
+
+    /// <summary>
+    ///     The key remembers a press until <see cref="Take" /> uses it. The game reads its controls in the physics
+    ///     step, but a key-down lasts one frame: KydlCore looks at the key every frame and keeps the press for the
+    ///     next control frame (WSADMounts' attack key). Expected outcome: the same key.
+    /// </summary>
+    public KyKey Remembered()
+    {
+        ModLog.Verbose(_ctx, $"KyKey.Remembered: {Id} (no active check)");
+        return Remembered(null);
+    }
+
+    /// <summary>
+    ///     Same as <see cref="Remembered()" />, but a press is only kept while <paramref name="activeWhen" /> is true
+    ///     (for example while the player rides); when it is false the press is forgotten. Expected outcome: the same
+    ///     key.
+    /// </summary>
+    public KyKey Remembered(Func<bool> activeWhen)
+    {
+        _remembers = true;
+        _activeWhen = activeWhen;
+        ModLog.Verbose(_ctx, $"KyKey.Remembered: {Id} keeps a press until Take() ({(activeWhen == null ? "always" : "while active")})");
+        return this;
+    }
+
+    /// <summary>
+    ///     Uses the remembered press: true once per press, then false until the key goes down again. Expected
+    ///     outcome: false when no press is waiting.
+    /// </summary>
+    public bool Take()
+    {
+        bool taken = _pending;
+        _pending = false;
+        if (taken)
+        {
+            ModLog.Verbose(_ctx, $"KyKey.Take: {Id} press used ({Shown})");
+        }
+
+        return taken;
+    }
+
+    /// <summary>
+    ///     Every frame (KydlCore Plugin.Update): updates the remembered press of every key that remembers. Expected
+    ///     outcome: the number of keys that wait for a Take.
+    /// </summary>
+    internal static int TickRemembered()
+    {
+        KyKey[] keys;
+        lock (All)
+        {
+            keys = All.Where(k => k._remembers).ToArray();
+        }
+
+        int waiting = 0;
+        foreach (KyKey key in keys)
+        {
+            bool active = key._activeWhen == null || key._activeWhen();
+            bool down = key.Pressed();
+            key._pending = KyKeyRules.NextPending(key._pending, active, down);
+            if (key._pending)
+            {
+                waiting++;
+            }
+        }
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyKey.TickRemembered", CoreLog.Brief,
+                $"KyKey.TickRemembered: returns {waiting} ({keys.Length} remembering key(s))");
+        }
+
+        return waiting;
     }
 
     /// <summary>

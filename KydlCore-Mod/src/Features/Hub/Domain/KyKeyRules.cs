@@ -107,6 +107,24 @@ internal static class KyKeyRules
         return lines;
     }
 
+    /// <summary>
+    ///     The remembered-press state after one frame (the WSADMounts pattern, KydlCore 1.3.0): a key-down lasts one
+    ///     frame but the game's controls are read in the physics step, so a press is kept until it is taken. Not
+    ///     active = nothing is kept (a press on foot must not wait for the next ride); a new key-down while active
+    ///     is kept; otherwise the old state stays.
+    /// </summary>
+    internal static bool NextPending(bool pending, bool active, bool down)
+    {
+        bool next = active && (pending || down);
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KyKeyRules.NextPending", CoreLog.Brief,
+                $"KyKeyRules.NextPending(pending={pending}, active={active}, down={down}): returns {next}");
+        }
+
+        return next;
+    }
+
     private static string Short(string key)
     {
         string name = key.Replace("Left", string.Empty).Replace("Right", string.Empty);

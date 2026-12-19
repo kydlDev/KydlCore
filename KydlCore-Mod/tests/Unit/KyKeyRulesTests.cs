@@ -32,6 +32,11 @@ public class KyKeyRulesTests
         return (bool)Rules.GetMethod("MayAct", Any).Invoke(null, new object[] { player, input });
     }
 
+    private static bool NextPending(bool pending, bool active, bool down)
+    {
+        return (bool)Rules.GetMethod("NextPending", Any).Invoke(null, new object[] { pending, active, down });
+    }
+
     private static List<string> Clashes(params string[] ownerAndKey)
     {
         var pairs = new List<KeyValuePair<string, string>>();
@@ -123,5 +128,17 @@ public class KyKeyRulesTests
     public void Clashes_ThreeOwnersGiveTwoLines()
     {
         Assert.That(Clashes("A", Key("F"), "B", Key("F"), "C", Key("F")), Has.Count.EqualTo(2));
+    }
+
+    [TestCase(false, true, true, true)]
+    [TestCase(false, true, false, false)]
+    [TestCase(true, true, false, true)]
+    [TestCase(true, true, true, true)]
+    [TestCase(true, false, false, false)]
+    [TestCase(false, false, true, false)]
+    [TestCase(true, false, true, false)]
+    public void NextPending_KeepsAPressOnlyWhileActive(bool pending, bool active, bool down, bool expected)
+    {
+        Assert.That(NextPending(pending, active, down), Is.EqualTo(expected));
     }
 }
