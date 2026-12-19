@@ -25,9 +25,14 @@ public sealed class KyKey
 {
     private static readonly List<KyKey> All = new();
 
-    // Player.TakeInput is protected: false while chat, console, menu or a text box has the input
-    private static readonly Func<Player, bool> TakesInput =
-        AccessTools.MethodDelegate<Func<Player, bool>>(AccessTools.Method(typeof(Player), "TakeInput"));
+    // Player.TakeInput is protected: false while chat, console, menu or a text box has the input. Built on first
+    // use (not in the static constructor): a mod that binds a key in a unit test, outside the game, must not
+    // fail because the game class cannot be loaded there.
+    private static Func<Player, bool> _takesInput;
+
+    private static Func<Player, bool> TakesInput =>
+        _takesInput ??= AccessTools.MethodDelegate<Func<Player, bool>>(
+            AccessTools.Method(typeof(Player), "TakeInput"));
 
     private readonly ModContext _ctx;
     private bool _blocksUse;
