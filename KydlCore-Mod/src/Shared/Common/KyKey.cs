@@ -237,8 +237,8 @@ public sealed class KyKey
             return none;
         }
 
-        found._testPresses++;
-        ModLog.Info(found._ctx, $"KyKey: test press queued for {found.Id} ({found.Shown})");
+        found.SimulatePress();
+        ModLog.Verbose($"KyKey.PressForTests: returns {found.Id}");
         return found.Id;
     }
 
@@ -285,6 +285,18 @@ public sealed class KyKey
         _remembers = true;
         _activeWhen = activeWhen;
         ModLog.Verbose(_ctx, $"KyKey.Remembered: {Id} keeps a press until Take() ({(activeWhen == null ? "always" : "while active")})");
+        return this;
+    }
+
+    /// <summary>
+    ///     For tests (TestLab hooks): the key behaves as if it went down in the next frame, with no keyboard needed. A
+    ///     key that remembers keeps that press until <see cref="Take" /> as for a real one. Expected outcome: the
+    ///     same key.
+    /// </summary>
+    public KyKey SimulatePress()
+    {
+        _testPresses++;
+        ModLog.Info(_ctx, $"KyKey: test press queued for {Id} ({Shown})");
         return this;
     }
 
