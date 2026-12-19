@@ -1,0 +1,38 @@
+// KeyObserverPatch.cs - KydlCore 1.3.0 (user 2026-12-19): the one Harmony patch of the key observer, applied only when
+// the dev switch is on.
+
+using HarmonyLib;
+using KydlCore.Common;
+using KydlCore.Core;
+using KydlCore.Features.Hub.Infrastructure;
+using UnityEngine;
+
+namespace KydlCore.Integrations.Harmony;
+
+/// <summary>
+///     A postfix on <c>Input.GetKeyDown(KeyCode)</c>. It does nothing for a key that is not down (the result is
+///     false), which is nearly every call, so the cost stays small; see <see cref="KeyObserver" />.
+/// </summary>
+internal static class KeyObserverPatch
+{
+    /// <summary>Patches Input.GetKeyDown. Expected outcome: the patch is live.</summary>
+    internal static void Apply()
+    {
+        var harmony = new HarmonyLib.Harmony(Bootstrap.Plugin.ModGuid + ".observe");
+        harmony.Patch(AccessTools.Method(typeof(Input), nameof(Input.GetKeyDown), new[] { typeof(KeyCode) }),
+            postfix: new HarmonyMethod(typeof(KeyObserverPatch), nameof(Postfix)));
+        ModLog.Verbose("KeyObserverPatch.Apply: Input.GetKeyDown(KeyCode) is watched");
+    }
+
+    private static void Postfix(KeyCode key, bool __result)
+    {
+        if (__result)
+        {
+            KeyObserver.OnKeyDown(key);
+        }
+        else if (CoreLog.On)
+        {
+            CoreLog.Every("KeyObserverPatch.Postfix", CoreLog.Brief, $"KeyObserverPatch.Postfix({key}): key not down");
+        }
+    }
+}

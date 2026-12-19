@@ -2,10 +2,12 @@
 // between mods can be found (the pure decisions are in KeyConflictRules).
 
 using System.Collections.Generic;
+using System.IO;
 using BepInEx;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using KydlCore.Common;
+using KydlCore.Bootstrap;
 using KydlCore.Core;
 using KydlCore.Features.Hub.Domain;
 using UnityEngine;
@@ -53,6 +55,8 @@ internal static class KeyScan
             }
         }
 
+        AddKnownKeys(owners);
+        AddObserved(owners);
         foreach (ConfigFile config in TestConfigs)
         {
             foreach (KeyValuePair<ConfigDefinition, ConfigEntryBase> pair in config)
@@ -68,6 +72,72 @@ internal static class KeyScan
 
         ModLog.Verbose($"KeyScan.Collect: {owners.Count} key setting(s) in {Chainloader.PluginInfos.Count} plugin(s)");
         return owners;
+    }
+
+    // keys written into another mod's code (the hand-written list): only for plugins that are loaded
+    private static void AddKnownKeys(List<KeyOwner> owners)
+    {
+        List<KnownKey> extra = ReadKnownKeyFile();
+        foreach (PluginInfo info in Chainloader.PluginInfos.Values)
+        {
+            foreach (KnownKey known in KnownKeys.For(info.Metadata.GUID, extra))
+            {
+                owners.Add(new KeyOwner($"{known.ModName}/{known.What}", known.ModName, known.Text, false, null,
+                    known.Context));
+            }
+        }
+
+        ModLog.Verbose($"KeyScan.AddKnownKeys: {owners.Count} key setting(s) now");
+    }
+
+    // the player's own list (BepInEx\cache\KydlCore\known-keys.txt): written with a few comment lines the first time,
+    // so it can be found and extended; read at every scan
+    private static List<KnownKey> ReadKnownKeyFile()
+    {
+        string path = KeyFiles.Path("known-keys.txt");
+        if (!File.Exists(path))
+        {
+            File.WriteAllLines(path, new[]
+            {
+                "# Keys of other mods that are written into their code, so no settings file shows them.",
+                "# One line each:  plugin GUID | mod name | what it does | key | situation (empty = everywhere)",
+                "# The key is written like the config does: Shift+E, Alt+F, F9. Lines starting with # are ignored.",
+                "# Example:  digi.valheim.shiftfillfromstorage | Shift Fill | Shift + Use on a station | Shift+E | stations"
+            });
+        }
+
+        var list = new List<KnownKey>();
+        foreach (string line in File.ReadAllLines(path))
+        {
+            KnownKey key = KnownKeys.Parse(line);
+            if (key != null)
+            {
+                list.Add(key);
+            }
+        }
+
+        ModLog.Verbose($"KeyScan.ReadKnownKeyFile: returns {list.Count} key(s) from the player's list");
+        return list;
+    }
+
+    // two plugins that read the same key down in one frame (the observer): the other plugin is shown on the
+    // shortcut of our own setting that uses that key
+    private static void AddObserved(List<KeyOwner> owners)
+    {
+        int added = 0;
+        foreach (ObservedClash clash in KeyObserver.Stored())
+        {
+            KeyOwner mine = owners.Find(o => o.Ours && (o.ModName == clash.ModA || o.ModName == clash.ModB) &&
+                                             o.Text.Split('+')[o.Text.Split('+').Length - 1] == clash.Key);
+            if (mine != null)
+            {
+                string other = mine.ModName == clash.ModA ? clash.ModB : clash.ModA;
+                owners.Add(new KeyOwner($"{other}/reads {clash.Key}", other, mine.Text, false, null));
+                added++;
+            }
+        }
+
+        ModLog.Verbose($"KeyScan.AddObserved: {added} observed pair(s) matched one of our keys");
     }
 
     /// <summary>

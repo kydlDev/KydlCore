@@ -111,7 +111,9 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
     {
         // every plugin has loaded and bound its keys now: the hub key leaves F6 when another plugin uses it
         ModLog.Verbose("Plugin.Start: every plugin is loaded, the hub key is checked");
+        KeyFiles.EnsureAll();
         HubKeyFallback.Apply();
+        KeyObserver.Install();
     }
 
     private void Update()

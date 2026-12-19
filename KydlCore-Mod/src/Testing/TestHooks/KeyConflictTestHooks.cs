@@ -114,7 +114,7 @@ internal static class KeyConflictTestHooks
     [TestHook("kc.hubKeyFallback")]
     private static string HubKeyFallbackRun(string op)
     {
-        string marker = ModCache.File("KydlCore", "hub-key-lab-marker.txt");
+        string marker = KeyFiles.Path("hub-key-lab-marker.txt");
         var taken = new HashSet<string> { "F6" };
         if (op == "bothTaken")
         {

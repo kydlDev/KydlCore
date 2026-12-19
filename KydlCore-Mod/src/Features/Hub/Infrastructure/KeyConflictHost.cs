@@ -55,14 +55,14 @@ internal static class KeyConflictHost
     {
         HashSet<string> all = ReadDismissed();
         all.UnionWith(keys ?? new string[0]);
-        File.WriteAllLines(ModCache.File(Bootstrap.Plugin.ModName, DismissedFile), all);
+        File.WriteAllLines(KeyFiles.Path(DismissedFile), all);
         ModLog.Info($"KeyConflictHost.Dismiss: not reminding again about {all.Count} setting(s)");
     }
 
     /// <summary>The settings the player does not want to hear about. Expected outcome: a set, empty for none.</summary>
     internal static HashSet<string> ReadDismissed()
     {
-        string path = ModCache.File(Bootstrap.Plugin.ModName, DismissedFile);
+        string path = KeyFiles.Path(DismissedFile);
         var set = new HashSet<string>(File.Exists(path) ? File.ReadAllLines(path) : new string[0]);
         set.Remove(string.Empty);
         ModLog.Verbose($"KeyConflictHost.ReadDismissed: returns {set.Count} setting(s)");
