@@ -14,6 +14,7 @@
 - A key can remember a press (`KyKey.Remembered`, `Take`, `Pending`): the game reads its controls one step after the key goes down, so KydlCore keeps the press until the mod takes it. `KyKey.SimulatePress` lets a test press a key without a keyboard.
 - The KY hub key moves from F6 to F8 on its own when another mod already uses F6 (once, and only while the key is still the default F6; set it back in the KydlCore settings if you want F6).
 - When you enter a world, a window lists every KydlDev key that is the same key as another setting (of any mod) and lets you press a new key for it right there. The new key is saved in that mod's config and works at once. "Do not remind me" keeps the window away until the conflicts change.
+- Only keys that really get in each other's way are listed: the same key counts as a conflict when one of them works everywhere (menu keys like F6) or both work in the same situation. A key that only acts in one place (for example Alt+E at a pump) does not clash with another mod's Alt+E at a kiln. Mods tell KydlCore the situation with `KyKey.Context("pump")`.
 
 ### Fixed
 - Joining a server with a different version of a KydlDev mod showed only "Incompatible version". The dialog now names the mod and both versions (for example "KydlCore may not be higher than version 1.2.4. You have version 1.3.0."), and says so when no KydlDev mod differs (then the game itself or another mod does). The same text is written to the log.
