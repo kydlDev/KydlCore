@@ -27,6 +27,11 @@ public static class KyKeyHints
                 h.Key.SettingChanged += (_, _) => panel.Dirty = true; // a new key shows at once (rule 17)
             }
 
+            if (h.Shortcut?.Setting != null)
+            {
+                h.Shortcut.Setting.SettingChanged += (_, _) => panel.Dirty = true; // a new shortcut shows at once
+            }
+
             if (h.PadCombo?.Setting != null)
             {
                 h.PadCombo.Setting.SettingChanged += (_, _) => panel.Dirty = true; // D-177

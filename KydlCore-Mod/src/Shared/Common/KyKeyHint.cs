@@ -30,6 +30,13 @@ public sealed class KyKeyHint
     public ConfigEntry<KeyCode> Key { get; set; }
 
     /// <summary>
+    ///     A mod's own <see cref="KyKey" /> (key with the keys held with it): its current <see cref="KyKey.Label" /> is
+    ///     shown and follows the setting live. Used instead of <see cref="Key" />, which only holds a plain KeyCode.
+    ///     Ignored when <see cref="Key" /> is set.
+    /// </summary>
+    public KyKey Shortcut { get; set; }
+
+    /// <summary>
     ///     D-177: a gamepad combo of the mod (hold LT + LB and press ...): its glyphs are shown on the gamepad side
     ///     instead of <see cref="GamepadButton" />.
     /// </summary>

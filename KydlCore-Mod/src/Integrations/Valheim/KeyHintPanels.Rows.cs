@@ -22,7 +22,8 @@ internal static partial class KeyHintPanels
         }
 
         GameObject row = Object.Instantiate(_baseKey, keys, false);
-        row.name = hint.Key != null ? hint.Key.Definition.Key : hint.Button;
+        row.name = hint.Key != null ? hint.Key.Definition.Key :
+            hint.Shortcut != null ? hint.Shortcut.Id : hint.Button;
         SetText(row.transform.Find("key_bkg/Key"), KeyText(hint));
         SetText(row.transform.Find("Text"), Localized(hint.Hint));
         row.SetActive(true);
@@ -161,6 +162,10 @@ internal static partial class KeyHintPanels
         if (hint.Key != null)
         {
             text = hint.Key.Value.ToString();
+        }
+        else if (hint.Shortcut != null)
+        {
+            text = hint.Shortcut.Label();
         }
         else
         {
