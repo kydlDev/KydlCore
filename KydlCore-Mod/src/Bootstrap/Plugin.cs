@@ -157,10 +157,9 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         ModLog.Init(logger, ModName, () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value);
         CoreLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (rule 8, 2026-11-20)
         CoreLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
-        UiLog.DebugOn =
-            // the UI kit's own debug lines follow the same switch; the kit cannot use CoreLog (it is copied alone into
-            // Unity)
-            CoreLog.DebugOn;
+        // the UI kit's own debug lines follow the same switch; the kit cannot use CoreLog (it is copied alone into
+        // Unity)
+        UiLog.DebugOn = CoreLog.DebugOn;
         ModLog.Verbose("Plugin.WireLogging: instance, log sinks and debug switches set");
     }
 
