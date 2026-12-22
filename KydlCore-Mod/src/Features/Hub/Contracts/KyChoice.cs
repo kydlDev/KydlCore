@@ -11,7 +11,11 @@ public sealed class KyChoice
     /// <summary>Makes a choice.</summary>
     public KyChoice(string id, string text)
     {
-        ModLog.Every("KyChoice.KyChoice:8", CoreLog.Brief, "KyChoice.KyChoice");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyChoice.KyChoice:8", CoreLog.Brief, "KyChoice.KyChoice");
+        }
+
         Id = id ?? "";
         Text = text ?? "";
     }

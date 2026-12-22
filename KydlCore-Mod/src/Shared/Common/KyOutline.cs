@@ -52,7 +52,11 @@ public sealed class KyOutline : MonoBehaviour
     /// </summary>
     private void LateUpdate()
     {
-        ModLog.Every("KyOutline.LateUpdate", 2d, $"KyOutline.LateUpdate: {_entries.Count} renderer(s) of {name}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyOutline.LateUpdate", 2d, $"KyOutline.LateUpdate: {_entries.Count} renderer(s) of {name}");
+        }
+
         if (_hullMat != null && Time.time >= _nextRescan)
         {
             _nextRescan = Time.time + RescanSeconds;
@@ -373,7 +377,10 @@ public sealed class KyOutline : MonoBehaviour
                 }
             }
 
-            ModLog.Every("KyOutline.Entry.SetEnabled", 2d, $"KyOutline.Entry.SetEnabled: on={on}");
+            if (CoreLog.On)
+            {
+                ModLog.Every("KyOutline.Entry.SetEnabled", 2d, $"KyOutline.Entry.SetEnabled: on={on}");
+            }
         }
 
         /// <summary>

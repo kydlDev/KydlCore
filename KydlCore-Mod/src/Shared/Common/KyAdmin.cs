@@ -33,9 +33,14 @@ public static class KyAdmin
             bool? says = net != null && ReferenceEquals(net, _session) ? _serverSays : null;
             bool listed = net != null && !server && says == null && ListNamesLocalUser(net);
             bool admin = net != null && KyAdminRules.LocalIsAdmin(server, says, listed);
-            ModLog.Every("KyAdmin.IsLocalAdmin", LogSeconds,
-                $"KyAdmin.IsLocalAdmin: returns {admin} - in a world={net != null}, server={server}, server " +
-                $"said={(says.HasValue ? says.Value.ToString() : "<nothing yet>")}, admin list names me={listed}");
+
+            if (CoreLog.On)
+            {
+                ModLog.Every("KyAdmin.IsLocalAdmin", LogSeconds,
+                    $"KyAdmin.IsLocalAdmin: returns {admin} - in a world={net != null}, server={server}, server " +
+                    $"said={(says.HasValue ? says.Value.ToString() : "<nothing yet>")}, admin list names me={listed}");
+            }
+
             return admin;
         }
     }
@@ -74,8 +79,12 @@ public static class KyAdmin
             why = id == null ? "not in the player list" : "player " + id + " (admin list the server sent)";
         }
 
-        ModLog.Every("KyAdmin.IsAdmin." + sender, LogSeconds,
-            $"KyAdmin.IsAdmin: sender {sender}, returns {admin} - {why}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyAdmin.IsAdmin." + sender, LogSeconds,
+                $"KyAdmin.IsAdmin: sender {sender}, returns {admin} - {why}");
+        }
+
         return admin;
     }
 
@@ -92,8 +101,12 @@ public static class KyAdmin
             }
         }
 
-        ModLog.Every("KyAdmin.UserIdOf." + peer, LogSeconds,
-            $"KyAdmin.UserIdOf: peer {peer}, returns {id ?? "<not listed>"}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyAdmin.UserIdOf." + peer, LogSeconds,
+                $"KyAdmin.UserIdOf: peer {peer}, returns {id ?? "<not listed>"}");
+        }
+
         return id;
     }
 
@@ -118,13 +131,21 @@ public static class KyAdmin
         }
         catch (Exception e)
         {
-            ModLog.Every("KyAdmin.ListNamesLocalUser.Failed", LogSeconds,
-                $"KyAdmin.ListNamesLocalUser: no local user id ({e.GetType().FullName}: {e.Message})");
+            if (CoreLog.On)
+            {
+                ModLog.Every("KyAdmin.ListNamesLocalUser.Failed", LogSeconds,
+                    $"KyAdmin.ListNamesLocalUser: no local user id ({e.GetType().FullName}: {e.Message})");
+            }
         }
 
         bool named = KyAdminRules.ListNames(net.GetAdminList(), id);
-        ModLog.Every("KyAdmin.ListNamesLocalUser", LogSeconds,
-            $"KyAdmin.ListNamesLocalUser: returns {named} - user {id}");
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyAdmin.ListNamesLocalUser", LogSeconds,
+                $"KyAdmin.ListNamesLocalUser: returns {named} - user {id}");
+        }
+
         return named;
     }
 }

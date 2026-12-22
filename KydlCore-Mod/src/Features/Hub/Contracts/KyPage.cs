@@ -23,7 +23,10 @@ public sealed class KyPage
     /// <summary>A new, empty page.</summary>
     public KyPage()
     {
-        ModLog.Every("KyPage.KyPage:28", CoreLog.Brief, "KyPage.KyPage");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPage.KyPage:28", CoreLog.Brief, "KyPage.KyPage");
+        }
     }
 
     /// <summary>

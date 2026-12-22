@@ -13,7 +13,11 @@ public sealed class KyTextRow : KyRow
 
     internal KyTextRow(string label, string value, int maxLength, Action<string> changed) : base(label)
     {
-        ModLog.Every("KyTextRow.KyTextRow:9", CoreLog.Brief, "KyTextRow.KyTextRow");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyTextRow.KyTextRow:9", CoreLog.Brief, "KyTextRow.KyTextRow");
+        }
+
         Value = value ?? "";
         MaxLength = maxLength < 1 ? MaxLength64 : maxLength;
         Changed = changed;

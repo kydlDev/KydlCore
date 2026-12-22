@@ -190,7 +190,10 @@ internal static class KeyScan
         }
         else
         {
-            ModLog.Every("KeyScan.TextOf", CoreLog.Brief, "KeyScan.TextOf: not a key entry");
+            if (CoreLog.On)
+            {
+                ModLog.Every("KeyScan.TextOf", CoreLog.Brief, "KeyScan.TextOf: not a key entry");
+            }
         }
 
         return text;

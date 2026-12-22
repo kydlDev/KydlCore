@@ -37,7 +37,11 @@ public sealed class Tunable<T>
 
     private Tunable(ModContext ctx, string section, string name, T value, string description)
     {
-        ModLog.Every("Tunable.Tunable:30", CoreLog.Brief, "Tunable.Tunable");
+        if (CoreLog.On)
+        {
+            ModLog.Every("Tunable.Tunable:30", CoreLog.Brief, "Tunable.Tunable");
+        }
+
         _ctx = ctx;
         Section = section;
         Name = name;
@@ -198,7 +202,12 @@ public sealed class Tunable<T>
     public bool Reset()
     {
         Value = Default;
-        ModLog.Every("Tunable.Reset:175", CoreLog.Brief, "Tunable.Reset returns");
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("Tunable.Reset:175", CoreLog.Brief, "Tunable.Reset returns");
+        }
+
         return Equals(_value, Default);
     }
 
@@ -206,7 +215,11 @@ public sealed class Tunable<T>
 
     public override string ToString()
     {
-        ModLog.Every("Tunable.ToString:182", CoreLog.Brief, "Tunable.ToString returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("Tunable.ToString:182", CoreLog.Brief, "Tunable.ToString returns");
+        }
+
         return $"{Section}.{Name} = {_value}";
     }
 }

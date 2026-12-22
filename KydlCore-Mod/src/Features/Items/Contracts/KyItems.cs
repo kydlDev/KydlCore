@@ -56,7 +56,11 @@ public static partial class KyItems
     /// <summary>The entry of a prefab name (case ignored), or null.</summary>
     public static KyEntry Find(string prefab)
     {
-        ModLog.Every("KyItems.Find:62", CoreLog.Brief, "KyItems.Find returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyItems.Find:62", CoreLog.Brief, "KyItems.Find returns");
+        }
+
         return Model.Find(prefab);
     }
 
@@ -84,7 +88,11 @@ public static partial class KyItems
     /// <summary>The entries one mod registered (its GUID, case ignored).</summary>
     public static IEnumerable<KyEntry> ByMod(string modGuid)
     {
-        ModLog.Every("KyItems.ByMod:89", CoreLog.Brief, "KyItems.ByMod returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyItems.ByMod:89", CoreLog.Brief, "KyItems.ByMod returns");
+        }
+
         return Model.ByMod(modGuid);
     }
 
@@ -93,7 +101,11 @@ public static partial class KyItems
     /// </summary>
     public static bool IsUserGuid(string guid)
     {
-        ModLog.Every("KyItems.IsUserGuid:97", CoreLog.Brief, "KyItems.IsUserGuid returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyItems.IsUserGuid:97", CoreLog.Brief, "KyItems.IsUserGuid returns");
+        }
+
         return KyItemRules.IsUserGuid(guid);
     }
 

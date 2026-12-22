@@ -156,8 +156,11 @@ internal sealed partial class ConfigPage : IDisposable
             e.style.color = InsideInput(e) ? UiKit.ValueColor : UiKit.NameColor;
         }
 
-        ModLog.Every("ConfigPage.EnforceElement", CoreLog.Brief,
-            $"ConfigPage.EnforceElement: {e.name} recoloured {foreign}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("ConfigPage.EnforceElement", CoreLog.Brief,
+                $"ConfigPage.EnforceElement: {e.name} recoloured {foreign}");
+        }
     }
 
     /// <summary>

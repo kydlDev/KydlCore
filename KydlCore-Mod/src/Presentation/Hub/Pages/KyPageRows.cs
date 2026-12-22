@@ -154,7 +154,12 @@ internal static class KyPageRows
         Button drop = UiControls.Dropdown(ids, selected, id =>
         {
             string t;
-            ModLog.Every("KyPageRows.ChoiceLine:664", CoreLog.Brief, "KyPageRows.ChoiceLine returns");
+
+            if (CoreLog.On)
+            {
+                ModLog.Every("KyPageRows.ChoiceLine:664", CoreLog.Brief, "KyPageRows.ChoiceLine returns");
+            }
+
             return text.TryGetValue(id, out t) ? t : id;
         }, id =>
         {

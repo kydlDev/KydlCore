@@ -44,7 +44,11 @@ public sealed class KyKey
 
     private KyKey(ModContext ctx, ConfigEntry<KeyboardShortcut> setting, string id)
     {
-        ModLog.Every("KyKey.KyKey", CoreLog.Brief, "KyKey.KyKey");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyKey.KyKey", CoreLog.Brief, "KyKey.KyKey");
+        }
+
         _ctx = ctx;
         Setting = setting;
         Id = id;
@@ -345,7 +349,11 @@ public sealed class KyKey
             }
         }
 
-        ModLog.Every("KyKey.ContextOf", CoreLog.Brief, $"KyKey.ContextOf: returns {context ?? "everywhere"}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyKey.ContextOf", CoreLog.Brief, $"KyKey.ContextOf: returns {context ?? "everywhere"}");
+        }
+
         return context;
     }
 
@@ -486,8 +494,12 @@ public sealed class KyKey
             ModLog.Warn($"KyKey: key clash - {line}; change one of them in the config");
         }
 
-        ModLog.Every("KyKey.WarnClashes", CoreLog.Brief,
-            $"KyKey.WarnClashes: returns {clashes.Count} ({keys.Length} key(s))");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyKey.WarnClashes", CoreLog.Brief,
+                $"KyKey.WarnClashes: returns {clashes.Count} ({keys.Length} key(s))");
+        }
+
         return clashes.Count;
     }
 }

@@ -10,7 +10,11 @@ public sealed class KyColumnsRow : KyRow
 {
     internal KyColumnsRow(string value, string maxValue) : base("")
     {
-        ModLog.Every("KyColumnsRow.KyColumnsRow:7", CoreLog.Brief, "KyColumnsRow.KyColumnsRow");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyColumnsRow.KyColumnsRow:7", CoreLog.Brief, "KyColumnsRow.KyColumnsRow");
+        }
+
         Value = value ?? "";
         MaxValue = maxValue ?? "";
     }

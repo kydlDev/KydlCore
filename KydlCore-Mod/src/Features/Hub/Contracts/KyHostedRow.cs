@@ -12,7 +12,11 @@ public sealed class KyHostedRow : KyRow
 {
     internal KyHostedRow(Func<VisualElement> build) : base("")
     {
-        ModLog.Every("KyHostedRow.KyHostedRow:10", CoreLog.Brief, "KyHostedRow.KyHostedRow");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyHostedRow.KyHostedRow:10", CoreLog.Brief, "KyHostedRow.KyHostedRow");
+        }
+
         Build = build;
     }
 

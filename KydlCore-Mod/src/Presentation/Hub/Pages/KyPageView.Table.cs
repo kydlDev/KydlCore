@@ -79,14 +79,23 @@ internal static partial class KyPageView
 
     private static float ColWidth(int column)
     {
-        ModLog.Every("KyPageView.ColWidth:353", CoreLog.Brief, "KyPageView.ColWidth returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPageView.ColWidth:353", CoreLog.Brief, "KyPageView.ColWidth returns");
+        }
+
         return column == 0 ? FirstColumnWidth : F100;
     }
 
     private static Label Track(Label l, List<Label> live)
     {
         live.Add(l);
-        ModLog.Every("KyPageView.Track:359", CoreLog.Brief, "KyPageView.Track returns");
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPageView.Track:359", CoreLog.Brief, "KyPageView.Track returns");
+        }
+
         return l;
     }
 
@@ -183,7 +192,12 @@ internal static partial class KyPageView
         Button drop = UiControls.Dropdown(ids, selected, id =>
         {
             string t;
-            ModLog.Every("KyPageView.DropCell:455", CoreLog.Brief, "KyPageView.DropCell returns");
+
+            if (CoreLog.On)
+            {
+                ModLog.Every("KyPageView.DropCell:455", CoreLog.Brief, "KyPageView.DropCell returns");
+            }
+
             return text.TryGetValue(id, out t) ? t : id;
         }, id =>
         {
@@ -255,7 +269,12 @@ internal static partial class KyPageView
         b.style.width = Width90;
         b.style.flexShrink = 0;
         b.style.marginRight = MarginRight4;
-        ModLog.Every("KyPageView.Sized:526", CoreLog.Brief, "KyPageView.Sized returns");
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPageView.Sized:526", CoreLog.Brief, "KyPageView.Sized returns");
+        }
+
         return b;
     }
 }

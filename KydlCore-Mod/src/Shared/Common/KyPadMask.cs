@@ -94,14 +94,22 @@ public static class KyPadMask
     /// </summary>
     public static bool RealDown(string gameButton)
     {
-        ModLog.Every("KyPadMask.RealDown:93", CoreLog.Brief, "KyPadMask.RealDown");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPadMask.RealDown:93", CoreLog.Brief, "KyPadMask.RealDown");
+        }
+
         return Real(() => ZInput.GetButtonDown(gameButton), "RealDown", gameButton);
     }
 
     /// <summary>The real state of a game button, past the mask: held now.</summary>
     public static bool RealHeld(string gameButton)
     {
-        ModLog.Every("KyPadMask.RealHeld:99", CoreLog.Brief, "KyPadMask.RealHeld");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPadMask.RealHeld:99", CoreLog.Brief, "KyPadMask.RealHeld");
+        }
+
         return Real(() => ZInput.GetButton(gameButton), "RealHeld", gameButton);
     }
 

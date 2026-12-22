@@ -11,7 +11,11 @@ public sealed class KyButtonRow : KyRow
 {
     internal KyButtonRow(string label, Action clicked) : base(label)
     {
-        ModLog.Every("KyButtonRow.KyButtonRow:9", CoreLog.Brief, "KyButtonRow.KyButtonRow");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyButtonRow.KyButtonRow:9", CoreLog.Brief, "KyButtonRow.KyButtonRow");
+        }
+
         Clicked = clicked;
     }
 

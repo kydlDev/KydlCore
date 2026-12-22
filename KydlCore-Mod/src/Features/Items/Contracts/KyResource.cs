@@ -11,13 +11,20 @@ public sealed class KyResource
     /// <summary>An empty resource; set the fields.</summary>
     public KyResource()
     {
-        ModLog.Every("KyResource.KyResource:20", CoreLog.Brief, "KyResource.KyResource");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyResource.KyResource:20", CoreLog.Brief, "KyResource.KyResource");
+        }
     }
 
     /// <summary>A resource of <paramref name="amount" /> x <paramref name="item" /> (a null item becomes "").</summary>
     public KyResource(string item, int amount)
     {
-        ModLog.Every("KyResource.KyResource:25", CoreLog.Brief, "KyResource.KyResource");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyResource.KyResource:25", CoreLog.Brief, "KyResource.KyResource");
+        }
+
         Item = item ?? "";
         Amount = amount;
     }

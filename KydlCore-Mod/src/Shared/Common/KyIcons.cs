@@ -31,7 +31,11 @@ public static class KyIcons
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Sprite Render(GameObject target)
     {
-        ModLog.Every("KyIcons.Render:27", CoreLog.Brief, "KyIcons.Render returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyIcons.Render:27", CoreLog.Brief, "KyIcons.Render returns");
+        }
+
         return Draw(ModContexts.For(Assembly.GetCallingAssembly()), new KyIconRequest(target));
     }
 
@@ -41,7 +45,11 @@ public static class KyIcons
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Sprite Render(KyIconRequest request)
     {
-        ModLog.Every("KyIcons.Render:36", CoreLog.Brief, "KyIcons.Render returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyIcons.Render:36", CoreLog.Brief, "KyIcons.Render returns");
+        }
+
         return Draw(ModContexts.For(Assembly.GetCallingAssembly()), request);
     }
 
@@ -139,8 +147,12 @@ public static class KyIcons
             mats = skinned.sharedMaterials;
         }
 
-        ModLog.Every("KyIcons.ReadMesh", CoreLog.Normal,
-            $"KyIcons.ReadMesh('{from.name}'): returns mesh={mesh != null}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyIcons.ReadMesh", CoreLog.Normal,
+                $"KyIcons.ReadMesh('{from.name}'): returns mesh={mesh != null}");
+        }
+
         return (mesh, mats);
     }
 

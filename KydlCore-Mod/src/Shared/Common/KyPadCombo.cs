@@ -36,7 +36,11 @@ public sealed class KyPadCombo
 
     private KyPadCombo(ModContext ctx, ConfigEntry<string> setting, string id)
     {
-        ModLog.Every("KyPadCombo.KyPadCombo:36", CoreLog.Brief, "KyPadCombo.KyPadCombo");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyPadCombo.KyPadCombo:36", CoreLog.Brief, "KyPadCombo.KyPadCombo");
+        }
+
         _ctx = ctx;
         Setting = setting;
         Id = id;

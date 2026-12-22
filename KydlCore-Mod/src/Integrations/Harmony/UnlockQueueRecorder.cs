@@ -60,7 +60,11 @@ internal static class UnlockQueueRecorder
 
     internal static bool Prefix(string description)
     {
-        ModLog.Every("UnlockQueueRecorder.Prefix", CoreLog.Brief, "UnlockQueueRecorder.Prefix: " + description);
+        if (CoreLog.On)
+        {
+            ModLog.Every("UnlockQueueRecorder.Prefix", CoreLog.Brief, "UnlockQueueRecorder.Prefix: " + description);
+        }
+
         bool pass;
         lock (Seen)
         {
@@ -72,7 +76,11 @@ internal static class UnlockQueueRecorder
             VanillaHidden++;
         }
 
-        ModLog.Every("UnlockQueueRecorder.Prefix.Return", CoreLog.Brief, "UnlockQueueRecorder.Prefix returns " + pass);
+        if (CoreLog.On)
+        {
+            ModLog.Every("UnlockQueueRecorder.Prefix.Return", CoreLog.Brief, "UnlockQueueRecorder.Prefix returns " + pass);
+        }
+
         return pass;
     }
 
@@ -93,7 +101,11 @@ internal static class UnlockQueueRecorder
             q = -Q2;
         }
 
-        ModLog.Every("UnlockQueueRecorder.QueueCount", CoreLog.Brief, $"UnlockQueueRecorder.QueueCount: returns {q}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("UnlockQueueRecorder.QueueCount", CoreLog.Brief, $"UnlockQueueRecorder.QueueCount: returns {q}");
+        }
+
         return q;
     }
 
@@ -118,8 +130,12 @@ internal static class UnlockQueueRecorder
             sd = "error: " + e.GetType().Name;
         }
 
-        ModLog.Every("UnlockQueueRecorder.DevcommandsSetting", CoreLog.Brief,
-            $"UnlockQueueRecorder.DevcommandsSetting: returns {sd}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("UnlockQueueRecorder.DevcommandsSetting", CoreLog.Brief,
+                $"UnlockQueueRecorder.DevcommandsSetting: returns {sd}");
+        }
+
         return sd;
     }
 
@@ -141,19 +157,31 @@ internal static class UnlockQueueRecorder
             lab = "error: " + e.GetType().Name;
         }
 
-        ModLog.Every("UnlockQueueRecorder.LabState", CoreLog.Brief, $"UnlockQueueRecorder.LabState: returns {lab}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("UnlockQueueRecorder.LabState", CoreLog.Brief, $"UnlockQueueRecorder.LabState: returns {lab}");
+        }
+
         return lab;
     }
 
     internal static void Postfix(string topic, string description, bool __runOriginal)
     {
-        ModLog.Every("UnlockQueueRecorder.Postfix", CoreLog.Brief, "UnlockQueueRecorder.Postfix: " + description);
+        if (CoreLog.On)
+        {
+            ModLog.Every("UnlockQueueRecorder.Postfix", CoreLog.Brief, "UnlockQueueRecorder.Postfix: " + description);
+        }
+
         lock (Seen)
         {
             if (only != null && !only.Contains(description))
             {
-                ModLog.Every("UnlockQueueRecorder.Postfix.Skip", CoreLog.Brief,
-                    "UnlockQueueRecorder.Postfix skips " + description);
+                if (CoreLog.On)
+                {
+                    ModLog.Every("UnlockQueueRecorder.Postfix.Skip", CoreLog.Brief,
+                        "UnlockQueueRecorder.Postfix skips " + description);
+                }
+
                 return;
             }
         }

@@ -27,7 +27,11 @@ public abstract class KyCommand
     /// <summary>Tab completion for the first argument (empty = none).</summary>
     public virtual IList<string> Options()
     {
-        ModLog.Every("KyCommand.Options:27", CoreLog.Brief, "KyCommand.Options returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyCommand.Options:27", CoreLog.Brief, "KyCommand.Options returns");
+        }
+
         return new List<string>();
     }
 }

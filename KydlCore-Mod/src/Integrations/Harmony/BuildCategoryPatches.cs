@@ -70,7 +70,11 @@ internal static class BuildCategoryPatchInfo
         // others already added
         HarmonyMethod Hm(string name)
         {
-            ModLog.Every("BuildCategoryPatches.Hm:72", CoreLog.Brief, "BuildCategoryPatches.Hm returns");
+            if (CoreLog.On)
+            {
+                ModLog.Every("BuildCategoryPatches.Hm:72", CoreLog.Brief, "BuildCategoryPatches.Hm returns");
+            }
+
             return new HarmonyMethod(AccessTools.Method(patches, name)) { priority = Priority.Last };
         }
 

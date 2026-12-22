@@ -10,6 +10,9 @@ public sealed class KyNoteRow : KyRow
 {
     internal KyNoteRow(string text) : base(text)
     {
-        ModLog.Every("KyNoteRow.KyNoteRow:7", CoreLog.Brief, "KyNoteRow.KyNoteRow");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyNoteRow.KyNoteRow:7", CoreLog.Brief, "KyNoteRow.KyNoteRow");
+        }
     }
 }

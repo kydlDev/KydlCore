@@ -102,7 +102,11 @@ public static class KyUi
     /// <summary>Closes a window of a mod (its `onClosed` runs). False when it was not open.</summary>
     public static bool Close(string modGuid, string id)
     {
-        ModLog.Every("KyUi.Close:88", CoreLog.Brief, "KyUi.Close returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyUi.Close:88", CoreLog.Brief, "KyUi.Close returns");
+        }
+
         return KyWindows.Remove(KyWindowId.Make(modGuid, id), "Close");
     }
 

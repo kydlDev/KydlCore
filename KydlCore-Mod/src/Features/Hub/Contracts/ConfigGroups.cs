@@ -187,7 +187,11 @@ internal static class ConfigGroups
     {
         internal Group(string name)
         {
-            ModLog.Every("ConfigGroups.Group:183", CoreLog.Brief, "ConfigGroups.Group");
+            if (CoreLog.On)
+            {
+                ModLog.Every("ConfigGroups.Group:183", CoreLog.Brief, "ConfigGroups.Group");
+            }
+
             Name = name;
         }
 

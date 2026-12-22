@@ -124,15 +124,23 @@ internal static partial class ConfigControlMap
             kind = ControlKind.Unsupported;
         }
 
-        ModLog.Every("ConfigControlMap.KindOfType", CoreLog.Brief,
-            $"ConfigControlMap.KindOfType({t.Name}): returns {kind}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("ConfigControlMap.KindOfType", CoreLog.Brief,
+                $"ConfigControlMap.KindOfType({t.Name}): returns {kind}");
+        }
+
         return kind;
     }
 
     // before the enums a key is pressed, not picked from ~300 names
     private static ControlKind KindOf(Type t, bool hasRange, bool hasList)
     {
-        ModLog.Every("ConfigControlMap.KindOf:90", CoreLog.Brief, "ConfigControlMap.KindOf");
+        if (CoreLog.On)
+        {
+            ModLog.Every("ConfigControlMap.KindOf:90", CoreLog.Brief, "ConfigControlMap.KindOf");
+        }
+
         return t == null ? ControlKind.Unsupported : KindOfType(t, hasRange, hasList);
     }
 

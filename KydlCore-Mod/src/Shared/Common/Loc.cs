@@ -28,7 +28,11 @@ public static class Loc
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool Register(Dictionary<string, string> en)
     {
-        ModLog.Every("Loc.Register:33", CoreLog.Brief, "Loc.Register returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("Loc.Register:33", CoreLog.Brief, "Loc.Register returns");
+        }
+
         return Register(ModContexts.For(Assembly.GetCallingAssembly()), en);
     }
 
@@ -77,7 +81,11 @@ public static class Loc
     /// "$key" for names / descriptions that Valheim localizes itself.
     public static string Token(string key)
     {
-        ModLog.Every("Loc.Token:65", CoreLog.Brief, "Loc.Token returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("Loc.Token:65", CoreLog.Brief, "Loc.Token returns");
+        }
+
         return $"${key}";
     }
 

@@ -375,7 +375,12 @@ internal static partial class HubPad
     internal static string FocusText()
     {
         Revalidate();
-        ModLog.Every("HubPad.FocusText:354", CoreLog.Brief, "HubPad.FocusText returns");
+
+        if (CoreLog.On)
+        {
+            ModLog.Every("HubPad.FocusText:354", CoreLog.Brief, "HubPad.FocusText returns");
+        }
+
         return UiPad.Describe(_focus);
     }
 
@@ -405,7 +410,12 @@ internal static partial class HubPad
             scope.RemoveFromHierarchy();
             ModLog.Verbose("HubPad: B closed the open list");
             _focus = null;
-            ModLog.Every("HubPad.Back:383", CoreLog.Brief, "HubPad.Back returns");
+
+            if (CoreLog.On)
+            {
+                ModLog.Every("HubPad.Back:383", CoreLog.Brief, "HubPad.Back returns");
+            }
+
             return;
         }
 

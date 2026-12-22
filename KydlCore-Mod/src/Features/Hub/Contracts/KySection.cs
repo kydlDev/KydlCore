@@ -18,7 +18,11 @@ public sealed class KySection
     /// <summary>Made by <see cref="KyPage.Section" />.</summary>
     internal KySection(string title)
     {
-        ModLog.Every("KySection.KySection:18", CoreLog.Brief, "KySection.KySection");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KySection.KySection:18", CoreLog.Brief, "KySection.KySection");
+        }
+
         Title = title ?? "";
     }
 

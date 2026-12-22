@@ -45,7 +45,12 @@ internal static class KeyObserver
         get
         {
             bool on = !File.Exists(KeyFiles.Path(OffFile));
-            ModLog.Every("KeyObserver.Enabled", CoreLog.Brief, $"KeyObserver.Enabled: returns {on}");
+
+            if (CoreLog.On)
+            {
+                ModLog.Every("KeyObserver.Enabled", CoreLog.Brief, $"KeyObserver.Enabled: returns {on}");
+            }
+
             return on;
         }
     }
@@ -102,7 +107,11 @@ internal static class KeyObserver
     {
         if (!MayWalk())
         {
-            ModLog.Every("KeyObserver.OnKeyDown", CoreLog.Brief, $"KeyObserver.OnKeyDown({key}): over the walk cap");
+            if (CoreLog.On)
+            {
+                ModLog.Every("KeyObserver.OnKeyDown", CoreLog.Brief, $"KeyObserver.OnKeyDown({key}): over the walk cap");
+            }
+
             return;
         }
 
@@ -119,8 +128,11 @@ internal static class KeyObserver
             }
         }
 
-        ModLog.Every("KeyObserver.OnKeyDown:walk", CoreLog.Brief,
-            $"KeyObserver.OnKeyDown({key}): caller {plugin?.Name ?? "unknown"}, situation {context ?? "none"}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyObserver.OnKeyDown:walk", CoreLog.Brief,
+                $"KeyObserver.OnKeyDown({key}): caller {plugin?.Name ?? "unknown"}, situation {context ?? "none"}");
+        }
     }
 
     // at most WalksPerSecond stack walks per real second
@@ -173,8 +185,12 @@ internal static class KeyObserver
             }
         }
 
-        ModLog.Every("KeyObserver.CallerPlugin", CoreLog.Brief,
-            $"KeyObserver.CallerPlugin: returns {found?.Name ?? "none"} (situation {context ?? "none"})");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyObserver.CallerPlugin", CoreLog.Brief,
+                $"KeyObserver.CallerPlugin: returns {found?.Name ?? "none"} (situation {context ?? "none"})");
+        }
+
         return found;
     }
 
@@ -194,8 +210,12 @@ internal static class KeyObserver
             situation = method.DeclaringType.Name;
         }
 
-        ModLog.Every("KeyObserver.SituationOf", CoreLog.Brief,
-            $"KeyObserver.SituationOf({name}): returns {situation ?? "none"}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyObserver.SituationOf", CoreLog.Brief,
+                $"KeyObserver.SituationOf({name}): returns {situation ?? "none"}");
+        }
+
         return situation;
     }
 
@@ -219,7 +239,11 @@ internal static class KeyObserver
     {
         internal PluginRef(string name, bool ours)
         {
-            ModLog.Every("KeyObserver.PluginRef", CoreLog.Brief, $"KeyObserver.PluginRef({name}, ours {ours})");
+            if (CoreLog.On)
+            {
+                ModLog.Every("KeyObserver.PluginRef", CoreLog.Brief, $"KeyObserver.PluginRef({name}, ours {ours})");
+            }
+
             Name = name;
             Ours = ours;
         }

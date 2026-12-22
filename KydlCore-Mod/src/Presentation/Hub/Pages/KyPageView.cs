@@ -41,7 +41,11 @@ internal static partial class KyPageView
 
             if (page == null)
             {
-                ModLog.Every("KyPageView.Host:45", CoreLog.Brief, "KyPageView.Host returns");
+                if (CoreLog.On)
+                {
+                    ModLog.Every("KyPageView.Host:45", CoreLog.Brief, "KyPageView.Host returns");
+                }
+
                 return;
             }
 

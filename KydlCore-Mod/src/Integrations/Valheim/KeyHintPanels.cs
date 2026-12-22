@@ -34,8 +34,12 @@ internal static partial class KeyHintPanels
     {
         if (current != null || source == null)
         {
-            ModLog.Every("KeyHintPanels.EnsureTemplate", CoreLog.Brief,
-                $"KeyHintPanels.EnsureTemplate({name}): returns the kept copy ({current != null})");
+            if (CoreLog.On)
+            {
+                ModLog.Every("KeyHintPanels.EnsureTemplate", CoreLog.Brief,
+                    $"KeyHintPanels.EnsureTemplate({name}): returns the kept copy ({current != null})");
+            }
+
             return current;
         }
 
@@ -174,8 +178,12 @@ internal static partial class KeyHintPanels
             Panels[item] = shown;
         }
 
-        ModLog.Every("KeyHintPanels.BuiltPanel", CoreLog.Normal,
-            $"KeyHintPanels.BuiltPanel({item}): returns {CoreLog.Shown(shown)}");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyHintPanels.BuiltPanel", CoreLog.Normal,
+                $"KeyHintPanels.BuiltPanel({item}): returns {CoreLog.Shown(shown)}");
+        }
+
         return shown;
     }
 
@@ -266,7 +274,11 @@ internal static partial class KeyHintPanels
 
             string Side(GameObject side)
             {
-                ModLog.Every("KeyHintPanels.Side:212", CoreLog.Brief, "KeyHintPanels.Side");
+                if (CoreLog.On)
+                {
+                    ModLog.Every("KeyHintPanels.Side:212", CoreLog.Brief, "KeyHintPanels.Side");
+                }
+
                 return side == null
                     ? "<none>"
                     : string.Join(" | ", side.GetComponentsInChildren<TMP_Text>(true).Select(t => t.text));

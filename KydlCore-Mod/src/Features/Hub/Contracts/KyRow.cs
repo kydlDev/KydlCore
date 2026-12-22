@@ -10,7 +10,11 @@ public abstract class KyRow
 {
     private protected KyRow(string label)
     {
-        ModLog.Every("KyRow.KyRow:7", CoreLog.Brief, "KyRow.KyRow");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyRow.KyRow:7", CoreLog.Brief, "KyRow.KyRow");
+        }
+
         Label = label ?? "";
     }
 

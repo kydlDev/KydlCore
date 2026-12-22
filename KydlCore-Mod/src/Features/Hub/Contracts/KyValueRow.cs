@@ -10,7 +10,11 @@ public sealed class KyValueRow : KyRow
 {
     internal KyValueRow(string label, string value, string maxValue) : base(label)
     {
-        ModLog.Every("KyValueRow.KyValueRow:7", CoreLog.Brief, "KyValueRow.KyValueRow");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyValueRow.KyValueRow:7", CoreLog.Brief, "KyValueRow.KyValueRow");
+        }
+
         Value = value ?? "";
         MaxValue = maxValue ?? "";
     }

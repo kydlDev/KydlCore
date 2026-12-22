@@ -16,7 +16,11 @@ public sealed class KyCell
 
     private KyCell()
     {
-        ModLog.Every("KyCell.KyCell:16", CoreLog.Brief, "KyCell.KyCell");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyCell.KyCell:16", CoreLog.Brief, "KyCell.KyCell");
+        }
+
         Text = string.Empty;
         ConfirmText = string.Empty;
         YesText = string.Empty;
@@ -54,21 +58,33 @@ public sealed class KyCell
     /// <summary>A text cell.</summary>
     public static KyCell Label(string text)
     {
-        ModLog.Every("KyCell.Label:54", CoreLog.Brief, "KyCell.Label returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyCell.Label:54", CoreLog.Brief, "KyCell.Label returns");
+        }
+
         return new KyCell { Kind = Kinds.Text, Text = text ?? "" };
     }
 
     /// <summary>A text cell that shows rich-text tags (a player-styled name).</summary>
     public static KyCell Rich(string text)
     {
-        ModLog.Every("KyCell.Rich:60", CoreLog.Brief, "KyCell.Rich returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyCell.Rich:60", CoreLog.Brief, "KyCell.Rich returns");
+        }
+
         return new KyCell { Kind = Kinds.Text, Text = text ?? "", IsRich = true };
     }
 
     /// <summary>A button cell.</summary>
     public static KyCell Button(string label, Action clicked)
     {
-        ModLog.Every("KyCell.Button:66", CoreLog.Brief, "KyCell.Button returns");
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyCell.Button:66", CoreLog.Brief, "KyCell.Button returns");
+        }
+
         return new KyCell { Kind = Kinds.Button, Text = label ?? "", Clicked = clicked };
     }
 
