@@ -38,8 +38,8 @@
 - Unit tests: 957 passed.
 - Integration tests: 58 passed.
 - Mutation tests (Stryker): 95.7% over 47 rule files, every one of them at 85% or more; line coverage 99%.
-- Visual tests: 2 (the F6 pages KydlCore General and DebugLog, photographed by GameProbe and looked at; no icon changed).
-- TestLab (DrakesTestLab): 3 full runs in a row, 13 of 13 tests each, on the release DLL. The KydlCore suite needs no other mod installed.
+- Visual tests: 4 (the F6 pages General and DebugLog, the KY-Items grid and the key conflict window, photographed in game and looked at; no icon changed).
+- TestLab (DrakesTestLab): 3 full runs in a row, 20 of 20 tests each, on the release DLL. The KydlCore suite needs no other mod installed.
 
 ## 1.2.4
 
