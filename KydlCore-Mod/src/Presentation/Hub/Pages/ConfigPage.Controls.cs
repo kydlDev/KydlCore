@@ -60,7 +60,8 @@ internal sealed partial class ConfigPage
 
         if (CoreLog.On)
         {
-            ModLog.Every("ConfigPage.MakeControl", CoreLog.Brief, $"ConfigPage.MakeControl: returns {CoreLog.Shown(made)}");
+            ModLog.Every("ConfigPage.MakeControl", CoreLog.Brief,
+                $"ConfigPage.MakeControl: returns {CoreLog.Shown(made)}");
         }
 
         return made;
@@ -90,7 +91,8 @@ internal sealed partial class ConfigPage
 
         if (CoreLog.On)
         {
-            ModLog.Every("ConfigPage.MakeChoice", CoreLog.Brief, $"ConfigPage.MakeChoice: returns {CoreLog.Shown(made)}");
+            ModLog.Every("ConfigPage.MakeChoice", CoreLog.Brief,
+                $"ConfigPage.MakeChoice: returns {CoreLog.Shown(made)}");
         }
 
         return made;

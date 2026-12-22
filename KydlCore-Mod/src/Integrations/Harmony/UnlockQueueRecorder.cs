@@ -78,7 +78,8 @@ internal static class UnlockQueueRecorder
 
         if (CoreLog.On)
         {
-            ModLog.Every("UnlockQueueRecorder.Prefix.Return", CoreLog.Brief, "UnlockQueueRecorder.Prefix returns " + pass);
+            ModLog.Every("UnlockQueueRecorder.Prefix.Return", CoreLog.Brief,
+                "UnlockQueueRecorder.Prefix returns " + pass);
         }
 
         return pass;
@@ -103,7 +104,8 @@ internal static class UnlockQueueRecorder
 
         if (CoreLog.On)
         {
-            ModLog.Every("UnlockQueueRecorder.QueueCount", CoreLog.Brief, $"UnlockQueueRecorder.QueueCount: returns {q}");
+            ModLog.Every("UnlockQueueRecorder.QueueCount", CoreLog.Brief,
+                $"UnlockQueueRecorder.QueueCount: returns {q}");
         }
 
         return q;

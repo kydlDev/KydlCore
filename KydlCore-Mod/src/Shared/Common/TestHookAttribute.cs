@@ -17,7 +17,8 @@ public sealed class TestHookAttribute : Attribute
     {
         if (CoreLog.On)
         {
-            ModLog.Every("TestHookAttribute.TestHookAttribute:14", CoreLog.Brief, "TestHookAttribute.TestHookAttribute");
+            ModLog.Every("TestHookAttribute.TestHookAttribute:14", CoreLog.Brief,
+                "TestHookAttribute.TestHookAttribute");
         }
 
         Name = name;

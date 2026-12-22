@@ -109,7 +109,8 @@ internal static class KeyObserver
         {
             if (CoreLog.On)
             {
-                ModLog.Every("KeyObserver.OnKeyDown", CoreLog.Brief, $"KeyObserver.OnKeyDown({key}): over the walk cap");
+                ModLog.Every("KeyObserver.OnKeyDown", CoreLog.Brief,
+                    $"KeyObserver.OnKeyDown({key}): over the walk cap");
             }
 
             return;
