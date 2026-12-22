@@ -56,7 +56,7 @@ public sealed class KyOutline : MonoBehaviour
     /// </summary>
     private void LateUpdate()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyOutline.LateUpdate", CoreLog.Brief,
                 $"KyOutline.LateUpdate: {_entries.Count} renderer(s) of {name}");
@@ -386,7 +386,7 @@ public sealed class KyOutline : MonoBehaviour
                 }
             }
 
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KyOutline.Entry.SetEnabled", CoreLog.Brief, $"KyOutline.Entry.SetEnabled: on={on}");
             }

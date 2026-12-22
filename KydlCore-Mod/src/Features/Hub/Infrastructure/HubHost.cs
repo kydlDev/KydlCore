@@ -73,7 +73,7 @@ internal static partial class HubHost
         KeyCode key = ModSettings.HubKey != null ? ModSettings.HubKey.Value : KeyCode.None;
         if (!IsOpen)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("HubHost.Tick: the hub is closed, the key decides");
             }
@@ -140,7 +140,7 @@ internal static partial class HubHost
             Close(why);
             {
                 bool isOpen = IsOpen;
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Every("HubHost.Toggle:59", CoreLog.Brief, $"HubHost.Toggle: returns {isOpen} (line 59)");
                 }
@@ -197,7 +197,7 @@ internal static partial class HubHost
 
     private static string OpenFor()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubHost.OpenFor:194", CoreLog.Brief, "HubHost.OpenFor returns");
         }
@@ -242,7 +242,7 @@ internal static partial class HubHost
 
     private static VisualElement BuildGroupPage(string mod, string part, PluginInfo info, ConfigGroups.Group group)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"HubHost.BuildGroupPage(mod={mod}, part={part})");
         }
@@ -264,7 +264,7 @@ internal static partial class HubHost
             if (panel == null)
             {
                 VisualElement groupPage = _config.Root;
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(groupPage)} (line 162)");
                 }
@@ -275,7 +275,7 @@ internal static partial class HubHost
             VisualElement page = PanelPage(panel);
             {
                 VisualElement groupPageResult = page;
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(groupPageResult)} (line 170)");
                 }
@@ -298,7 +298,7 @@ internal static partial class HubHost
         if (!Chainloader.PluginInfos.TryGetValue(mod, out info) || info.Instance == null ||
             !Groups.TryGetValue(mod, out groups))
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("HubHost.GroupPage: returns null (line 149)");
             }
@@ -309,7 +309,7 @@ internal static partial class HubHost
         ConfigGroups.Group group = groups.Find(g => g.Name == part);
         if (group == null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("HubHost.GroupPage: returns null (line 151)");
             }
@@ -318,7 +318,7 @@ internal static partial class HubHost
         }
 
         VisualElement built = BuildGroupPage(mod, part, info, group);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"HubHost.GroupPage: returns {CoreLog.Shown(built)} (built)");
         }
@@ -329,7 +329,7 @@ internal static partial class HubHost
     // sections made since the hub was opened (a new player's colour row) still belong to their tab
     private static void AddNewSections(PluginInfo info, ConfigGroups.Group group, string part)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"HubHost.AddNewSections(part={part})");
         }
@@ -364,7 +364,7 @@ internal static partial class HubHost
             page.Add(extra);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"HubHost.PanelPage: returns {CoreLog.Shown(page)}");
         }
@@ -404,7 +404,7 @@ internal static partial class HubHost
         KyHub.RaiseTabShown(mod, tab);
         {
             VisualElement pageResult = page;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"HubHost.Page: returns {CoreLog.Shown(pageResult)} (line 197)");
             }
@@ -427,7 +427,7 @@ internal static partial class HubHost
             _config = new ConfigPage(info.Instance.Config, null, ModContexts.For(info.Instance.GetType().Assembly));
             {
                 VisualElement autoPage = _config.Root;
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose($"HubHost.AutoPage: returns {CoreLog.Shown(autoPage)} (line 213)");
                 }

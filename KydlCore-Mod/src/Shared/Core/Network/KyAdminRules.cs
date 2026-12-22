@@ -29,7 +29,7 @@ public static class KyAdminRules
         string bare = steam ? full.Substring(SteamPrefix.Length) : null;
         bool named = list != null && full.Length > 0 && list.Any(line => Names(line, full, bare));
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
                 $"KyAdminRules.ListNames: user={full}, steam={steam}, list={(list == null ? "<none>" : "set")} -> " +
@@ -48,7 +48,7 @@ public static class KyAdminRules
         string entry = line == null ? "" : line.Trim();
         bool steamNumber = !string.IsNullOrEmpty(bare) && entry == bare;
         bool names = entry.Length > 0 && (entry == full || steamNumber);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyAdminRules.Names: line '{entry}' -> {names}");
         }
@@ -64,7 +64,7 @@ public static class KyAdminRules
     public static bool LocalIsAdmin(bool isServer, bool? serverSays, bool listNames)
     {
         bool admin = isServer || (serverSays ?? listNames);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
                 $"KyAdminRules.LocalIsAdmin: server={isServer}, server says=" +
@@ -83,7 +83,7 @@ public static class KyAdminRules
     {
         string id = userId == null ? "" : userId.Trim();
         string full = id.Length == 0 || id.IndexOf('_') >= 0 ? id : SteamPrefix + id;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyAdminRules.FullId: {userId ?? "<none>"} -> {full}");
         }

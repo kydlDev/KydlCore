@@ -36,7 +36,7 @@ public static class KyLocationRules
     {
         bool always = icon == KyMapIcon.Always;
         bool placed = icon == KyMapIcon.Explored;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyLocationRules.IconFlags: {icon} -> always {always}, placed {placed}");
         }
@@ -49,7 +49,7 @@ public static class KyLocationRules
     {
         bool random = rotation == KyRotation.Random;
         bool slope = rotation == KyRotation.Slope;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyLocationRules.RotationFlags: {rotation} -> random {random}, slope {slope}");
         }

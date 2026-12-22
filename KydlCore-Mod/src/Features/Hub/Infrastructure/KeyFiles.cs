@@ -32,7 +32,7 @@ internal static class KeyFiles
             ModLog.Info($"KeyFiles: {name} moved into the keys folder");
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyFiles.Path", CoreLog.Brief, $"KeyFiles.Path: returns {path}");
         }

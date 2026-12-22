@@ -26,7 +26,7 @@ public static class KyMaterialRules
     {
         string prefix = mock ? MockPrefix : ReplacePrefix;
         bool placeholder = materialName != null && materialName.StartsWith(prefix, StringComparison.Ordinal);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyMaterialRules.IsPlaceholder: '{materialName}' mock={mock} -> {placeholder}");
         }
@@ -47,7 +47,7 @@ public static class KyMaterialRules
             name = name.Substring(prefix.Length);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyMaterialRules.GameMaterialName: '{materialName}' mock={mock} -> '{name}'");
         }
@@ -75,7 +75,7 @@ public static class KyMaterialRules
             // the mask is not wanted, missing, or the shader has no slot for it: it stays on the scalars
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyMaterialRules.MaskTargetFor: use={useMask} mask={hasMask} piece={hasMetallicTex} " +
                             $"standard={hasGlossMap} -> {target}");
@@ -113,7 +113,7 @@ public static class KyMaterialRules
                 break;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyMaterialRules.ShaderName: {kind} -> '{name}'");
         }

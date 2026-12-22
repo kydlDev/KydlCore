@@ -11,7 +11,7 @@ public sealed class KyIconRequest
     /// <summary>A request for <paramref name="target" /> with the defaults.</summary>
     public KyIconRequest(GameObject target)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyIconRequest.KyIconRequest:30", CoreLog.Brief, "KyIconRequest.KyIconRequest");
         }

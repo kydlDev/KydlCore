@@ -16,7 +16,7 @@ public sealed class KyTabShownEventArgs : EventArgs
     {
         ModGuid = modGuid;
         TabId = tabId;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyTabShownEventArgs: {modGuid} / {tabId}");
         }

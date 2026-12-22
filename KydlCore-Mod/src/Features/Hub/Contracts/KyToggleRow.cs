@@ -11,7 +11,7 @@ public sealed class KyToggleRow : KyRow
 {
     internal KyToggleRow(string label, bool on, Action<bool> changed) : base(label)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyToggleRow.KyToggleRow:9", CoreLog.Brief, "KyToggleRow.KyToggleRow");
         }

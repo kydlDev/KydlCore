@@ -22,7 +22,7 @@ internal sealed class HubFeature : IFeature
 
     public bool IsEnabled()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubFeature.IsEnabled:22", CoreLog.Brief, "HubFeature.IsEnabled returns");
         }

@@ -81,7 +81,7 @@ public static class KyCommands
             optionsFetcher: () => new List<string>(command.Options() ?? new List<string>()));
         var list = AccessTools.Field(typeof(Terminal), "commands")?.GetValue(null) as IDictionary;
         bool known = list != null && list.Contains(command.Name.ToLowerInvariant());
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyCommands.Register: '{command.Name}' in the game's list={known}");
         }

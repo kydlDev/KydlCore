@@ -17,7 +17,7 @@ internal sealed class ModInstaller
 {
     internal ModInstaller()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose("ModInstaller.ModInstaller()");
         }
@@ -63,7 +63,7 @@ internal sealed class ModInstaller
 
         {
             bool isSuccess = r.IsSuccess;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"ModInstaller.Uninstall: returns {CoreLog.Shown(isSuccess)} (line 45)");
             }

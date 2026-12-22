@@ -20,7 +20,7 @@ public sealed class OperationPipeline<TInput, TOutput>
 
     public OperationPipeline(string name, Func<TInput, OperationResponse<TOutput>> decide)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
                 $"OperationPipeline.OperationPipeline(name={CoreLog.Shown(name)}, decide={CoreLog.Shown(decide)})");
@@ -49,7 +49,7 @@ public sealed class OperationPipeline<TInput, TOutput>
     /// itself for chaining.
     public OperationPipeline<TInput, TOutput> Validate(string name, Func<TInput, ValidationResult> check)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"OperationPipeline.Validate(name={CoreLog.Shown(name)}, check={CoreLog.Shown(check)})");
         }
@@ -63,7 +63,7 @@ public sealed class OperationPipeline<TInput, TOutput>
         _checks.Add(check);
         {
             OperationPipeline<TInput, TOutput> validate = this;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Verbose($"OperationPipeline.Validate: returns {CoreLog.Shown(validate)} (line 40)");
             }

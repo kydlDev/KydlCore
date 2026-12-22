@@ -41,7 +41,7 @@ internal static partial class KyPageView
 
             if (page == null)
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Every("KyPageView.Host:45", CoreLog.Brief, "KyPageView.Host returns");
                 }
@@ -53,7 +53,7 @@ internal static partial class KyPageView
             {
                 UpdateTexts(live, page);
                 {
-                    if (CoreLog.On)
+                    if (CoreLog.IsOn())
                     {
                         ModLog.Verbose("KyPageView.Host: returns (line 35)");
                     }
@@ -78,7 +78,7 @@ internal static partial class KyPageView
         host.RegisterCallback<AttachToPanelEvent>(e => tick.Resume());
         {
             VisualElement hostResult = host;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyPageView.Host: returns {CoreLog.Shown(hostResult)} (line 46)");
             }
@@ -89,7 +89,7 @@ internal static partial class KyPageView
 
     private static void Fill(VisualElement host, KyPage page, Action rebuild, List<Label> live)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPageView.Fill(page={CoreLog.Shown(page)})");
         }
@@ -110,7 +110,7 @@ internal static partial class KyPageView
 
     private static void AddRow(VisualElement host, KyRow row, Action rebuild, List<Label> live)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPageView.AddRow(row={CoreLog.Shown(row)})");
         }
@@ -184,7 +184,7 @@ internal static partial class KyPageView
 
     private static void AddHosted(VisualElement host, KyHostedRow h)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPageView.AddHosted(h={CoreLog.Shown(h)})");
         }
@@ -208,7 +208,7 @@ internal static partial class KyPageView
     /// <summary>The text cells of a page, in the order Fill adds them (the order UpdateTexts walks).</summary>
     private static IEnumerable<string> TextsOf(KyPage page)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPageView.TextsOf(page={CoreLog.Shown(page)})");
         }
@@ -233,7 +233,7 @@ internal static partial class KyPageView
 
     private static IEnumerable<string> TableTexts(KyTableRow t)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPageView.TableTexts(t={CoreLog.Shown(t)})");
         }
@@ -261,14 +261,14 @@ internal static partial class KyPageView
     /// </summary>
     private static void UpdateTexts(List<Label> live, KyPage page)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPageView.UpdateTexts(live={CoreLog.Shown(live)}, page={CoreLog.Shown(page)})");
         }
 
         if (live == null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("KyPageView.UpdateTexts: returns (line 91)");
             }
@@ -281,7 +281,7 @@ internal static partial class KyPageView
         {
             if (i >= live.Count)
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("KyPageView.UpdateTexts: returns (line 95)");
                 }

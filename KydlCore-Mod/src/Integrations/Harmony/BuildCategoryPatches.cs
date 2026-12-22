@@ -70,7 +70,7 @@ internal static class BuildCategoryPatchInfo
         // others already added
         HarmonyMethod Hm(string name)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("BuildCategoryPatches.Hm:72", CoreLog.Brief, "BuildCategoryPatches.Hm returns");
             }
@@ -79,7 +79,7 @@ internal static class BuildCategoryPatchInfo
         }
 
         harmony.Patch(target, pre ? Hm("Prefix") : null, post ? Hm("Postfix") : null, trans ? Hm("Transpiler") : null);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"BuildCategoryPatches.Patch: {target.DeclaringType?.Name}.{target.Name} <- {patches.Name}");
         }

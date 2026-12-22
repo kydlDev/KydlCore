@@ -54,14 +54,14 @@ internal readonly struct PadBox : IEquatable<PadBox>
     /// <inheritdoc />
     public override bool Equals(object obj)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadBox.Equals", CoreLog.Brief, "PadBox.Equals()");
         }
 
         bool result = obj is PadBox other && ((IEquatable<PadBox>)this).Equals(other);
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadBox.Equals:returns", CoreLog.Brief,
                 $"PadBox.Equals: returns {CoreLog.Shown(result)}");
@@ -73,7 +73,7 @@ internal readonly struct PadBox : IEquatable<PadBox>
     /// <inheritdoc />
     public override int GetHashCode()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadBox.GetHashCode", CoreLog.Brief, "PadBox.GetHashCode()");
         }
@@ -81,7 +81,7 @@ internal readonly struct PadBox : IEquatable<PadBox>
         int result = unchecked((X.GetHashCode() * 397) ^ (Y.GetHashCode() * 397) ^ (W.GetHashCode() * 397) ^
                                H.GetHashCode());
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadBox.GetHashCode:returns", CoreLog.Brief,
                 $"PadBox.GetHashCode: returns {CoreLog.Shown(result)}");
@@ -142,7 +142,7 @@ internal static class PadRules
     {
         if (boxes == null || boxes.Count == 0)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Every("PadRules.Next:61", CoreLog.Brief,
                     $"PadRules.Next: returns -1 (line 61) - inputs (boxes={boxes}, current={current}, dir={dir})");
@@ -154,7 +154,7 @@ internal static class PadRules
         if (current < 0 || current >= boxes.Count)
         {
             int nextResult = First(boxes);
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Every("PadRules.Next:62", CoreLog.Brief, $"PadRules.Next: returns {nextResult} (line 62)");
             }
@@ -193,7 +193,7 @@ internal static class PadRules
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"PadRules.Best: returns {best} (current {current}, {dir})");
         }
@@ -203,7 +203,7 @@ internal static class PadRules
 
     private static float AheadOf(PadBox from, PadBox to, PadDir dir)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadRules.AheadOf", CoreLog.Brief,
                 $"PadRules.AheadOf(from={CoreLog.Shown(from)}, to={CoreLog.Shown(to)}, dir={CoreLog.Shown(dir)})");
@@ -217,7 +217,7 @@ internal static class PadRules
             _ => from.CenterX - to.CenterX
         };
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadRules.AheadOf:returns", CoreLog.Brief,
                 $"PadRules.AheadOf: returns {CoreLog.Shown(result)}");
@@ -228,7 +228,7 @@ internal static class PadRules
 
     private static bool Overlaps(PadBox from, PadBox to, bool vertical)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadRules.Overlaps", CoreLog.Brief,
                 $"PadRules.Overlaps(from={CoreLog.Shown(from)}, to={CoreLog.Shown(to)}, " +
@@ -239,7 +239,7 @@ internal static class PadRules
             ? to.X < from.X + from.W && from.X < to.X + to.W
             : to.Y < from.Y + from.H && from.Y < to.Y + to.H;
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadRules.Overlaps:returns", CoreLog.Brief,
                 $"PadRules.Overlaps: returns {CoreLog.Shown(result)}");
@@ -251,7 +251,7 @@ internal static class PadRules
     // the repeat step a held time has reached (-1 before the delay)
     private static int StepOf(float held, float delay, float interval)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadRules.StepOf", CoreLog.Brief,
                 $"PadRules.StepOf(held={CoreLog.Shown(held)}, delay={CoreLog.Shown(delay)}, " +
@@ -260,7 +260,7 @@ internal static class PadRules
 
         int result = held < delay ? -1 : (int)Math.Floor((held - delay) / interval);
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadRules.StepOf:returns", CoreLog.Brief,
                 $"PadRules.StepOf: returns {CoreLog.Shown(result)}");
@@ -272,7 +272,7 @@ internal static class PadRules
     // float.MaxValue = not in that direction
     private static float Score(PadBox from, PadBox to, PadDir dir)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadRules.Score", CoreLog.Brief, $"PadRules.Score(from={from}, to={to}, dir={dir})");
         }
@@ -282,7 +282,7 @@ internal static class PadRules
         if (ahead < Ahead)
         {
             const float maxValue = float.MaxValue;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Every("PadRules.Score:88", CoreLog.Brief, $"PadRules.Score: returns {maxValue} (line 88)");
             }
@@ -295,7 +295,7 @@ internal static class PadRules
         float side = overlaps ? 0f : Math.Abs(centreGap);
         {
             float scoreResult = ahead + side * SideWeight;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Every("PadRules.Score:91", CoreLog.Brief, $"PadRules.Score: returns {scoreResult} (line 91)");
             }
@@ -312,7 +312,7 @@ internal static class PadRules
     {
         if (items == null || items.Count == 0)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Every("PadRules.Step:97", CoreLog.Brief,
                     $"PadRules.Step: returns null (line 97) - inputs (items={items}, current={current}, step={step})");
@@ -382,7 +382,7 @@ internal static class PadRules
     /// </summary>
     internal static bool RepeatFires(float heldBefore, float heldNow, float delay, float interval)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadRules.RepeatFires", CoreLog.Brief,
                 $"PadRules.RepeatFires(heldBefore={heldBefore}, heldNow={heldNow}, delay={delay}, " +
@@ -392,7 +392,7 @@ internal static class PadRules
         if (heldNow <= 0f)
         {
             bool repeatFires = heldNow > 0f;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Every("PadRules.RepeatFires:129", CoreLog.Brief,
                     $"PadRules.RepeatFires: returns {repeatFires} (line 129)");
@@ -404,7 +404,7 @@ internal static class PadRules
         if (heldBefore <= 0f)
         {
             bool repeatFiresResult = heldNow > 0f;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Every("PadRules.RepeatFires:130", CoreLog.Brief,
                     $"PadRules.RepeatFires: returns {repeatFiresResult} (line 130)");
@@ -416,7 +416,7 @@ internal static class PadRules
         if (heldNow < delay || interval <= 0f)
         {
             bool repeatFiresValue = heldNow < 0f;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Every("PadRules.RepeatFires:131", CoreLog.Brief,
                     $"PadRules.RepeatFires: returns {repeatFiresValue} (line 131)");
@@ -427,7 +427,7 @@ internal static class PadRules
 
         {
             bool repeatFires2 = StepOf(heldNow, delay, interval) > StepOf(heldBefore, delay, interval);
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Every("PadRules.RepeatFires:134", CoreLog.Brief,
                     $"PadRules.RepeatFires: returns {repeatFires2} (line 134)");

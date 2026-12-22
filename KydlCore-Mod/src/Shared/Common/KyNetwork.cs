@@ -125,7 +125,7 @@ public static class KyNetwork
     {
         MethodInfo generic = typeof(ConfigSync).GetMethod(nameof(ConfigSync.AddConfigEntry));
         object result = generic.MakeGenericMethod(entry.SettingType).Invoke(sync, new object[] { entry });
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KyNetwork.AddUntyped: [{entry.Definition.Section}] {entry.Definition.Key} " +

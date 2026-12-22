@@ -11,7 +11,7 @@ public sealed class KyListRow : KyRow
 {
     internal KyListRow(string title, IList<string> items) : base(title)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyListRow.KyListRow:9", CoreLog.Brief, "KyListRow.KyListRow");
         }

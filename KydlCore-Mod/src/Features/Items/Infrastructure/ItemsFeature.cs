@@ -19,7 +19,7 @@ internal sealed class ItemsFeature : IFeature
 
     public bool IsEnabled()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ItemsFeature.IsEnabled:20", CoreLog.Brief, "ItemsFeature.IsEnabled returns");
         }

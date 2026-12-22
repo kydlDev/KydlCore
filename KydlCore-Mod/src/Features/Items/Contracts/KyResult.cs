@@ -12,7 +12,7 @@ public sealed class KyResult
 {
     private KyResult()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyResult.KyResult:11", CoreLog.Brief, "KyResult.KyResult");
         }
@@ -29,7 +29,7 @@ public sealed class KyResult
 
     internal static KyResult Ok(string id, string reason = "")
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyResult.Ok:23", CoreLog.Brief, "KyResult.Ok returns");
         }
@@ -39,7 +39,7 @@ public sealed class KyResult
 
     internal static KyResult Rejected(string id, string reason)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyResult.Rejected:28", CoreLog.Brief, "KyResult.Rejected returns");
         }
@@ -50,7 +50,7 @@ public sealed class KyResult
     /// <summary>"accepted &lt;id&gt;" / "rejected &lt;id&gt;: &lt;reason&gt;".</summary>
     public override string ToString()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyResult.ToString:34", CoreLog.Brief, "KyResult.ToString returns");
         }

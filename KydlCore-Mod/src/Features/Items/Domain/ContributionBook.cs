@@ -30,14 +30,14 @@ internal readonly struct ContributionRecord : IEquatable<ContributionRecord>
     /// <inheritdoc />
     public override bool Equals(object obj)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("ContributionRecord.Equals", CoreLog.Brief, "ContributionRecord.Equals()");
         }
 
         bool result = obj is ContributionRecord other && ((IEquatable<ContributionRecord>)this).Equals(other);
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("ContributionRecord.Equals:returns", CoreLog.Brief,
                 $"ContributionRecord.Equals: returns {CoreLog.Shown(result)}");
@@ -49,7 +49,7 @@ internal readonly struct ContributionRecord : IEquatable<ContributionRecord>
     /// <inheritdoc />
     public override int GetHashCode()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("ContributionRecord.GetHashCode", CoreLog.Brief, "ContributionRecord.GetHashCode()");
         }
@@ -57,7 +57,7 @@ internal readonly struct ContributionRecord : IEquatable<ContributionRecord>
         int result = unchecked(((Id?.GetHashCode() ?? 0) * 397) ^ ((ModGuid?.GetHashCode() ?? 0) * 397) ^
                                (Prefab?.GetHashCode() ?? 0));
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("ContributionRecord.GetHashCode:returns", CoreLog.Brief,
                 $"ContributionRecord.GetHashCode: returns {CoreLog.Shown(result)}");

@@ -69,7 +69,7 @@ internal static class KeyScan
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KeyScan.AddConfigKeys: {modName} (ours {ours}), {owners.Count} key setting(s) now");
         }
@@ -191,7 +191,7 @@ internal static class KeyScan
         }
         else
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KeyScan.TextOf", CoreLog.Brief, "KeyScan.TextOf: not a key entry");
             }

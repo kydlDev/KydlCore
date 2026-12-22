@@ -8,7 +8,7 @@ public sealed class ManualClock : IClock
     /// A clock that starts at 0 s.
     public ManualClock() : this(0f)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose("ManualClock.ManualClock(): start=0s");
         }
@@ -16,7 +16,7 @@ public sealed class ManualClock : IClock
 
     public ManualClock(float start)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"ManualClock.ManualClock(start={CoreLog.Shown(start)})");
         }
@@ -29,7 +29,7 @@ public sealed class ManualClock : IClock
     /// Moves the clock. Expected outcome: Now grew by `seconds` (negative values are ignored).
     public bool Advance(float seconds)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"ManualClock.Advance(seconds={CoreLog.Shown(seconds)})");
         }
@@ -42,7 +42,7 @@ public sealed class ManualClock : IClock
 
         {
             bool advance = Now >= before;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Verbose($"ManualClock.Advance: returns {CoreLog.Shown(advance)} (line 21)");
             }

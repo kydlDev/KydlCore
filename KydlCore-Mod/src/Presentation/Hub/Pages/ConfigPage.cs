@@ -96,14 +96,14 @@ internal sealed partial class ConfigPage : IDisposable
 
     private void OnSettingChanged(object sender, SettingChangedEventArgs e)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"ConfigPage.OnSettingChanged(sender={CoreLog.Shown(sender)}, e={CoreLog.Shown(e)})");
         }
 
         if (_writing && ReferenceEquals(e.ChangedSetting, _writingEntry))
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("ConfigPage.OnSettingChanged: returns (line 66)");
             }
@@ -125,7 +125,7 @@ internal sealed partial class ConfigPage : IDisposable
             }
 
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("ConfigPage.OnSettingChanged: returns (line 73)");
                 }
@@ -177,7 +177,7 @@ internal sealed partial class ConfigPage : IDisposable
 
         if (!_dirty)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("ConfigPage.Poll: returns (line 99)");
             }

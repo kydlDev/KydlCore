@@ -37,7 +37,7 @@ internal static class ItemLookGuard
 
     private static bool IsBareKey(string shown, string token)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ItemLookGuard.IsBareKey", CoreLog.Brief,
                 $"ItemLookGuard.IsBareKey(shown={CoreLog.Shown(shown)}, token={CoreLog.Shown(token)})");
@@ -46,7 +46,7 @@ internal static class ItemLookGuard
         bool result = !string.IsNullOrEmpty(token) && token.StartsWith("$", StringComparison.Ordinal) &&
                       string.Equals(shown, token.TrimStart('$'), StringComparison.OrdinalIgnoreCase);
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ItemLookGuard.IsBareKey:returns", CoreLog.Brief,
                 $"ItemLookGuard.IsBareKey: returns {CoreLog.Shown(result)}");

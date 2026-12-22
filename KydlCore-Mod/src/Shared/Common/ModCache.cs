@@ -42,7 +42,7 @@ public static class ModCache
     /// touched).
     public static string File(string modName, string fileName)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ModCache.File:41", CoreLog.Brief, "ModCache.File returns");
         }

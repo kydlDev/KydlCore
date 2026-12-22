@@ -44,7 +44,7 @@ internal static class KeyConflictHost
 
         _hadPlayer = has;
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyConflictHost.Tick", CoreLog.Brief, $"KeyConflictHost.Tick: returns {opened}");
         }

@@ -123,7 +123,7 @@ internal static class GameText
         added = AddWords(localization, table);
 
         EvictCache(localization);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"GameText.Add: {added} of {table.Count} word(s) added");
         }
@@ -143,7 +143,7 @@ internal static class GameText
         }
 
         bool evicted = evict != null;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"GameText.EvictCache: cache={(cache == null ? "<none>" : cache.GetType().Name)}, evicted={evicted}");

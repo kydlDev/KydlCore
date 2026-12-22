@@ -88,7 +88,7 @@ internal sealed class KeyReadLog
             list.Add(reader);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KeyReadLog.Record", CoreLog.Brief,
                 $"KeyReadLog.Record({key}, {mod}, {context ?? "no context"}): returns {found.Count} new pair(s)");
@@ -105,7 +105,7 @@ internal sealed class KeyReadLog
     {
         bool together = other.Context == null || reader.Context == null || other.Context == reader.Context;
         bool meet = together && (other.Ours || reader.Ours);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KeyReadLog.Meet", CoreLog.Brief,
                 $"KeyReadLog.Meet({other.Mod}, {reader.Mod}): returns {meet}");
@@ -129,7 +129,7 @@ internal sealed class KeyReadLog
             clash = new ObservedClash(key, first.Mod, second.Mod, first.Context, second.Context);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KeyReadLog.ClashOf", CoreLog.Brief,
                 $"KeyReadLog.ClashOf({key}, {other.Mod}, {reader.Mod}): returns {clash?.Line ?? "none"}");
@@ -144,7 +144,7 @@ internal sealed class KeyReadLog
     internal bool Remember(string line)
     {
         bool added = _known.Add(line ?? string.Empty);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KeyReadLog.Remember", CoreLog.Brief, $"KeyReadLog.Remember({line}): returns {added}");
         }
@@ -171,7 +171,7 @@ internal sealed class KeyReadLog
             clash = new ObservedClash(p[0], p[1], p[plainParts - 1], contextA, contextB);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KeyReadLog.Parse", CoreLog.Brief,
                 $"KeyReadLog.Parse({line}): returns {(clash == null ? "null" : clash.Line)}");

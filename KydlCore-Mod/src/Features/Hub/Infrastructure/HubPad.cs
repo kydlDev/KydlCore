@@ -83,7 +83,7 @@ internal static partial class HubPad
             Forget();
             {
                 bool tick = combo;
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Every("HubPad.Tick:41", CoreLog.Brief, $"HubPad.Tick: returns {tick} (line 41)");
                 }
@@ -144,7 +144,7 @@ internal static partial class HubPad
 
     private static bool Pressed(string[] buttons)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubPad.Pressed", CoreLog.Brief, $"HubPad.Pressed(buttons={buttons})");
         }
@@ -157,7 +157,7 @@ internal static partial class HubPad
 
         {
             bool pressed = any;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("HubPad.Pressed:67", CoreLog.Brief, $"HubPad.Pressed: returns {pressed} (line 67)");
             }
@@ -175,7 +175,7 @@ internal static partial class HubPad
             Command(cmd);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubPad.PressedCommand", CoreLog.Brief, $"HubPad.PressedCommand({button}): returns {pressed}");
         }
@@ -192,7 +192,7 @@ internal static partial class HubPad
             Command(cmd);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubPad.ReleasedCommand", CoreLog.Brief,
                 $"HubPad.ReleasedCommand({button}): returns {released}");
@@ -204,7 +204,7 @@ internal static partial class HubPad
     // LB / RB = tabs, LT / RT = mods, on RELEASE and only when LT + LB were not held together (that is the open combo)
     private static bool Shoulders()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubPad.Shoulders", CoreLog.Brief, "HubPad.Shoulders()");
         }
@@ -232,7 +232,7 @@ internal static partial class HubPad
 
         {
             bool shoulders = used;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("HubPad.Shoulders:85", CoreLog.Brief, $"HubPad.Shoulders: returns {shoulders} (line 85)");
             }
@@ -250,7 +250,7 @@ internal static partial class HubPad
         if (!fired)
         {
             bool checkCombo = fired;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("HubPad.CheckCombo:93", CoreLog.Brief,
                     $"HubPad.CheckCombo: returns {checkCombo} (line 93)");
@@ -283,7 +283,7 @@ internal static partial class HubPad
 
         {
             bool comboPressed = all;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("HubPad.ComboPressed:115", CoreLog.Brief,
                     $"HubPad.ComboPressed: returns {comboPressed} (line 115)");
@@ -307,7 +307,7 @@ internal static partial class HubPad
     // the open drop-down list (it lies over the window in UiKit.Root), else the front window
     private static VisualElement Scope()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubPad.Scope", CoreLog.Brief, "HubPad.Scope()");
         }
@@ -316,7 +316,7 @@ internal static partial class HubPad
         VisualElement list = root?.Q(DropdownName);
         {
             VisualElement scopeResult = list ?? KyWindows.FrontElement();
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("HubPad.Scope:133", CoreLog.Brief, $"HubPad.Scope: returns {scopeResult} (line 133)");
             }
@@ -327,7 +327,7 @@ internal static partial class HubPad
 
     private static void MoveOrAdjust(int step, PadDir dir)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubPad.MoveOrAdjust", CoreLog.Brief, $"HubPad.MoveOrAdjust(step={step}, dir={dir})");
         }
@@ -376,7 +376,7 @@ internal static partial class HubPad
     {
         Revalidate();
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubPad.FocusText:354", CoreLog.Brief, "HubPad.FocusText returns");
         }
@@ -386,7 +386,7 @@ internal static partial class HubPad
 
     private static void Move(PadDir dir)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubPad.Move", CoreLog.Brief, $"HubPad.Move(dir={dir})");
         }
@@ -411,7 +411,7 @@ internal static partial class HubPad
             ModLog.Verbose("HubPad: B closed the open list");
             _focus = null;
 
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("HubPad.Back:383", CoreLog.Brief, "HubPad.Back returns");
             }

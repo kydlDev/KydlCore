@@ -109,7 +109,7 @@ public static class KyPrefabs
             return null;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPrefabs.Clone:110", CoreLog.Brief, "KyPrefabs.Clone returns");
         }
@@ -131,7 +131,7 @@ public static class KyPrefabs
             return null;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPrefabs.Clone:127", CoreLog.Brief, "KyPrefabs.Clone returns");
         }
@@ -248,14 +248,14 @@ public static class KyPrefabs
 
     private static GameObject AddedPrefab(int hash)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPrefabs.AddedPrefab", CoreLog.Brief, $"KyPrefabs.AddedPrefab(hash={CoreLog.Shown(hash)})");
         }
 
         GameObject result = Added.TryGetValue(hash, out GameObject own) && own != null ? own : null;
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPrefabs.AddedPrefab:returns", CoreLog.Brief,
                 $"KyPrefabs.AddedPrefab: returns {CoreLog.Shown(result)}");
@@ -266,14 +266,14 @@ public static class KyPrefabs
 
     private static GameObject ScenePrefab(int hash)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPrefabs.ScenePrefab", CoreLog.Brief, $"KyPrefabs.ScenePrefab(hash={CoreLog.Shown(hash)})");
         }
 
         GameObject result = ZNetScene.instance != null ? ZNetScene.instance.GetPrefab(hash) : null;
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPrefabs.ScenePrefab:returns", CoreLog.Brief,
                 $"KyPrefabs.ScenePrefab: returns {CoreLog.Shown(result)}");
@@ -284,14 +284,14 @@ public static class KyPrefabs
 
     private static GameObject ItemPrefab(int hash)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPrefabs.ItemPrefab", CoreLog.Brief, $"KyPrefabs.ItemPrefab(hash={CoreLog.Shown(hash)})");
         }
 
         GameObject result = ObjectDB.instance != null ? ObjectDB.instance.GetItemPrefab(hash) : null;
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPrefabs.ItemPrefab:returns", CoreLog.Brief,
                 $"KyPrefabs.ItemPrefab: returns {CoreLog.Shown(result)}");
@@ -312,7 +312,7 @@ public static class KyPrefabs
         GameObject own = AddedPrefab(hash);
         if (own != null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyPrefabs.Find: '{name}' -> added by a mod (hash {hash})");
             }
@@ -323,7 +323,7 @@ public static class KyPrefabs
         GameObject scene = ScenePrefab(hash);
         if (scene != null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyPrefabs.Find: '{name}' -> network scene prefab '{scene.name}'");
             }
@@ -333,7 +333,7 @@ public static class KyPrefabs
 
         GameObject item = ItemPrefab(hash);
         GameObject found = item != null ? item : AssetOf(typeof(GameObject), name) as GameObject;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KyPrefabs.Find: '{name}' -> {(found == null ? "<none>" : found.name)} (scene={scene != null}, " +
@@ -345,7 +345,7 @@ public static class KyPrefabs
 
     private static bool IsStale(Dictionary<string, Object> map, string name)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPrefabs.IsStale", CoreLog.Brief,
                 $"KyPrefabs.IsStale(map={CoreLog.Shown(map)}, name={CoreLog.Shown(name)})");
@@ -353,7 +353,7 @@ public static class KyPrefabs
 
         bool result = map.TryGetValue(name ?? "", out Object stale) && stale == null;
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPrefabs.IsStale:returns", CoreLog.Brief,
                 $"KyPrefabs.IsStale: returns {CoreLog.Shown(result)}");
@@ -386,7 +386,7 @@ public static class KyPrefabs
         }
 
         map.TryGetValue(name ?? "", out Object hit);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPrefabs.AssetOf: {type.Name} '{name}' -> {(hit == null ? "<none>" : hit.name)}");
         }
@@ -464,7 +464,7 @@ public static class KyPrefabs
         }
 
         named[hash] = prefab;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KyPrefabs.Register: '{prefab.name}' in the network scene (hash {hash}, " +
@@ -479,7 +479,7 @@ public static class KyPrefabs
         int failed = 0;
         if (handlers == null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyPrefabs.Raise: {what} has no listeners - returns {failed}");
             }

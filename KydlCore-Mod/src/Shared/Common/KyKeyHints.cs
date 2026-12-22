@@ -83,7 +83,7 @@ public static class KyKeyHints
     /// </summary>
     public static int Redraw()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKeyHints.Redraw:76", CoreLog.Brief, "KyKeyHints.Redraw returns");
         }

@@ -18,7 +18,7 @@ public sealed class KySection
     /// <summary>Made by <see cref="KyPage.Section" />.</summary>
     internal KySection(string title)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KySection.KySection:18", CoreLog.Brief, "KySection.KySection");
         }
@@ -44,7 +44,7 @@ public sealed class KySection
     /// </summary>
     public KySection Value(string label, string value, string maxValue)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KySection.Value(label={CoreLog.Shown(label)}, value={CoreLog.Shown(value)}, " +
@@ -54,7 +54,7 @@ public sealed class KySection
         _rows.Add(new KyValueRow(label, value, maxValue));
         {
             KySection valueResult = this;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KySection.Value: returns {CoreLog.Shown(valueResult)} (line 27)");
             }
@@ -69,7 +69,7 @@ public sealed class KySection
     /// </summary>
     public KySection Columns(string value, string maxValue)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KySection.Columns(value={CoreLog.Shown(value)}, maxValue={CoreLog.Shown(maxValue)})");
         }
@@ -77,7 +77,7 @@ public sealed class KySection
         _rows.Add(new KyColumnsRow(value, maxValue));
         {
             KySection columnsResult = this;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KySection.Columns: returns {CoreLog.Shown(columnsResult)} (line 35)");
             }
@@ -94,7 +94,7 @@ public sealed class KySection
     /// </summary>
     public KySection Hosted(Func<VisualElement> build)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KySection.Hosted(build={CoreLog.Shown(build)})");
         }
@@ -102,7 +102,7 @@ public sealed class KySection
         _rows.Add(new KyHostedRow(build));
         {
             KySection hosted = this;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KySection.Hosted: returns {CoreLog.Shown(hosted)} (line 46)");
             }
@@ -138,7 +138,7 @@ public sealed class KySection
     /// </summary>
     public KySection Choice(string label, IList<KyChoice> choices, string selected, Action<string> chosen)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KySection.Choice(label={CoreLog.Shown(label)}, choices={CoreLog.Shown(choices)}, " +
@@ -148,7 +148,7 @@ public sealed class KySection
         _rows.Add(new KyChoiceRow(label, choices, selected, chosen));
         {
             KySection choice = this;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KySection.Choice: returns {CoreLog.Shown(choice)} (line 62)");
             }
@@ -164,7 +164,7 @@ public sealed class KySection
     /// </summary>
     public KySection Table(IList<string> headers, IList<KyCell[]> rows)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KySection.Table(headers={CoreLog.Shown(headers)}, rows={CoreLog.Shown(rows)})");
         }
@@ -172,7 +172,7 @@ public sealed class KySection
         _rows.Add(new KyTableRow(headers, rows));
         {
             KySection tableResult = this;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KySection.Table: returns {CoreLog.Shown(tableResult)} (line 70)");
             }
@@ -236,7 +236,7 @@ public sealed class KySection
     /// <summary>A text box with a label; `changed` gets the new text. The page is NOT rebuilt by the change.</summary>
     public KySection TextBox(string label, string value, int maxLength, Action<string> changed)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KySection.TextBox(label={CoreLog.Shown(label)}, value={CoreLog.Shown(value)}, " +
@@ -246,7 +246,7 @@ public sealed class KySection
         _rows.Add(new KyTextRow(label, value, maxLength, changed));
         {
             KySection textBox = this;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KySection.TextBox: returns {CoreLog.Shown(textBox)} (line 94)");
             }
@@ -258,7 +258,7 @@ public sealed class KySection
     /// <summary>A list of text lines (one bullet each); `title` is a small caption above it ("" = none).</summary>
     public KySection List(string title, IList<string> items)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KySection.List(title={CoreLog.Shown(title)}, items={CoreLog.Shown(items)})");
         }
@@ -266,7 +266,7 @@ public sealed class KySection
         _rows.Add(new KyListRow(title, items));
         {
             KySection listResult = this;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KySection.List: returns {CoreLog.Shown(listResult)} (line 102)");
             }

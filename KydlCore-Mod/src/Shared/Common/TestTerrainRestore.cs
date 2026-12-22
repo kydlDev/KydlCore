@@ -38,7 +38,7 @@ public static class TestTerrainRestore
     /// changed since. Returns how many were restored.
     public static int Run(ModContext ctx, Vector3 spot)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(ctx, $"TestTerrainRestore.Run(spot={CoreLog.Shown(spot)})");
         }
@@ -68,7 +68,7 @@ public static class TestTerrainRestore
                 $"colliders synced");
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(ctx, $"TestTerrainRestore.Run: returns {CoreLog.Shown(restored)}");
         }

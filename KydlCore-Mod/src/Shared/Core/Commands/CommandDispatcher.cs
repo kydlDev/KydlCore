@@ -19,7 +19,7 @@ public sealed class CommandDispatcher
     /// A dispatcher without a trace sink (its lines go to the debug log only).
     public CommandDispatcher() : this(null)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose("CommandDispatcher.CommandDispatcher(): trace=<none>");
         }
@@ -27,7 +27,7 @@ public sealed class CommandDispatcher
 
     public CommandDispatcher(Action<string> trace)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"CommandDispatcher.CommandDispatcher(trace={(trace == null ? "<none>" : "<set>")})");
         }
@@ -42,7 +42,7 @@ public sealed class CommandDispatcher
     public bool Register<TCommand, TResult>(ICommandHandler<TCommand, TResult> handler)
         where TCommand : Command<TResult>
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"CommandDispatcher.Register(handler={CoreLog.Shown(handler)})");
         }
@@ -60,7 +60,7 @@ public sealed class CommandDispatcher
             $"({_handlers.Count} command types)");
         {
             bool handlesResult = Handles(typeof(TCommand));
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Verbose($"CommandDispatcher.Register: returns {CoreLog.Shown(handlesResult)} (line 30)");
             }
@@ -85,7 +85,7 @@ public sealed class CommandDispatcher
     /// a handler, or a handler that threw.
     public OperationResponse<TResult> Dispatch<TResult>(Command<TResult> command)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"CommandDispatcher.Dispatch(command={CoreLog.Shown(command)})");
         }
@@ -93,7 +93,7 @@ public sealed class CommandDispatcher
         OperationResponse<TResult> response = command == null
             ? Done("null", OperationResponse<TResult>.Failed("no command given"))
             : Route(command);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"CommandDispatcher.Dispatch: returns {CoreLog.Shown(response)}");
         }
@@ -123,7 +123,7 @@ public sealed class CommandDispatcher
             response = Run(type, route, command);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
                 $"CommandDispatcher.Route: type={type.Name}, handler={(entry == null ? "<none>" : "<set>")}, " +
@@ -160,7 +160,7 @@ public sealed class CommandDispatcher
                 OperationResponse<TResult>.Failed($"handler of {type.Name} threw {e.GetType().Name}: {e.Message}"));
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"CommandDispatcher.Run: returns {CoreLog.Shown(response)}");
         }
@@ -170,7 +170,7 @@ public sealed class CommandDispatcher
 
     private OperationResponse<TResult> Done<TResult>(string command, OperationResponse<TResult> response)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
                 $"CommandDispatcher.Done(command={CoreLog.Shown(command)}, response={CoreLog.Shown(response)})");
@@ -179,7 +179,7 @@ public sealed class CommandDispatcher
         Trace($"CommandDispatcher: {command} -> {response}");
         {
             OperationResponse<TResult> done = response;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Verbose($"CommandDispatcher.Done: returns {CoreLog.Shown(done)} (line 63)");
             }
@@ -194,7 +194,7 @@ public sealed class CommandDispatcher
         {
             _trace(line);
         }
-        else if (CoreLog.On)
+        else if (CoreLog.IsOn())
         {
             // no trace sink given: the line still reaches the debug log
             CoreLog.Verbose($"{line} (no trace sink)");

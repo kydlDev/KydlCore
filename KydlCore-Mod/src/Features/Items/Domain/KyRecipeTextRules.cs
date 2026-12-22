@@ -16,7 +16,7 @@ internal readonly struct RecipeIngredient : IEquatable<RecipeIngredient>
 {
     internal RecipeIngredient(string item, int amount, int amountPerLevel)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"RecipeIngredient: {item} x{amount} (+{amountPerLevel} per level)");
         }
@@ -39,14 +39,14 @@ internal readonly struct RecipeIngredient : IEquatable<RecipeIngredient>
     /// <inheritdoc />
     public override bool Equals(object obj)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("RecipeIngredient.Equals", CoreLog.Brief, "RecipeIngredient.Equals()");
         }
 
         bool result = obj is RecipeIngredient other && ((IEquatable<RecipeIngredient>)this).Equals(other);
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("RecipeIngredient.Equals:returns", CoreLog.Brief,
                 $"RecipeIngredient.Equals: returns {CoreLog.Shown(result)}");
@@ -58,7 +58,7 @@ internal readonly struct RecipeIngredient : IEquatable<RecipeIngredient>
     /// <inheritdoc />
     public override int GetHashCode()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("RecipeIngredient.GetHashCode", CoreLog.Brief, "RecipeIngredient.GetHashCode()");
         }
@@ -66,7 +66,7 @@ internal readonly struct RecipeIngredient : IEquatable<RecipeIngredient>
         int result = unchecked(((Item?.GetHashCode() ?? 0) * 397) ^ (Amount.GetHashCode() * 397) ^
                                AmountPerLevel.GetHashCode());
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("RecipeIngredient.GetHashCode:returns", CoreLog.Brief,
                 $"RecipeIngredient.GetHashCode: returns {CoreLog.Shown(result)}");
@@ -109,7 +109,7 @@ internal static class KyRecipeTextRules
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyRecipeTextRules.Parse: '{text}' -> {list.Count} ingredient(s), {skipped} skipped");
         }
@@ -137,7 +137,7 @@ internal static class KyRecipeTextRules
         }
 
         string text = builder.ToString();
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyRecipeTextRules.Format: -> '{text}'");
         }
@@ -165,7 +165,7 @@ internal static class KyRecipeTextRules
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyRecipeTextRules.TryParsePart: '{part}' -> {(ok ? ingredient.Item : "<skipped>")}");
         }

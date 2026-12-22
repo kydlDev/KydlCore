@@ -40,7 +40,7 @@ public sealed class ConfigReloader : IDisposable
             ConfigEntryBase entry = e != null ? e.ChangedSetting : null;
             if (entry == null)
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("ConfigReloader.ConfigReloader: returns (line 112)");
                 }

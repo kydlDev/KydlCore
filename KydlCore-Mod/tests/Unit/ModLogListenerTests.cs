@@ -102,6 +102,22 @@ public sealed class ModLogListenerTests : IDisposable
         Assert.That(_listener.Lines[_listener.Lines.Count - 1], Does.EndWith(" - " + written));
     }
 
+    [Test]
+    public void StatusLine_WithoutAName_DoesNotSilenceTheOthers()
+    {
+        // debug logging off: the quick refusal looks at one table that all mods share
+        ModAssembly.Call(ContextsType, "ResetAllForTests");
+        ModAssembly.Call(LogType, "Init", _source, "KydlCore", (Func<bool>)(() => false));
+        ModAssembly.Call(LogType, "ForgetTaken");
+        ModAssembly.Call(LogType, "Every", "", 60d, "text");
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(ModAssembly.Call(LogType, "IsDue", "", 60d), Is.False);
+            Assert.That(ModAssembly.Call(LogType, "IsDue", "another line", 60d), Is.True);
+        }
+    }
+
     private sealed class CaptureListener : ILogListener
     {
         public readonly List<string> Lines = new();

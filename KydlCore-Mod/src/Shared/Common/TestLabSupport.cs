@@ -34,7 +34,7 @@ public static class TestLabSupport
     public static string RunInGameTests(Type tests, bool includeStartup)
     {
         string result = tests == null ? "FAIL: no InGameTests class" : RunAll(tests, includeStartup);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"TestLabSupport.RunInGameTests: returns {CoreLog.Shown(result)}");
         }

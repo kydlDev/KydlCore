@@ -19,7 +19,7 @@ internal static class KyKeyUsePatch
     private static bool Prefix(Player __instance)
     {
         bool run = __instance != Player.m_localPlayer || !KyKey.UseBlocked();
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKeyUsePatch.Prefix", CoreLog.Brief,
                 $"KyKeyUsePatch.Prefix: returns run={run} (the game's " +

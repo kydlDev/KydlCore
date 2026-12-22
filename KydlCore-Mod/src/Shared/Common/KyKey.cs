@@ -44,7 +44,7 @@ public sealed class KyKey
 
     private KyKey(ModContext ctx, ConfigEntry<KeyboardShortcut> setting, string id)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.KyKey", CoreLog.Brief, "KyKey.KyKey");
         }
@@ -124,7 +124,7 @@ public sealed class KyKey
     {
         if (_frame == Time.frameCount)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KyKey.Pressed:cached", CoreLog.Brief,
                     $"KyKey.Pressed: {Id} returns {_down} (same frame)");
@@ -148,7 +148,7 @@ public sealed class KyKey
         {
             ModLog.Info(_ctx, $"KyKey: {Id} pressed ({Shown})");
         }
-        else if (CoreLog.On)
+        else if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.Pressed:" + Id, CoreLog.Brief, $"KyKey.Pressed: {Id} returns false ({Shown})");
         }
@@ -184,7 +184,7 @@ public sealed class KyKey
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.MoreSpecificHeld:" + Id, CoreLog.Brief,
                 $"KyKey.MoreSpecificHeld: {Id} returns {found}");
@@ -200,7 +200,7 @@ public sealed class KyKey
     {
         KeyboardShortcut shortcut = Setting.Value;
         bool held = shortcut.MainKey != KeyCode.None && MayAct() && shortcut.IsPressed();
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.Held:" + Id, CoreLog.Brief, $"KyKey.Held: {Id} returns {held}");
         }
@@ -213,7 +213,7 @@ public sealed class KyKey
     {
         KeyboardShortcut shortcut = Setting.Value;
         bool up = shortcut.MainKey != KeyCode.None && shortcut.IsUp();
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.Released:" + Id, CoreLog.Brief, $"KyKey.Released: {Id} returns {up}");
         }
@@ -227,7 +227,7 @@ public sealed class KyKey
     public string Label()
     {
         string label = Shown;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.Label:" + Id, CoreLog.Brief, $"KyKey.Label: {Id} returns '{label}'");
         }
@@ -239,7 +239,7 @@ public sealed class KyKey
     {
         KeyboardShortcut shortcut = Setting.Value;
         string text = KyKeyRules.Key(shortcut.MainKey.ToString(), shortcut.Modifiers.Select(m => m.ToString()));
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.CompareText:" + Id, CoreLog.Brief, $"KyKey.CompareText: {Id} returns '{text}'");
         }
@@ -251,7 +251,7 @@ public sealed class KyKey
     {
         Player player = Player.m_localPlayer;
         bool may = KyKeyRules.MayAct(player != null, player != null && TakesInput(player));
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.MayAct", CoreLog.Brief, $"KyKey.MayAct: returns {may}");
         }
@@ -293,7 +293,7 @@ public sealed class KyKey
             text = string.Join("; ", All.Select(k => $"{k.Id}={k.Shown}"));
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.List", CoreLog.Brief, $"KyKey.List: returns '{text}'");
         }
@@ -349,7 +349,7 @@ public sealed class KyKey
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.ContextOf", CoreLog.Brief, $"KyKey.ContextOf: returns {context ?? "everywhere"}");
         }
@@ -434,7 +434,7 @@ public sealed class KyKey
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.TickRemembered", CoreLog.Brief,
                 $"KyKey.TickRemembered: returns {waiting} ({keys.Length} remembering key(s))");
@@ -469,7 +469,7 @@ public sealed class KyKey
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.UseBlocked", CoreLog.Brief, $"KyKey.UseBlocked: returns {blocked}");
         }
@@ -494,7 +494,7 @@ public sealed class KyKey
             ModLog.Warn($"KyKey: key clash - {line}; change one of them in the config");
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyKey.WarnClashes", CoreLog.Brief,
                 $"KyKey.WarnClashes: returns {clashes.Count} ({keys.Length} key(s))");

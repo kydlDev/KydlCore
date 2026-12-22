@@ -28,14 +28,14 @@ public static class PieceLearning
     /// Is this piece in the character's known recipes? Expected outcome: true once learned.
     public static bool KnowsPiece(Player p, Piece piece)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"PieceLearning.KnowsPiece(p={CoreLog.Shown(p)}, piece={CoreLog.Shown(piece)})");
         }
 
         {
             bool knowsPiece = p != null && piece != null && Recipes(p).Contains(piece.m_name);
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"PieceLearning.KnowsPiece: returns {CoreLog.Shown(knowsPiece)} (line 30)");
             }
@@ -48,7 +48,7 @@ public static class PieceLearning
     /// pick-up.
     public static bool KnowsMaterial(Player p, string itemPrefab)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"PieceLearning.KnowsMaterial(p={CoreLog.Shown(p)}, itemPrefab={CoreLog.Shown(itemPrefab)})");
@@ -57,7 +57,7 @@ public static class PieceLearning
         if (p == null || ObjectDB.instance == null)
         {
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("PieceLearning.KnowsMaterial: returns false (line 39)");
                 }
@@ -70,7 +70,7 @@ public static class PieceLearning
         ItemDrop drop = go != null ? go.GetComponent<ItemDrop>() : null;
         {
             bool knowsMaterial = drop != null && Materials(p).Contains(drop.m_itemData.m_shared.m_name);
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"PieceLearning.KnowsMaterial: returns {CoreLog.Shown(knowsMaterial)} (line 44)");
             }
@@ -81,14 +81,14 @@ public static class PieceLearning
 
     private static Piece PieceOf(GameObject go)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("PieceLearning.PieceOf", CoreLog.Brief, $"PieceLearning.PieceOf(go={CoreLog.Shown(go)})");
         }
 
         Piece result = go != null ? go.GetComponent<Piece>() : null;
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("PieceLearning.PieceOf:returns", CoreLog.Brief,
                 $"PieceLearning.PieceOf: returns {CoreLog.Shown(result)}");
@@ -104,7 +104,7 @@ public static class PieceLearning
         if (p == null || ZNetScene.instance == null)
         {
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("PieceLearning.Learn: returns false (line 52)");
                 }
@@ -118,7 +118,7 @@ public static class PieceLearning
         if (piece == null || KnowsPiece(p, piece))
         {
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("PieceLearning.Learn: returns false (line 59)");
                 }
@@ -135,7 +135,7 @@ public static class PieceLearning
                 add.Invoke(p, new object[] { piece });
                 {
                     bool knowsPiece = KnowsPiece(p, piece);
-                    if (CoreLog.On)
+                    if (CoreLog.IsOn())
                     {
                         ModLog.Verbose($"PieceLearning.Learn: returns {CoreLog.Shown(knowsPiece)} (line 72)");
                     }
@@ -154,7 +154,7 @@ public static class PieceLearning
         ShowPopup(p, piece);
 
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("PieceLearning.Learn: returns true (line 86)");
             }
@@ -165,7 +165,7 @@ public static class PieceLearning
 
     private static MethodInfo AddKnown()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("PieceLearning.AddKnown:148", CoreLog.Brief, "PieceLearning.AddKnown returns");
         }
@@ -176,7 +176,7 @@ public static class PieceLearning
     // the game method is gone: remember the piece ourselves and show the unlock popup
     private static void ShowPopup(Player p, Piece piece)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"PieceLearning.ShowPopup({piece.m_name})");
         }

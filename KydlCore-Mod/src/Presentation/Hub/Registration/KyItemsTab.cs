@@ -145,7 +145,7 @@ internal static class KyItemsTab
     /// </summary>
     internal static VisualElement BuildPage(string id)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyItemsTab.BuildPage(id={CoreLog.Shown(id)})");
         }
@@ -223,14 +223,14 @@ internal static class KyItemsTab
 
     private static ItemCard Card(KyEntry entry)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyItemsTab.Card(entry={CoreLog.Shown(entry)})");
         }
 
         {
             var card = new ItemCard { Title = entry.DisplayName, Subtitle = entry.Prefab, Icon = entry.Icon };
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyItemsTab.Card: returns {CoreLog.Shown(card)} (line 118)");
             }

@@ -156,7 +156,7 @@ internal sealed partial class ConfigPage : IDisposable
             e.style.color = InsideInput(e) ? UiKit.ValueColor : UiKit.NameColor;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ConfigPage.EnforceElement", CoreLog.Brief,
                 $"ConfigPage.EnforceElement: {e.name} recoloured {foreign}");
@@ -171,14 +171,14 @@ internal sealed partial class ConfigPage : IDisposable
     /// </summary>
     internal static void EnforceText(VisualElement root)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"ConfigPage.EnforceText(root={CoreLog.Shown(root)})");
         }
 
         if (root == null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("ConfigPage.EnforceText: returns (line 221)");
             }
@@ -192,7 +192,7 @@ internal sealed partial class ConfigPage : IDisposable
 
     private static bool InsideInput(VisualElement e)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"ConfigPage.InsideInput(e={CoreLog.Shown(e)})");
         }
@@ -201,7 +201,7 @@ internal sealed partial class ConfigPage : IDisposable
         {
             if (at is TextField)
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("ConfigPage.InsideInput: returns true (line 240)");
                 }
@@ -211,7 +211,7 @@ internal sealed partial class ConfigPage : IDisposable
         }
 
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("ConfigPage.InsideInput: returns false (line 241)");
             }

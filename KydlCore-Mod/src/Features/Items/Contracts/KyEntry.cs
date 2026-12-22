@@ -82,14 +82,14 @@ public sealed class KyEntry
 
     private static Sprite FirstOf(Sprite[] icons)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyEntry.FirstOf", CoreLog.Brief, $"KyEntry.FirstOf(icons={CoreLog.Shown(icons)})");
         }
 
         Sprite result = icons is { Length: > 0 } ? icons[0] : null;
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyEntry.FirstOf:returns", CoreLog.Brief,
                 $"KyEntry.FirstOf: returns {CoreLog.Shown(result)}");
@@ -100,14 +100,14 @@ public sealed class KyEntry
 
     private Sprite LiveIcon()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose("KyEntry.LiveIcon()");
         }
 
         if (PrefabObject == null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("KyEntry.LiveIcon: returns null (line 48)");
             }
@@ -121,7 +121,7 @@ public sealed class KyEntry
             Sprite[] icons = drop.m_itemData.m_shared.m_icons;
             {
                 Sprite liveIcon = FirstOf(icons);
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose($"KyEntry.LiveIcon: returns {CoreLog.Shown(liveIcon)} (line 53)");
                 }
@@ -134,7 +134,7 @@ public sealed class KyEntry
         if (piece != null)
         {
             Sprite liveIconResult = piece.m_icon;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyEntry.LiveIcon: returns {CoreLog.Shown(liveIconResult)} (line 56)");
             }
@@ -144,7 +144,7 @@ public sealed class KyEntry
 
         {
             Sprite depositIcon = DepositIcon(PrefabObject);
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyEntry.LiveIcon: returns {CoreLog.Shown(depositIcon)} (line 57)");
             }

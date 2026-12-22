@@ -23,7 +23,7 @@ public sealed class KyPage
     /// <summary>A new, empty page.</summary>
     public KyPage()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPage.KyPage:28", CoreLog.Brief, "KyPage.KyPage");
         }
@@ -41,7 +41,7 @@ public sealed class KyPage
     /// <summary>Adds a section with a heading (empty title = no heading) and returns it to add rows to.</summary>
     public KySection Section(string title)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPage.Section(title={CoreLog.Shown(title)})");
         }
@@ -50,7 +50,7 @@ public sealed class KyPage
         _sections.Add(s);
         {
             KySection sectionResult = s;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyPage.Section: returns {CoreLog.Shown(sectionResult)} (line 34)");
             }

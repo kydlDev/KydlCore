@@ -155,7 +155,7 @@ internal static class KyPageRows
         {
             string t;
 
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KyPageRows.ChoiceLine:664", CoreLog.Brief, "KyPageRows.ChoiceLine returns");
             }

@@ -23,7 +23,7 @@ public static class KyStatusEffectRules
         builder.Append('_');
         AppendWord(builder, part);
         string key = builder.ToString();
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyStatusEffectRules.TextKey: '{effectName}' / '{part}' -> '{key}'");
         }
@@ -33,7 +33,7 @@ public static class KyStatusEffectRules
 
     private static void AppendWord(StringBuilder builder, string word)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyStatusEffectRules.AppendWord: adds '{word}'");
         }

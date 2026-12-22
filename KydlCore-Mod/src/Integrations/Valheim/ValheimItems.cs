@@ -267,7 +267,7 @@ internal sealed class ValheimItems : IKyGameSide
         {
             ModLog.Warn($"ValheimItems: crafting station '{name}' not found - the recipe needs no station");
         }
-        else if (CoreLog.On)
+        else if (CoreLog.IsOn())
         {
             ModLog.Verbose($"ValheimItems.Station: '{name}' -> {(station == null ? "<none>" : station.m_name)}");
         }

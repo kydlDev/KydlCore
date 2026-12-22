@@ -11,7 +11,7 @@ public sealed class KyResource
     /// <summary>An empty resource; set the fields.</summary>
     public KyResource()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyResource.KyResource:20", CoreLog.Brief, "KyResource.KyResource");
         }
@@ -20,7 +20,7 @@ public sealed class KyResource
     /// <summary>A resource of <paramref name="amount" /> x <paramref name="item" /> (a null item becomes "").</summary>
     public KyResource(string item, int amount)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyResource.KyResource:25", CoreLog.Brief, "KyResource.KyResource");
         }

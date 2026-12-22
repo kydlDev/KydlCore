@@ -31,7 +31,7 @@ internal static class KeyObserverPatch
         {
             KeyObserver.OnKeyDown(key);
         }
-        else if (CoreLog.On)
+        else if (CoreLog.IsOn())
         {
             CoreLog.Every("KeyObserverPatch.Postfix", CoreLog.Brief, $"KeyObserverPatch.Postfix({key}): key not down");
         }

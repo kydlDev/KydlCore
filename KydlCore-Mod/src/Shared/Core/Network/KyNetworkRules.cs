@@ -22,7 +22,7 @@ public static class KyNetworkRules
     public static bool ModRequired(int level)
     {
         bool required = level == 1;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyNetworkRules.ModRequired: level={level} -> required={required}");
         }
@@ -38,7 +38,7 @@ public static class KyNetworkRules
     {
         int value = level == null ? 0 : Convert.ToInt32(level, CultureInfo.InvariantCulture);
         bool required = ModRequired(value);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyNetworkRules.ModRequired: {level} ({value}) -> required={required}");
         }
@@ -65,7 +65,7 @@ public static class KyNetworkRules
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
                 $"KyNetworkRules.IsAdminOnly: tags={(tags == null ? "<none>" : CoreLog.Shown(tags))} -> " +
@@ -82,7 +82,7 @@ public static class KyNetworkRules
         FieldInfo f = tag.GetType().GetField(name, Any);
         object v = f != null ? f.GetValue(tag) : tag.GetType().GetProperty(name, Any)?.GetValue(tag, null);
         bool? read = v is bool b ? b : null;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
                 $"KyNetworkRules.ReadBool: {tag.GetType().Name}.{name} " +

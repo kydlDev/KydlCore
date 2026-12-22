@@ -28,7 +28,7 @@ public static class TestCleanupRules
     /// everything else never. `distance` is flat metres from the test spot.
     public static bool ShouldRemove(CleanupKind kind, bool inTemplate, float distance)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
                 $"TestCleanupRules.ShouldRemove(kind={CoreLog.Shown(kind)}, inTemplate={CoreLog.Shown(inTemplate)}, " +
@@ -55,7 +55,7 @@ public static class TestCleanupRules
 
         {
             bool shouldRemove = remove;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Verbose($"TestCleanupRules.ShouldRemove: returns {CoreLog.Shown(shouldRemove)} (line 22)");
             }
@@ -71,7 +71,7 @@ public static class TestCleanupRules
     /// relog.
     public static (int X, int Z) TerrainKey(float x, float z)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"TestCleanupRules.TerrainKey(x={CoreLog.Shown(x)}, z={CoreLog.Shown(z)})");
         }
@@ -80,7 +80,7 @@ public static class TestCleanupRules
             (int)Math.Floor((z + ZoneSizeMetres / 2f) / ZoneSizeMetres));
         {
             (int, int) terrainKey = key;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Verbose($"TestCleanupRules.TerrainKey: returns {CoreLog.Shown(terrainKey)} (line 35)");
             }
@@ -92,7 +92,7 @@ public static class TestCleanupRules
     /// Did the ground change since the copy was taken? Different bytes (or a missing current value) mean yes.
     public static bool TerrainChanged(byte[] copy, byte[] now)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"TestCleanupRules.TerrainChanged(copy={CoreLog.Shown(copy)}, now={CoreLog.Shown(now)})");
         }
@@ -105,7 +105,7 @@ public static class TestCleanupRules
 
         {
             bool terrainChanged = changed;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Verbose($"TestCleanupRules.TerrainChanged: returns {CoreLog.Shown(terrainChanged)} (line 44)");
             }

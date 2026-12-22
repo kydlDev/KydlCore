@@ -58,7 +58,7 @@ internal static class KnownKeys
     {
         var found = All.Concat(extra ?? Enumerable.Empty<KnownKey>())
             .Where(k => string.Equals(k.Guid, guid, StringComparison.OrdinalIgnoreCase)).ToList();
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KnownKeys.For", CoreLog.Brief, $"KnownKeys.For({guid}): returns {found.Count} key(s)");
         }
@@ -79,7 +79,7 @@ internal static class KnownKeys
                       p.Take(4).All(x => x.Length > 0);
         string context = p.Length > 4 && p[4].Length > 0 ? p[4] : null;
         KnownKey key = usable ? new KnownKey(p[0], p[1], p[2], p[3], context) : null;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KnownKeys.Parse", CoreLog.Brief,
                 $"KnownKeys.Parse({text}): returns {(key == null ? "null" : key.Text)}");

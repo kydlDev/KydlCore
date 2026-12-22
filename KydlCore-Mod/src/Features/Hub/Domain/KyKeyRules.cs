@@ -26,7 +26,7 @@ internal static class KyKeyRules
         string label = string.IsNullOrEmpty(main) || main == None
             ? string.Empty
             : string.Join("+", (held ?? Enumerable.Empty<string>()).Append(main).Select(Short));
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyKeyRules.Label", CoreLog.Brief, $"KyKeyRules.Label(main={main}): returns '{label}'");
         }
@@ -41,7 +41,7 @@ internal static class KyKeyRules
     internal static bool MayAct(bool hasPlayer, bool takesInput)
     {
         bool may = hasPlayer && takesInput;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyKeyRules.MayAct", CoreLog.Brief,
                 $"KyKeyRules.MayAct(player={hasPlayer}, input={takesInput}): returns {may}");
@@ -65,7 +65,7 @@ internal static class KyKeyRules
             result = a.Count > b.Count && b.IsSubsetOf(a);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyKeyRules.Supersedes", CoreLog.Brief,
                 $"KyKeyRules.Supersedes(a={mainA}, b={mainB}): returns {result}");
@@ -88,7 +88,7 @@ internal static class KyKeyRules
             result = string.Join("+", mods.Append(main));
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyKeyRules.Key", CoreLog.Brief, $"KyKeyRules.Key(main={main}): returns '{result}'");
         }
@@ -122,7 +122,7 @@ internal static class KyKeyRules
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
                 $"KyKeyRules.Clashes: {(keys == null ? 0 : keys.Length)} key(s) -> {lines.Count} clash(es)");
@@ -140,7 +140,7 @@ internal static class KyKeyRules
     internal static bool NextPending(bool pending, bool active, bool down)
     {
         bool next = active && (pending || down);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyKeyRules.NextPending", CoreLog.Brief,
                 $"KyKeyRules.NextPending(pending={pending}, active={active}, down={down}): returns {next}");
@@ -154,7 +154,7 @@ internal static class KyKeyRules
         string name = key.Replace("Left", string.Empty).Replace("Right", string.Empty);
         bool modifier = name == "Shift" || name == "Control" || name == "Alt";
         string shown = modifier ? name.Replace("Control", "Ctrl") : key;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyKeyRules.Short", CoreLog.Brief, $"KyKeyRules.Short({key}): returns {shown}");
         }

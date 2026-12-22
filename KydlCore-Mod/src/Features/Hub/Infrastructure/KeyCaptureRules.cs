@@ -152,7 +152,7 @@ internal static class KeyCaptureRules
 
         if (!withModifiers || held == null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KeyCaptureRules.AddHeldModifiers:146", CoreLog.Brief,
                     "KeyCaptureRules.AddHeldModifiers returns");

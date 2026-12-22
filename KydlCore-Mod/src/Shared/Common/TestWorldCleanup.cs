@@ -29,7 +29,7 @@ public static class TestWorldCleanup
     /// arena; the first call only takes the snapshot of the template.
     public static string Run(ModContext ctx, Vector3 spot)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(ctx, $"TestWorldCleanup.Run(spot={CoreLog.Shown(spot)})");
         }
@@ -63,7 +63,7 @@ public static class TestWorldCleanup
             ModLog.Info(ctx, $"TestWorldCleanup: {text}");
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(ctx, $"TestWorldCleanup.Run: returns {CoreLog.Shown(text)}");
         }
@@ -103,13 +103,13 @@ public static class TestWorldCleanup
     /// What a world object is (the local player and everything the cleanup never touches are Other).
     private static CleanupKind KindOf(GameObject go)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"TestWorldCleanup.KindOf(go={CoreLog.Shown(go)})");
         }
 
         CleanupKind kind = KindByComponent(go);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"TestWorldCleanup.KindOf: returns {CoreLog.Shown(kind)}");
         }

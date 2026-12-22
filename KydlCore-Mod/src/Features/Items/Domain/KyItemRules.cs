@@ -152,7 +152,7 @@ internal static class KyItemRules
 
     private static bool IsLowerOrDigit(char ch)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyItemRules.IsLowerOrDigit", CoreLog.Brief,
                 $"KyItemRules.IsLowerOrDigit(ch={CoreLog.Shown(ch)})");
@@ -160,7 +160,7 @@ internal static class KyItemRules
 
         bool result = (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9');
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyItemRules.IsLowerOrDigit:returns", CoreLog.Brief,
                 $"KyItemRules.IsLowerOrDigit: returns {CoreLog.Shown(result)}");
@@ -171,7 +171,7 @@ internal static class KyItemRules
 
     private static bool IsNameSeparator(char ch)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyItemRules.IsNameSeparator", CoreLog.Brief,
                 $"KyItemRules.IsNameSeparator(ch={CoreLog.Shown(ch)})");
@@ -179,7 +179,7 @@ internal static class KyItemRules
 
         bool result = ch == '_' || ch == '-' || ch == '.';
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyItemRules.IsNameSeparator:returns", CoreLog.Brief,
                 $"KyItemRules.IsNameSeparator: returns {CoreLog.Shown(result)}");

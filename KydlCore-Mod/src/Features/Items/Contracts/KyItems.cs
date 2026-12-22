@@ -56,7 +56,7 @@ public static partial class KyItems
     /// <summary>The entry of a prefab name (case ignored), or null.</summary>
     public static KyEntry Find(string prefab)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyItems.Find:62", CoreLog.Brief, "KyItems.Find returns");
         }
@@ -67,14 +67,14 @@ public static partial class KyItems
     /// <summary>The entry of a contribution id ("stevethetroll:slippers", case ignored), or null.</summary>
     public static KyEntry FindById(string id)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyItems.FindById(id={CoreLog.Shown(id)})");
         }
 
         if (string.IsNullOrEmpty(id))
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("KyItems.FindById: returns null (line 50)");
             }
@@ -88,7 +88,7 @@ public static partial class KyItems
     /// <summary>The entries one mod registered (its GUID, case ignored).</summary>
     public static IEnumerable<KyEntry> ByMod(string modGuid)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyItems.ByMod:89", CoreLog.Brief, "KyItems.ByMod returns");
         }
@@ -101,7 +101,7 @@ public static partial class KyItems
     /// </summary>
     public static bool IsUserGuid(string guid)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyItems.IsUserGuid:97", CoreLog.Brief, "KyItems.IsUserGuid returns");
         }
@@ -124,7 +124,7 @@ public static partial class KyItems
         if (refusal != null)
         {
             KyResult contribute = refusal;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(contribute)} (line 68)");
             }
@@ -166,7 +166,7 @@ public static partial class KyItems
 
         {
             var contributeResult = KyResult.Ok(id, listed ? "" : "listed already");
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(contributeResult)} (line 89)");
             }
@@ -181,7 +181,7 @@ public static partial class KyItems
         KyResult refused = Vet(c, out id);
         if (refused != null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyItems.Admit: returns {CoreLog.Shown(refused)} (vetting)");
             }
@@ -193,7 +193,7 @@ public static partial class KyItems
         if (!added.IsSuccess)
         {
             KyResult refuse = Refuse(id, added.Reason);
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyItems.Contribute: returns {CoreLog.Shown(refuse)} (line 74)");
             }
@@ -202,7 +202,7 @@ public static partial class KyItems
         }
 
         refused = RegisterGame(c, id);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyItems.Admit: '{id}' result {CoreLog.Shown(refused)}");
         }
@@ -236,7 +236,7 @@ public static partial class KyItems
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyItems.Vet: id '{id}' result {CoreLog.Shown(refused)}");
         }
@@ -258,7 +258,7 @@ public static partial class KyItems
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyItems.RegisterGame('{id}'): result {CoreLog.Shown(refused)}");
         }
@@ -296,7 +296,7 @@ public static partial class KyItems
 
         {
             bool findById = FindById(id) == null && !Book.Contains(id);
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyItems.Withdraw: returns {CoreLog.Shown(findById)} (line 106)");
             }

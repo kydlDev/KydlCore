@@ -18,7 +18,7 @@ public static class KyOutlineRules
     {
         bool body = isMesh && !shadowsOnly &&
                     !(rendererName ?? "").StartsWith(ClonePrefix, StringComparison.Ordinal);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyOutlineRules.IsBodyRenderer: mesh={isMesh} shadowsOnly={shadowsOnly} " +
                             $"name='{rendererName}' -> {body}");
@@ -35,7 +35,7 @@ public static class KyOutlineRules
     {
         bool comparable = a != null && b != null && a.Length == b.Length;
         bool same = ReferenceEquals(a, b) || (comparable && FirstDifference(a, b) < 0);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyOutlineRules.SameItems: {a?.Length.ToString() ?? "null"} / " +
                             $"{b?.Length.ToString() ?? "null"} -> {same}");
@@ -55,7 +55,7 @@ public static class KyOutlineRules
             at = Equals(a[i], b[i]) ? -1 : i;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyOutlineRules.FirstDifference: returns {at} of {a.Length}");
         }
@@ -70,7 +70,7 @@ public static class KyOutlineRules
     public static float ClearWidth(float width)
     {
         float clear = Math.Max(0f, width) + 2f;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyOutlineRules.ClearWidth: width={width} -> {clear}");
         }

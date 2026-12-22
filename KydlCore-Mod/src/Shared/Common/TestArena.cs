@@ -74,7 +74,7 @@ public static class TestArena
         Player p = Player.m_localPlayer;
         if (p == null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("TestArena.MovePlayer: returns \"no player\" (line 40)");
             }
@@ -164,7 +164,7 @@ public static class TestArena
     // before it); velocity and fall height reset (D-172).
     private static void Place(Player p, Vector3 to, Quaternion rot)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"TestArena.Place(p={CoreLog.Shown(p)}, to={CoreLog.Shown(to)}, rot={CoreLog.Shown(rot)})");
         }
@@ -191,7 +191,7 @@ public static class TestArena
     {
         v.y = 0f;
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("TestArena.Flat:177", CoreLog.Brief, "TestArena.Flat returns");
         }
@@ -203,7 +203,7 @@ public static class TestArena
     /// whole session.
     private static Vector3 LaneOf(string mod)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"TestArena.LaneOf(mod={CoreLog.Shown(mod)})");
         }
@@ -225,7 +225,7 @@ public static class TestArena
 
         {
             Vector3 laneOf = _ranked[rank % _ranked.Length];
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"TestArena.LaneOf: returns {CoreLog.Shown(laneOf)} (line 117)");
             }

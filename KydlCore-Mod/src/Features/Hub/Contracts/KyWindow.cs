@@ -41,7 +41,7 @@ public sealed class KyWindow
     /// <summary>Closes the window (its `onClosed` runs). Safe to call twice.</summary>
     public void Close()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyWindow.Close:41", CoreLog.Brief, "KyWindow.Close");
         }
@@ -52,7 +52,7 @@ public sealed class KyWindow
     /// <summary>Brings the window in front of the others.</summary>
     public void BringToFront()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyWindow.BringToFront:47", CoreLog.Brief, "KyWindow.BringToFront");
         }

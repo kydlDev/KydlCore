@@ -93,7 +93,7 @@ internal static class KeyConflictRules
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KeyConflictRules.Find: {found.Count} conflict(s)");
         }
@@ -110,7 +110,7 @@ internal static class KeyConflictRules
     {
         bool together = a.Context == null || b.Context == null || a.Context == b.Context;
         bool clash = together && (a.Ours || b.Ours);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KeyConflictRules.Clash", CoreLog.Brief,
                 $"KeyConflictRules.Clash({a.Id} [{a.Context ?? "global"}], {b.Id} [{b.Context ?? "global"}]): {clash}");
@@ -129,7 +129,7 @@ internal static class KeyConflictRules
         string main = (text ?? string.Empty).Split('+').Last();
         bool global = GlobalKeys.Contains(main, StringComparer.Ordinal) || IsFunctionKey(main);
         string context = global ? null : "other:" + modName;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KeyConflictRules.ContextForUnknown({text}, {modName}): returns {context ?? "global"}");
         }
@@ -144,7 +144,7 @@ internal static class KeyConflictRules
         bool number = int.TryParse(key.StartsWith("F", StringComparison.Ordinal) ? key.Substring(1) : string.Empty,
             out int n);
         bool isFunctionKey = number && n >= 1 && n <= lastFunctionKey;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KeyConflictRules.IsFunctionKey({key}): returns {isFunctionKey}");
         }
@@ -159,7 +159,7 @@ internal static class KeyConflictRules
     {
         string[] parts = owner.Id.Split('/');
         string text = parts.Length >= 2 ? $"{owner.ModName} / {parts[parts.Length - 1]}" : owner.Id;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KeyConflictRules.Display", CoreLog.Brief, $"KeyConflictRules.Display: returns '{text}'");
         }
@@ -173,7 +173,7 @@ internal static class KeyConflictRules
     internal static string DismissKey(KeyOwner owner)
     {
         string key = owner.Id + "|" + owner.Text;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KeyConflictRules.DismissKey", CoreLog.Brief,
                 $"KeyConflictRules.DismissKey: returns '{key}'");
@@ -191,7 +191,7 @@ internal static class KeyConflictRules
         var visible = (conflicts ?? Enumerable.Empty<KeyConflict>())
             .Where(c => c.Owners.Any(o => o.Ours && (dismissed == null || !dismissed.Contains(DismissKey(o)))))
             .ToList();
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KeyConflictRules.Visible: {visible.Count} conflict(s) not dismissed");
         }
@@ -214,7 +214,7 @@ internal static class KeyConflictRules
             chosen = HubFallback;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
                 $"KeyConflictRules.HubKeyFor(current={current}, alreadyMoved={alreadyMoved}): returns {chosen}");
@@ -230,7 +230,7 @@ internal static class KeyConflictRules
     internal static bool ShouldShow(bool hadPlayer, bool hasPlayer, int visibleConflicts)
     {
         bool show = !hadPlayer && hasPlayer && visibleConflicts > 0;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KeyConflictRules.ShouldShow(had={hadPlayer}, has={hasPlayer}): returns {show}");
         }

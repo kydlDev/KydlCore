@@ -41,7 +41,7 @@ public static class ConfigTools
                     c != null && !string.IsNullOrEmpty(c.ConfigFilePath) && File.Exists(c.ConfigFilePath)
                         ? File.ReadAllLines(c.ConfigFilePath)
                         : Array.Empty<string>();
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose($"ConfigTools.Capture: returns {CoreLog.Shown(capture)} (line 31)");
                 }

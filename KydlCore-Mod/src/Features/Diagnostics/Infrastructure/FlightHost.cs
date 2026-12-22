@@ -262,7 +262,7 @@ internal static partial class FlightHost
     /// <summary>Stops tracking an object. Returns whether it was tracked.</summary>
     internal static bool Untrack(Component target)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"Entry.Untrack(target={CoreLog.Shown(target)})");
         }
@@ -271,7 +271,7 @@ internal static partial class FlightHost
         {
             {
                 bool untrackResult = target != null;
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose($"Entry.Untrack: returns {CoreLog.Shown(untrackResult)} (line 178)");
                 }
@@ -300,7 +300,7 @@ internal static partial class FlightHost
 
             {
                 bool removedResult = removed;
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose($"Entry.Untrack: returns {CoreLog.Shown(removedResult)} (line 199)");
                 }

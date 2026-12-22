@@ -124,7 +124,7 @@ internal static partial class ConfigControlMap
             kind = ControlKind.Unsupported;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ConfigControlMap.KindOfType", CoreLog.Brief,
                 $"ConfigControlMap.KindOfType({t.Name}): returns {kind}");
@@ -136,7 +136,7 @@ internal static partial class ConfigControlMap
     // before the enums a key is pressed, not picked from ~300 names
     private static ControlKind KindOf(Type t, bool hasRange, bool hasList)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ConfigControlMap.KindOf:90", CoreLog.Brief, "ConfigControlMap.KindOf");
         }
@@ -238,7 +238,7 @@ internal static partial class ConfigControlMap
 
     private static bool TryParseFinite(string s, out double d)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ConfigControlMap.TryParseFinite", CoreLog.Brief,
                 $"ConfigControlMap.TryParseFinite(s={CoreLog.Shown(s)})");
@@ -247,7 +247,7 @@ internal static partial class ConfigControlMap
         bool result = double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out d) && !double.IsNaN(d) &&
                       !double.IsInfinity(d);
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ConfigControlMap.TryParseFinite:returns", CoreLog.Brief,
                 $"ConfigControlMap.TryParseFinite: returns {CoreLog.Shown(result)}");

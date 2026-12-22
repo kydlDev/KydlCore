@@ -15,7 +15,7 @@ public sealed class KyValueEventArgs<T> : EventArgs
     public KyValueEventArgs(T value)
     {
         Value = value;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyValueEventArgs: value {CoreLog.Shown(value)}");
         }

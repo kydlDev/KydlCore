@@ -37,7 +37,7 @@ public static class ConfigManagerRefresh
     public static bool Rebuild()
     {
         ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(ctx,
                 $"ConfigManagerRefresh.Rebuild(): looking among {Guids.Length} known " +
@@ -54,7 +54,7 @@ public static class ConfigManagerRefresh
 
             bool ok = Invoke(ctx, guid, info.Instance);
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose(ctx, $"ConfigManagerRefresh.Rebuild: returns {ok} ({guid})");
                 }
@@ -64,7 +64,7 @@ public static class ConfigManagerRefresh
         }
 
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose(ctx,
                     $"ConfigManagerRefresh.Rebuild: returns false (line 38) - no configuration manager " +
@@ -88,7 +88,7 @@ public static class ConfigManagerRefresh
         {
             build.Invoke(manager, null);
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose(ctx, $"ConfigManagerRefresh.Invoke: returns true ({guid} list rebuilt)");
                 }

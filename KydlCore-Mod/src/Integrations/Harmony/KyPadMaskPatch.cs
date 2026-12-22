@@ -18,7 +18,7 @@ internal static class KyPadMaskPatch
     {
         if (!KyPadMask.Blocks(__instance, name))
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KyPadMaskPatch.Prefix:free", CoreLog.Normal,
                     $"KyPadMaskPatch.Prefix: {name} read by the game as usual");
@@ -28,7 +28,7 @@ internal static class KyPadMaskPatch
         }
 
         __result = false;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPadMaskPatch.Prefix:" + name, CoreLog.Brief,
                 $"KyPadMaskPatch.Prefix: {name} claimed by a mod - reads as not pressed");

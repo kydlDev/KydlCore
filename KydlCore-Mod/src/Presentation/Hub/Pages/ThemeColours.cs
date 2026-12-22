@@ -29,7 +29,7 @@ internal static class ThemeColours
     /// </summary>
     internal static bool IsOwn(Color colour)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"ThemeColours.IsOwn(colour={CoreLog.Shown(colour)})");
         }
@@ -39,7 +39,7 @@ internal static class ThemeColours
             if (Mathf.Abs(own.r - colour.r) <= Tolerance && Mathf.Abs(own.g - colour.g) <= Tolerance &&
                 Mathf.Abs(own.b - colour.b) <= Tolerance)
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("ThemeColours.IsOwn: returns true (line 26)");
                 }
@@ -49,7 +49,7 @@ internal static class ThemeColours
         }
 
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("ThemeColours.IsOwn: returns false (line 27)");
             }

@@ -37,7 +37,7 @@ public static class UiInputLock
         if (_harmony != null)
         {
             bool installResult = _patched > 0;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"UiInputLock.Install: returns {CoreLog.Shown(installResult)} (line 28)");
             }
@@ -116,7 +116,7 @@ public static class UiInputLock
 
     private static void VisiblePostfix(ref bool __result)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("UiInputLock.VisiblePostfix:116", CoreLog.Brief, "UiInputLock.VisiblePostfix");
         }
@@ -129,7 +129,7 @@ public static class UiInputLock
 
     private static void ScrollPostfix(ref float __result)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("UiInputLock.ScrollPostfix:124", CoreLog.Brief, "UiInputLock.ScrollPostfix");
         }

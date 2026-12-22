@@ -34,7 +34,7 @@ public static class KyAdmin
             bool listed = net != null && !server && says == null && ListNamesLocalUser(net);
             bool admin = net != null && KyAdminRules.LocalIsAdmin(server, says, listed);
 
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KyAdmin.IsLocalAdmin", LogSeconds,
                     $"KyAdmin.IsLocalAdmin: returns {admin} - in a world={net != null}, server={server}, server " +
@@ -71,7 +71,7 @@ public static class KyAdmin
             admin = net.IsServer() ? IsAdminOnServer(net, sender, out why) : IsAdminInSentList(net, sender, out why);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyAdmin.IsAdmin." + sender, LogSeconds,
                 $"KyAdmin.IsAdmin: sender {sender}, returns {admin} - {why}");
@@ -86,7 +86,7 @@ public static class KyAdmin
         string host = peer == null || peer.m_socket == null ? null : peer.m_socket.GetHostName();
         bool admin = !string.IsNullOrEmpty(host) && net.IsAdmin(host);
         why = host == null ? "no such player" : "player " + host + " (server check)";
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyAdmin.IsAdminOnServer." + sender, LogSeconds, $"KyAdmin.IsAdminOnServer: {admin} - {why}");
         }
@@ -99,7 +99,7 @@ public static class KyAdmin
         string id = UserIdOf(net, sender);
         bool admin = id != null && KyAdminRules.ListNames(net.GetAdminList(), id);
         why = id == null ? "not in the player list" : "player " + id + " (admin list the server sent)";
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyAdmin.IsAdminInSentList." + sender, LogSeconds,
                 $"KyAdmin.IsAdminInSentList: {admin} - {why}");
@@ -121,7 +121,7 @@ public static class KyAdmin
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyAdmin.UserIdOf." + peer, LogSeconds,
                 $"KyAdmin.UserIdOf: peer {peer}, returns {id ?? "<not listed>"}");
@@ -151,7 +151,7 @@ public static class KyAdmin
         }
         catch (Exception e)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KyAdmin.ListNamesLocalUser.Failed", LogSeconds,
                     $"KyAdmin.ListNamesLocalUser: no local user id ({e.GetType().FullName}: {e.Message})");
@@ -160,7 +160,7 @@ public static class KyAdmin
 
         bool named = KyAdminRules.ListNames(net.GetAdminList(), id);
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyAdmin.ListNamesLocalUser", LogSeconds,
                 $"KyAdmin.ListNamesLocalUser: returns {named} - user {id}");

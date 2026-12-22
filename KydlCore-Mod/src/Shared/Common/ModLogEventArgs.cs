@@ -16,7 +16,7 @@ internal sealed class ModLogEventArgs : EventArgs
     {
         Context = context;
         Text = text;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"ModLogEventArgs: {CoreLog.Shown(text)}");
         }

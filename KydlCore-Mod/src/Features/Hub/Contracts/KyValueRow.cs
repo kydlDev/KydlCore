@@ -10,7 +10,7 @@ public sealed class KyValueRow : KyRow
 {
     internal KyValueRow(string label, string value, string maxValue) : base(label)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyValueRow.KyValueRow:7", CoreLog.Brief, "KyValueRow.KyValueRow");
         }

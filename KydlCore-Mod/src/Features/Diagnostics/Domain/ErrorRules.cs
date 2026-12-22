@@ -22,7 +22,7 @@ internal static class ErrorRules
     /// </summary>
     internal static bool IsOurs(string source, string text, IEnumerable<string> mods)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"ErrorRules.IsOurs(source={source}, text={text}, mods={mods})");
         }
@@ -32,7 +32,7 @@ internal static class ErrorRules
                                                       NamesType(text, m)));
         {
             bool isOurs = ours;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Verbose($"ErrorRules.IsOurs: returns {isOurs} (line 22)");
             }
@@ -57,13 +57,13 @@ internal static class ErrorRules
     /// </summary>
     internal static bool NamesType(string text, string mod)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"ErrorRules.NamesType(text={text}, mod={mod})");
         }
 
         bool found = !string.IsNullOrEmpty(text) && !string.IsNullOrEmpty(mod) && FindsToken(text, mod + ".");
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"ErrorRules.NamesType: returns {found}");
         }
@@ -83,7 +83,7 @@ internal static class ErrorRules
             at = text.IndexOf(token, at + 1, StringComparison.Ordinal);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"ErrorRules.FindsToken: returns {found}");
         }

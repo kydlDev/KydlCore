@@ -46,7 +46,7 @@ internal static class KeyObserver
         {
             bool on = !File.Exists(KeyFiles.Path(OffFile));
 
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KeyObserver.Enabled", CoreLog.Brief, $"KeyObserver.Enabled: returns {on}");
             }
@@ -107,7 +107,7 @@ internal static class KeyObserver
     {
         if (!MayWalk())
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KeyObserver.OnKeyDown", CoreLog.Brief,
                     $"KeyObserver.OnKeyDown({key}): over the walk cap");
@@ -123,7 +123,7 @@ internal static class KeyObserver
             Reads.Record(Time.frameCount, key.ToString(), plugin.Name, context, plugin.Ours).ForEach(Report);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyObserver.OnKeyDown:walk", CoreLog.Brief,
                 $"KeyObserver.OnKeyDown({key}): caller {plugin?.Name ?? "unknown"}, situation {context ?? "none"}");
@@ -153,7 +153,7 @@ internal static class KeyObserver
             _walks++;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KeyObserver.MayWalk", CoreLog.Brief,
                 $"KeyObserver.MayWalk: returns {allowed} ({_walks} walk(s))");
@@ -184,7 +184,7 @@ internal static class KeyObserver
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyObserver.CallerPlugin", CoreLog.Brief,
                 $"KeyObserver.CallerPlugin: returns {found?.Name ?? "none"} (situation {context ?? "none"})");
@@ -197,7 +197,7 @@ internal static class KeyObserver
     {
         const int ownFrames = 3; // this method, CallerPlugin and OnKeyDown
         StackFrame[] frames = new StackTrace(ownFrames, false).GetFrames() ?? new StackFrame[0];
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyObserver.FramesAbove", CoreLog.Brief,
                 $"KeyObserver.FramesAbove: returns {frames.Length} frame(s)");
@@ -212,7 +212,7 @@ internal static class KeyObserver
         Assembly assembly = method?.DeclaringType?.Assembly;
         PluginRef plugin = null;
         bool known = assembly != null && _plugins.TryGetValue(assembly, out plugin);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyObserver.PluginOf", CoreLog.Brief,
                 $"KeyObserver.PluginOf({method?.Name}): known={known}, returns {plugin?.Name ?? "none"}");
@@ -241,7 +241,7 @@ internal static class KeyObserver
             // neither the game nor a patched game method: no situation
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyObserver.SituationOf", CoreLog.Brief,
                 $"KeyObserver.SituationOf({name}): returns {situation ?? "none"}");
@@ -270,7 +270,7 @@ internal static class KeyObserver
     {
         internal PluginRef(string name, bool ours)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KeyObserver.PluginRef", CoreLog.Brief, $"KeyObserver.PluginRef({name}, ours {ours})");
             }

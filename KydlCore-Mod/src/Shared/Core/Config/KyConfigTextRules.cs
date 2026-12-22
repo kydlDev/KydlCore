@@ -25,7 +25,7 @@ public static class KyConfigTextRules
 
     private static bool IsLowerOrDigit(char c)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyConfigTextRules.IsLowerOrDigit", CoreLog.Brief,
                 $"KyConfigTextRules.IsLowerOrDigit(c={CoreLog.Shown(c)})");
@@ -33,7 +33,7 @@ public static class KyConfigTextRules
 
         bool result = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9');
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyConfigTextRules.IsLowerOrDigit:returns", CoreLog.Brief,
                 $"KyConfigTextRules.IsLowerOrDigit: returns {CoreLog.Shown(result)}");
@@ -44,7 +44,7 @@ public static class KyConfigTextRules
 
     private static bool IsUpper(char c)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyConfigTextRules.IsUpper", CoreLog.Brief,
                 $"KyConfigTextRules.IsUpper(c={CoreLog.Shown(c)})");
@@ -52,7 +52,7 @@ public static class KyConfigTextRules
 
         bool result = c >= 'A' && c <= 'Z';
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("KyConfigTextRules.IsUpper:returns", CoreLog.Brief,
                 $"KyConfigTextRules.IsUpper: returns {CoreLog.Shown(result)}");
@@ -89,7 +89,7 @@ public static class KyConfigTextRules
         }
 
         string slug = sb.ToString().TrimEnd('_');
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyConfigTextRules.Slug: '{text}' -> '{slug}'");
         }
@@ -101,7 +101,7 @@ public static class KyConfigTextRules
     public static string SectionKey(string modSlug, string section)
     {
         string key = Prefix + modSlug + "_" + Slug(section);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyConfigTextRules.SectionKey: '{modSlug}' / '{section}' -> {key}");
         }
@@ -116,7 +116,7 @@ public static class KyConfigTextRules
     public static string TabKey(string modSlug, string title)
     {
         string key = Prefix + "tab_" + modSlug + "_" + Slug(title);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyConfigTextRules.TabKey: '{modSlug}' / '{title}' -> {key}");
         }
@@ -128,7 +128,7 @@ public static class KyConfigTextRules
     public static string NameKey(string modSlug, string section, string key)
     {
         string nameKey = SectionKey(modSlug, section) + PartSeparator + Slug(key);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyConfigTextRules.NameKey: '{section}' / '{key}' -> {nameKey}");
         }
@@ -140,7 +140,7 @@ public static class KyConfigTextRules
     public static string DescriptionKey(string modSlug, string section, string key)
     {
         string descriptionKey = NameKey(modSlug, section, key) + DescriptionSuffix;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyConfigTextRules.DescriptionKey: '{section}' / '{key}' -> {descriptionKey}");
         }
@@ -152,7 +152,7 @@ public static class KyConfigTextRules
     public static string ValueKey(string modSlug, string section, string key, string value)
     {
         string valueKey = NameKey(modSlug, section, key) + ValueMark + Slug(value);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyConfigTextRules.ValueKey: '{section}' / '{key}' / '{value}' -> {valueKey}");
         }

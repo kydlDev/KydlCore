@@ -75,7 +75,7 @@ public static partial class KyStatusEffects
             put++;
         }
 
-        if (CoreLog.On || put > 0)
+        if (CoreLog.IsOn() || put > 0)
         {
             ModLog.Verbose(
                 $"KyStatusEffects.PutInto: {put} of {Added.Count} effect(s) put into ObjectDB '{db.name}' " +

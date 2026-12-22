@@ -86,7 +86,7 @@ public struct ConfigurationManagerAttributes : IEquatable<ConfigurationManagerAt
     /// <inheritdoc />
     public override bool Equals(object obj)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ConfigurationManagerAttributes.Equals", CoreLog.Brief,
                 "ConfigurationManagerAttributes.Equals()");
@@ -95,7 +95,7 @@ public struct ConfigurationManagerAttributes : IEquatable<ConfigurationManagerAt
         bool result = obj is ConfigurationManagerAttributes other &&
                       ((IEquatable<ConfigurationManagerAttributes>)this).Equals(other);
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ConfigurationManagerAttributes.Equals:returns", CoreLog.Brief,
                 $"ConfigurationManagerAttributes.Equals: returns {CoreLog.Shown(result)}");
@@ -107,7 +107,7 @@ public struct ConfigurationManagerAttributes : IEquatable<ConfigurationManagerAt
     /// <inheritdoc />
     public override int GetHashCode()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ConfigurationManagerAttributes.GetHashCode", CoreLog.Brief,
                 "ConfigurationManagerAttributes.GetHashCode()");
@@ -119,7 +119,7 @@ public struct ConfigurationManagerAttributes : IEquatable<ConfigurationManagerAt
             IsAdminOnly, IsAdvanced, ObjToStr, Order,
             ReadOnly, ShowRangeAsPercent, StrToObj).GetHashCode();
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ConfigurationManagerAttributes.GetHashCode:returns", CoreLog.Brief,
                 $"ConfigurationManagerAttributes.GetHashCode: returns {CoreLog.Shown(result)}");

@@ -60,7 +60,7 @@ internal static class UnlockQueueRecorder
 
     internal static bool Prefix(string description)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("UnlockQueueRecorder.Prefix", CoreLog.Brief, "UnlockQueueRecorder.Prefix: " + description);
         }
@@ -76,7 +76,7 @@ internal static class UnlockQueueRecorder
             VanillaHidden++;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("UnlockQueueRecorder.Prefix.Return", CoreLog.Brief,
                 "UnlockQueueRecorder.Prefix returns " + pass);
@@ -102,7 +102,7 @@ internal static class UnlockQueueRecorder
             q = -Q2;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("UnlockQueueRecorder.QueueCount", CoreLog.Brief,
                 $"UnlockQueueRecorder.QueueCount: returns {q}");
@@ -132,7 +132,7 @@ internal static class UnlockQueueRecorder
             sd = "error: " + e.GetType().Name;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("UnlockQueueRecorder.DevcommandsSetting", CoreLog.Brief,
                 $"UnlockQueueRecorder.DevcommandsSetting: returns {sd}");
@@ -159,7 +159,7 @@ internal static class UnlockQueueRecorder
             lab = "error: " + e.GetType().Name;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("UnlockQueueRecorder.LabState", CoreLog.Brief, $"UnlockQueueRecorder.LabState: returns {lab}");
         }
@@ -169,7 +169,7 @@ internal static class UnlockQueueRecorder
 
     internal static void Postfix(string topic, string description, bool __runOriginal)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("UnlockQueueRecorder.Postfix", CoreLog.Brief, "UnlockQueueRecorder.Postfix: " + description);
         }
@@ -178,7 +178,7 @@ internal static class UnlockQueueRecorder
         {
             if (only != null && !only.Contains(description))
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Every("UnlockQueueRecorder.Postfix.Skip", CoreLog.Brief,
                         "UnlockQueueRecorder.Postfix skips " + description);

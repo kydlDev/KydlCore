@@ -29,7 +29,7 @@ internal static partial class FlightHost
     /// <summary>DrakesTestLab finished a test: a note, and a dump when it failed.</summary>
     internal static void LabResult(string test, bool failed, string why)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"FlightHost.LabResult(test={CoreLog.Shown(test)}, failed={CoreLog.Shown(failed)}, " +
@@ -40,7 +40,7 @@ internal static partial class FlightHost
         {
             if (_book == null)
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("FlightHost.LabResult: returns (line 22)");
                 }
@@ -65,7 +65,7 @@ internal static partial class FlightHost
     /// <summary>DrakesTestLab reset its state after a test: the next test starts now.</summary>
     internal static void LabReset()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose("FlightHost.LabReset()");
         }
@@ -74,7 +74,7 @@ internal static partial class FlightHost
         {
             if (_book == null)
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("FlightHost.LabReset: returns (line 36)");
                 }
@@ -96,7 +96,7 @@ internal static partial class FlightHost
     /// <summary>A KydlDev mod wrote an error: a note and a dump (at most one per mod per minute).</summary>
     internal static void ModError(string source, string text)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"FlightHost.ModError(source={CoreLog.Shown(source)}, text={CoreLog.Shown(text)})");
         }
@@ -105,7 +105,7 @@ internal static partial class FlightHost
         {
             if (_book == null)
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("FlightHost.ModError: returns (line 51)");
                 }
@@ -123,7 +123,7 @@ internal static partial class FlightHost
     {
         ModContext c = e.Context;
         string text = e.Text;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"FlightHost.OnCheckOff(c={CoreLog.Shown(c)}, text={CoreLog.Shown(text)})");
         }
@@ -132,7 +132,7 @@ internal static partial class FlightHost
         {
             if (_book == null)
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("FlightHost.OnCheckOff: returns (line 62)");
                 }
@@ -176,7 +176,7 @@ internal static partial class FlightHost
     /// <returns>The file's path, or null (queued, refused by the gate, or the recorder is off).</returns>
     internal static string DumpNow(string mod, string reason)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"FlightHost.DumpNow(mod={CoreLog.Shown(mod)}, reason={CoreLog.Shown(reason)})");
         }
@@ -184,7 +184,7 @@ internal static partial class FlightHost
         if (!_started)
         {
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("FlightHost.DumpNow: returns null (line 86)");
                 }
@@ -202,7 +202,7 @@ internal static partial class FlightHost
             }
 
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Verbose("FlightHost.DumpNow: returns null (line 93)");
                 }
@@ -217,7 +217,7 @@ internal static partial class FlightHost
         Note(mod, $"dump asked: {reason}");
         {
             string writeDump = WriteDump($"manual:{mod}", full, now);
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"FlightHost.DumpNow: returns {CoreLog.Shown(writeDump)} (line 100)");
             }

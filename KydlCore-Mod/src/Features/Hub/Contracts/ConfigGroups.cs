@@ -123,7 +123,7 @@ internal static class ConfigGroups
     /// </summary>
     internal static List<string> Shown(IEnumerable<string> sections, Func<string, bool> replaced)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"Group.Shown(sections={CoreLog.Shown(sections)}, replaced={CoreLog.Shown(replaced)})");
         }
@@ -132,7 +132,7 @@ internal static class ConfigGroups
         if (sections == null)
         {
             List<string> shownResult = shown;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"Group.Shown: returns {CoreLog.Shown(shownResult)} (line 66)");
             }
@@ -150,7 +150,7 @@ internal static class ConfigGroups
 
         {
             List<string> shownValue = shown;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"Group.Shown: returns {CoreLog.Shown(shownValue)} (line 69)");
             }
@@ -187,7 +187,7 @@ internal static class ConfigGroups
     {
         internal Group(string name)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("ConfigGroups.Group:183", CoreLog.Brief, "ConfigGroups.Group");
             }

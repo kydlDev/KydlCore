@@ -95,7 +95,7 @@ internal sealed class KyItemsModel
     /// <summary>The entries of one mod GUID (case ignored), in order; none for null / empty.</summary>
     internal IEnumerable<KyEntry> ByMod(string modGuid)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyItemsModel.ByMod(modGuid={CoreLog.Shown(modGuid)})");
         }
@@ -103,7 +103,7 @@ internal sealed class KyItemsModel
         if (string.IsNullOrEmpty(modGuid))
         {
             IEnumerable<KyEntry> byMod = Enumerable.Empty<KyEntry>();
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyItemsModel.ByMod: returns {CoreLog.Shown(byMod)} (line 52)");
             }
@@ -154,7 +154,7 @@ internal sealed class KyItemsModel
     /// </summary>
     internal static bool IsUserGuid(string guid)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyItemsModel.IsUserGuid:153", CoreLog.Brief, "KyItemsModel.IsUserGuid returns");
         }

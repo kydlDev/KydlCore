@@ -31,7 +31,7 @@ public static class KyIcons
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Sprite Render(GameObject target)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyIcons.Render:27", CoreLog.Brief, "KyIcons.Render returns");
         }
@@ -45,7 +45,7 @@ public static class KyIcons
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Sprite Render(KyIconRequest request)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyIcons.Render:36", CoreLog.Brief, "KyIcons.Render returns");
         }
@@ -125,7 +125,7 @@ public static class KyIcons
         root.transform.position = new Vector3(0f, 0f, 0f);
         bounds = WorldBounds(root);
         meshes = count;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyIcons.MeshCopy: '{source.name}' -> {count} mesh(es)");
         }
@@ -147,7 +147,7 @@ public static class KyIcons
             mats = skinned.sharedMaterials;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyIcons.ReadMesh", CoreLog.Normal,
                 $"KyIcons.ReadMesh('{from.name}'): returns mesh={mesh != null}");
@@ -195,7 +195,7 @@ public static class KyIcons
             b.Encapsulate(r.bounds);
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyIcons.WorldBounds: {list.Count} renderer(s) - centre {b.center}, size {b.size}");
         }

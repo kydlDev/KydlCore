@@ -27,7 +27,7 @@ internal static class BuildCategoryRules
             next++;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"BuildCategoryRules.NextNumber: {Count(listed)} listed, all={all} -> {next}");
         }

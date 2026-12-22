@@ -16,7 +16,7 @@ public sealed class KyCell
 
     private KyCell()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyCell.KyCell:16", CoreLog.Brief, "KyCell.KyCell");
         }
@@ -58,7 +58,7 @@ public sealed class KyCell
     /// <summary>A text cell.</summary>
     public static KyCell Label(string text)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyCell.Label:54", CoreLog.Brief, "KyCell.Label returns");
         }
@@ -69,7 +69,7 @@ public sealed class KyCell
     /// <summary>A text cell that shows rich-text tags (a player-styled name).</summary>
     public static KyCell Rich(string text)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyCell.Rich:60", CoreLog.Brief, "KyCell.Rich returns");
         }
@@ -80,7 +80,7 @@ public sealed class KyCell
     /// <summary>A button cell.</summary>
     public static KyCell Button(string label, Action clicked)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyCell.Button:66", CoreLog.Brief, "KyCell.Button returns");
         }
@@ -91,7 +91,7 @@ public sealed class KyCell
     /// <summary>A drop-down cell.</summary>
     public static KyCell Drop(IList<KyChoice> choices, string selected, Action<string> chosen)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KyCell.Drop(choices={CoreLog.Shown(choices)}, selected={CoreLog.Shown(selected)}, " +
@@ -106,7 +106,7 @@ public sealed class KyCell
                 Selected = selected ?? "",
                 Chosen = chosen
             };
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyCell.Drop: returns {CoreLog.Shown(dropResult)} (line 237)");
             }
@@ -120,7 +120,7 @@ public sealed class KyCell
     /// </summary>
     public KyCell Confirm(string question, string yes, string no)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KyCell.Confirm(question={CoreLog.Shown(question)}, yes={CoreLog.Shown(yes)}, " +
@@ -132,7 +132,7 @@ public sealed class KyCell
         NoText = no ?? "";
         {
             KyCell confirm = this;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyCell.Confirm: returns {CoreLog.Shown(confirm)} (line 245)");
             }

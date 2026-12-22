@@ -41,7 +41,7 @@ public static class KySkillRules
             number = h1 + h2 * Times1566083941;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KySkillRules.TypeNumber: '{identifier}' -> {number}");
         }
@@ -59,7 +59,7 @@ public static class KySkillRules
     {
         if (string.IsNullOrEmpty(text) || text.IndexOf("$skill_-", StringComparison.Ordinal) < 0)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Verbose($"KySkillRules.SafeSkillText: unchanged '{text}'");
             }
@@ -68,7 +68,7 @@ public static class KySkillRules
         }
 
         string fixedText = Regex.Replace(text, @"\$skill_-(\d)", "$$skill_n$1");
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KySkillRules.SafeSkillText: '{text}' -> '{fixedText}'");
         }
@@ -83,7 +83,7 @@ public static class KySkillRules
     public static string TokenFor(int number)
     {
         string token = number < 0 ? "skill_n" + -(long)number : "skill_" + number;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KySkillRules.TokenFor: {number} -> '{token}'");
         }
@@ -100,7 +100,7 @@ public static class KySkillRules
         int loss = Math.Max(0, Math.Min(100, lossPercent));
         float after = level - level * loss / 100f;
         after = after < 0f ? 0f : after;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KySkillRules.LevelAfterLoss: level {level} loss {lossPercent}% -> {after}");
         }

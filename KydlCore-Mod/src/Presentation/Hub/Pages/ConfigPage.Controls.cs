@@ -58,7 +58,7 @@ internal sealed partial class ConfigPage
                 break;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ConfigPage.MakeControl", CoreLog.Brief,
                 $"ConfigPage.MakeControl: returns {CoreLog.Shown(made)}");
@@ -89,7 +89,7 @@ internal sealed partial class ConfigPage
                 break;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("ConfigPage.MakeChoice", CoreLog.Brief,
                 $"ConfigPage.MakeChoice: returns {CoreLog.Shown(made)}");

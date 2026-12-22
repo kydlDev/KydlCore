@@ -94,7 +94,7 @@ internal static class FlightSampler
 
     private static void AppendHealth(StringBuilder sb, Character character)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"FlightSampler.AppendHealth(character={CoreLog.Shown(character)})");
         }
@@ -114,7 +114,7 @@ internal static class FlightSampler
 
     private static void AppendTarget(StringBuilder sb, MonsterAI ai)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"FlightSampler.AppendTarget(ai={CoreLog.Shown(ai)})");
         }

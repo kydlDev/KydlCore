@@ -39,7 +39,7 @@ public static class KyCreatureRules
     {
         bool atDay = time != KySpawnTime.Night;
         bool atNight = time != KySpawnTime.Day;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyCreatureRules.TimeFlags: {time} -> day {atDay}, night {atNight}");
         }
@@ -52,7 +52,7 @@ public static class KyCreatureRules
     {
         bool inForest = forest != KyForest.No;
         bool outsideForest = forest != KyForest.Yes;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyCreatureRules.ForestFlags: {forest} -> in {inForest}, outside {outsideForest}");
         }
@@ -67,7 +67,7 @@ public static class KyCreatureRules
     public static int MaxLevel(bool canHaveStars)
     {
         int level = canHaveStars ? 3 : 1;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyCreatureRules.MaxLevel: stars {canHaveStars} -> {level}");
         }
@@ -91,7 +91,7 @@ public static class KyCreatureRules
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyCreatureRules.Names: '{commaList}' -> {names.Count} name(s)");
         }

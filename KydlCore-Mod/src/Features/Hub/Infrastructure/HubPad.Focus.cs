@@ -16,7 +16,7 @@ internal static partial class HubPad
     // else the first
     private static void Revalidate()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubPad.Revalidate", CoreLog.Brief, "HubPad.Revalidate()");
         }
@@ -26,7 +26,7 @@ internal static partial class HubPad
         {
             Forget();
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Every("HubPad.Revalidate:213", CoreLog.Brief, "HubPad.Revalidate: returns (line 213)");
                 }
@@ -40,7 +40,7 @@ internal static partial class HubPad
         {
             _lastBox = _focus.worldBound;
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Every("HubPad.Revalidate:215", CoreLog.Brief, "HubPad.Revalidate: returns (line 215)");
                 }
@@ -53,7 +53,7 @@ internal static partial class HubPad
         {
             _focus = null;
             {
-                if (CoreLog.On)
+                if (CoreLog.IsOn())
                 {
                     ModLog.Every("HubPad.Revalidate:216", CoreLog.Brief, "HubPad.Revalidate: returns (line 216)");
                 }
@@ -67,7 +67,7 @@ internal static partial class HubPad
 
     private static void FocusNearest(IList<VisualElement> targets)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubPad.FocusNearest", CoreLog.Brief, $"HubPad.FocusNearest({targets.Count} targets)");
         }
@@ -85,7 +85,7 @@ internal static partial class HubPad
 
     private static int Nearest(List<PadBox> boxes, Rect at)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("HubPad.Nearest", CoreLog.Brief, $"HubPad.Nearest(boxes={boxes}, at={at})");
         }
@@ -104,7 +104,7 @@ internal static partial class HubPad
 
         {
             int nearestResult = best;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("HubPad.Nearest:233", CoreLog.Brief,
                     $"HubPad.Nearest: returns {nearestResult} (line 233)");
@@ -118,7 +118,7 @@ internal static partial class HubPad
     {
         if (target == _focus)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("HubPad.SetFocus:238", CoreLog.Brief,
                     $"HubPad.SetFocus: returns (line 238) - inputs (target={target}, why={why})");
@@ -141,7 +141,7 @@ internal static partial class HubPad
     {
         if (_focus == null && _lastBox.width <= 0f)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("HubPad.Forget:246", CoreLog.Brief, "HubPad.Forget: returns (line 246)");
             }

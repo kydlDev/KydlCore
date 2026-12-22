@@ -79,7 +79,7 @@ internal static partial class KyPageView
 
     private static float ColWidth(int column)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPageView.ColWidth:353", CoreLog.Brief, "KyPageView.ColWidth returns");
         }
@@ -91,7 +91,7 @@ internal static partial class KyPageView
     {
         live.Add(l);
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPageView.Track:359", CoreLog.Brief, "KyPageView.Track returns");
         }
@@ -152,7 +152,7 @@ internal static partial class KyPageView
 
     private static VisualElement TextCell(KyCell c, int column, List<Label> live)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPageView.TextCell(c={CoreLog.Shown(c)}, column={column})");
         }
@@ -164,7 +164,7 @@ internal static partial class KyPageView
         }
 
         Label tracked = Track(label, live);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPageView.TextCell: returns {CoreLog.Shown(tracked)}");
         }
@@ -174,7 +174,7 @@ internal static partial class KyPageView
 
     private static VisualElement DropCell(KyCell c, Action rebuild)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPageView.DropCell(c={CoreLog.Shown(c)})");
         }
@@ -193,7 +193,7 @@ internal static partial class KyPageView
         {
             string t;
 
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KyPageView.DropCell:455", CoreLog.Brief, "KyPageView.DropCell returns");
             }
@@ -211,7 +211,7 @@ internal static partial class KyPageView
         drop.style.width = Width180;
         drop.style.flexShrink = 0;
         drop.style.marginRight = MarginRight4;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPageView.DropCell: returns {CoreLog.Shown(drop)}");
         }
@@ -221,7 +221,7 @@ internal static partial class KyPageView
 
     private static VisualElement ButtonCell(KyCell c, Action rebuild)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPageView.ButtonCell(c={CoreLog.Shown(c)})");
         }
@@ -256,7 +256,7 @@ internal static partial class KyPageView
             ConfigPage.ScaleFonts(box);
         };
         normal();
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyPageView.ButtonCell: returns {CoreLog.Shown(box)}");
         }
@@ -270,7 +270,7 @@ internal static partial class KyPageView
         b.style.flexShrink = 0;
         b.style.marginRight = MarginRight4;
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyPageView.Sized:526", CoreLog.Brief, "KyPageView.Sized returns");
         }

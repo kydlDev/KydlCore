@@ -132,7 +132,7 @@ public static partial class KyHub
     public static bool SetGroupPanel(string modGuid, string group, Func<VisualElement> build,
         Func<string, bool> replaces)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"GroupPanel.SetGroupPanel(modGuid={CoreLog.Shown(modGuid)}, group={CoreLog.Shown(group)}, " +
@@ -141,7 +141,7 @@ public static partial class KyHub
 
         {
             bool setGroupPanel = SetGroupPanel(modGuid, group, build, replaces, false);
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"GroupPanel.SetGroupPanel: returns {CoreLog.Shown(setGroupPanel)} (line 108)");
             }
@@ -228,7 +228,7 @@ public static partial class KyHub
     /// <summary>The panel of a settings tab, or null.</summary>
     internal static GroupPanel PanelOf(string modGuid, string group)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"GroupPanel.PanelOf(modGuid={CoreLog.Shown(modGuid)}, group={CoreLog.Shown(group)})");
         }
@@ -236,7 +236,7 @@ public static partial class KyHub
         GroupPanel panel;
         {
             GroupPanel panelOf = GroupPanels.TryGetValue(Key(modGuid, group), out panel) ? panel : null;
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"GroupPanel.PanelOf: returns {CoreLog.Shown(panelOf)} (line 153)");
             }
@@ -265,7 +265,7 @@ public static partial class KyHub
     /// </summary>
     public static bool HasTab(string modGuid, string id)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"GroupPanel.HasTab(modGuid={CoreLog.Shown(modGuid)}, id={CoreLog.Shown(id)})");
         }
@@ -273,7 +273,7 @@ public static partial class KyHub
         bool valid = !string.IsNullOrEmpty(modGuid) && !string.IsNullOrEmpty(id);
         {
             bool hasTab = valid && Model.HasTab(modGuid, id);
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"GroupPanel.HasTab: returns {CoreLog.Shown(hasTab)} (line 172)");
             }
@@ -359,7 +359,7 @@ public static partial class KyHub
             $" {(sections == null || sections.Length == 0 ? "all sections" : string.Join(", ", sections))}");
         if (file == null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KyHub.ConfigEntries:282", CoreLog.Brief, "KyHub.ConfigEntries returns");
             }
@@ -413,7 +413,7 @@ public static partial class KyHub
         Func<VisualElement> build;
         if (!Builders.TryGetValue(Key(modGuid, id), out build))
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("GroupPanel.BuildPage: returns null (line 228)");
             }
@@ -438,7 +438,7 @@ public static partial class KyHub
         EventHandler<KyTabShownEventArgs> handler = TabShown;
         if (handler == null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose("GroupPanel.RaiseTabShown: returns (line 237)");
             }
@@ -462,7 +462,7 @@ public static partial class KyHub
 
     private static string Key(string modGuid, string id)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyHub.Key:380", CoreLog.Brief, "KyHub.Key returns");
         }

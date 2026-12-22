@@ -11,7 +11,7 @@ public sealed class KyTableRow : KyRow
 {
     internal KyTableRow(IList<string> headers, IList<KyCell[]> cells) : base("")
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyTableRow.KyTableRow(headers={CoreLog.Shown(headers)})");
         }

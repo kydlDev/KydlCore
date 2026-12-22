@@ -12,7 +12,7 @@ public sealed class KyChoiceRow : KyRow
 {
     internal KyChoiceRow(string label, IList<KyChoice> choices, string selected, Action<string> chosen) : base(label)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KyChoiceRow.KyChoiceRow(label={CoreLog.Shown(label)}, choices={CoreLog.Shown(choices)}, " +

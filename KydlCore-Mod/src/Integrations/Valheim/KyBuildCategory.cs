@@ -114,7 +114,7 @@ internal static partial class KyBuildCategory
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KyBuildCategory.Find: '{name}' -> {(found.HasValue ? ((int)found.Value).ToString() : "<none>")}");
@@ -149,7 +149,7 @@ internal static partial class KyBuildCategory
     {
         string token = TokenPrefix + string.Join("_",
             (name ?? "").ToLowerInvariant().Split(" (){}[]+-!?/\\&%,.:-=<>\n".ToCharArray()));
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyBuildCategory.Token: '{name}' -> {token}");
         }
@@ -266,7 +266,7 @@ internal static partial class KyBuildCategory
             }
         }
 
-        if (added > 0 && CoreLog.On)
+        if (added > 0 && CoreLog.IsOn())
         {
             ModLog.Verbose($"KyBuildCategory.ExpandAvailable: {added} category list(s) added (max {MaxCategory()})");
         }
@@ -289,7 +289,7 @@ internal static partial class KyBuildCategory
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyBuildCategory.ResizeSelection: selection arrays sized to {size}");
         }
@@ -330,7 +330,7 @@ internal static partial class KyBuildCategory
         }
 
         CustomTags[list] = tags;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyBuildCategory.AddUsageTags: {added} custom tag(s) in the by-usage list");
         }
@@ -381,7 +381,7 @@ internal static partial class KyBuildCategory
             }
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyBuildCategory.PiecesWithTag: tag {tagId} = category {(int)cat} - {added} piece(s)");
         }
@@ -453,7 +453,7 @@ internal static partial class KyBuildCategory
         PieceTable table = player == null ? null : BuildPieces(player);
         if (table == null || Hud.instance == null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Verbose($"KyBuildCategory.Refresh: tabs={tabs}, no build table yet");
             }
@@ -473,7 +473,7 @@ internal static partial class KyBuildCategory
 
         UpdateTableCategories(table, visible);
         LayoutTabs(table);
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KyBuildCategory.Refresh: tabs={tabs}, table categories={table.m_categories.Count}, " +

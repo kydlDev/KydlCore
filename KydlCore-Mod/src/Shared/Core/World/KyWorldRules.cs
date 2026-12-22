@@ -31,7 +31,7 @@ public static class KyWorldRules
                 break;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyWorldRules.TraderOf: '{prefabName}' -> {trader}");
         }
@@ -45,7 +45,7 @@ public static class KyWorldRules
     public static float Chance(float chance)
     {
         float cut = Math.Max(0f, Math.Min(1f, chance));
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyWorldRules.Chance: {chance} -> {cut}");
         }
@@ -60,7 +60,7 @@ public static class KyWorldRules
     public static int MaxAmount(int min, int max)
     {
         int result = max < min ? min : max;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyWorldRules.MaxAmount: min {min} max {max} -> {result}");
         }

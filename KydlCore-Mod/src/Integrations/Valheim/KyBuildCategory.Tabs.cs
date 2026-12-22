@@ -24,7 +24,7 @@ internal static partial class KyBuildCategory
 
     private static bool HasNoTabs(Hud hud)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyBuildCategory.HasNoTabs", CoreLog.Brief,
                 $"KyBuildCategory.HasNoTabs(hud={CoreLog.Shown(hud)})");
@@ -32,7 +32,7 @@ internal static partial class KyBuildCategory
 
         bool result = hud == null || hud.m_pieceCategoryTabs == null || hud.m_pieceCategoryTabs.Length == 0;
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KyBuildCategory.HasNoTabs:returns", CoreLog.Brief,
                 $"KyBuildCategory.HasNoTabs: returns {CoreLog.Shown(result)}");
@@ -110,7 +110,7 @@ internal static partial class KyBuildCategory
             text.overflowMode = TextOverflowModes.Truncate;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyBuildCategory.CreateTab: tab cloned from '{first.name}', click handler={click != null}");
         }
@@ -131,7 +131,7 @@ internal static partial class KyBuildCategory
             changed += Toggle(table, kv.Value, visible, "$" + Token(kv.Key));
         }
 
-        if (changed > 0 && CoreLog.On)
+        if (changed > 0 && CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KyBuildCategory.UpdateTableCategories: {changed} category entr{(changed == 1 ? "y" : "ies")} " +
@@ -164,7 +164,7 @@ internal static partial class KyBuildCategory
             // no other case needs anything here
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose(
                 $"KyBuildCategory.Toggle: category {(int)cat} '{label}' wanted={want}, was in table={has} -> " +
@@ -197,7 +197,7 @@ internal static partial class KyBuildCategory
         }
 
         string found = VanillaLabels.TryGetValue(cat, out string label) ? label : string.Empty;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyBuildCategory.VanillaLabel: {(int)cat} -> '{found}'");
         }
@@ -255,7 +255,7 @@ internal static partial class KyBuildCategory
             localize.RefreshLocalization();
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyBuildCategory.LayoutTabs: {placed} tab(s), {perRow} per row, tab size {size}");
         }

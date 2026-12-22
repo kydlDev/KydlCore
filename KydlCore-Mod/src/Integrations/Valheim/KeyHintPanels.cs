@@ -34,7 +34,7 @@ internal static partial class KeyHintPanels
     {
         if (current != null || source == null)
         {
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 ModLog.Every("KeyHintPanels.EnsureTemplate", CoreLog.Brief,
                     $"KeyHintPanels.EnsureTemplate({name}): returns the kept copy ({current != null})");
@@ -70,7 +70,7 @@ internal static partial class KeyHintPanels
 
         ModLog.Verbose(StartText(padRow));
         bool start = _baseKey != null;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyHintPanels.Start:51", CoreLog.Brief, $"KeyHintPanels.Start: returns {start}");
         }
@@ -80,7 +80,7 @@ internal static partial class KeyHintPanels
 
     private static GameObject PlaceRow(UIInputHint input)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyHintPanels.PlaceRow", CoreLog.Brief,
                 $"KeyHintPanels.PlaceRow(input={CoreLog.Shown(input)})");
@@ -88,7 +88,7 @@ internal static partial class KeyHintPanels
 
         GameObject result = input?.m_mouseKeyboardHint?.transform.Find("Place")?.gameObject;
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyHintPanels.PlaceRow:returns", CoreLog.Brief,
                 $"KeyHintPanels.PlaceRow: returns {CoreLog.Shown(result)}");
@@ -99,7 +99,7 @@ internal static partial class KeyHintPanels
 
     private static string StartText(GameObject padRow)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyHintPanels.StartText", CoreLog.Brief,
                 $"KeyHintPanels.StartText(padRow={CoreLog.Shown(padRow)})");
@@ -109,7 +109,7 @@ internal static partial class KeyHintPanels
                         (_baseKey != null ? "ready" : "NOT found (build hints have no 'Place' row)") +
                         ", gamepad row template " + (_basePad != null ? $"ready ('{padRow?.name}')" : NoPadRowText);
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyHintPanels.StartText:returns", CoreLog.Brief,
                 $"KeyHintPanels.StartText: returns {CoreLog.Shown(result)}");
@@ -178,7 +178,7 @@ internal static partial class KeyHintPanels
             Panels[item] = shown;
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyHintPanels.BuiltPanel", CoreLog.Normal,
                 $"KeyHintPanels.BuiltPanel({item}): returns {CoreLog.Shown(shown)}");
@@ -302,14 +302,14 @@ internal static partial class KeyHintPanels
 
     private static bool CannotAim(Player p)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyHintPanels.CannotAim", CoreLog.Brief, $"KeyHintPanels.CannotAim(p={CoreLog.Shown(p)})");
         }
 
         bool result = p == null || p.IsDead() || Game.IsPaused();
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyHintPanels.CannotAim:returns", CoreLog.Brief,
                 $"KeyHintPanels.CannotAim: returns {CoreLog.Shown(result)}");
@@ -320,14 +320,14 @@ internal static partial class KeyHintPanels
 
     private static bool ChatOrInventoryOpen()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyHintPanels.ChatOrInventoryOpen", CoreLog.Brief, "KeyHintPanels.ChatOrInventoryOpen()");
         }
 
         bool result = (Chat.instance != null && Chat.instance.IsChatDialogWindowVisible()) || InventoryGui.IsVisible();
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             ModLog.Every("KeyHintPanels.ChatOrInventoryOpen:returns", CoreLog.Brief,
                 $"KeyHintPanels.ChatOrInventoryOpen: returns {CoreLog.Shown(result)}");

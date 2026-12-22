@@ -23,7 +23,7 @@ public sealed class FeatureRegistry
     /// A registry without a trace sink (its lines go to the debug log only).
     public FeatureRegistry() : this(null)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose("FeatureRegistry.FeatureRegistry(): trace=<none>");
         }
@@ -31,7 +31,7 @@ public sealed class FeatureRegistry
 
     public FeatureRegistry(Action<string> trace)
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"FeatureRegistry.FeatureRegistry(trace={(trace == null ? "<none>" : "<set>")})");
         }
@@ -203,7 +203,7 @@ public sealed class FeatureRegistry
     /// could not stop.
     public OperationResponse<int> StopAll()
     {
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose("FeatureRegistry.StopAll()");
         }
@@ -230,7 +230,7 @@ public sealed class FeatureRegistry
         if (failed != null)
         {
             var stopAll = OperationResponse<int>.Failed($"could not stop: {failed}");
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Verbose($"FeatureRegistry.StopAll: returns {CoreLog.Shown(stopAll)} (line 75)");
             }
@@ -240,7 +240,7 @@ public sealed class FeatureRegistry
 
         {
             var success = OperationResponse<int>.Success(stopped);
-            if (CoreLog.On)
+            if (CoreLog.IsOn())
             {
                 CoreLog.Verbose($"FeatureRegistry.StopAll: returns {CoreLog.Shown(success)} (line 76)");
             }
@@ -320,7 +320,7 @@ public sealed class FeatureRegistry
         {
             _trace(line);
         }
-        else if (CoreLog.On)
+        else if (CoreLog.IsOn())
         {
             // no trace sink given: the line still reaches the debug log
             CoreLog.Verbose($"{line} (no trace sink)");

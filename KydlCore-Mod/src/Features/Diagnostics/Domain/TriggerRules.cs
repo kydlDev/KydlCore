@@ -108,7 +108,7 @@ internal static class TriggerRules
             // a repeated separator or a leading one adds nothing
         }
 
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"TriggerRules.AppendSlugPart: '{ch}' -> dash {nowDash}");
         }

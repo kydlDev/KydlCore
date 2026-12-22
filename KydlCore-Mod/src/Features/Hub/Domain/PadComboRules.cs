@@ -80,7 +80,7 @@ internal static class PadComboRules
                   held.OrderBy(h => h, StringComparer.OrdinalIgnoreCase).Select(h => h.ToLowerInvariant())) + ">" +
               press.ToLowerInvariant()
             : null;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadComboRules.Key", CoreLog.Brief,
                 $"PadComboRules.Key('{text}'): returns {CoreLog.Shown(result)}");
@@ -133,7 +133,7 @@ internal static class PadComboRules
         string result = TryParse(text, out string[] held, out string press)
             ? string.Join(" + ", held.Concat(new[] { press }).Select(b => Short.TryGetValue(b, out string s) ? s : b))
             : Off;
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadComboRules.Shown", CoreLog.Brief, $"PadComboRules.Shown('{text}'): returns '{result}'");
         }
@@ -148,7 +148,7 @@ internal static class PadComboRules
     internal static string JoinGlyphs(IReadOnlyList<string> glyphs)
     {
         string result = glyphs == null ? "" : string.Join(" + ", glyphs.Where(g => !string.IsNullOrEmpty(g)));
-        if (CoreLog.On)
+        if (CoreLog.IsOn())
         {
             CoreLog.Every("PadComboRules.JoinGlyphs", CoreLog.Brief,
                 $"PadComboRules.JoinGlyphs: {(glyphs == null ? 0 : glyphs.Count)} glyph(s) -> '{result}'");
