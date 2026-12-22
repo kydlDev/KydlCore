@@ -59,7 +59,7 @@ public static class KyWorldRules
     /// </summary>
     public static int MaxAmount(int min, int max)
     {
-        int result = max < min ? min : max;
+        int result = Math.Max(min, max);
         if (CoreLog.IsOn())
         {
             CoreLog.Verbose($"KyWorldRules.MaxAmount: min {min} max {max} -> {result}");

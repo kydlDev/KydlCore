@@ -190,7 +190,7 @@ public partial class ConfigSync
 
     static ConfigSync()
     {
-        RuntimeHelpers.RunClassConstructor(typeof(VersionCheck).TypeHandle);
+        VersionCheck.Start();
     }
 
     public ConfigSync(string name)
@@ -618,6 +618,12 @@ public class VersionCheck
             new object[] { (Action)PatchServerSync });
     }
 
+    /// Runs the static constructor (it schedules the patches), however early the first ConfigSync is made.
+    internal static void Start()
+    {
+        RuntimeHelpers.RunClassConstructor(typeof(VersionCheck).TypeHandle);
+    }
+
     public VersionCheck(string name)
     {
         Name = name;
@@ -965,14 +971,18 @@ public class VersionCheck
 
         if (failedCheck)
         {
+            const float panelWidth = 675f;
+            const float buttonSpace = 105f;
+            const float half = 0.5f;
             RectTransform panel =
                 __instance.m_connectionFailedPanel.transform.Find("Image").GetComponent<RectTransform>();
-            panel.sizeDelta = panel.sizeDelta with { x = 675 };
+            panel.sizeDelta = panel.sizeDelta with { x = panelWidth };
             __instance.m_connectionFailedError.ForceMeshUpdate();
-            float newHeight = __instance.m_connectionFailedError.renderedHeight + 105;
+            float newHeight = __instance.m_connectionFailedError.renderedHeight + buttonSpace;
             RectTransform button = panel.transform.Find("ButtonOk").GetComponent<RectTransform>();
             button.anchoredPosition =
-                new Vector2(button.anchoredPosition.x, button.anchoredPosition.y - (newHeight - panel.sizeDelta.y) / 2);
+                new Vector2(button.anchoredPosition.x,
+                    button.anchoredPosition.y - (newHeight - panel.sizeDelta.y) * half);
             panel.sizeDelta = panel.sizeDelta with { y = newHeight };
         }
     }

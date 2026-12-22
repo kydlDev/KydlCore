@@ -1,5 +1,7 @@
 // ManualClock.cs - a clock that tests move by hand.
 
+using System;
+
 namespace KydlCore.Core;
 
 /// <summary>A clock tests move by hand.</summary>
@@ -35,10 +37,7 @@ public sealed class ManualClock : IClock
         }
 
         float before = Now;
-        if (seconds > 0f)
-        {
-            Now += seconds;
-        }
+        Now += Math.Max(0f, seconds);
 
         {
             bool advance = Now >= before;
