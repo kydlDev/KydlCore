@@ -165,4 +165,15 @@ public class TunableTests
             return t.Value == set && t.Changed == (set == start ? 0 : 1);
         }));
     }
+
+    [Test]
+    public void WithoutADescription_ItIsEmpty()
+    {
+        object free = Activator.CreateInstance(IntTunable, "S", "N", 1);
+        object ranged = Activator.CreateInstance(IntTunable, "S", "N", 1, 0, 5);
+
+        PropertyInfo description = IntTunable.GetProperty("Description");
+        Assert.That(description.GetValue(free), Is.EqualTo(string.Empty));
+        Assert.That(description.GetValue(ranged), Is.EqualTo(string.Empty));
+    }
 }

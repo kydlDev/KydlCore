@@ -33,16 +33,8 @@ public static class KyOutlineRules
     /// </summary>
     public static bool SameItems<T>(T[] a, T[] b)
     {
-        bool same = ReferenceEquals(a, b);
-        if (!same && a != null && b != null && a.Length == b.Length)
-        {
-            same = true;
-            for (int i = 0; i < a.Length && same; i++)
-            {
-                same = Equals(a[i], b[i]);
-            }
-        }
-
+        bool comparable = a != null && b != null && a.Length == b.Length;
+        bool same = ReferenceEquals(a, b) || (comparable && FirstDifference(a, b) < 0);
         if (CoreLog.On)
         {
             CoreLog.Verbose($"KyOutlineRules.SameItems: {a?.Length.ToString() ?? "null"} / " +
@@ -50,6 +42,23 @@ public static class KyOutlineRules
         }
 
         return same;
+    }
+
+    /// <summary>Two lists of the same length. Expected outcome: the first index that differs, -1 when none does.</summary>
+    private static int FirstDifference<T>(T[] a, T[] b)
+    {
+        int at = -1;
+        for (int i = 0; i < a.Length && at < 0; i++)
+        {
+            at = Equals(a[i], b[i]) ? -1 : i;
+        }
+
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KyOutlineRules.FirstDifference: returns {at} of {a.Length}");
+        }
+
+        return at;
     }
 
     /// <summary>

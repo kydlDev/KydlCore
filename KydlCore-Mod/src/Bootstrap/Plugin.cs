@@ -70,7 +70,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         // the input lock ONCE. A mod moved onto Core never sets them itself (the last writer would take over). Debug
         // lines only with the debug switch on.
         UiLogSinks.Install(); // UI lines get the owning mod's name and follow its debug switch (D-071)
-        WireUiOwner(); // the one UI panel object is called Kydl_UI_Root
+        PluginWiring.UiOwner(UiOwner); // the one UI panel object is called Kydl_UI_Root
 
         ModSettings.Bind(Config);
         // Network (D-104, KyNetwork): client-only level - a player with only client-only mods + KydlCore joins a server
@@ -78,7 +78,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         // has KydlCore). Admin-only settings are decided by the server.
         ConfigSync sync = KyNetwork.Register(ModGuid, ModName, ModVersion, KyNetworkLevel.ClientOnly);
         int shared = KyNetwork.ShareAdminOnly(sync, Config);
-        WireGameText(); // mod texts go into the game's own localization
+        PluginWiring.GameTexts(); // mod texts go into the game's own localization
         _cfgWatcher = new ConfigReloader(Config);
         Loc.Register(UiText
             .En); // Ui. = KydlCore.Ui (no using: its sort position depends on the mod name, dotnet format IMPORTS)
@@ -165,18 +165,6 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
             // Unity)
             CoreLog.DebugOn;
         ModLog.Verbose("Plugin.WireLogging: instance, log sinks and debug switches set");
-    }
-
-    private static void WireUiOwner()
-    {
-        UiKit.Owner = UiOwner;
-        ModLog.Verbose($"Plugin.WireUiOwner: UI owner {UiOwner}");
-    }
-
-    private static void WireGameText()
-    {
-        Loc.GameSink = GameText.AddIfLoaded;
-        ModLog.Verbose("Plugin.WireGameText: mod texts go into the game's localization");
     }
 
     private static void WireBundle()

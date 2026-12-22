@@ -35,5 +35,9 @@ internal static class KeyObserverPatch
         {
             CoreLog.Every("KeyObserverPatch.Postfix", CoreLog.Brief, $"KeyObserverPatch.Postfix({key}): key not down");
         }
+        else
+        {
+            // the key is up and debug logging is off: nothing to do (this runs for every key a mod asks about)
+        }
     }
 }

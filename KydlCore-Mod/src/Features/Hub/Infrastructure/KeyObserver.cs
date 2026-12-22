@@ -120,13 +120,7 @@ internal static class KeyObserver
         PluginRef plugin = CallerPlugin(out context);
         if (plugin != null)
         {
-            foreach (ObservedClash clash in Reads.Record(Time.frameCount, key.ToString(), plugin.Name, context,
-                         plugin.Ours))
-            {
-                ModLog.Warn($"KeyObserver: {clash.ModA} and {clash.ModB} both read {clash.Key} in the same frame" +
-                            $" ({clash.ContextA ?? "update loop"} / {clash.ContextB ?? "update loop"})");
-                File.AppendAllText(KeyFiles.Path(StoreFile), clash.Line + Environment.NewLine);
-            }
+            Reads.Record(Time.frameCount, key.ToString(), plugin.Name, context, plugin.Ours).ForEach(Report);
         }
 
         if (CoreLog.On)
@@ -134,6 +128,13 @@ internal static class KeyObserver
             ModLog.Every("KeyObserver.OnKeyDown:walk", CoreLog.Brief,
                 $"KeyObserver.OnKeyDown({key}): caller {plugin?.Name ?? "unknown"}, situation {context ?? "none"}");
         }
+    }
+
+    private static void Report(ObservedClash clash)
+    {
+        ModLog.Warn($"KeyObserver: {clash.ModA} and {clash.ModB} both read {clash.Key} in the same frame" +
+                    $" ({clash.ContextA ?? "update loop"} / {clash.ContextB ?? "update loop"})");
+        File.AppendAllText(KeyFiles.Path(StoreFile), clash.Line + Environment.NewLine);
     }
 
     // at most WalksPerSecond stack walks per real second
@@ -172,17 +173,13 @@ internal static class KeyObserver
         for (int i = 0; i < frames.Length && i < MaxFrames; i++)
         {
             MethodBase method = frames[i].GetMethod();
-            Assembly assembly = method?.DeclaringType?.Assembly;
             if (found == null)
             {
-                if (assembly != null)
-                {
-                    _plugins.TryGetValue(assembly, out found);
-                }
+                found = PluginOf(method);
             }
-            else if (context == null)
+            else
             {
-                context = SituationOf(method);
+                context ??= SituationOf(method);
             }
         }
 
@@ -193,6 +190,21 @@ internal static class KeyObserver
         }
 
         return found;
+    }
+
+    // the loaded plugin a method belongs to, or null (the game, Unity, a patched method)
+    private static PluginRef PluginOf(MethodBase method)
+    {
+        Assembly assembly = method?.DeclaringType?.Assembly;
+        PluginRef plugin = null;
+        bool known = assembly != null && _plugins.TryGetValue(assembly, out plugin);
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyObserver.PluginOf", CoreLog.Brief,
+                $"KeyObserver.PluginOf({method?.Name}): known={known}, returns {plugin?.Name ?? "none"}");
+        }
+
+        return plugin;
     }
 
     // "Smelter" for a method of the game's own class or a patched game method (DMD<Smelter::OnAddFuel>)
@@ -209,6 +221,10 @@ internal static class KeyObserver
         else if (method?.DeclaringType?.Assembly.GetName().Name == "assembly_valheim")
         {
             situation = method.DeclaringType.Name;
+        }
+        else
+        {
+            // neither the game nor a patched game method: no situation
         }
 
         if (CoreLog.On)

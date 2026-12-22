@@ -24,7 +24,7 @@ namespace KydlCore.Features.Hub.Infrastructure;
 ///     <see cref="HubModel" /> (pure, tested); mods talk to it only through <see cref="KyHub" />. Escape closes the top
 ///     window (the lock makes the game ignore Escape while it is open, like TextInput).
 /// </summary>
-internal static class HubHost
+internal static partial class HubHost
 {
     private const string WindowId = KyWindowId.Hub;
 
@@ -237,64 +237,6 @@ internal static class HubHost
         if (_view != null && KyHub.Model.SelectedMod == mod && KyHub.Model.SelectedTab == tab)
         {
             _view.Refresh();
-        }
-    }
-
-    // Row 1 = every loaded plugin whose GUID starts "com.kydldev." (BepInEx Chainloader); a SetModTitle name wins over
-    // the plugin's own name.
-    private static void SyncMods()
-    {
-        int before = KyHub.Model.ModCount;
-        foreach (PluginInfo info in Chainloader.PluginInfos.Values)
-        {
-            string guid = info.Metadata.GUID;
-            if (!HubModel.IsHubGuid(guid))
-            {
-                continue;
-            }
-
-            KyHub.Model.AddMod(guid, KyHub.TitleOf(guid) ?? info.Metadata.Name);
-        }
-
-        ModLog.Verbose($"HubHost: mods listed {before} -> {KyHub.Model.ModCount}");
-        SplitSettings();
-    }
-
-    private static void SplitSettings()
-    {
-        foreach (PluginInfo info in Chainloader.PluginInfos.Values)
-        {
-            string guid = info.Metadata.GUID;
-            if (!HubModel.IsHubGuid(guid) || info.Instance == null || info.Instance.Config == null)
-            {
-                continue;
-            }
-
-            var sections = new List<string>();
-            foreach (ConfigDefinition def in info.Instance.Config.Keys)
-            {
-                if (!sections.Contains(def.Section))
-                {
-                    sections.Add(def.Section);
-                }
-            }
-
-            List<ConfigGroups.Group> groups = ConfigGroups.Of(sections);
-            Groups[guid] = groups;
-            var names = new List<string>();
-            foreach (ConfigGroups.Group g in groups)
-            {
-                if (KyHub.GroupVisible(guid, g.Name))
-                {
-                    names.Add(g.Name);
-                }
-            }
-
-            KyHub.Model.SplitTab(guid, HubModel.AutoTabId, names);
-            ModLog.Verbose(
-                $"HubHost: Settings of {guid} shown " +
-                $"as" +
-                $" {(names.Count < 2 ? "one tab" : $"{names.Count} tabs ({string.Join(", ", names.ToArray())})")}");
         }
     }
 

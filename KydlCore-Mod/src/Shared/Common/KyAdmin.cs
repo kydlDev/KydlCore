@@ -54,10 +54,11 @@ public static class KyAdmin
     public static bool IsAdmin(long sender)
     {
         ZNet net = ZNet.instance;
-        bool admin = false;
+        bool admin;
         string why;
         if (net == null)
         {
+            admin = false;
             why = "no world";
         }
         else if (sender == ZDOMan.GetSessionID())
@@ -65,24 +66,43 @@ public static class KyAdmin
             admin = IsLocalAdmin;
             why = "this game";
         }
-        else if (net.IsServer())
-        {
-            ZNetPeer peer = net.GetPeer(sender);
-            string host = peer == null || peer.m_socket == null ? null : peer.m_socket.GetHostName();
-            admin = !string.IsNullOrEmpty(host) && net.IsAdmin(host);
-            why = host == null ? "no such player" : "player " + host + " (server check)";
-        }
         else
         {
-            string id = UserIdOf(net, sender);
-            admin = id != null && KyAdminRules.ListNames(net.GetAdminList(), id);
-            why = id == null ? "not in the player list" : "player " + id + " (admin list the server sent)";
+            admin = net.IsServer() ? IsAdminOnServer(net, sender, out why) : IsAdminInSentList(net, sender, out why);
         }
 
         if (CoreLog.On)
         {
             ModLog.Every("KyAdmin.IsAdmin." + sender, LogSeconds,
                 $"KyAdmin.IsAdmin: sender {sender}, returns {admin} - {why}");
+        }
+
+        return admin;
+    }
+
+    private static bool IsAdminOnServer(ZNet net, long sender, out string why)
+    {
+        ZNetPeer peer = net.GetPeer(sender);
+        string host = peer == null || peer.m_socket == null ? null : peer.m_socket.GetHostName();
+        bool admin = !string.IsNullOrEmpty(host) && net.IsAdmin(host);
+        why = host == null ? "no such player" : "player " + host + " (server check)";
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyAdmin.IsAdminOnServer." + sender, LogSeconds, $"KyAdmin.IsAdminOnServer: {admin} - {why}");
+        }
+
+        return admin;
+    }
+
+    private static bool IsAdminInSentList(ZNet net, long sender, out string why)
+    {
+        string id = UserIdOf(net, sender);
+        bool admin = id != null && KyAdminRules.ListNames(net.GetAdminList(), id);
+        why = id == null ? "not in the player list" : "player " + id + " (admin list the server sent)";
+        if (CoreLog.On)
+        {
+            ModLog.Every("KyAdmin.IsAdminInSentList." + sender, LogSeconds,
+                $"KyAdmin.IsAdminInSentList: {admin} - {why}");
         }
 
         return admin;

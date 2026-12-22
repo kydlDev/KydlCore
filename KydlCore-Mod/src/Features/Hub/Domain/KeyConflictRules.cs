@@ -108,7 +108,8 @@ internal static class KeyConflictRules
     /// </summary>
     internal static bool Clash(KeyOwner a, KeyOwner b)
     {
-        bool clash = (a.Ours || b.Ours) && (a.Context == null || b.Context == null || a.Context == b.Context);
+        bool together = a.Context == null || b.Context == null || a.Context == b.Context;
+        bool clash = together && (a.Ours || b.Ours);
         if (CoreLog.On)
         {
             CoreLog.Every("KeyConflictRules.Clash", CoreLog.Brief,
@@ -126,9 +127,7 @@ internal static class KeyConflictRules
     internal static string ContextForUnknown(string text, string modName)
     {
         string main = (text ?? string.Empty).Split('+').Last();
-        bool global = GlobalKeys.Contains(main, StringComparer.Ordinal) ||
-                      (main.Length >= 2 && main[0] == 'F' && int.TryParse(main.Substring(1), out int n) && n >= 1 &&
-                       n <= 15);
+        bool global = GlobalKeys.Contains(main, StringComparer.Ordinal) || IsFunctionKey(main);
         string context = global ? null : "other:" + modName;
         if (CoreLog.On)
         {
@@ -136,6 +135,21 @@ internal static class KeyConflictRules
         }
 
         return context;
+    }
+
+    /// <summary>Expected outcome: true for F1 to F15.</summary>
+    private static bool IsFunctionKey(string key)
+    {
+        const int lastFunctionKey = 15;
+        bool number = int.TryParse(key.StartsWith("F", StringComparison.Ordinal) ? key.Substring(1) : string.Empty,
+            out int n);
+        bool isFunctionKey = number && n >= 1 && n <= lastFunctionKey;
+        if (CoreLog.On)
+        {
+            CoreLog.Verbose($"KeyConflictRules.IsFunctionKey({key}): returns {isFunctionKey}");
+        }
+
+        return isFunctionKey;
     }
 
     /// <summary>
@@ -193,8 +207,8 @@ internal static class KeyConflictRules
     internal static string HubKeyFor(string current, bool alreadyMoved, ISet<string> taken)
     {
         string chosen = current;
-        bool move = !alreadyMoved && current == HubDefault && taken != null && taken.Contains(HubDefault)
-                    && !taken.Contains(HubFallback);
+        bool onlyDefaultTaken = taken != null && taken.Contains(HubDefault) && !taken.Contains(HubFallback);
+        bool move = onlyDefaultTaken && !alreadyMoved && current == HubDefault;
         if (move)
         {
             chosen = HubFallback;

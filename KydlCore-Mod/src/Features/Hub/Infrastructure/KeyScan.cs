@@ -35,23 +35,10 @@ internal static class KeyScan
         var owners = new List<KeyOwner>();
         foreach (PluginInfo info in Chainloader.PluginInfos.Values)
         {
-            if (info.Instance == null)
+            if (info.Instance != null)
             {
-                continue;
-            }
-
-            bool ours = info.Metadata.GUID.StartsWith(OurPrefix, StringComparison.OrdinalIgnoreCase);
-            foreach (KeyValuePair<ConfigDefinition, ConfigEntryBase> pair in info.Instance.Config)
-            {
-                string text = TextOf(pair.Value);
-                if (text != null)
-                {
-                    string id = $"{info.Metadata.Name}/{pair.Key.Section}/{pair.Key.Key}";
-                    string context = ours
-                        ? KyKey.ContextOf(pair.Value)
-                        : KeyConflictRules.ContextForUnknown(text, info.Metadata.Name);
-                    owners.Add(new KeyOwner(id, info.Metadata.Name, text, ours, pair.Value, context));
-                }
+                AddConfigKeys(owners, info.Instance.Config, info.Metadata.Name,
+                    info.Metadata.GUID.StartsWith(OurPrefix, StringComparison.OrdinalIgnoreCase));
             }
         }
 
@@ -59,19 +46,33 @@ internal static class KeyScan
         AddObserved(owners);
         foreach (ConfigFile config in TestConfigs)
         {
-            foreach (KeyValuePair<ConfigDefinition, ConfigEntryBase> pair in config)
-            {
-                string text = TextOf(pair.Value);
-                if (text != null)
-                {
-                    owners.Add(new KeyOwner($"KydlCore Lab/{pair.Key.Section}/{pair.Key.Key}", "KydlCore Lab", text,
-                        true, pair.Value, KyKey.ContextOf(pair.Value)));
-                }
-            }
+            AddConfigKeys(owners, config, "KydlCore Lab", true);
         }
 
         ModLog.Verbose($"KeyScan.Collect: {owners.Count} key setting(s) in {Chainloader.PluginInfos.Count} plugin(s)");
         return owners;
+    }
+
+    // every key setting of one config file
+    private static void AddConfigKeys(List<KeyOwner> owners, ConfigFile config, string modName, bool ours)
+    {
+        foreach (KeyValuePair<ConfigDefinition, ConfigEntryBase> pair in config)
+        {
+            string text = TextOf(pair.Value);
+            if (text != null)
+            {
+                string context = ours
+                    ? KyKey.ContextOf(pair.Value)
+                    : KeyConflictRules.ContextForUnknown(text, modName);
+                owners.Add(new KeyOwner($"{modName}/{pair.Key.Section}/{pair.Key.Key}", modName, text, ours,
+                    pair.Value, context));
+            }
+        }
+
+        if (CoreLog.On)
+        {
+            ModLog.Verbose($"KeyScan.AddConfigKeys: {modName} (ours {ours}), {owners.Count} key setting(s) now");
+        }
     }
 
     // keys written into another mod's code (the hand-written list): only for plugins that are loaded

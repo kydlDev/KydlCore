@@ -56,7 +56,8 @@ internal static class KeyConflictTestHooks
     private static string ConflictContext(string op)
     {
         KeyTestHooks.LabKey.Context(op == "none" ? null : "pump");
-        _twin.Context(op == "none" ? null : op == "same" ? "pump" : "kiln");
+        string twin = op == "same" ? "pump" : "kiln";
+        _twin.Context(op == "none" ? null : twin);
         string result = ConflictCount();
         ModLog.Verbose($"KeyConflictTestHooks.ConflictContext({op}): returns {result}");
         return result;

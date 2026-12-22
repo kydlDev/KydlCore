@@ -22,6 +22,10 @@ public sealed class KyOutline : MonoBehaviour
 {
     private const string ShaderName = "KydlCore/Outline";
     private const float RescanSeconds = 0.5f;
+    private const int ClearQueue = 3099; // just before, at and after Unity's Transparent + 100: clear, mask, hull
+    private const int MaskQueue = 3100;
+    private const int HullQueue = 3101;
+    private const float AllColorChannels = 15f;
     private static readonly int ColorId = Shader.PropertyToID("_Color");
     private static readonly int WidthId = Shader.PropertyToID("_Width");
     private static readonly int ZTestId = Shader.PropertyToID("_ZTest");
@@ -54,7 +58,7 @@ public sealed class KyOutline : MonoBehaviour
     {
         if (CoreLog.On)
         {
-            ModLog.Every("KyOutline.LateUpdate", 2d, $"KyOutline.LateUpdate: {_entries.Count} renderer(s) of {name}");
+            ModLog.Every("KyOutline.LateUpdate", CoreLog.Brief, $"KyOutline.LateUpdate: {_entries.Count} renderer(s) of {name}");
         }
 
         if (_hullMat != null && Time.time >= _nextRescan)
@@ -111,6 +115,10 @@ public sealed class KyOutline : MonoBehaviour
         else if (target != null)
         {
             Hide(target);
+        }
+        else
+        {
+            // no object: there is no outline to show or hide
         }
 
         ModLog.Verbose($"KyOutline.Show: '{(target == null ? "<none>" : target.name)}' width={widthPixels} -> " +
@@ -253,24 +261,24 @@ public sealed class KyOutline : MonoBehaviour
         if (shader != null && _hullMat == null)
         {
             string prefix = KyOutlineRules.ClonePrefix;
-            _clearMat = new Material(shader) { name = prefix + "ClearMat", renderQueue = 3099 };
+            _clearMat = new Material(shader) { name = prefix + "ClearMat", renderQueue = ClearQueue };
             _clearMat.SetFloat(CullId, (float)CullMode.Off);
             _clearMat.SetFloat(StencilCompId, (float)CompareFunction.Always);
             _clearMat.SetFloat(StencilOpId, (float)StencilOp.Zero);
             _clearMat.SetFloat(ColorMaskId, 0f);
 
-            _maskMat = new Material(shader) { name = prefix + "MaskMat", renderQueue = 3100 };
+            _maskMat = new Material(shader) { name = prefix + "MaskMat", renderQueue = MaskQueue };
             _maskMat.SetFloat(CullId, (float)CullMode.Back);
             _maskMat.SetFloat(StencilCompId, (float)CompareFunction.Always);
             _maskMat.SetFloat(StencilOpId, (float)StencilOp.Replace);
             _maskMat.SetFloat(ColorMaskId, 0f);
             _maskMat.SetFloat(WidthId, 0f);
 
-            _hullMat = new Material(shader) { name = prefix + "HullMat", renderQueue = 3101 };
+            _hullMat = new Material(shader) { name = prefix + "HullMat", renderQueue = HullQueue };
             _hullMat.SetFloat(CullId, (float)CullMode.Front);
             _hullMat.SetFloat(StencilCompId, (float)CompareFunction.NotEqual);
             _hullMat.SetFloat(StencilOpId, (float)StencilOp.Keep);
-            _hullMat.SetFloat(ColorMaskId, 15f);
+            _hullMat.SetFloat(ColorMaskId, AllColorChannels);
         }
 
         ModLog.Verbose($"KyOutline.EnsureMaterials: shader={shader != null} materials={_hullMat != null}");
@@ -379,7 +387,7 @@ public sealed class KyOutline : MonoBehaviour
 
             if (CoreLog.On)
             {
-                ModLog.Every("KyOutline.Entry.SetEnabled", 2d, $"KyOutline.Entry.SetEnabled: on={on}");
+                ModLog.Every("KyOutline.Entry.SetEnabled", CoreLog.Brief, $"KyOutline.Entry.SetEnabled: on={on}");
             }
         }
 

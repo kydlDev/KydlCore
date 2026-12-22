@@ -25,6 +25,11 @@ internal static class KeyConflictWindow
     private const string WindowId = "key-conflicts";
     private const int CheckSize = 24;
     private const float NameShare = 55f;
+    private const int BarPadY = 8;
+    private const int BarPadX = 14;
+    private const int RowGap = 4;
+    private const int BoxGap = 8;
+    private const float DisabledOpacity = 0.4f;
     private static readonly HashSet<string> Checked = new();
     private static KyWindow _window;
     private static Button _dismiss;
@@ -55,10 +60,10 @@ internal static class KeyConflictWindow
         bar.style.flexShrink = 0;
         bar.style.borderTopWidth = 1;
         bar.style.borderTopColor = UiKit.Border;
-        UiKit.Pad(bar, 8, 14);
+        UiKit.Pad(bar, BarPadY, BarPadX);
         _dismiss = UiControls.Button(Loc.T("kydlcore_keyclash_dismiss"), DismissChecked);
         _dismiss.SetEnabled(false);
-        _dismiss.style.opacity = 0.4f;
+        _dismiss.style.opacity = DisabledOpacity;
         bar.Add(_dismiss);
         bar.Add(UiControls.Button(Loc.T("kydlcore_keyclash_close"), () => _window?.Close(), true));
         ModLog.Verbose("KeyConflictWindow.BuildBar: do not remind me (left), Close (right)");
@@ -78,7 +83,7 @@ internal static class KeyConflictWindow
         _dismiss?.SetEnabled(any);
         if (_dismiss != null)
         {
-            _dismiss.style.opacity = any ? 1f : 0.4f;
+            _dismiss.style.opacity = any ? 1f : DisabledOpacity;
         }
 
         ModLog.Verbose($"KeyConflictWindow.ShowDismissState: {Checked.Count} setting(s) checked");
@@ -118,8 +123,8 @@ internal static class KeyConflictWindow
         row.style.flexDirection = FlexDirection.Row;
         row.style.alignItems = Align.Center;
         row.style.flexShrink = 0;
-        row.style.marginTop = 4;
-        row.style.marginBottom = 4;
+        row.style.marginTop = RowGap;
+        row.style.marginBottom = RowGap;
         row.Add(owner.Ours ? CheckBox(owner) : Spacer());
         Label name = UiKit.Label(KeyConflictRules.Display(owner), UiKit.NameSize, UiKit.NameColor);
         name.style.width = Length.Percent(NameShare);
@@ -139,7 +144,7 @@ internal static class KeyConflictWindow
     private static VisualElement Spacer()
     {
         var space = new VisualElement();
-        space.style.width = CheckSize + 8;
+        space.style.width = CheckSize + BoxGap;
         space.style.flexShrink = 0;
         ModLog.Verbose("KeyConflictWindow.Spacer: returns a gap for a setting of another mod");
         return space;
@@ -163,7 +168,7 @@ internal static class KeyConflictWindow
         box.style.width = CheckSize;
         box.style.height = CheckSize;
         box.style.flexShrink = 0;
-        box.style.marginRight = 8;
+        box.style.marginRight = BoxGap;
         ModLog.Verbose($"KeyConflictWindow.CheckBox: returns the box of {owner.Id}");
         return box;
     }

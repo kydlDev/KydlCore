@@ -263,38 +263,41 @@ internal static partial class KeyHintPanels
     /// </summary>
     internal static string Describe()
     {
+        string text = "no panel shown";
         foreach (KeyValuePair<string, GameObject> p in Panels)
         {
-            if (p.Value == null || !p.Value.activeSelf)
+            if (p.Value != null && p.Value.activeSelf)
             {
-                continue;
+                text = $"item {p.Key}; {DescribePanel(p.Value.GetComponent<UIInputHint>())}";
+                break;
             }
-
-            UIInputHint input = p.Value.GetComponent<UIInputHint>();
-
-            string Side(GameObject side)
-            {
-                if (CoreLog.On)
-                {
-                    ModLog.Every("KeyHintPanels.Side:212", CoreLog.Brief, "KeyHintPanels.Side");
-                }
-
-                return side == null
-                    ? "<none>"
-                    : string.Join(" | ", side.GetComponentsInChildren<TMP_Text>(true).Select(t => t.text));
-            }
-
-            int live = input == null ? 0 : input.m_inputLayoutSettings.Count(e => e != null && e.m_hintObject != null);
-            int all = input == null ? 0 : input.m_inputLayoutSettings.Count;
-            string text =
-                $"item {p.Key}; keys: {Side(input?.m_mouseKeyboardHint)}; pad: {Side(input?.m_gamepadHint)}; " +
-                $"layouts {live}/{all} live";
-            ModLog.Verbose($"KeyHintPanels.Describe: {text}");
-            return text;
         }
 
-        ModLog.Verbose($"KeyHintPanels.Describe: no panel shown ({Panels.Count} built)");
-        return "no panel shown";
+        ModLog.Verbose($"KeyHintPanels.Describe: {text} ({Panels.Count} built)");
+        return text;
+    }
+
+    private static string DescribePanel(UIInputHint input)
+    {
+        string described = "keys: <none>; pad: <none>; layouts 0/0 live";
+        if (input != null)
+        {
+            int live = input.m_inputLayoutSettings.Count(e => e != null && e.m_hintObject != null);
+            described = $"keys: {TextsOf(input.m_mouseKeyboardHint)}; pad: {TextsOf(input.m_gamepadHint)}; " +
+                        $"layouts {live}/{input.m_inputLayoutSettings.Count} live";
+        }
+
+        ModLog.Verbose($"KeyHintPanels.DescribePanel: returns {described}");
+        return described;
+    }
+
+    private static string TextsOf(GameObject side)
+    {
+        string texts = side == null
+            ? "<none>"
+            : string.Join(" | ", side.GetComponentsInChildren<TMP_Text>(true).Select(t => t.text));
+        ModLog.Verbose($"KeyHintPanels.TextsOf: returns {texts}");
+        return texts;
     }
 
     private static bool CannotAim(Player p)

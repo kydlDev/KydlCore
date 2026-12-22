@@ -3,6 +3,7 @@
 // Each read carries the situation it came from (the game class whose method ran it), so two reads in different
 // situations are not a pair.
 
+using System;
 using System.Collections.Generic;
 using KydlCore.Core;
 
@@ -74,22 +75,17 @@ internal sealed class KeyReadLog
 
         if (!list.Exists(r => r.Mod == mod))
         {
+            var reader = new Reader(mod, context, ours);
             foreach (Reader other in list)
             {
-                if ((other.Ours || ours) && (other.Context == null || context == null || other.Context == context))
+                ObservedClash clash = ClashOf(key, other, reader);
+                if (clash != null && _known.Add(clash.Line))
                 {
-                    bool otherFirst = string.CompareOrdinal(other.Mod, mod) <= 0;
-                    ObservedClash clash = otherFirst
-                        ? new ObservedClash(key, other.Mod, mod, other.Context, context)
-                        : new ObservedClash(key, mod, other.Mod, context, other.Context);
-                    if (_known.Add(clash.Line))
-                    {
-                        found.Add(clash);
-                    }
+                    found.Add(clash);
                 }
             }
 
-            list.Add(new Reader(mod, context, ours));
+            list.Add(reader);
         }
 
         if (CoreLog.On)
@@ -99,6 +95,31 @@ internal sealed class KeyReadLog
         }
 
         return found;
+    }
+
+    /// <summary>
+    ///     Expected outcome: the pair in alphabetical order, or null when none of both is a KydlDev mod or they read
+    ///     the key in different situations.
+    /// </summary>
+    private static ObservedClash ClashOf(string key, Reader other, Reader reader)
+    {
+        bool together = other.Context == null || reader.Context == null || other.Context == reader.Context;
+        ObservedClash clash = null;
+        if (together && (other.Ours || reader.Ours))
+        {
+            bool otherFirst = string.CompareOrdinal(other.Mod, reader.Mod) <= 0;
+            Reader first = otherFirst ? other : reader;
+            Reader second = otherFirst ? reader : other;
+            clash = new ObservedClash(key, first.Mod, second.Mod, first.Context, second.Context);
+        }
+
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KeyReadLog.ClashOf", CoreLog.Brief,
+                $"KeyReadLog.ClashOf({key}, {other.Mod}, {reader.Mod}): returns {clash?.Line ?? "none"}");
+        }
+
+        return clash;
     }
 
     /// <summary>
@@ -121,12 +142,19 @@ internal sealed class KeyReadLog
     /// </summary>
     internal static ObservedClash Parse(string line)
     {
+        const int plainParts = 3;
+        const int partsWithContexts = 5;
         string[] p = (line ?? string.Empty).Split('|');
-        bool ok = (p.Length == 3 || p.Length == 5) && p[0].Length > 0 && p[1].Length > 0 && p[2].Length > 0;
-        ObservedClash clash = ok
-            ? new ObservedClash(p[0], p[1], p[2], p.Length == 5 ? p[3] : null,
-                p.Length == 5 ? p[4] : null)
-            : null;
+        bool withContexts = p.Length == partsWithContexts;
+        bool ok = (withContexts || p.Length == plainParts) && Array.IndexOf(p, string.Empty, 0, plainParts) < 0;
+        ObservedClash clash = null;
+        if (ok)
+        {
+            string contextA = withContexts ? p[plainParts] : null;
+            string contextB = withContexts ? p[plainParts + 1] : null;
+            clash = new ObservedClash(p[0], p[1], p[2], contextA, contextB);
+        }
+
         if (CoreLog.On)
         {
             CoreLog.Every("KeyReadLog.Parse", CoreLog.Brief,

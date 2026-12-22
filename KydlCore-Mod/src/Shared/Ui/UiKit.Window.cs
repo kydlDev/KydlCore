@@ -27,7 +27,7 @@ public static partial class UiKit
     private const float Plus80 = 80f;
 
     // the close button shows a glyph, not a word: nothing to translate, and the shared kit needs no mod's UiText table
-    private const string CloseGlyph = "X";
+    private static readonly string CloseGlyph = "X"; // a sign, not a text to translate
 
     // --- window
     // ---------------------------------------------------------------------------------------------------------------
