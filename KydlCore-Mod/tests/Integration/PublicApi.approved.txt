@@ -729,6 +729,7 @@ static class KydlCore.Features.Hub.Contracts.KyHub
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::Open()
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::Open(System.String)
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::Open(System.String,System.String)
+  method System.Void KydlCore.Features.Hub.Contracts.KyHub::OpenGroup(System.String,System.String)
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::SetModTitle(System.String,System.String)
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::SetModTitle(System.String,System.String,UnityEngine.Sprite)
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::add_TabShown(System.EventHandler`1<KydlCore.Common.KyTabShownEventArgs>)

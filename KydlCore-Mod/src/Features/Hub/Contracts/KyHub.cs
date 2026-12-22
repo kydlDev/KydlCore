@@ -206,6 +206,16 @@ public static class KyHub
     }
 
     /// <summary>
+    ///     Opens the hub on one settings tab of a mod (the tab of a config category, for example "Brush"). An unknown
+    ///     tab opens the hub on the last page.
+    /// </summary>
+    public static void OpenGroup(string modGuid, string group)
+    {
+        ModLog.Verbose($"KyHub.OpenGroup: {modGuid} / {group}");
+        Open(modGuid, HubModel.PartId(HubModel.AutoTabId, group));
+    }
+
+    /// <summary>
     ///     Says who sees one settings tab (a category of a mod's config): while isible answers false the tab is left
     ///     out of the hub, for example an "Admin" category for admins only. Asked each time the hub opens; null shows
     ///     the tab again. Returns false for a blank GUID or tab name.
