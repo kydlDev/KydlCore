@@ -24,8 +24,8 @@ public sealed class KyBleed : StatusEffect
     [SerializeField] private int m_ticksTotal;
 
     private Character _attacker;
-    private int _ticksDone;
     private float _tickTimer;
+    private int _ticksDone;
 
     /// <summary>Damage of one tick (one tick a second).</summary>
     public float DamagePerTick => m_damagePerTick;
@@ -59,7 +59,7 @@ public sealed class KyBleed : StatusEffect
         if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyBleed.RunningOn({CoreLog.Shown(character)}): " +
-                $"{(running != null ? running.name : "none")}");
+                           $"{(running != null ? running.name : "none")}");
         }
 
         return running;
@@ -87,8 +87,9 @@ public sealed class KyBleed : StatusEffect
         ModLog.Verbose("KyBleed.Setup: started on " + CoreLog.Shown(character) + ": " + Describe());
     }
 
-    /// <summary>Hit again with the same weapon: a running bleeding is left alone, a finished one starts
-    /// again.</summary>
+    /// <summary>
+    ///     Hit again with the same weapon: a running bleeding is left alone, a finished one starts again.
+    /// </summary>
     public override void ResetTime()
     {
         if (!IsBleeding)
@@ -124,7 +125,7 @@ public sealed class KyBleed : StatusEffect
         if (CoreLog.IsOn())
         {
             ModLog.Every("KyBleed.UpdateStatusEffect", LogSeconds, $"KyBleed.UpdateStatusEffect: tick {due}: " +
-                $"{Describe()}");
+                                                                   $"{Describe()}");
         }
     }
 
@@ -145,8 +146,10 @@ public sealed class KyBleed : StatusEffect
         m_character.ApplyDamage(hit, true, false);
     }
 
-    private string Describe() =>
-        "bleeding '" + name + "' " + _ticksDone + "/" + m_ticksTotal + " ticks of " +
-        m_damagePerTick.ToString("0.#", CultureInfo.InvariantCulture) + " damage, attacker " +
-        (_attacker != null ? _attacker.name : "none");
+    private string Describe()
+    {
+        return "bleeding '" + name + "' " + _ticksDone + "/" + m_ticksTotal + " ticks of " +
+               m_damagePerTick.ToString("0.#", CultureInfo.InvariantCulture) + " damage, attacker " +
+               (_attacker != null ? _attacker.name : "none");
+    }
 }

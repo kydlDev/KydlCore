@@ -4,7 +4,6 @@ using System;
 using System.Globalization;
 using UnityEngine;
 using UnityEngine.UIElements;
-using KydlCore.Core;
 
 namespace KydlCore.Ui;
 
@@ -124,7 +123,7 @@ public sealed class KyViewer
 
         UiLog.Verbose("KyViewer.Show: '" + modelId + "' '" + title + "', view " + (keepView ? "kept" : "reset") +
                       ", model " + (shown ? "shown" : "NOT shown (see the KyViewerRig lines above)"));
-        var showResult = shown;
+        bool showResult = shown;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewer.Show: returns {showResult}");
@@ -333,10 +332,10 @@ public sealed class KyViewer
     {
         if (UiLog.IsOn())
         {
-            UiLog.Verbose($"KyViewer.FrameHeightPx()");
+            UiLog.Verbose("KyViewer.FrameHeightPx()");
         }
 
-        var frameHeightPx = Root.contentRect.height;
+        float frameHeightPx = Root.contentRect.height;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewer.FrameHeightPx: returns {frameHeightPx}");
@@ -390,7 +389,7 @@ public sealed class KyViewer
     {
         if (UiLog.IsOn())
         {
-            UiLog.Verbose($"KyViewer.PixelsPerPoint()");
+            UiLog.Verbose("KyViewer.PixelsPerPoint()");
         }
 
         PanelSettings s = UiKit.Settings;
@@ -405,7 +404,7 @@ public sealed class KyViewer
         }
 
         float height = s.targetTexture != null ? s.targetTexture.height : Screen.height;
-        var clamp = Mathf.Clamp(height / s.referenceResolution.y, MinUiScale, MaxUiScale);
+        float clamp = Mathf.Clamp(height / s.referenceResolution.y, MinUiScale, MaxUiScale);
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewer.PixelsPerPoint: returns {clamp}");

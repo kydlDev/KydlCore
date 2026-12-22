@@ -1,7 +1,6 @@
 // KyViewerMath.cs - Pure float math of the 3D viewer: how far the camera stands so the model fits, zoom / pitch limits,
 
 using System;
-using KydlCore.Core;
 
 namespace KydlCore.Ui;
 
@@ -34,7 +33,7 @@ internal static class KyViewerMath
             UiLog.Verbose($"KyViewerMath.Over(v={v}, low={low}, fallback={fallback})");
         }
 
-        var over = v > low && !float.IsInfinity(v) ? v : fallback;
+        float over = v > low && !float.IsInfinity(v) ? v : fallback;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerMath.Over: returns {over}");
@@ -51,7 +50,7 @@ internal static class KyViewerMath
             UiLog.Verbose($"KyViewerMath.AtLeast(v={v}, low={low}, fallback={fallback})");
         }
 
-        var atLeast = v >= low && !float.IsInfinity(v) ? v : fallback;
+        float atLeast = v >= low && !float.IsInfinity(v) ? v : fallback;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerMath.AtLeast: returns {atLeast}");
@@ -120,7 +119,7 @@ internal static class KyViewerMath
             return 0f;
         }
 
-        var clampPitch = Math.Max(-limit, Math.Min(limit, pitch));
+        float clampPitch = Math.Max(-limit, Math.Min(limit, pitch));
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerMath.ClampPitch: returns {clampPitch}");
@@ -158,7 +157,7 @@ internal static class KyViewerMath
             y += FullTurn;
         }
 
-        var wrapYaw = (float)y;
+        float wrapYaw = (float)y;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerMath.WrapYaw: returns {wrapYaw}");
@@ -197,7 +196,7 @@ internal static class KyViewerMath
         }
 
         double z = zoom * Math.Pow(factor, float.IsNaN(steps) ? 0f : steps);
-        var stepZoom = (float)Math.Max(min, Math.Min(max, z));
+        float stepZoom = (float)Math.Max(min, Math.Min(max, z));
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerMath.StepZoom: returns {stepZoom}");

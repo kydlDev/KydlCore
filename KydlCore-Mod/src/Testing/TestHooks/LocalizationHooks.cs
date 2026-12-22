@@ -1,7 +1,6 @@
 // LocalizationHooks.cs - KydlCore: test hooks for the F6 page and hub tab text in the player's language
 
 using System.Collections.Generic;
-using BepInEx.Configuration;
 using KydlCore.Bootstrap;
 using KydlCore.Common;
 using KydlCore.Core;

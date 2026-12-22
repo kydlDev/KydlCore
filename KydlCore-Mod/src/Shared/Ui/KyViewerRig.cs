@@ -4,9 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
-using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
-using KydlCore.Core;
 
 namespace KydlCore.Ui;
 
@@ -54,8 +52,8 @@ internal sealed partial class KyViewerRig : IDisposable
     private readonly Action<string> _log;
 
     private readonly Func<string, GameObject> _makeModel;
-    private readonly GameObject _pivot;
     private readonly Vector3 _park;
+    private readonly GameObject _pivot;
     private readonly string _rigName;
     private readonly KyViewerSettings _settings;
     private readonly bool _upright;
@@ -114,6 +112,42 @@ internal sealed partial class KyViewerRig : IDisposable
 
     /// The picture the view shows (null until Resize made it).
     internal Texture Texture => _texture;
+
+    public void Dispose()
+    {
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose("KyViewerRig.Dispose()");
+        }
+
+        if (_root == null)
+        {
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose("KyViewerRig.Dispose: returns");
+            }
+
+            return;
+        }
+
+        if (_camera != null)
+        {
+            _camera.targetTexture = null;
+        }
+
+        if (_texture != null)
+        {
+            _texture.Release();
+            Object.Destroy(_texture);
+            _texture = null;
+        }
+
+        Object.Destroy(_root); // camera, lights and model are its children
+        _root = null;
+        _model = null;
+        _camera = null;
+        Log("KyViewerRig: disposed after " + _renders + " render(s)");
+    }
 
     /// Shows that model (removes the one before). Expected outcome: whether a model is shown.
     internal bool Show(string modelId)
@@ -278,7 +312,7 @@ internal sealed partial class KyViewerRig : IDisposable
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerRig.Render(yawDeg={yawDeg}, pitchDeg={pitchDeg}, zoom={zoom}, panX={panX}, " +
-                $"panY={panY}, panZ={panZ})");
+                          $"panY={panY}, panZ={panZ})");
         }
 
         if (_root == null || _texture == null)
@@ -287,7 +321,7 @@ internal sealed partial class KyViewerRig : IDisposable
             if (UiLog.IsOn())
             {
                 UiLog.Verbose($"KyViewerRig.Render: returns false - inputs (yawDeg={yawDeg}, pitchDeg={pitchDeg}, " +
-                    $"zoom={zoom}, panX={panX}, panY={panY}, panZ={panZ})");
+                              $"zoom={zoom}, panX={panX}, panY={panY}, panZ={panZ})");
             }
 
             return false;
@@ -326,46 +360,10 @@ internal sealed partial class KyViewerRig : IDisposable
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerRig.Render: returns true - inputs (yawDeg={yawDeg}, pitchDeg={pitchDeg}, " +
-                $"zoom={zoom}, panX={panX}, panY={panY}, panZ={panZ})");
+                          $"zoom={zoom}, panX={panX}, panY={panY}, panZ={panZ})");
         }
 
         return true;
-    }
-
-    public void Dispose()
-    {
-        if (UiLog.IsOn())
-        {
-            UiLog.Verbose($"KyViewerRig.Dispose()");
-        }
-
-        if (_root == null)
-        {
-            if (UiLog.IsOn())
-            {
-                UiLog.Verbose("KyViewerRig.Dispose: returns");
-            }
-
-            return;
-        }
-
-        if (_camera != null)
-        {
-            _camera.targetTexture = null;
-        }
-
-        if (_texture != null)
-        {
-            _texture.Release();
-            Object.Destroy(_texture);
-            _texture = null;
-        }
-
-        Object.Destroy(_root); // camera, lights and model are its children
-        _root = null;
-        _model = null;
-        _camera = null;
-        Log("KyViewerRig: disposed after " + _renders + " render(s)");
     }
 
     private static string F(float v)
@@ -375,7 +373,7 @@ internal sealed partial class KyViewerRig : IDisposable
             UiLog.Verbose($"KyViewerRig.F(v={v})");
         }
 
-        var toString = v.ToString("0.###", CultureInfo.InvariantCulture);
+        string toString = v.ToString("0.###", CultureInfo.InvariantCulture);
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerRig.F: returns {toString}");
@@ -391,7 +389,7 @@ internal sealed partial class KyViewerRig : IDisposable
             UiLog.Verbose($"KyViewerRig.V(v={v})");
         }
 
-        var vResult = "(" + F(v.x) + ", " + F(v.y) + ", " + F(v.z) + ")";
+        string vResult = "(" + F(v.x) + ", " + F(v.y) + ", " + F(v.z) + ")";
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerRig.V: returns {vResult}");

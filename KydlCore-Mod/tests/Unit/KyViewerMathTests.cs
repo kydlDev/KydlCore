@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using KydlCore.Ui;
 
 namespace KydlCore.Tests.Unit;
@@ -404,12 +405,12 @@ public class KyViewerMathTests
     [Test]
     public void SettingsRange_HoldsItsEndsAndTheDefaults()
     {
-        KyViewerSettings low = KyViewerSettings.Lowest();
-        KyViewerSettings high = KyViewerSettings.Highest();
+        var low = KyViewerSettings.Lowest();
+        var high = KyViewerSettings.Highest();
         var normal = new KyViewerSettings();
         using (Assert.EnterMultipleScope())
         {
-            foreach (System.Reflection.PropertyInfo p in typeof(KyViewerSettings).GetProperties())
+            foreach (PropertyInfo p in typeof(KyViewerSettings).GetProperties())
             {
                 float value = (float)p.GetValue(normal);
                 Assert.That((float)p.GetValue(low), Is.LessThan(value), p.Name + " lowest");

@@ -64,7 +64,7 @@ internal sealed partial class KyViewerRig
 
         Log("KyViewerRig: prepared model '" + model.name + "': " + renderers + " renderer(s) on layer " + _layer +
             ", " + colliders + " collider(s) off");
-        var prepare = renderers;
+        int prepare = renderers;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerRig.Prepare: returns {prepare}");
@@ -98,7 +98,7 @@ internal sealed partial class KyViewerRig
             b.Encapsulate(rs[i].bounds);
         }
 
-        var worldBoundsResult = b;
+        Bounds worldBoundsResult = b;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerRig.WorldBounds: returns {worldBoundsResult}");
