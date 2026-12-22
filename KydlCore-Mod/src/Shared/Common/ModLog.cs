@@ -55,7 +55,7 @@ public static partial class ModLog
     public static bool DebugOn
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
-        get => IsDebugOn(ModContexts.For(Assembly.GetCallingAssembly()));
+        get => ModContexts.AnyDebugOn() && IsDebugOn(ModContexts.For(Assembly.GetCallingAssembly()));
     }
     // ----------------------------------------------------------------------------------------------------------------
 
@@ -131,6 +131,11 @@ public static partial class ModLog
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static void Verbose(string entry)
     {
+        if (!ModContexts.AnyDebugOn())
+        {
+            return; // finding the calling mod walks the stack (4-8 us): not for a line nobody writes
+        }
+
         ModContext c = ModContexts.For(Assembly.GetCallingAssembly());
         if (IsDebugOn(c))
         {
@@ -142,6 +147,11 @@ public static partial class ModLog
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static void VerboseWarn(string entry)
     {
+        if (!ModContexts.AnyDebugOn())
+        {
+            return;
+        }
+
         ModContext c = ModContexts.For(Assembly.GetCallingAssembly());
         if (IsDebugOn(c))
         {

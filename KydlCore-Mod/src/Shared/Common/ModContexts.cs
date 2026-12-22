@@ -17,6 +17,7 @@ public static class ModContexts
 
     private static readonly object Gate = new();
     private static readonly Dictionary<Assembly, ModContext> ByAssembly = new();
+    private static volatile ModContext[] _all = Array.Empty<ModContext>();
     private static volatile Last _last; // a mod logs thousands of times in a row: the previous answer is the answer
 
     /// Expected outcome: the one context of this assembly (created on first use, named after the assembly).
@@ -39,11 +40,27 @@ public static class ModContexts
             {
                 ctx = new ModContext(assembly.GetName().Name);
                 ByAssembly[assembly] = ctx;
+                var all = new List<ModContext>(ByAssembly.Values);
+                _all = all.ToArray();
             }
 
             _last = new Last { Asm = assembly, Ctx = ctx };
             return ctx;
         }
+    }
+
+    /// Expected outcome: true when at least one mod writes debug lines now (read live: the switch can change any time).
+    internal static bool AnyDebugOn()
+    {
+        foreach (ModContext c in _all)
+        {
+            if (c.DebugOn != null && ModLog.IsDebugOn(c))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// Test support: puts every context back to "never used" (name = assembly name, no log source, no session line,
@@ -68,7 +85,7 @@ public static class ModContexts
                 c.English = new Dictionary<string, string>();
             }
 
-            return true;
+            return ModLog.ForgetTaken();
         }
     }
 
@@ -88,7 +105,7 @@ public static class ModContexts
                 }
             }
 
-            return true;
+            return ModLog.ForgetTaken();
         }
     }
 

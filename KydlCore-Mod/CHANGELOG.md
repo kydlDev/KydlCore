@@ -3,6 +3,7 @@
 ## 1.3.0
 
 ### New
+- Less work per frame for every KydlDev mod while debug logging is off: a debug line that nobody writes is refused before KydlCore looks up which mod asked.
 - The log never holds the full address of a Discord webhook any more: every line a KydlDev mod writes shows `/api/webhooks/(hidden)` instead. Whoever has such an address can post in that channel, and players share their logs.
 - The texts of a mod's config entries (name, description, section) can be translated: a mod calls `KyConfigText.Register(Config)` once and the F6 hub page shows the translated texts from the mod's translation file (`config/<Mod>/translation/English.json` lists every section name, setting name, description and drop-down value; a player copies it to German.json and so on). The .cfg file itself is never changed: keys and values stay English. KydlCore's own settings are translatable this way too.
 - The tab names of the hub (General, DebugLog, Settings, KY-Items, Materials and a mod's own tabs, registered with `KyConfigText.RegisterTabs`) are translated the same way.

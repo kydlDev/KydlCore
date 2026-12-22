@@ -85,6 +85,46 @@ public sealed class ModLogDiagnosticsTests : IDisposable
         }
     }
 
+    /// While no mod writes debug lines a taken key is refused before the calling mod is looked up; the answers stay the
+    /// same as with the lookup.
+    [Test]
+    public void Every_DebugOff_TakesAKeyOncePerInterval()
+    {
+        _debug = false;
+        bool dueBefore = (bool)ModAssembly.Call(LogType, "IsDue", "quiet.key", 60d);
+        bool first = (bool)ModAssembly.Call(LogType, "Every", "quiet.key", 60d, "one");
+        bool second = (bool)ModAssembly.Call(LogType, "Every", "quiet.key", 60d, "two");
+        bool dueAfter = (bool)ModAssembly.Call(LogType, "IsDue", "quiet.key", 60d);
+        bool other = (bool)ModAssembly.Call(LogType, "IsDue", "another.key", 60d);
+        bool noInterval = (bool)ModAssembly.Call(LogType, "Every", "quiet.key", 0d, "three");
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(dueBefore, Is.True);
+            Assert.That(first, Is.True);
+            Assert.That(second, Is.False);
+            Assert.That(dueAfter, Is.False);
+            Assert.That(other, Is.True);
+            Assert.That(noInterval, Is.True);
+            Assert.That(Written(), Is.Empty);
+        }
+    }
+
+    [Test]
+    public void SwitchingDebugOn_WritesTheNextLine_AtOnce()
+    {
+        _debug = false;
+        ModAssembly.Call(LogType, "Verbose", "not written");
+        _debug = true;
+        ModAssembly.Call(LogType, "Verbose", "written");
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(Written(), Has.Count.EqualTo(1));
+            Assert.That(Written()[0], Does.EndWith("written"));
+        }
+    }
+
     [Test]
     public void State_DebugOff_WritesNothing()
     {

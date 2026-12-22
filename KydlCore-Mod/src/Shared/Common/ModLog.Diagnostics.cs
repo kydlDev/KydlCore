@@ -2,6 +2,7 @@
 // showed in lines added
 
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
@@ -23,6 +24,9 @@ namespace KydlCore.Common;
 public static partial class ModLog
 {
     private const string WebhookPath = "/api/webhooks/";
+
+    // When a status key was last taken by any mod: the quick answer while no mod writes debug lines (JustTaken).
+    private static readonly Dictionary<string, double> TakenLast = new();
 
     private static readonly Regex WebhookAddress = new(WebhookPath + @"[^\s""',)\]]+",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1d));
@@ -84,6 +88,11 @@ public static partial class ModLog
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool Every(string key, double seconds, string entry)
     {
+        if (JustTaken(key, seconds))
+        {
+            return false;
+        }
+
         ModContext c = ModContexts.For(Assembly.GetCallingAssembly());
         bool due = TakeDue(c, key, seconds);
         if (due)
@@ -103,11 +112,57 @@ public static partial class ModLog
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool IsDue(string key, double seconds)
     {
+        if (JustTaken(key, seconds))
+        {
+            return false;
+        }
+
         ModContext c = ModContexts.For(Assembly.GetCallingAssembly());
         lock (c.RepeatLock)
         {
             return !c.EveryLast.TryGetValue(key ?? "", out double last) ||
                    Clock.Elapsed.TotalSeconds - last >= Math.Max(0, seconds);
+        }
+    }
+
+    /// <summary>
+    ///     The answer for code that runs every frame while no mod writes debug lines: finding the calling mod walks the
+    ///     stack (4-8 us per call, WSADMounts 2026-12-22), so a key that was taken inside its interval is refused
+    ///     before that. Two mods with the same key then share one slot; that only thins out the flight recorder.
+    /// </summary>
+    private static bool JustTaken(string key, double seconds)
+    {
+        if (ModContexts.AnyDebugOn())
+        {
+            return false;
+        }
+
+        lock (TakenLast)
+        {
+            return TakenLast.TryGetValue(key ?? "", out double last) && Clock.Elapsed.TotalSeconds - last < seconds;
+        }
+    }
+
+    /// Test support: every status key is due again. Expected outcome: true.
+    internal static bool ForgetTaken()
+    {
+        lock (TakenLast)
+        {
+            TakenLast.Clear();
+            return TakenLast.Count == 0;
+        }
+    }
+
+    private static void NoteTaken(string key, double now)
+    {
+        lock (TakenLast)
+        {
+            if (TakenLast.Count > MaxRemembered)
+            {
+                TakenLast.Clear();
+            }
+
+            TakenLast[key] = now;
         }
     }
 
@@ -126,6 +181,7 @@ public static partial class ModLog
                 }
 
                 c.EveryLast[k] = now;
+                NoteTaken(k, now);
             }
 
             return due;
