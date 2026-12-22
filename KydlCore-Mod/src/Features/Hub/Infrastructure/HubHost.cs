@@ -280,7 +280,10 @@ internal static class HubHost
             var names = new List<string>();
             foreach (ConfigGroups.Group g in groups)
             {
-                names.Add(g.Name);
+                if (KyHub.GroupVisible(guid, g.Name))
+                {
+                    names.Add(g.Name);
+                }
             }
 
             KyHub.Model.SplitTab(guid, HubModel.AutoTabId, names);

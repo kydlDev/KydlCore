@@ -348,10 +348,10 @@ internal static partial class KeyHintPanels
         }
     }
 
-    private static int FillRows(KyKeyHints.Panel panel, Transform keys, Transform pad, Transform padMouse)
+    private static int FillRows(KyKeyHint[] rows, Transform keys, Transform pad, Transform padMouse)
     {
         int padRows = 0;
-        foreach (KyKeyHint hint in panel.Hints)
+        foreach (KyKeyHint hint in rows)
         {
             if (keys != null)
             {
@@ -384,16 +384,18 @@ internal static partial class KeyHintPanels
         Transform[] sides = new[] { keys, pad, padMouse }.Where(x => x != null).ToArray();
         int dropped = DropDeadLayouts(input, sides);
         ClearChildren(sides);
-        int padRows = FillRows(panel, keys, pad, padMouse);
+        KyKeyHint[] rows = panel.Hints.Where(h => h.Visible == null || h.Visible()).ToArray();
+        int padRows = FillRows(rows, keys, pad, padMouse);
 
         root.SetActive(false);
         panel.Dirty = false;
         ModLog.Verbose(
-            $"KeyHintPanels.Build: panel for '{item}' with {panel.Hints.Length} row(s), {dropped} dead layout " +
+            $"KeyHintPanels.Build: panel for '{item}' with {rows.Length} of {panel.Hints.Length} row(s), {dropped} " +
+            $"dead layout " +
             $"entr(ies) dropped, {padRows} gamepad row(s): "
-            + string.Join(", ", panel.Hints.Select(h => $"{KeyText(h)}/{PadGlyph(h)}={h.Hint}")));
+            + string.Join(", ", rows.Select(h => $"{KeyText(h)}/{PadGlyph(h)}={h.Hint}")));
         ModLog.Check("KeyHintPanels: gamepad rows built", padRows,
-            pad != null && _basePad != null ? panel.Hints.Length : 0, 0, "rows");
+            pad != null && _basePad != null ? rows.Length : 0, 0, "rows");
         return root;
     }
 

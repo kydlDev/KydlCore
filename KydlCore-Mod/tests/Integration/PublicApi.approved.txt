@@ -199,6 +199,7 @@ sealed class KydlCore.Common.KyKeyHint
   method BepInEx.Configuration.ConfigEntry`1<UnityEngine.KeyCode> KydlCore.Common.KyKeyHint::get_Key()
   method KydlCore.Common.KyKey KydlCore.Common.KyKeyHint::get_Shortcut()
   method KydlCore.Common.KyPadCombo KydlCore.Common.KyKeyHint::get_PadCombo()
+  method System.Func`1<System.Boolean> KydlCore.Common.KyKeyHint::get_Visible()
   method System.String KydlCore.Common.KyKeyHint::get_Button()
   method System.String KydlCore.Common.KyKeyHint::get_GamepadButton()
   method System.String KydlCore.Common.KyKeyHint::get_Hint()
@@ -209,6 +210,7 @@ sealed class KydlCore.Common.KyKeyHint
   method System.Void KydlCore.Common.KyKeyHint::set_Key(BepInEx.Configuration.ConfigEntry`1<UnityEngine.KeyCode>)
   method System.Void KydlCore.Common.KyKeyHint::set_PadCombo(KydlCore.Common.KyPadCombo)
   method System.Void KydlCore.Common.KyKeyHint::set_Shortcut(KydlCore.Common.KyKey)
+  method System.Void KydlCore.Common.KyKeyHint::set_Visible(System.Func`1<System.Boolean>)
 static class KydlCore.Common.KyKeyHints
   method System.Boolean KydlCore.Common.KyKeyHints::Add(System.String,KydlCore.Common.KyKeyHint[])
   method System.Int32 KydlCore.Common.KyKeyHints::Redraw()
@@ -721,6 +723,7 @@ static class KydlCore.Features.Hub.Contracts.KyHub
   method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::SetGroupPanel(System.String,System.String,System.Func`1<UnityEngine.UIElements.VisualElement>)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::SetGroupPanel(System.String,System.String,System.Func`1<UnityEngine.UIElements.VisualElement>,System.Func`2<System.String,System.Boolean>)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::SetGroupPanel(System.String,System.String,System.Func`1<UnityEngine.UIElements.VisualElement>,System.Func`2<System.String,System.Boolean>,System.Boolean)
+  method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::SetGroupVisible(System.String,System.String,System.Func`1<System.Boolean>)
   method System.Boolean KydlCore.Features.Hub.Contracts.KyHub::get_IsOpen()
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::Close()
   method System.Void KydlCore.Features.Hub.Contracts.KyHub::Open()

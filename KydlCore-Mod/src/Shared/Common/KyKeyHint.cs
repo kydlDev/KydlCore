@@ -1,5 +1,6 @@
 // KyKeyHint.cs - One line of a panel: a key and what it does (KydlCore 1.2.0, D-104)
 
+using System;
 using BepInEx.Configuration;
 using UnityEngine;
 
@@ -41,4 +42,10 @@ public sealed class KyKeyHint
     ///     instead of <see cref="GamepadButton" />.
     /// </summary>
     public KyPadCombo PadCombo { get; set; }
+
+    /// <summary>
+    ///     Says whether the row is shown (null = always). Read when the panel is built: call
+    ///     <see cref="KyKeyHints.Redraw" /> after what it reads has changed.
+    /// </summary>
+    public Func<bool> Visible { get; set; }
 }
