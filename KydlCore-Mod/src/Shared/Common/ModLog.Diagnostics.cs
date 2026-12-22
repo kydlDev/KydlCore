@@ -4,6 +4,7 @@
 using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 
 namespace KydlCore.Common;
 
@@ -21,6 +22,11 @@ namespace KydlCore.Common;
 /// </summary>
 public static partial class ModLog
 {
+    private const string WebhookPath = "/api/webhooks/";
+
+    private static readonly Regex WebhookAddress = new(WebhookPath + @"[^\s""',)\]]+",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1d));
+
     /// <summary>
     ///     Raised for every CHECK OFF warning (mod context, the check's text). The flight recorder writes a dump.
     /// </summary>
@@ -173,5 +179,16 @@ public static partial class ModLog
             /* last resort */
             CaughtLog.Report("ModLog.RaiseCheckOff", e);
         }
+    }
+
+    /// <summary>
+    ///     Players share their logs, and whoever has the address of a Discord webhook can post in that channel.
+    ///     Expected outcome: the line without the part of the address that gives access.
+    /// </summary>
+    private static string HideSecrets(string entry)
+    {
+        return entry.IndexOf(WebhookPath, StringComparison.OrdinalIgnoreCase) < 0
+            ? entry
+            : WebhookAddress.Replace(entry, WebhookPath + "(hidden)");
     }
 }

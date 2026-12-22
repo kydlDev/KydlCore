@@ -102,7 +102,7 @@ public static partial class ModLog
     private static string Line(string entry)
     {
         return string.Format(CultureInfo.InvariantCulture, LineFormat,
-            TimeProvider.System.GetLocalNow().ToString(TimeFormat, CultureInfo.InvariantCulture), entry ?? "(null)");
+            TimeProvider.System.GetLocalNow().ToString(TimeFormat, CultureInfo.InvariantCulture), HideSecrets(entry ?? "(null)"));
     }
 
     // The public entry points resolve the calling mod with Assembly.GetCallingAssembly() (NoInlining keeps that the

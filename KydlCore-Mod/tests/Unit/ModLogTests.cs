@@ -52,6 +52,16 @@ public sealed class ModLogTests : IDisposable
     private static readonly Regex TimestampedLine =
         new(@"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3} - (?<msg>.*)$", RegexOptions.Singleline);
 
+    [TestCase("set to https://discord.com/api/webhooks/123/abc-DEF_9 (applied live)",
+        "set to https://discord.com/api/webhooks/(hidden) (applied live)")]
+    [TestCase("{\"a\":\"https://x.y/API/webhooks/1/t\",\"b\":2}", "{\"a\":\"https://x.y/api/webhooks/(hidden)\",\"b\":2}")]
+    [TestCase("webhooks are off", "webhooks are off")]
+    public void WebhookAddress_IsNeverWritten(string entry, string written)
+    {
+        ModAssembly.Call(LogType, "Info", entry);
+        Assert.That(_listener.Lines[_listener.Lines.Count - 1], Does.EndWith(" - " + written));
+    }
+
     private sealed class CaptureListener : ILogListener
     {
         public readonly List<LogLevel> Levels = new();
