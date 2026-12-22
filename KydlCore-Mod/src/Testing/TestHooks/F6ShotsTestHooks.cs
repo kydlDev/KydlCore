@@ -13,6 +13,7 @@ using KydlCore.Bootstrap;
 using KydlCore.Common;
 using KydlCore.Features.Hub.Contracts;
 using KydlCore.Features.Hub.Infrastructure;
+using KydlCore.Ui;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -155,18 +156,14 @@ internal static class F6ShotsTestHooks
         }
 
         VisualElement root = HubHost.ViewRoot;
-        ScrollView scroll = BiggestScroll(root);
-        float max = scroll == null
-            ? 0f
-            : Mathf.Max(0f, scroll.contentContainer.layout.height - scroll.contentViewport.layout.height);
-        float stride = scroll == null ? 1f : Mathf.Max(1f, scroll.contentViewport.layout.height - Overlap);
+        UiScroll scroll = BiggestScroll(root);
+        float view = scroll == null ? 0f : scroll.Root.layout.height;
+        float max = scroll == null ? 0f : Mathf.Max(0f, scroll.Content.layout.height - view);
+        float stride = Mathf.Max(1f, view - Overlap);
         for (int n = 0; n < MaxSteps; n++)
         {
             float offset = Mathf.Min(max, n * stride);
-            if (scroll != null)
-            {
-                scroll.scrollOffset = new Vector2(0f, offset);
-            }
+            scroll?.ScrollTo(offset);
 
             yield return null;
             CollectTexts(root, texts);
@@ -186,21 +183,14 @@ internal static class F6ShotsTestHooks
         }
     }
 
-    private static ScrollView BiggestScroll(VisualElement root)
+    // the scroll area of the page: KydlCore draws every page in its own UiScroll, never in Unity's ScrollView
+    private static UiScroll BiggestScroll(VisualElement root)
     {
-        ScrollView best = null;
-        if (root != null)
-        {
-            foreach (ScrollView s in root.Query<ScrollView>().ToList())
-            {
-                if (best == null || s.layout.height > best.layout.height)
-                {
-                    best = s;
-                }
-            }
-        }
-
-        ModLog.Verbose($"F6ShotsTestHooks.BiggestScroll: returns {(best == null ? "none" : best.name)}");
+        UiScroll best = root == null
+            ? null
+            : root.Query<VisualElement>().ToList().Select(element => element.userData).OfType<UiScroll>()
+                .OrderByDescending(area => area.Root.layout.height).FirstOrDefault();
+        ModLog.Verbose($"F6ShotsTestHooks.BiggestScroll: returns {(best == null ? "none" : best.Root.name)}");
         return best;
     }
 

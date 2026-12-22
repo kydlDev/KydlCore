@@ -248,7 +248,8 @@ public static class KyHub
         {
             // one mod's broken rule must not keep the hub from opening for the others; the tab stays hidden
             visible = false;
-            ModLog.Warn($"KyHub.GroupVisible: the rule of {modGuid} / {group} failed ({e.GetType().Name}: {e.Message})");
+            ModLog.Warn(
+                $"KyHub.GroupVisible: the rule of {modGuid} / {group} failed ({e.GetType().Name}: {e.Message})");
         }
 
         ModLog.Verbose($"KyHub.GroupVisible: {modGuid} / {group}, returns {visible}");
