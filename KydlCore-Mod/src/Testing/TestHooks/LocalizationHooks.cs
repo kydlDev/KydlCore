@@ -24,17 +24,7 @@ internal static class LocalizationHooks
     [TestHook("kc.cfgTextMissing")]
     private static int CfgTextMissing()
     {
-        ModContext ctx = Ctx;
-        int missing = 0;
-        foreach (string key in KyConfigText.Table(Plugin.Instance.Config, KyConfigText.ModSlug(ctx)).Keys)
-        {
-            if (!ctx.English.ContainsKey(key))
-            {
-                missing++;
-            }
-        }
-
-        return missing;
+        return TestLabSupport.ConfigTextsMissing(Ctx, Plugin.Instance.Config);
     }
 
     /// <summary>
@@ -43,7 +33,7 @@ internal static class LocalizationHooks
     [TestHook("kc.cfgTextCountAtLeast")]
     private static bool CfgTextCountAtLeast(int min)
     {
-        return KyConfigText.Table(Plugin.Instance.Config, KyConfigText.ModSlug(Ctx)).Count >= min;
+        return TestLabSupport.ConfigTextCount(Ctx, Plugin.Instance.Config) >= min;
     }
 
     /// <summary>
@@ -52,28 +42,7 @@ internal static class LocalizationHooks
     [TestHook("kc.cfgTextShown")]
     private static string CfgTextShown(string section, string key, string kind)
     {
-        ModContext ctx = Ctx;
-        string slug = KyConfigText.ModSlug(ctx);
-        var def = new ConfigDefinition(section, key);
-        if (!Plugin.Instance.Config.Keys.Contains(def))
-        {
-            return "";
-        }
-
-        ConfigEntryBase entry = Plugin.Instance.Config[def];
-
-        if (kind == "section")
-        {
-            return Loc.TextFor(ctx, KyConfigTextRules.SectionKey(slug, section), section);
-        }
-
-        if (kind == "name")
-        {
-            return Loc.TextFor(ctx, KyConfigTextRules.NameKey(slug, section, key), key);
-        }
-
-        return Loc.TextFor(ctx, KyConfigTextRules.DescriptionKey(slug, section, key),
-            entry.Description?.Description ?? "");
+        return TestLabSupport.ConfigTextShown(Ctx, Plugin.Instance.Config, section, key, kind);
     }
 
     /// <summary>

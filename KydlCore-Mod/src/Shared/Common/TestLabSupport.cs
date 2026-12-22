@@ -11,7 +11,7 @@ using KydlCore.Core;
 namespace KydlCore.Common;
 
 /// <summary>Helpers the per-mod Testing/TestHooks.cs files share (KydlCore D-084).</summary>
-public static class TestLabSupport
+public static partial class TestLabSupport
 {
     private const int SelfTestShown = 200;
     private const int Length600 = 600;

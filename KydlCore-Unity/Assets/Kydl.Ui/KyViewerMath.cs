@@ -1,16 +1,16 @@
-// ViewerMath.cs - Pure float math of the 3D viewer: how far the camera stands so the model fits, zoom / pitch limits,
-// where the
+// KyViewerMath.cs - Pure float math of the 3D viewer: how far the camera stands so the model fits, zoom / pitch limits,
 
 using System;
+using KydlCore.Core;
 
 namespace KydlCore.Ui;
 
 /// <summary>
 ///     Pure float math of the 3D viewer: how far the camera stands so the model fits, zoom / pitch limits, where the
-///     camera is for a yaw / pitch. No Unity / Valheim types (unit-tested: ViewerMathTests). Angles in degrees, lengths
-///     in metres.
+///     camera is for a yaw / pitch. No Unity / Valheim types (unit-tested: KyViewerMathTests). Angles in degrees,
+///     lengths in metres.
 /// </summary>
-internal static class ViewerMath
+internal static class KyViewerMath
 {
     private const double HalfTurn = 180.0;
     private const double FullTurn = 360.0;
@@ -29,13 +29,35 @@ internal static class ViewerMath
     // v when it is a real number above `low`, else the fallback (NaN and infinity are never "above")
     private static float Over(float v, float low, float fallback)
     {
-        return v > low && !float.IsInfinity(v) ? v : fallback;
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.Over(v={v}, low={low}, fallback={fallback})");
+        }
+
+        var over = v > low && !float.IsInfinity(v) ? v : fallback;
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.Over: returns {over}");
+        }
+
+        return over;
     }
 
     // v when it is a real number of at least `low`, else the fallback
     private static float AtLeast(float v, float low, float fallback)
     {
-        return v >= low && !float.IsInfinity(v) ? v : fallback;
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.AtLeast(v={v}, low={low}, fallback={fallback})");
+        }
+
+        var atLeast = v >= low && !float.IsInfinity(v) ? v : fallback;
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.AtLeast: returns {atLeast}");
+        }
+
+        return atLeast;
     }
 
     /// Camera distance from the model's centre at zoom 1 for a box of half width `halfWidth` (across the view), half
@@ -67,20 +89,46 @@ internal static class ViewerMath
     /// Pitch kept within -limit..limit (limit itself 0..89).
     internal static float ClampPitch(float pitch, float limit)
     {
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.ClampPitch(pitch={pitch}, limit={limit})");
+        }
+
         limit = Math.Max(0f, Math.Min(Min89, float.IsNaN(limit) ? 0f : limit));
         if (float.IsNaN(pitch))
         {
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose($"KyViewerMath.ClampPitch: returns 0f - inputs (pitch={pitch}, limit={limit})");
+            }
+
             return 0f;
         }
 
-        return Math.Max(-limit, Math.Min(limit, pitch));
+        var clampPitch = Math.Max(-limit, Math.Min(limit, pitch));
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.ClampPitch: returns {clampPitch}");
+        }
+
+        return clampPitch;
     }
 
     /// Yaw wrapped into -180..180 (a long drag never grows the number).
     internal static float WrapYaw(float yaw)
     {
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.WrapYaw(yaw={yaw})");
+        }
+
         if (float.IsNaN(yaw) || float.IsInfinity(yaw))
         {
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose($"KyViewerMath.WrapYaw: returns 0f - inputs (yaw={yaw})");
+            }
+
             return 0f;
         }
 
@@ -95,13 +143,24 @@ internal static class ViewerMath
             y += FullTurn;
         }
 
-        return (float)y;
+        var wrapYaw = (float)y;
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.WrapYaw: returns {wrapYaw}");
+        }
+
+        return wrapYaw;
     }
 
     /// Magnification after `steps` zoom steps (positive = closer) of `factor` each, kept within min..max (min &lt;= max
     /// is enforced ) .
     internal static float StepZoom(float zoom, float steps, float factor, float min, float max)
     {
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.StepZoom(zoom={zoom}, steps={steps}, factor={factor}, min={min}, max={max})");
+        }
+
         if (!(min > 0f))
         {
             min = Aspect0_01;
@@ -123,7 +182,13 @@ internal static class ViewerMath
         }
 
         double z = zoom * Math.Pow(factor, float.IsNaN(steps) ? 0f : steps);
-        return (float)Math.Max(min, Math.Min(max, z));
+        var stepZoom = (float)Math.Max(min, Math.Min(max, z));
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.StepZoom: returns {stepZoom}");
+        }
+
+        return stepZoom;
     }
 
     /// Camera position relative to the model's centre for a yaw (turn around the up axis) and pitch (positive = from
@@ -131,6 +196,11 @@ internal static class ViewerMath
     /// camera).
     internal static void Orbit(float yawDeg, float pitchDeg, float distance, out float x, out float y, out float z)
     {
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.Orbit(yawDeg={yawDeg}, pitchDeg={pitchDeg}, distance={distance})");
+        }
+
         double yaw = yawDeg * Rad, pitch = pitchDeg * Rad;
         double flat = distance * Math.Cos(pitch);
         x = (float)(-flat * Math.Sin(yaw));
@@ -153,11 +223,21 @@ internal static class ViewerMath
     /// shortened.
     internal static bool ClampLength(ref float x, ref float y, ref float z, float limit)
     {
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.ClampLength(x={x}, y={y}, z={z}, limit={limit})");
+        }
+
         if (float.IsNaN(x) || float.IsNaN(y) || float.IsNaN(z))
         {
             x = 0f;
             y = 0f;
             z = 0f;
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose($"KyViewerMath.ClampLength: returns true - inputs (x={x}, y={y}, z={z}, limit={limit})");
+            }
+
             return true;
         }
 
@@ -165,6 +245,11 @@ internal static class ViewerMath
         double len = Math.Sqrt((double)x * x + (double)y * y + (double)z * z);
         if (len <= limit)
         {
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose($"KyViewerMath.ClampLength: returns false - inputs (x={x}, y={y}, z={z}, limit={limit})");
+            }
+
             return false;
         }
 
@@ -172,6 +257,11 @@ internal static class ViewerMath
         x = (float)(x * k);
         y = (float)(y * k);
         z = (float)(z * k);
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.ClampLength: returns true - inputs (x={x}, y={y}, z={z}, limit={limit})");
+        }
+
         return true;
     }
 }

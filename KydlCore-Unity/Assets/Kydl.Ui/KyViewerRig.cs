@@ -1,5 +1,4 @@
-// ModelViewerRig.cs - The 3D viewer's scene (IModelScene; from WhipItUp's WeaponViewerRig, shared through the mod
-// template): one cam
+// KyViewerRig.cs - The scene of the shared 3D viewer: one camera, two lights and the model, on a layer of their own ...
 
 using System;
 using System.Collections.Generic;
@@ -7,18 +6,19 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
+using KydlCore.Core;
 
 namespace KydlCore.Ui;
 
 /// <summary>
-///     The 3D viewer's scene (IModelScene; from WhipItUp's WeaponViewerRig, shared through the mod template): one
-///     camera that only sees its own layer, two lights that only light that layer (switched on for each render only),
-///     and the model, parked straight below the world origin (float precision: never far sideways). The camera renders
-///     on demand into a RenderTexture the viewport shows. The model comes from `makeModel(modelId)`. Its longest side
-///     is laid across the view, then the whole model is fitted (ViewerMath.FitDistance). Unity types only, no Valheim
-///     types (compiled into the mod and used by the Unity preview).
+///     The scene of the shared 3D viewer (KyViewer): one camera that only sees its own layer, two lights that only
+///     light that layer (switched on for each render only), and the model, parked straight below the world origin
+///     (float precision: never far sideways). The camera renders on demand into a RenderTexture the viewport shows. The
+///     model comes from `makeModel(modelId)`. Its longest side is laid across the view, then the whole model is fitted
+///     (KyViewerMath.FitDistance). Unity types only, no Valheim types (compiled into the mod and used by the Unity
+///     preview).
 /// </summary>
-internal sealed class ModelViewerRig : IModelScene
+internal sealed partial class KyViewerRig : IDisposable
 {
     private const float NearRadiusFactor = 1.2f;
     private const float MaxNearClip = 0.5f;
@@ -29,6 +29,7 @@ internal sealed class ModelViewerRig : IModelScene
     private const float FarClipPlane200 = 200f;
     private const float Vector310 = 10f;
     private const float F90 = 90f;
+    private const float HalfTurn = 180f; // characters face +Z, the camera starts at -Z
     private const int AntiAliasing4 = 4;
     private const float F0_01 = 0.01f;
     private const float Ambient0_95 = 0.95f;
@@ -36,6 +37,9 @@ internal sealed class ModelViewerRig : IModelScene
 
     internal const float FieldOfView = 30f;
     private const float LogEverySeconds = 0.5f;
+
+    /// Two viewers that are open at the same time stand this far from each other.
+    private const float SlotMetres = 500f;
 
     /// Where the rig stands: straight BELOW the world origin, under the sea floor (D-079). It used to stand 21 km away
     /// (-15000, 300, -15000); a float32 position that far from the origin is only exact to ~1 mm (2 mm at 20 km), the
@@ -51,8 +55,10 @@ internal sealed class ModelViewerRig : IModelScene
 
     private readonly Func<string, GameObject> _makeModel;
     private readonly GameObject _pivot;
+    private readonly Vector3 _park;
     private readonly string _rigName;
-    private readonly ViewerSettings _settings;
+    private readonly KyViewerSettings _settings;
+    private readonly bool _upright;
     private Camera _camera;
     private float _halfWidth, _halfHeight, _radius;
     private float _lastLog = -100f, _lastLightLog = -100f;
@@ -63,21 +69,23 @@ internal sealed class ModelViewerRig : IModelScene
 
     /// `layer` 0..31: the layer only this rig uses (the game's cameras must not draw it, S5). `background` = the clear
     /// colour of the view.
-    internal ModelViewerRig(Func<string, GameObject> makeModel, int layer, ViewerSettings settings, Color background,
-        Action<string> log, string rigName = "Kydl_ViewerRig")
+    internal KyViewerRig(Func<string, GameObject> makeModel, int layer, KyViewerSettings settings, Color background,
+        Action<string> log, KyViewerOptions options)
     {
         _makeModel = makeModel;
-        _settings = settings ?? new ViewerSettings();
+        _settings = settings ?? new KyViewerSettings();
         _log = log;
         _layer = Mathf.Clamp(layer, 0, Layer31);
-        _rigName = string.IsNullOrEmpty(rigName) ? "Kydl_ViewerRig" : rigName;
+        _rigName = "Kydl_ViewerRig" + options.Slot;
+        _upright = options.Upright;
+        _park = Park + Vector3.right * SlotMetres * options.Slot;
         if (_layer != layer)
         {
-            Log("ModelViewerRig: layer " + layer + " is outside 0..31, using " + _layer);
+            Log("KyViewerRig: layer " + layer + " is outside 0..31, using " + _layer);
         }
 
         _root = new GameObject(_rigName);
-        _root.transform.position = Park;
+        _root.transform.position = _park;
         _pivot = new GameObject("Pivot");
         _pivot.transform.SetParent(_root.transform, false);
 
@@ -100,17 +108,29 @@ internal sealed class ModelViewerRig : IModelScene
             _settings.KeyLight); // from up-left behind the camera
         AddLight(camGo.transform, "FillLight", new Vector3(-Vector310, -FillYaw, 0f),
             _settings.FillLight); // softer from the right
-        Log("ModelViewerRig: made at " + V(Park) + ", layer " + _layer + ", fov " + FieldOfView + " deg, background " +
+        Log("KyViewerRig: made at " + V(_park) + ", layer " + _layer + ", fov " + FieldOfView + " deg, background " +
             background + ", " + _settings);
     }
 
-    public Texture Texture => _texture;
+    /// The picture the view shows (null until Resize made it).
+    internal Texture Texture => _texture;
 
-    public bool Show(string modelId)
+    /// Shows that model (removes the one before). Expected outcome: whether a model is shown.
+    internal bool Show(string modelId)
     {
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerRig.Show(modelId={modelId})");
+        }
+
         if (_root == null)
         {
-            Log("ModelViewerRig: Show(" + modelId + ") after Dispose - ignored");
+            Log("KyViewerRig: Show(" + modelId + ") after Dispose - ignored");
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose($"KyViewerRig.Show: returns false - inputs (modelId={modelId})");
+            }
+
             return false;
         }
 
@@ -124,24 +144,34 @@ internal sealed class ModelViewerRig : IModelScene
         _modelId = modelId;
         if (string.IsNullOrEmpty(modelId))
         {
-            Log("ModelViewerRig: no model to show");
+            Log("KyViewerRig: no model to show");
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose($"KyViewerRig.Show: returns false - inputs (modelId={modelId})");
+            }
+
             return false;
         }
 
         GameObject model = null;
-        Log("ModelViewerRig: making the model '" + modelId + "'");
+        Log("KyViewerRig: making the model '" + modelId + "'");
         try
         {
             model = _makeModel != null ? _makeModel(modelId) : null;
         }
         catch (Exception e)
         {
-            Log("ModelViewerRig: making the model '" + modelId + "' failed: " + e.GetType().Name + ": " + e.Message);
+            Log("KyViewerRig: making the model '" + modelId + "' failed: " + e.GetType().Name + ": " + e.Message);
         }
 
         if (model == null)
         {
-            Log("ModelViewerRig: no model for '" + modelId + "' (model maker gave null)");
+            Log("KyViewerRig: no model for '" + modelId + "' (model maker gave null)");
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose($"KyViewerRig.Show: returns false - inputs (modelId={modelId})");
+            }
+
             return false;
         }
 
@@ -153,7 +183,12 @@ internal sealed class ModelViewerRig : IModelScene
         int renderers = Prepare(_model);
         if (renderers == 0)
         {
-            Log("ModelViewerRig: model '" + modelId + "' has no renderers - nothing to see");
+            Log("KyViewerRig: model '" + modelId + "' has no renderers - nothing to see");
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose($"KyViewerRig.Show: returns false - inputs (modelId={modelId})");
+            }
+
             return false;
         }
 
@@ -172,25 +207,46 @@ internal sealed class ModelViewerRig : IModelScene
         _halfHeight =
             Mathf.Max(placed.extents.y, placed.extents.z); // y or z can face the camera after turning: keep the bigger
         _radius = placed.extents.magnitude;
-        Log("ModelViewerRig: showing '" + modelId + "': " + renderers + " renderer(s), size " + V(raw.size) +
+        Log("KyViewerRig: showing '" + modelId + "': " + renderers + " renderer(s), size " + V(raw.size) +
             " m, longest axis " + axis
             + " laid across, centre offset " + V(placed.center - _pivot.transform.position) + " m, half width " +
             F(_halfWidth) + " / height " + F(_halfHeight)
             + " / radius " + F(_radius) + " m");
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerRig.Show: returns true - inputs (modelId={modelId})");
+        }
+
         return true;
     }
 
-    public bool Resize(int widthPx, int heightPx)
+    /// The view's size in screen pixels; makes a new texture when it changed. Expected outcome: whether one exists.
+    internal bool Resize(int widthPx, int heightPx)
     {
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerRig.Resize(widthPx={widthPx}, heightPx={heightPx})");
+        }
+
         if (_root == null)
         {
-            Log("ModelViewerRig: Resize after Dispose - ignored");
+            Log("KyViewerRig: Resize after Dispose - ignored");
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose($"KyViewerRig.Resize: returns false - inputs (widthPx={widthPx}, heightPx={heightPx})");
+            }
+
             return false;
         }
 
         int w = Mathf.Clamp(widthPx, 16, 4096), h = Mathf.Clamp(heightPx, 16, 4096);
         if (_texture != null && _texture.width == w && _texture.height == h)
         {
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose($"KyViewerRig.Resize: returns true - inputs (widthPx={widthPx}, heightPx={heightPx})");
+            }
+
             return true;
         }
 
@@ -206,27 +262,46 @@ internal sealed class ModelViewerRig : IModelScene
         _texture.antiAliasing = AntiAliasing4;
         _texture.Create();
         _camera.targetTexture = _texture;
-        Log("ModelViewerRig: texture " + w + "x" + h + " px (asked " + widthPx + "x" + heightPx + ")");
+        Log("KyViewerRig: texture " + w + "x" + h + " px (asked " + widthPx + "x" + heightPx + ")");
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerRig.Resize: returns true - inputs (widthPx={widthPx}, heightPx={heightPx})");
+        }
+
         return true;
     }
 
-    public bool Render(float yawDeg, float pitchDeg, float zoom, float panX, float panY, float panZ)
+    /// Renders once from that view; `pan` = where the camera looks, as an offset from the model's centre in world axes,
+    /// in view heights at zoom 1. Expected outcome: whether something was rendered.
+    internal bool Render(float yawDeg, float pitchDeg, float zoom, float panX, float panY, float panZ)
     {
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerRig.Render(yawDeg={yawDeg}, pitchDeg={pitchDeg}, zoom={zoom}, panX={panX}, " +
+                $"panY={panY}, panZ={panZ})");
+        }
+
         if (_root == null || _texture == null)
         {
-            Log("ModelViewerRig: Render skipped (" + (_root == null ? "disposed" : "no texture yet") + ")");
+            Log("KyViewerRig: Render skipped (" + (_root == null ? "disposed" : "no texture yet") + ")");
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose($"KyViewerRig.Render: returns false - inputs (yawDeg={yawDeg}, pitchDeg={pitchDeg}, " +
+                    $"zoom={zoom}, panX={panX}, panY={panY}, panZ={panZ})");
+            }
+
             return false;
         }
 
         float aspect = (float)_texture.width / _texture.height;
-        float fit = ViewerMath.FitDistance(_halfWidth, _halfHeight, _radius, FieldOfView, aspect, _settings.Margin);
+        float fit = KyViewerMath.FitDistance(_halfWidth, _halfHeight, _radius, FieldOfView, aspect, _settings.Margin);
         float distance = fit / Mathf.Max(0.01f, zoom);
         // pan is in view heights at zoom 1: one of them = the height the camera sees at the model's centre when it
         // stands `fit` metres away
         float viewHeight = 2f * fit * Mathf.Tan(FieldOfView * 0.5f * Mathf.Deg2Rad);
         Vector3 pan = new Vector3(panX, panY, panZ) * viewHeight;
         float x, y, z;
-        ViewerMath.Orbit(yawDeg, pitchDeg, distance, out x, out y, out z);
+        KyViewerMath.Orbit(yawDeg, pitchDeg, distance, out x, out y, out z);
         Vector3
             target = _pivot.transform.position +
                      pan; // the point the camera looks at (the model's centre when not panned)
@@ -240,7 +315,7 @@ internal sealed class ModelViewerRig : IModelScene
         if (now - _lastLog >= LogEverySeconds)
         {
             _lastLog = now;
-            Log("ModelViewerRig: render #" + _renders + " of " + (_modelId ?? "nothing") + ": yaw " + F(yawDeg) +
+            Log("KyViewerRig: render #" + _renders + " of " + (_modelId ?? "nothing") + ": yaw " + F(yawDeg) +
                 " / pitch " + F(pitchDeg)
                 + " deg, zoom x" + F(zoom) + ", fit " + F(fit) + " m, distance " + F(distance) + " m, aspect " +
                 F(aspect) + ", pan " + V(pan) + " m (" + V(new Vector3(panX, panY, panZ))
@@ -248,13 +323,29 @@ internal sealed class ModelViewerRig : IModelScene
                 (_model != null ? "shown" : "none"));
         }
 
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerRig.Render: returns true - inputs (yawDeg={yawDeg}, pitchDeg={pitchDeg}, " +
+                $"zoom={zoom}, panX={panX}, panY={panY}, panZ={panZ})");
+        }
+
         return true;
     }
 
     public void Dispose()
     {
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerRig.Dispose()");
+        }
+
         if (_root == null)
         {
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose("KyViewerRig.Dispose: returns");
+            }
+
             return;
         }
 
@@ -274,181 +365,48 @@ internal sealed class ModelViewerRig : IModelScene
         _root = null;
         _model = null;
         _camera = null;
-        Log("ModelViewerRig: disposed after " + _renders + " render(s)");
-    }
-
-    private static (Quaternion Rotation, string Axis) LayAcross(Vector3 local)
-    {
-        if (local.y >= local.x && local.y >= local.z)
-        {
-            return (Quaternion.Euler(0f, 0f, -F90), "Y");
-        }
-
-        if (local.z >= local.x && local.z >= local.y)
-        {
-            return (Quaternion.Euler(0f, F90, 0f), "Z");
-        }
-
-        return (Quaternion.identity, "X");
-    }
-
-    private void AddLight(Transform parent, string name, Vector3 euler, float intensity)
-    {
-        var go = new GameObject(name);
-        go.transform.SetParent(parent, false);
-        go.transform.localRotation = Quaternion.Euler(euler);
-        Light light = go.AddComponent<Light>();
-        light.type = LightType.Directional;
-        light.intensity = intensity;
-        light.color = new Color(1f, 0.96f, 0.9f);
-        light.shadows = LightShadows.None;
-        light.cullingMask = 1 << _layer; // lights the model only, never the world
-        light.renderMode = LightRenderMode.ForcePixel;
-        // D-077 F-1 / F-2: a light that stays on can light the WORLD (the game's main camera does not honour the mask);
-        // RenderLit switches it on for one render only
-        light.enabled = false;
-        _lights.Add(light);
-    }
-
-    // Puts every part on the viewer layer, without shadows; physics and scripts of a game copy must not run (S5 makes
-    // the copy inert too).
-    private int Prepare(GameObject model)
-    {
-        int renderers = 0, colliders = 0;
-        foreach (Transform t in model.GetComponentsInChildren<Transform>(true))
-        {
-            t.gameObject.layer = _layer;
-        }
-
-        foreach (Renderer r in model.GetComponentsInChildren<Renderer>(true))
-        {
-            r.shadowCastingMode = ShadowCastingMode.Off;
-            r.receiveShadows = false;
-            var skinned = r as SkinnedMeshRenderer;
-            if (skinned != null)
-            {
-                skinned.updateWhenOffscreen = true; // bounds follow the bones, the rig is never on the game's screen
-            }
-
-            renderers++;
-        }
-
-        foreach (Collider c in model.GetComponentsInChildren<Collider>(true))
-        {
-            c.enabled = false;
-            colliders++;
-        }
-
-        Log("ModelViewerRig: prepared model '" + model.name + "': " + renderers + " renderer(s) on layer " + _layer +
-            ", " + colliders + " collider(s) off");
-        return renderers;
-    }
-
-    private static Bounds WorldBounds(GameObject go)
-    {
-        Renderer[] rs = go.GetComponentsInChildren<Renderer>(true);
-        if (rs.Length == 0)
-        {
-            return new Bounds(go.transform.position, Vector3.zero);
-        }
-
-        Bounds b = rs[0].bounds;
-        for (int i = 1; i < rs.Length; i++)
-        {
-            b.Encapsulate(rs[i].bounds);
-        }
-
-        return b;
-    }
-
-    // The scene's ambient light and fog belong to the world (night = dark, mist = grey): for this one render they are
-    // set to a fixed studio look and put back right after, so the model looks the same at any time of day.
-    private int SwitchLightsOff()
-    {
-        int stillOn = 0;
-        for (int i = 0; i < _lights.Count; i++)
-        {
-            if (_lights[i] == null)
-            {
-                continue;
-            }
-
-            _lights[i].enabled = false;
-            if (_lights[i].enabled)
-            {
-                stillOn++;
-            }
-        }
-
-        return stillOn;
-    }
-
-    private void RenderLit()
-    {
-        AmbientMode mode = RenderSettings.ambientMode;
-        Color ambient = RenderSettings.ambientLight;
-        float intensity = RenderSettings.ambientIntensity;
-        bool fog = RenderSettings.fog;
-        try
-        {
-            // intensities read every render: ViewerSettings can change while the view is open (Tunables in game)
-            if (_lights.Count > 0 && _lights[0] != null)
-            {
-                _lights[0].intensity = _settings.KeyLight;
-            }
-
-            if (_lights.Count > 1 && _lights[1] != null)
-            {
-                _lights[1].intensity = _settings.FillLight;
-            }
-
-            for (int i = 0; i < _lights.Count; i++)
-            {
-                if (_lights[i] != null)
-                {
-                    _lights[i].enabled = true;
-                }
-            }
-
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight =
-                new Color(_settings.Ambient, _settings.Ambient * Ambient0_95,
-                    _settings.Ambient * AmbientBlue); // slightly warm grey
-            RenderSettings.ambientIntensity = 1f;
-            RenderSettings.fog = false;
-            _camera.Render();
-        }
-        finally
-        {
-            int stillOn = SwitchLightsOff();
-            float now = Time.realtimeSinceStartup;
-            if (now - _lastLightLog >= _lastLightLog2)
-            {
-                _lastLightLog = now;
-                Log("ModelViewerRig: lights " + _lights.Count + " switched on for this render only, " + stillOn +
-                    " still on after it (expect 0); ambient put back to " + mode + " / " + ambient + " x" + intensity +
-                    ", fog " + fog);
-            }
-
-            RenderSettings.ambientMode = mode;
-            RenderSettings.ambientLight = ambient;
-            RenderSettings.ambientIntensity = intensity;
-            RenderSettings.fog = fog;
-        }
+        Log("KyViewerRig: disposed after " + _renders + " render(s)");
     }
 
     private static string F(float v)
     {
-        return v.ToString("0.###", CultureInfo.InvariantCulture);
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerRig.F(v={v})");
+        }
+
+        var toString = v.ToString("0.###", CultureInfo.InvariantCulture);
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerRig.F: returns {toString}");
+        }
+
+        return toString;
     }
 
     private static string V(Vector3 v)
     {
-        return "(" + F(v.x) + ", " + F(v.y) + ", " + F(v.z) + ")";
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerRig.V(v={v})");
+        }
+
+        var vResult = "(" + F(v.x) + ", " + F(v.y) + ", " + F(v.z) + ")";
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerRig.V: returns {vResult}");
+        }
+
+        return vResult;
     }
 
     private void Log(string s)
     {
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerRig.Log(s={s})");
+        }
+
         if (_log != null)
         {
             _log(s);
