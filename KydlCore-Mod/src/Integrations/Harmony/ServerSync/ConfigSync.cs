@@ -618,12 +618,6 @@ public class VersionCheck
             new object[] { (Action)PatchServerSync });
     }
 
-    /// Runs the static constructor (it schedules the patches), however early the first ConfigSync is made.
-    internal static void Start()
-    {
-        RuntimeHelpers.RunClassConstructor(typeof(VersionCheck).TypeHandle);
-    }
-
     public VersionCheck(string name)
     {
         Name = name;
@@ -663,6 +657,12 @@ public class VersionCheck
     // ValheimDiscordRelay: see ConfigSync.AnnounceVersion / ConfigSync.RequireExactVersion.
     public bool AnnounceVersion { get; set; }
     public bool RequireExactVersion { get; set; }
+
+    /// Runs the static constructor (it schedules the patches), however early the first ConfigSync is made.
+    internal static void Start()
+    {
+        RuntimeHelpers.RunClassConstructor(typeof(VersionCheck).TypeHandle);
+    }
 
     private static void PatchServerSync()
     {
