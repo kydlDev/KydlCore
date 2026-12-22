@@ -129,7 +129,10 @@ public class ArchitectureRulesTests
 
         Assert.That(proj, Does.Not.Match(@"shared\\Kydl\.(Core|Common|Ui)\b"),
             "no shared source is linked from Claude\\shared any more");
-        Assert.That(plugin, Does.Match(@"KyNetwork\.Register\(Plugin\.ModGuid, Plugin\.ModName, Plugin\.ModVersion,\s+KyNetworkLevel\.ClientOnly\)"),
+        Assert.That(plugin,
+            Does.Match(
+                @"KyNetwork\.Register\(Plugin\.ModGuid, Plugin\.ModName, " +
+                @"Plugin\.ModVersion,\s+KyNetworkLevel\.ClientOnly\)"),
             "D-104: KydlCore = client-only level with equal versions through its own ServerSync");
         Assert.That(plugin, Does.Not.Contain("NetworkCompatibility"), "D-104: the network check is KyNetwork");
         Assert.That(plugin, Does.Not.Contain("SoftDependency"),

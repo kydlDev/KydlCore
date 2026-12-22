@@ -54,7 +54,8 @@ public sealed class ModLogTests : IDisposable
 
     [TestCase("set to https://discord.com/api/webhooks/123/abc-DEF_9 (applied live)",
         "set to https://discord.com/api/webhooks/(hidden) (applied live)")]
-    [TestCase("{\"a\":\"https://x.y/API/webhooks/1/t\",\"b\":2}", "{\"a\":\"https://x.y/api/webhooks/(hidden)\",\"b\":2}")]
+    [TestCase("{\"a\":\"https://x.y/API/webhooks/1/t\",\"b\":2}",
+        "{\"a\":\"https://x.y/api/webhooks/(hidden)\",\"b\":2}")]
     [TestCase("webhooks are off", "webhooks are off")]
     public void WebhookAddress_IsNeverWritten(string entry, string written)
     {

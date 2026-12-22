@@ -75,7 +75,8 @@ internal static class KnownKeys
     {
         string text = (line ?? string.Empty).Trim();
         string[] p = text.Split('|').Select(x => x.Trim()).ToArray();
-        bool usable = !text.StartsWith("#", StringComparison.Ordinal) && p.Length >= 4 && p.Take(4).All(x => x.Length > 0);
+        bool usable = !text.StartsWith("#", StringComparison.Ordinal) && p.Length >= 4 &&
+                      p.Take(4).All(x => x.Length > 0);
         string context = p.Length > 4 && p[4].Length > 0 ? p[4] : null;
         KnownKey key = usable ? new KnownKey(p[0], p[1], p[2], p[3], context) : null;
         if (CoreLog.On)

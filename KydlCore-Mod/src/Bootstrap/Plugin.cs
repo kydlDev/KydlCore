@@ -14,7 +14,6 @@ using KydlCore.Core;
 using KydlCore.Features.Diagnostics.Infrastructure;
 using KydlCore.Features.Hub.Infrastructure;
 using KydlCore.Integrations.Harmony;
-using KydlCore.Integrations.Valheim;
 using KydlCore.Presentation.Hub;
 using KydlCore.Ui;
 using UnityEngine;

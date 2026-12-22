@@ -44,7 +44,9 @@ public static class KyOutlineRules
         return same;
     }
 
-    /// <summary>Two lists of the same length. Expected outcome: the first index that differs, -1 when none does.</summary>
+    /// <summary>
+    ///     Two lists of the same length. Expected outcome: the first index that differs, -1 when none does.
+    /// </summary>
     private static int FirstDifference<T>(T[] a, T[] b)
     {
         int at = -1;

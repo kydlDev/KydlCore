@@ -58,7 +58,8 @@ public sealed class KyOutline : MonoBehaviour
     {
         if (CoreLog.On)
         {
-            ModLog.Every("KyOutline.LateUpdate", CoreLog.Brief, $"KyOutline.LateUpdate: {_entries.Count} renderer(s) of {name}");
+            ModLog.Every("KyOutline.LateUpdate", CoreLog.Brief,
+                $"KyOutline.LateUpdate: {_entries.Count} renderer(s) of {name}");
         }
 
         if (_hullMat != null && Time.time >= _nextRescan)
