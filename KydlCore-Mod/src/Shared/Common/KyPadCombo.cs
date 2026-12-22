@@ -67,8 +67,8 @@ public sealed class KyPadCombo
         ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
         string description =
             $"{what} on a gamepad: hold the first buttons and press the last one (game button names joined with '+', " +
-            $"default {PadComboRules.Shown(defaultCombo)}). "
-            + "None = no gamepad combo. Controller support has not been tested with a real controller.";
+            $"default {PadComboRules.Shown(defaultCombo)}). None = no gamepad combo. Controller support has not been " +
+            $"tested with a real controller.";
         ConfigEntry<string> setting = config.Bind(section, key, defaultCombo, description);
         var combo = new KyPadCombo(ctx, setting, $"{ctx.Name}/{section}/{key}");
         lock (All)

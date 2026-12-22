@@ -81,10 +81,9 @@ internal static class ModSettings
             "(Escape keeps the old one). None, written in the config file, means no key. Takes effect at once.");
         HubPadCombo = c.Bind("General", "Hub Gamepad Combo", PadRules.DefaultCombo, new ConfigDescription(
             "Opens / closes the KY hub on a gamepad: hold the first buttons and press the last one (default: hold LT " +
-            "+ LB and press Select / Back). "
-            + "In the hub: D-pad or left stick moves, A picks, left / right change sliders, B goes back, LB / RB " +
-            "switch tabs, LT / RT switch mods, the right stick scrolls. "
-            + "None = no gamepad combo. Controller support has not been tested with a real controller.",
+            "+ LB and press Select / Back). In the hub: D-pad or left stick moves, A picks, left / right change " +
+            "sliders, B goes back, LB / RB switch tabs, LT / RT switch mods, the right stick scrolls. None = no " +
+            "gamepad combo. Controller support has not been tested with a real controller.",
             new AcceptableValueList<string>(PadCombos)));
         KyItemsView = c.Bind("General", "KY-Items View", ItemsView.List,
             "How the KY-Items and Materials pages of the hub show the prefabs: List (small icon, name and id per " +

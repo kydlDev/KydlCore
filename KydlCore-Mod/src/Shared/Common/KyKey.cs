@@ -95,8 +95,9 @@ public sealed class KyKey
     public static KyKey Bind(ConfigFile config, string section, string key, KeyboardShortcut defaultKey, string what)
     {
         ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
-        string description = $"{what}. A key, with the keys held with it (for example LeftShift+E)."
-                             + " Set it to None for no key.";
+        string description = $"{what}. In the F6 menu click the button and press the key, with the keys held with it " +
+                             $"(for example LeftShift+E); Escape keeps the old one. An empty value in the config " +
+                             $"file means no key.";
         ConfigEntry<KeyboardShortcut> setting = config.Bind(section, key, defaultKey, description);
         var bound = new KyKey(ctx, setting, $"{ctx.Name}/{section}/{key}");
         lock (All)
