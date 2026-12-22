@@ -169,8 +169,9 @@ internal static class KeyObserver
         _plugins ??= PluginAssemblies();
         PluginRef found = null;
         context = null;
-        StackFrame[] frames = new StackTrace(2, false).GetFrames() ?? new StackFrame[0];
-        for (int i = 0; i < frames.Length && i < MaxFrames; i++)
+        StackFrame[] frames = FramesAbove();
+        int last = Math.Min(frames.Length, MaxFrames);
+        for (int i = 0; i < last; i++)
         {
             MethodBase method = frames[i].GetMethod();
             if (found == null)
@@ -190,6 +191,19 @@ internal static class KeyObserver
         }
 
         return found;
+    }
+
+    private static StackFrame[] FramesAbove()
+    {
+        const int ownFrames = 3; // this method, CallerPlugin and OnKeyDown
+        StackFrame[] frames = new StackTrace(ownFrames, false).GetFrames() ?? new StackFrame[0];
+        if (CoreLog.On)
+        {
+            ModLog.Every("KeyObserver.FramesAbove", CoreLog.Brief,
+                $"KeyObserver.FramesAbove: returns {frames.Length} frame(s)");
+        }
+
+        return frames;
     }
 
     // the loaded plugin a method belongs to, or null (the game, Unity, a patched method)

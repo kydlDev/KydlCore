@@ -16,7 +16,6 @@ using KydlCore.Features.Hub.Infrastructure;
 using KydlCore.Integrations.Harmony;
 using KydlCore.Integrations.Valheim;
 using KydlCore.Presentation.Hub;
-using KydlCore.ServerSync;
 using KydlCore.Ui;
 using UnityEngine;
 
@@ -76,8 +75,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         // Network (D-104, KyNetwork): client-only level - a player with only client-only mods + KydlCore joins a server
         // without KydlCore; when both sides have it the versions must be equal (a server running a gameplay mod always
         // has KydlCore). Admin-only settings are decided by the server.
-        ConfigSync sync = KyNetwork.Register(ModGuid, ModName, ModVersion, KyNetworkLevel.ClientOnly);
-        int shared = KyNetwork.ShareAdminOnly(sync, Config);
+        int shared = PluginWiring.Network(Config);
         PluginWiring.GameTexts(); // mod texts go into the game's own localization
         _cfgWatcher = new ConfigReloader(Config);
         Loc.Register(UiText

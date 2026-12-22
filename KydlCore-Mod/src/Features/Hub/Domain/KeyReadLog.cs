@@ -98,14 +98,30 @@ internal sealed class KeyReadLog
     }
 
     /// <summary>
+    ///     Expected outcome: true when one of both is a KydlDev mod and they read keys in the same situation (none =
+    ///     always).
+    /// </summary>
+    private static bool Meet(Reader other, Reader reader)
+    {
+        bool together = other.Context == null || reader.Context == null || other.Context == reader.Context;
+        bool meet = together && (other.Ours || reader.Ours);
+        if (CoreLog.On)
+        {
+            CoreLog.Every("KeyReadLog.Meet", CoreLog.Brief,
+                $"KeyReadLog.Meet({other.Mod}, {reader.Mod}): returns {meet}");
+        }
+
+        return meet;
+    }
+
+    /// <summary>
     ///     Expected outcome: the pair in alphabetical order, or null when none of both is a KydlDev mod or they read
     ///     the key in different situations.
     /// </summary>
     private static ObservedClash ClashOf(string key, Reader other, Reader reader)
     {
-        bool together = other.Context == null || reader.Context == null || other.Context == reader.Context;
         ObservedClash clash = null;
-        if (together && (other.Ours || reader.Ours))
+        if (Meet(other, reader))
         {
             bool otherFirst = string.CompareOrdinal(other.Mod, reader.Mod) <= 0;
             Reader first = otherFirst ? other : reader;
@@ -152,7 +168,7 @@ internal sealed class KeyReadLog
         {
             string contextA = withContexts ? p[plainParts] : null;
             string contextB = withContexts ? p[plainParts + 1] : null;
-            clash = new ObservedClash(p[0], p[1], p[2], contextA, contextB);
+            clash = new ObservedClash(p[0], p[1], p[plainParts - 1], contextA, contextB);
         }
 
         if (CoreLog.On)
