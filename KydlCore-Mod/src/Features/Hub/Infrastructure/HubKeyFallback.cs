@@ -51,8 +51,8 @@ internal static class HubKeyFallback
         {
             ModSettings.HubKey.Value = (KeyCode)Enum.Parse(typeof(KeyCode), chosen);
             File.WriteAllText(marker, $"moved from {current} to {chosen}");
-            ModLog.Warn($"HubKeyFallback: another plugin uses {current}, the KY hub key is now {chosen} " +
-                        "(change it in the KydlCore settings)");
+            ModLog.Warn($"HubKeyFallback: another plugin uses {current}, the KY hub key is now {chosen} (change it " +
+                        $"in the KydlCore settings)");
         }
         else
         {
@@ -63,8 +63,8 @@ internal static class HubKeyFallback
         if (taken != null && taken.Contains(finalKey))
         {
             ModLog.Warn($"HubKeyFallback: the KY hub key {finalKey} is also used by another plugin, so one press " +
-                        "does two things. Change it in the key conflict window at world entry or in the KydlCore " +
-                        "settings.");
+                        $"does two things. Change it in the key conflict window at world entry or in the KydlCore " +
+                        $"settings.");
         }
 
         return ModSettings.HubKey.Value;

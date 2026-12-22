@@ -68,8 +68,8 @@ internal static class EmbeddedAssemblies
         }
 
         CoreLog.Verbose(
-            $"EmbeddedAssemblies.OnAssemblyResolve: '{name}' " +
-            $"returns {(loaded == null ? "null (not embedded)" : loaded.FullName)}");
+            $"EmbeddedAssemblies.OnAssemblyResolve: '{name}' returns " +
+            $"{(loaded == null ? "null (not embedded)" : loaded.FullName)}");
         return loaded;
     }
 }

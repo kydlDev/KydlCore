@@ -91,7 +91,7 @@ public static partial class KyCreatures
         data.m_huntPlayer = creature.AttackImmediately;
         data.m_maxLevel = KyCreatureRules.MaxLevel(creature.CanHaveStars);
         ModLog.Verbose(
-            $"KyCreatures.FillSpawnData: '{creature.Prefab}' biome {creature.Biome}, max {creature.Maximum}, " +
-            $"group {data.m_groupSizeMin}-{data.m_groupSizeMax}, chance {creature.SpawnChance}");
+            $"KyCreatures.FillSpawnData: '{creature.Prefab}' biome {creature.Biome}, max {creature.Maximum}, group " +
+            $"{data.m_groupSizeMin}-{data.m_groupSizeMax}, chance {creature.SpawnChance}");
     }
 }

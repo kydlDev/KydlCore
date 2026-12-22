@@ -167,8 +167,8 @@ internal static class PadRules
         if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
-                $"PadRules.Next: from {current} {from} {dir} " +
-                $"-> {best}{(best == current ? " (nothing that way)" : $" {boxes[best]}")}");
+                $"PadRules.Next: from {current} {from} {dir} -> " +
+                $"{best}{(best == current ? " (nothing that way)" : $" {boxes[best]}")}");
         }
 
         return best;
@@ -368,8 +368,8 @@ internal static class PadRules
         if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
-                $"PadRules.TryParseCombo('{text}'): {(ok ? "" : "not a combo, default used - ")}hold" +
-                $" {string.Join("+", held)}, press {press}");
+                $"PadRules.TryParseCombo('{text}'): {(ok ? "" : "not a combo, default used - ")}hold " +
+                $"{string.Join("+", held)}, press {press}");
         }
 
         return ok;

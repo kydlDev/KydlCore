@@ -52,8 +52,8 @@ internal static class ObjectDBAwakeItems
         int applied = ValheimItems.OnObjectDB(__instance, true);
         KyStatusEffects.PutInto(__instance);
         ModLog.Verbose(
-            $"ObjectDBAwakeItems: {applied} contribution(s) in ObjectDB ({__instance.m_items.Count} " +
-            $"items, {__instance.m_recipes.Count} recipes)");
+            $"ObjectDBAwakeItems: {applied} contribution(s) in ObjectDB ({__instance.m_items.Count} items, " +
+            $"{__instance.m_recipes.Count} recipes)");
     }
 }
 

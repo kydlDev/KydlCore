@@ -57,8 +57,7 @@ public static class Loc
         int now = GameSink != null ? GameSink(en ?? new Dictionary<string, string>()) : 0;
         ModLog.Verbose(ctx,
             $"Loc: {en?.Count ?? 0} English text(s) registered ({ctx.English.Count} in all for this mod), {now} put " +
-            $"into the game now (the rest when the " +
-            $"game loads its language)");
+            $"into the game now (the rest when the game loads its language)");
         return en == null || ctx.English.Count >= en.Count;
     }
 

@@ -129,9 +129,8 @@ public static class TestTerrainRestore
         byte[] nowBytes = nview.GetZDO().GetByteArray(ZDOVars.s_TCData);
         ModLog.Verbose(ctx,
             $"TestTerrainRestore: compare - zone={zone.X},{zone.Z}, at={at.ToString("F0")}, " +
-            $"copy={(first == null ? -1 : first.Length)} bytes, " +
-            $"now={(nowBytes == null ? -1 : nowBytes.Length)} bytes, " +
-            $"revision={nview.GetZDO().DataRevision}, zdo={nview.GetZDO().m_uid}");
+            $"copy={(first == null ? -1 : first.Length)} bytes, now={(nowBytes == null ? -1 : nowBytes.Length)} " +
+            $"bytes, revision={nview.GetZDO().DataRevision}, zdo={nview.GetZDO().m_uid}");
         bool changed = first != null && TestCleanupRules.TerrainChanged(first, nowBytes);
         if (changed)
         {

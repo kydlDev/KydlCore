@@ -142,11 +142,8 @@ public static partial class KyItems
         Contributed.Add(entry);
         bool listed = Model.Add(entry);
         ModLog.Verbose(
-            $"KyItems: contribution '{id}' ({c.Kind} '{c.Prefab.name}') " +
-            $"from" +
-            $" {c.ModGuid}" +
-            $"{(c.RegisterInGame ? ", added to the game" : "")}" +
-            $"{(listed ? "" : " (prefab already listed)")}");
+            $"KyItems: contribution '{id}' ({c.Kind} '{c.Prefab.name}') from {c.ModGuid}" +
+            $"{(c.RegisterInGame ? ", added to the game" : "")}{(listed ? "" : " (prefab already listed)")}");
         try
         {
             if (c.OnRegistered != null)

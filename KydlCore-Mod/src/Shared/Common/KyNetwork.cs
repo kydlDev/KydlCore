@@ -33,8 +33,8 @@ public static class KyNetwork
             if (Syncs.TryGetValue(key, out ConfigSync known))
             {
                 ModLog.Verbose(ctx,
-                    $"KyNetwork.Register: {key} already registered (version {known.CurrentVersion}, " +
-                    $"required {known.ModRequired}) - returns that sync");
+                    $"KyNetwork.Register: {key} already registered (version {known.CurrentVersion}, required " +
+                    $"{known.ModRequired}) - returns that sync");
                 return known;
             }
 
@@ -74,8 +74,8 @@ public static class KyNetwork
 
         sync.AddConfigEntry(entry);
         ModLog.Verbose(ctx,
-            $"KyNetwork.Share: [{entry.Definition.Section}] {entry.Definition.Key} is decided by the server " +
-            $"(mod {sync.Name})");
+            $"KyNetwork.Share: [{entry.Definition.Section}] {entry.Definition.Key} is decided by the server (mod " +
+            $"{sync.Name})");
         return entry;
     }
 
@@ -128,8 +128,8 @@ public static class KyNetwork
         if (CoreLog.IsOn())
         {
             ModLog.Verbose(
-                $"KyNetwork.AddUntyped: [{entry.Definition.Section}] {entry.Definition.Key} " +
-                $"as {entry.SettingType.Name} - added={result != null}");
+                $"KyNetwork.AddUntyped: [{entry.Definition.Section}] {entry.Definition.Key} as " +
+                $"{entry.SettingType.Name} - added={result != null}");
         }
 
         return result != null;

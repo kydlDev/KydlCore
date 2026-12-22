@@ -201,8 +201,8 @@ public static class KyPrefabs
         if (Added.TryGetValue(hash, out GameObject known) && known != prefab)
         {
             ModLog.Warn(ctx,
-                $"KyPrefabs.Add: '{prefab.name}' refused - another prefab with this name was added before " +
-                $"(hash {hash})");
+                $"KyPrefabs.Add: '{prefab.name}' refused - another prefab with this name was added before (hash " +
+                $"{hash})");
             return false;
         }
 
@@ -425,9 +425,8 @@ public static class KyPrefabs
         AssetCache.Clear(); // a new scene brings new assets: rebuild the name maps on the next lookup
         Raise(VanillaPrefabsAvailable, nameof(VanillaPrefabsAvailable));
         ModLog.Verbose(
-            $"KyPrefabs: vanilla prefabs available " +
-            $"(listeners" +
-            $"={(VanillaPrefabsAvailable == null ? 0 : VanillaPrefabsAvailable.GetInvocationList().Length)})");
+            $"KyPrefabs: vanilla prefabs available (listeners=" +
+            $"{(VanillaPrefabsAvailable == null ? 0 : VanillaPrefabsAvailable.GetInvocationList().Length)})");
         return VanillaAvailable;
     }
 
@@ -498,8 +497,8 @@ public static class KyPrefabs
             {
                 failed++;
                 ModLog.Warn(
-                    $"KyPrefabs: a {what} handler ({h.Method.DeclaringType?.FullName}.{h.Method.Name}) " +
-                    $"threw {e.GetType().FullName}: {e.Message} - the other handlers still run");
+                    $"KyPrefabs: a {what} handler ({h.Method.DeclaringType?.FullName}.{h.Method.Name}) threw " +
+                    $"{e.GetType().FullName}: {e.Message} - the other handlers still run");
             }
         }
 

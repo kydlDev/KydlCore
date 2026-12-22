@@ -115,8 +115,8 @@ internal static partial class FlightHost
         }
 
         _book.Note(new FlightNote(now, "KydlCore",
-            $"recording restarted: window {Window()} s, sample " +
-            $"every {Interval().ToString("0.##", CultureInfo.InvariantCulture)} s"));
+            $"recording restarted: window {Window()} s, sample every " +
+            $"{Interval().ToString("0.##", CultureInfo.InvariantCulture)} s"));
     }
 
     private static bool TrySample(Entry e, double now, out FlightSample sample)

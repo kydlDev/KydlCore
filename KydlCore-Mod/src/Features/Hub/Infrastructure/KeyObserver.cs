@@ -132,8 +132,8 @@ internal static class KeyObserver
 
     private static void Report(ObservedClash clash)
     {
-        ModLog.Warn($"KeyObserver: {clash.ModA} and {clash.ModB} both read {clash.Key} in the same frame" +
-                    $" ({clash.ContextA ?? "update loop"} / {clash.ContextB ?? "update loop"})");
+        ModLog.Warn($"KeyObserver: {clash.ModA} and {clash.ModB} both read {clash.Key} in the same frame " +
+                    $"({clash.ContextA ?? "update loop"} / {clash.ContextB ?? "update loop"})");
         File.AppendAllText(KeyFiles.Path(StoreFile), clash.Line + Environment.NewLine);
     }
 

@@ -101,8 +101,8 @@ public static class KyCommands
                e) // a mod's command: the console shows the failure instead of the game logging an unhandled exception
         {
             ModLog.Warn(
-                $"KyCommands: '{command.Name}' ({command.GetType().FullName}) " +
-                $"threw {e.GetType().FullName}: {e.Message} - shown in the console");
+                $"KyCommands: '{command.Name}' ({command.GetType().FullName}) threw {e.GetType().FullName}: " +
+                $"{e.Message} - shown in the console");
             args.Context?.AddString($"{command.Name} failed: {e.Message}");
         }
     }

@@ -22,8 +22,8 @@ internal static class KyKeyUsePatch
         if (CoreLog.IsOn())
         {
             ModLog.Every("KyKeyUsePatch.Prefix", CoreLog.Brief,
-                $"KyKeyUsePatch.Prefix: returns run={run} (the game's " +
-                $"Use {(run ? "goes on" : "is held back by a key")})");
+                $"KyKeyUsePatch.Prefix: returns run={run} (the game's Use " +
+                $"{(run ? "goes on" : "is held back by a key")})");
         }
 
         return run;

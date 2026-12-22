@@ -94,8 +94,8 @@ internal static class KyItemsTab
         }
 
         ModLog.Verbose(
-            $"KyItemsTab:" +
-            $" {(count > 0 ? $"{title} tab shown ({count} prefab(s))" : $"no entries, {title} tab hidden")}");
+            $"KyItemsTab: " +
+            $"{(count > 0 ? $"{title} tab shown ({count} prefab(s))" : $"no entries, {title} tab hidden")}");
         if (count > 0)
         {
             HubHost.Refresh(Plugin.ModGuid, id);

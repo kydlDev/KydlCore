@@ -324,8 +324,8 @@ public static class KyPadMask
         string[] result = paths.ToArray();
         PathsByName[name] = result;
         ModLog.Verbose(
-            $"KyPadMask: '{name}' is bound " +
-            $"to {(result.Length == 0 ? "no gamepad control" : string.Join(", ", result))}");
+            $"KyPadMask: '{name}' is bound to " +
+            $"{(result.Length == 0 ? "no gamepad control" : string.Join(", ", result))}");
         return result;
     }
 

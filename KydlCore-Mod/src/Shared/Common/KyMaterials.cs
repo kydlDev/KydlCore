@@ -168,9 +168,8 @@ public static class KyMaterials
         Applied = true;
         int ran = MaterialJobs.Count + ShaderJobs.Count + HdrpJobs.Count;
         ModLog.Info(
-            $"KyMaterials.Apply: {MaterialJobs.Count} material, {ShaderJobs.Count} shader and {HdrpJobs.Count} " +
-            $"HDRP job(s) done " +
-            $"({GameMaterials.Count} game materials, {GameShaders.Count} shaders known)");
+            $"KyMaterials.Apply: {MaterialJobs.Count} material, {ShaderJobs.Count} shader and {HdrpJobs.Count} HDRP " +
+            $"job(s) done ({GameMaterials.Count} game materials, {GameShaders.Count} shaders known)");
         return ran;
     }
 
@@ -326,8 +325,8 @@ public static class KyMaterials
         }
 
         ModLog.Verbose(job.Context,
-            $"KyMaterials: '{job.Prefab.name}' HDRP to '{wanted}' - found={shader != null}, {converted} " +
-            $"material(s) converted");
+            $"KyMaterials: '{job.Prefab.name}' HDRP to '{wanted}' - found={shader != null}, {converted} material(s) " +
+            $"converted");
     }
 
     private sealed class HdrpJob

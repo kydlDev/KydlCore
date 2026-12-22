@@ -111,8 +111,8 @@ public static class KyIcons
         }
 
         ModLog.Verbose(ctx,
-            $"KyIcons: '{request.Target.name}' drawn {request.Width}x{request.Height} - {meshes} mesh(es), " +
-            $"size {bounds.size}, fov {request.FieldOfView}");
+            $"KyIcons: '{request.Target.name}' drawn {request.Width}x{request.Height} - {meshes} mesh(es), size " +
+            $"{bounds.size}, fov {request.FieldOfView}");
         return sprite;
     }
 

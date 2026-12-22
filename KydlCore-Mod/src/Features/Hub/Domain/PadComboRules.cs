@@ -61,8 +61,8 @@ internal static class PadComboRules
         if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
-                $"PadComboRules.TryParse('{text}'):" +
-                $" {(ok ? $"hold {string.Join("+", held)}, press {press}" : "no combo")}");
+                $"PadComboRules.TryParse('{text}'): " +
+                $"{(ok ? $"hold {string.Join("+", held)}, press {press}" : "no combo")}");
         }
 
         return ok;

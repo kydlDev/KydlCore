@@ -156,9 +156,8 @@ public partial class ConfigSync
         ApplyCustomValues(configs);
 
         Debug.Log(
-            $"Received {configs.configValues.Count} configs and {configs.customValues.Count} custom values " +
-            $"from {(isServer || clientUpdate ? $"client {sender}" : "the server")} for " +
-            $"mod {DisplayName ?? Name}");
+            $"Received {configs.configValues.Count} configs and {configs.customValues.Count} custom values from " +
+            $"{(isServer || clientUpdate ? $"client {sender}" : "the server")} for mod {DisplayName ?? Name}");
 
         if (!isServer)
         {
@@ -260,9 +259,8 @@ public partial class ConfigSync
         else
         {
             Debug.LogWarning(
-                $"Received unknown config entry {configName} in section {groupName} for " +
-                $"mod {DisplayName ?? Name}. This may happen if client and server versions of the mod do " +
-                $"not match.");
+                $"Received unknown config entry {configName} in section {groupName} for mod {DisplayName ?? Name}. " +
+                $"This may happen if client and server versions of the mod do not match.");
         }
 
         return true;
@@ -279,9 +277,8 @@ public partial class ConfigSync
         catch (InvalidDeserializationTypeException e)
         {
             Debug.LogWarning(
-                $"Got unexpected struct internal type {e.received} for field {e.field} struct {typeName} " +
-                $"for {configName} in section {groupName} for mod {DisplayName ?? Name}, " +
-                $"expecting {e.expected}");
+                $"Got unexpected struct internal type {e.received} for field {e.field} struct {typeName} for " +
+                $"{configName} in section {groupName} for mod {DisplayName ?? Name}, expecting {e.expected}");
             value = null;
             return false;
         }
@@ -319,8 +316,8 @@ public partial class ConfigSync
         if (value?.ToString() != CurrentVersion)
         {
             Debug.LogWarning(
-                $"Received server version is not equal: server version " +
-                $"= {value?.ToString() ?? "null"}; local version = {CurrentVersion ?? "unknown"}");
+                $"Received server version is not equal: server version = {value?.ToString() ?? "null"}; local " +
+                $"version = {CurrentVersion ?? "unknown"}");
         }
     }
 
@@ -334,8 +331,8 @@ public partial class ConfigSync
         else
         {
             Debug.LogWarning(
-                $"Got unexpected type {typeName} for internal value {configName} for " +
-                $"mod {DisplayName ?? Name}, expecting {config.Type.AssemblyQualifiedName}");
+                $"Got unexpected type {typeName} for internal value {configName} for mod {DisplayName ?? Name}, " +
+                $"expecting {config.Type.AssemblyQualifiedName}");
         }
     }
 
@@ -350,8 +347,8 @@ public partial class ConfigSync
         else
         {
             Debug.LogWarning(
-                $"Got unexpected type {typeName} for {configName} in section {groupName} for " +
-                $"mod {DisplayName ?? Name}, expecting {expectedType.AssemblyQualifiedName}");
+                $"Got unexpected type {typeName} for {configName} in section {groupName} for mod " +
+                $"{DisplayName ?? Name}, expecting {expectedType.AssemblyQualifiedName}");
         }
     }
 

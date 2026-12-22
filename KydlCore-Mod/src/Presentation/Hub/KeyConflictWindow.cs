@@ -185,8 +185,8 @@ internal static class KeyConflictWindow
             {
                 entry.BoxedValue = shortcut ? new KeyboardShortcut(main, mods.ToArray()) : main;
                 ModLog.Info(
-                    $"KeyConflictWindow: {owner.Id} is " +
-                    $"now {(shortcut ? ((KeyboardShortcut)entry.BoxedValue).ToString() : main.ToString())}");
+                    $"KeyConflictWindow: {owner.Id} is now " +
+                    $"{(shortcut ? ((KeyboardShortcut)entry.BoxedValue).ToString() : main.ToString())}");
                 Fill(body);
             }, () => Fill(body));
         });

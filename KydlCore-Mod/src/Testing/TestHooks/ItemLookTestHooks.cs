@@ -94,10 +94,8 @@ internal static partial class ItemLookTestHooks
 
         ModLog.Info(
             $"ItemLook: {e.Prefab} [{e.Kind}] name='{shown}' (token {token}){Flag(nameBad, Mark.Name)} " +
-            $"desc='{Trim(shownDesc)}'{Flag(descBad, Mark.Desc)} " +
-            $"icon={(icon != null ? icon.name : "none")} " +
-            $"texture='{tex}'" +
-            $" {w:0}x{h:0}{Flag(iconBad, Mark.Icon)}{Flag(iconShared, Mark.Shared)}");
+            $"desc='{Trim(shownDesc)}'{Flag(descBad, Mark.Desc)} icon={(icon != null ? icon.name : "none")} " +
+            $"texture='{tex}' {w:0}x{h:0}{Flag(iconBad, Mark.Icon)}{Flag(iconShared, Mark.Shared)}");
     }
 
     private static string Flag(bool on, Mark mark)

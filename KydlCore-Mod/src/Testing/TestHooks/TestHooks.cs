@@ -85,8 +85,8 @@ internal static class TestHooks
         Button button = page.Q<Button>("kydl-kyitems-view");
         int entries = KyItems.All.Count(e => e.Kind != KyKind.Material);
         return
-            $"{(KyItemsTab.Grid ? "grid" : "list")}, cards {cards}, entries {entries}, one card " +
-            $"each {cards == entries}, button {(button != null ? button.text : "none")}";
+            $"{(KyItemsTab.Grid ? "grid" : "list")}, cards {cards}, entries {entries}, one card each " +
+            $"{cards == entries}, button {(button != null ? button.text : "none")}";
     }
 
     /// <summary>
@@ -138,9 +138,9 @@ internal static class TestHooks
         }
 
         return
-            $"entries {entries}, with icon {withIcon}, " +
-            $"smallest {(withIcon > 0 ? smallest.ToString("0") + "x" + smallestOther.ToString("0") : "none")}, " +
-            $"below {minPx} {below}";
+            $"entries {entries}, with icon {withIcon}, smallest " +
+            $"{(withIcon > 0 ? smallest.ToString("0") + "x" + smallestOther.ToString("0") : "none")}, below {minPx} " +
+            $"{below}";
     }
 
     [TestHook("kc.hubIsOpen")]

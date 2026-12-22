@@ -736,10 +736,10 @@ public class VersionCheck
 
         bool myVersionOk = new SysVersion(CurrentVersion) >= new SysVersion(ReceivedMinimumRequiredVersion);
         return myVersionOk
-            ? $"{DisplayName} may not be higher than version {ReceivedCurrentVersion}. You have " +
-              $"version {CurrentVersion}."
-            : $"{DisplayName} needs to be at least version {ReceivedMinimumRequiredVersion}. You have " +
-              $"version {CurrentVersion}.";
+            ? $"{DisplayName} may not be higher than version {ReceivedCurrentVersion}. You have version " +
+              $"{CurrentVersion}."
+            : $"{DisplayName} needs to be at least version {ReceivedMinimumRequiredVersion}. You have version " +
+              $"{CurrentVersion}.";
     }
 
     private string ErrorServer(ZRpc rpc)
@@ -750,8 +750,8 @@ public class VersionCheck
                 ? "has not installed it (or runs a build without the version check)"
                 : $"has version {announced}";
             return
-                $"Disconnect: The client ({rpc.GetSocket().GetHostName()}) {found}; this server " +
-                $"requires {DisplayName} version {CurrentVersion} exactly.";
+                $"Disconnect: The client ({rpc.GetSocket().GetHostName()}) {found}; this server requires " +
+                $"{DisplayName} version {CurrentVersion} exactly.";
         }
 
         return
@@ -902,8 +902,8 @@ public class VersionCheck
             }
 
             Debug.Log(
-                $"Sending {check.DisplayName} version {check.CurrentVersion} and minimum " +
-                $"version {check.MinimumRequiredVersion} to the {(__instance.IsServer() ? "client" : "server")}.");
+                $"Sending {check.DisplayName} version {check.CurrentVersion} and minimum version " +
+                $"{check.MinimumRequiredVersion} to the {(__instance.IsServer() ? "client" : "server")}.");
 
             ZPackage zpackage = new();
             zpackage.Write(check.Name);

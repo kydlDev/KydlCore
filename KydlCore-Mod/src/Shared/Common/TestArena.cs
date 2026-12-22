@@ -126,8 +126,8 @@ public static class TestArena
         float away = Flat(p.transform.position - _start);
         ModLog.Check(ctx, "TestArena: distance from the lab start", away, ArenaMetres, 1f, "m");
         return
-            $"arena at {spot.ToString("F0")}, {away.ToString("F0")} m from the lab start, god " +
-            $"mode {p.InGodMode()}, {cleaned}";
+            $"arena at {spot.ToString("F0")}, {away.ToString("F0")} m from the lab start, god mode {p.InGodMode()}, " +
+            $"{cleaned}";
     }
 
     /// The point `dx`, `dz` metres from where the player STANDS NOW, set on the ground and never nearer than

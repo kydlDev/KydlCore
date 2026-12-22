@@ -38,8 +38,7 @@ internal static class PluginBundle
                     {
                         ModLog.Verbose(
                             $"Plugin: bundle '{Plugin.BundleName}' loaded from the DLL " +
-                            $"({b.GetAllAssetNames().Length} " +
-                            $"asset(s))");
+                            $"({b.GetAllAssetNames().Length} asset(s))");
                         return b;
                     }
 

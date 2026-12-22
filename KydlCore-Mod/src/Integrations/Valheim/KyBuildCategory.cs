@@ -208,8 +208,8 @@ internal static partial class KyBuildCategory
             if (CoreLog.Due("KyBuildCategory.WithOwnValues:listed", CoreLog.Normal))
             {
                 ModLog.Every("KyBuildCategory.WithOwnValues:listed", CoreLog.Normal,
-                    $"KyBuildCategory.WithOwnValues: all {Own.Count} custom value(s) already listed " +
-                    $"- {values.Length} value(s) unchanged");
+                    $"KyBuildCategory.WithOwnValues: all {Own.Count} custom value(s) already listed - " +
+                    $"{values.Length} value(s) unchanged");
             }
 
             return values;

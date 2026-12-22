@@ -130,8 +130,8 @@ public static class KyVegetation
             m_groundOffset = entry.GroundOffset
         };
         ModLog.Verbose(
-            $"KyVegetation.VegetationOf: '{vegetation.m_name}' " +
-            $"biome {vegetation.m_biome}, {vegetation.m_min}-{vegetation.m_max} per zone");
+            $"KyVegetation.VegetationOf: '{vegetation.m_name}' biome {vegetation.m_biome}, " +
+            $"{vegetation.m_min}-{vegetation.m_max} per zone");
         return vegetation;
     }
 }

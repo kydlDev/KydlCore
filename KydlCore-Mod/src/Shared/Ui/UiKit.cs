@@ -191,8 +191,8 @@ public static partial class UiKit
             root.style.color = Text;
             root.style.fontSize = FontSize;
             UiLog.Verbose(
-                $"UiKit: UI Toolkit panel made (scale with screen {Screen.width}x{Screen.height} from " +
-                $"1920x1080, {fonts})");
+                $"UiKit: UI Toolkit panel made (scale with screen {Screen.width}x{Screen.height} from 1920x1080, " +
+                $"{fonts})");
         }
         catch (Exception e)
         {

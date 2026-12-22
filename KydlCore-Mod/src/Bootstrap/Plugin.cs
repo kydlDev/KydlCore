@@ -60,9 +60,8 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         WireLogging(this, Logger);
         ErrorWatch.Install(); // D-176: every error of a KydlDev mod is counted, also Unity-log exceptions from our code
         ModLog.Info(
-            $"{ModName} {ModVersion} loaded (dll " +
-            $"built" +
-            $" {File.GetLastWriteTime(typeof(Plugin).Assembly.Location).ToString("yyyy-MM-dd HH:mm:ss")})");
+            $"{ModName} {ModVersion} loaded (dll built " +
+            $"{File.GetLastWriteTime(typeof(Plugin).Assembly.Location).ToString("yyyy-MM-dd HH:mm:ss")})");
 
         // The shared UI kit (KydlCore.Ui) lives in this DLL only (D-040): Core sets its log sinks, its panel owner and
         // the input lock ONCE. A mod moved onto Core never sets them itself (the last writer would take over). Debug
@@ -90,18 +89,17 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         _installer = new ModInstaller();
         bool installed = _installer.Install();
         ModLog.Verbose(
-            $"Plugin: UI owner '{UiKit.Owner}' (root object Kydl_UI_{UiKit.Owner}), input " +
-            $"lock {(UiInputLock.Install(ModGuid) ? "installed" : "NOT installed")} (the character does not move " +
-            $"while a Core window is open)");
+            $"Plugin: UI owner '{UiKit.Owner}' (root object Kydl_UI_{UiKit.Owner}), input lock " +
+            $"{(UiInputLock.Install(ModGuid) ? "installed" : "NOT installed")} (the character does not move while a " +
+            $"Core window is open)");
         var harmony = new Harmony(ModGuid);
         harmony.PatchAll(typeof(Plugin).Assembly);
         int categoryPatches =
             BuildCategoryPatchInfo.Install(harmony); // always on, cooperating with other category mods (D-106, D-181)
         ModLog.Verbose(
             $"Plugin: Awake finished (architecture {Architecture.Tag}, {shared} admin-only setting(s) shared, " +
-            $"Harmony patches applied (+{categoryPatches} build-category patches), " +
-            $"features {(installed ? "started" : "had failures")}, " +
-            $"bundle {(Bundle != null ? "loaded" : "none")})");
+            $"Harmony patches applied (+{categoryPatches} build-category patches), features " +
+            $"{(installed ? "started" : "had failures")}, bundle {(Bundle != null ? "loaded" : "none")})");
     }
 
     private void Start()

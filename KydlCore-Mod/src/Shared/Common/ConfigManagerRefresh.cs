@@ -40,8 +40,8 @@ public static class ConfigManagerRefresh
         if (CoreLog.IsOn())
         {
             ModLog.Verbose(ctx,
-                $"ConfigManagerRefresh.Rebuild(): looking among {Guids.Length} known " +
-                $"GUID(s), {Chainloader.PluginInfos.Count} plugin(s) loaded");
+                $"ConfigManagerRefresh.Rebuild(): looking among {Guids.Length} known GUID(s), " +
+                $"{Chainloader.PluginInfos.Count} plugin(s) loaded");
         }
 
         foreach (string guid in Guids)
@@ -67,8 +67,8 @@ public static class ConfigManagerRefresh
             if (CoreLog.IsOn())
             {
                 ModLog.Verbose(ctx,
-                    $"ConfigManagerRefresh.Rebuild: returns false (line 38) - no configuration manager " +
-                    $"among {Chainloader.PluginInfos.Count} plugin(s)");
+                    $"ConfigManagerRefresh.Rebuild: returns false (line 38) - no configuration manager among " +
+                    $"{Chainloader.PluginInfos.Count} plugin(s)");
             }
 
             return false;
@@ -99,8 +99,8 @@ public static class ConfigManagerRefresh
         catch (TargetInvocationException e)
         {
             ModLog.Warn(ctx,
-                $"ConfigManagerRefresh: {guid} BuildSettingList failed " +
-                $"({e.InnerException?.GetType().Name}: {e.InnerException?.Message}), its list is not refreshed");
+                $"ConfigManagerRefresh: {guid} BuildSettingList failed ({e.InnerException?.GetType().Name}: " +
+                $"{e.InnerException?.Message}), its list is not refreshed");
             return false;
         }
     }

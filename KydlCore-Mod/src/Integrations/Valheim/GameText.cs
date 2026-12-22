@@ -50,9 +50,8 @@ internal static class GameText
         Localization loc = inst == null ? null : inst.GetValue(null) as Localization;
         int added = loc == null ? 0 : Add(loc, table) + AddOverlays(loc);
         ModLog.Verbose(
-            $"GameText.AddIfLoaded: " +
-            $"localization" +
-            $" {(loc == null ? "not made yet (the SetupLanguage patch adds the table later)" : "exists")} - " +
+            $"GameText.AddIfLoaded: localization " +
+            $"{(loc == null ? "not made yet (the SetupLanguage patch adds the table later)" : "exists")} - " +
             $"added={added}, table={(table == null ? 0 : table.Count)}");
         return added;
     }
@@ -90,9 +89,8 @@ internal static class GameText
             catch (TargetInvocationException e)
             {
                 ModLog.Warn(
-                    $"GameText: word '{kv.Key}' not added " +
-                    $"- {e.InnerException?.GetType().FullName}: {e.InnerException?.Message}; the text shows as " +
-                    $"[{kv.Key}]");
+                    $"GameText: word '{kv.Key}' not added - {e.InnerException?.GetType().FullName}: " +
+                    $"{e.InnerException?.Message}; the text shows as [{kv.Key}]");
             }
         }
 

@@ -359,8 +359,7 @@ internal static partial class HubPad
         else
         {
             ModLog.Warn(
-                $"HubPad.Command: unknown command '{cmd}' (up, down, left, right, a, b, lb, rb, lt, rt, rsup, " +
-                $"rsdown)");
+                $"HubPad.Command: unknown command '{cmd}' (up, down, left, right, a, b, lb, rb, lt, rt, rsup, rsdown)");
         }
 
         Revalidate();

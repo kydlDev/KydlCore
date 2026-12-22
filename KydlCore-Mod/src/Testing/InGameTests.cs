@@ -263,8 +263,8 @@ internal static class InGameTests
     private static string Verdict05(bool[] checks, bool wasOpen, int closed)
     {
         return checks.All(c => c)
-            ? $"PASS: window opened, replaced by the same id, closed once; onClosed ran 2 times, any-open back " +
-              $"to {wasOpen}"
+            ? $"PASS: window opened, replaced by the same id, closed once; onClosed ran 2 times, any-open back to " +
+              $"{wasOpen}"
             : $"FAIL: openAfter {checks[OpenAfter]}, replaced {checks[Replaced]}, blankIdRefused {checks[Refused]}, " +
               $"closedClean {checks[ClosedCleanAt]} (onClosed {closed})";
     }

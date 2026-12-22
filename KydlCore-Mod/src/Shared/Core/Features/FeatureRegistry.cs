@@ -192,8 +192,8 @@ public sealed class FeatureRegistry
         if (CoreLog.Due("FeatureRegistry.SwitchIfChanged", CoreLog.Brief))
         {
             CoreLog.Verbose(
-                $"FeatureRegistry.SwitchIfChanged (one in 2 s, D-147): id={f.Id}, want={want}, running={running} " +
-                $"-> {result}");
+                $"FeatureRegistry.SwitchIfChanged (one in 2 s, D-147): id={f.Id}, want={want}, running={running} -> " +
+                $"{result}");
         }
 
         return result;

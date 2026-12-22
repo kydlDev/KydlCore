@@ -88,8 +88,8 @@ internal static class ModSettings
             new AcceptableValueList<string>(PadCombos)));
         KyItemsView = c.Bind("General", "KY-Items View", ItemsView.List,
             "How the KY-Items and Materials pages of the hub show the prefabs: List (small icon, name and id per " +
-            "line) or Grid (four big icons per row with the name and the prefab name under each). The button at " +
-            "the top right of those pages switches it too.");
+            "line) or Grid (four big icons per row with the name and the prefab name under each). The button at the " +
+            "top right of those pages switches it too.");
         DebugLog = c.Bind("DebugLog", "Enable", false,
             "Writes detailed lines about everything the mod does to the BepInEx log (for bug reports). Leave off " +
             "while playing normally.");

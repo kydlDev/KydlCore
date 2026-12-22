@@ -85,8 +85,8 @@ public static class KyNetworkRules
         if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
-                $"KyNetworkRules.ReadBool: {tag.GetType().Name}.{name} " +
-                $"= {(read.HasValue ? read.Value.ToString() : "<none>")}");
+                $"KyNetworkRules.ReadBool: {tag.GetType().Name}.{name} = " +
+                $"{(read.HasValue ? read.Value.ToString() : "<none>")}");
         }
 
         return read;

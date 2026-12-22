@@ -61,8 +61,8 @@ public static partial class KyHub
         if (string.IsNullOrEmpty(modGuid) || string.IsNullOrEmpty(id) || build == null)
         {
             ModLog.Warn(
-                $"KyHub.AddTab: needs a mod GUID, a tab id and a page builder (got '{modGuid}', " +
-                $"'{id}', {(build == null ? "no builder" : "a builder")})");
+                $"KyHub.AddTab: needs a mod GUID, a tab id and a page builder (got '{modGuid}', '{id}', " +
+                $"{(build == null ? "no builder" : "a builder")})");
             return null;
         }
 
@@ -161,8 +161,8 @@ public static partial class KyHub
         if (string.IsNullOrEmpty(modGuid) || string.IsNullOrEmpty(group) || build == null)
         {
             ModLog.Warn(
-                $"KyHub.SetGroupPanel: needs a mod GUID, a tab name and a panel builder (got '{modGuid}', " +
-                $"'{group}', {(build == null ? "no builder" : "a builder")})");
+                $"KyHub.SetGroupPanel: needs a mod GUID, a tab name and a panel builder (got '{modGuid}', '{group}', " +
+                $"{(build == null ? "no builder" : "a builder")})");
             return false;
         }
 
@@ -354,9 +354,8 @@ public static partial class KyHub
     public static VisualElement ConfigEntries(ConfigFile file, params string[] sections)
     {
         ModLog.Verbose(
-            $"KyHub: ConfigEntries " +
-            $"for {(file == null ? "(no file)" : file.ConfigFilePath)}," +
-            $" {(sections == null || sections.Length == 0 ? "all sections" : string.Join(", ", sections))}");
+            $"KyHub: ConfigEntries for {(file == null ? "(no file)" : file.ConfigFilePath)}, " +
+            $"{(sections == null || sections.Length == 0 ? "all sections" : string.Join(", ", sections))}");
         if (file == null)
         {
             if (CoreLog.IsOn())

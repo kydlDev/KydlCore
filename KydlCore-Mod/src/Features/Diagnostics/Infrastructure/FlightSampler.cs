@@ -80,8 +80,8 @@ internal static class FlightSampler
         SimulationDistance sim = ZNet.instance.GetSyncedSimulationDistance();
         {
             string simulationResult =
-                $"near {sim.NearSimulationDistance} " +
-                $"total {sim.TotalSimulationDistance}{(sim.IsClassic ? " classic" : "")}";
+                $"near {sim.NearSimulationDistance} total " +
+                $"{sim.TotalSimulationDistance}{(sim.IsClassic ? " classic" : "")}";
             if (CoreLog.Due("FlightSampler.Simulation:50", CoreLog.Brief))
             {
                 ModLog.Every("FlightSampler.Simulation:50", CoreLog.Brief,
@@ -231,8 +231,8 @@ internal static class FlightSampler
     private static string Pos(Vector3 v)
     {
         return
-            $"({v.x.ToString("0", CultureInfo.InvariantCulture)}, {v.y.ToString("0", CultureInfo.InvariantCulture)}," +
-            $" {v.z.ToString("0", CultureInfo.InvariantCulture)})";
+            $"({v.x.ToString("0", CultureInfo.InvariantCulture)}, {v.y.ToString("0", CultureInfo.InvariantCulture)}, " +
+            $"{v.z.ToString("0", CultureInfo.InvariantCulture)})";
     }
 
     /// <summary>A mod's own facts (its function may throw: that is written into the sample, never thrown on).</summary>

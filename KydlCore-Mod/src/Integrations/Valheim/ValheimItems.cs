@@ -46,8 +46,8 @@ internal sealed class ValheimItems : IKyGameSide
             if (CoreLog.Due("ValheimItems.Category", CoreLog.Normal))
             {
                 ModLog.Every("ValheimItems.Category", CoreLog.Normal,
-                    $"ValheimItems.Category: '{KyItems.CategoryName}' " +
-                    $"= {(cat.HasValue ? ((int)cat.Value).ToString() : "<none>")}");
+                    $"ValheimItems.Category: '{KyItems.CategoryName}' = " +
+                    $"{(cat.HasValue ? ((int)cat.Value).ToString() : "<none>")}");
             }
 
             return cat;
@@ -174,8 +174,8 @@ internal sealed class ValheimItems : IKyGameSide
         }
 
         ModLog.Verbose(
-            $"ValheimItems.Apply: {applied} of {Pending.Count} contribution(s) in ObjectDB '{db.name}' " +
-            $"(pieces {(withPieces ? "too" : "skipped: menu")})");
+            $"ValheimItems.Apply: {applied} of {Pending.Count} contribution(s) in ObjectDB '{db.name}' (pieces " +
+            $"{(withPieces ? "too" : "skipped: menu")})");
         return applied;
     }
 
@@ -212,9 +212,8 @@ internal sealed class ValheimItems : IKyGameSide
         db.m_recipes.Add(recipe);
         ModLog.Verbose(
             $"ValheimItems.AddRecipe: {id} '{name}' - station '{c.Recipe.CraftingStation}' " +
-            $"found={recipe.m_craftingStation != null}, " +
-            $"level {recipe.m_minStationLevel}, {recipe.m_resources.Length} requirement(s), " +
-            $"amount {recipe.m_amount}");
+            $"found={recipe.m_craftingStation != null}, level {recipe.m_minStationLevel}, " +
+            $"{recipe.m_resources.Length} requirement(s), amount {recipe.m_amount}");
         return recipe.m_item != null;
     }
 
@@ -254,8 +253,7 @@ internal sealed class ValheimItems : IKyGameSide
 
         ModLog.Verbose(
             $"ValheimItems.AddPiece: {id} '{c.Prefab.name}' {(known ? "already in" : "added to")} the Hammer, " +
-            $"category {(int)piece.m_category} ({KyItems.CategoryName}), {piece.m_resources.Length} " +
-            $"requirement(s)");
+            $"category {(int)piece.m_category} ({KyItems.CategoryName}), {piece.m_resources.Length} requirement(s)");
         return table.m_pieces.Contains(c.Prefab);
     }
 

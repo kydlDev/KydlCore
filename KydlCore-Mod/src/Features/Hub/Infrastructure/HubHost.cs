@@ -191,8 +191,8 @@ internal static partial class HubHost
         Stack.Open(WindowId);
         _openedAt = Time.time;
         ModLog.Verbose(
-            $"HubHost: opened, {KyHub.Model.ModCount} mod(s), page {KyHub.Model.SelectedMod} " +
-            $"/ {KyHub.Model.SelectedTab}");
+            $"HubHost: opened, {KyHub.Model.ModCount} mod(s), page {KyHub.Model.SelectedMod} / " +
+            $"{KyHub.Model.SelectedTab}");
     }
 
     private static string OpenFor()

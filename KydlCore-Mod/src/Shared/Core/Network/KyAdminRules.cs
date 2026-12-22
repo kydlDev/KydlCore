@@ -67,9 +67,9 @@ public static class KyAdminRules
         if (CoreLog.IsOn())
         {
             CoreLog.Verbose(
-                $"KyAdminRules.LocalIsAdmin: server={isServer}, server says=" +
-                $"{(serverSays.HasValue ? serverSays.Value.ToString() : "<nothing yet>")}, list names={listNames} " +
-                $"-> admin={admin}");
+                $"KyAdminRules.LocalIsAdmin: server={isServer}, server " +
+                $"says={(serverSays.HasValue ? serverSays.Value.ToString() : "<nothing yet>")}, list " +
+                $"names={listNames} -> admin={admin}");
         }
 
         return admin;

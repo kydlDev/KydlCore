@@ -280,9 +280,7 @@ public static partial class ModLog
 
         OkSeen[what] = new KeyValuePair<long, int>(now, 0);
         Info(c,
-            $"CHECK " +
-            $"ok:" +
-            $" {text}{MoreOfThisCheck(e.Value)}");
+            $"CHECK ok: {text}{MoreOfThisCheck(e.Value)}");
     }
 
     /// <summary>Expected outcome: the " [N more ...]" end of a check line, empty when none was left out.</summary>

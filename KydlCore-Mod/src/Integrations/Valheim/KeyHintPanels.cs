@@ -252,8 +252,8 @@ internal static partial class KeyHintPanels
         HideOthers(shown);
         shown.SetActive(true);
         ModLog.Verbose(
-            $"KeyHintPanels: panel for '{item}' shown ({panel.Hints.Length} key(s), gamepad " +
-            $"active {ZInput.IsGamepadActive()})");
+            $"KeyHintPanels: panel for '{item}' shown ({panel.Hints.Length} key(s), gamepad active " +
+            $"{ZInput.IsGamepadActive()})");
     }
 
     /// <summary>
@@ -283,8 +283,8 @@ internal static partial class KeyHintPanels
         if (input != null)
         {
             int live = input.m_inputLayoutSettings.Count(e => e != null && e.m_hintObject != null);
-            described = $"keys: {TextsOf(input.m_mouseKeyboardHint)}; pad: {TextsOf(input.m_gamepadHint)}; " +
-                        $"layouts {live}/{input.m_inputLayoutSettings.Count} live";
+            described = $"keys: {TextsOf(input.m_mouseKeyboardHint)}; pad: {TextsOf(input.m_gamepadHint)}; layouts " +
+                        $"{live}/{input.m_inputLayoutSettings.Count} live";
         }
 
         ModLog.Verbose($"KeyHintPanels.DescribePanel: returns {described}");
@@ -406,8 +406,7 @@ internal static partial class KeyHintPanels
         panel.Dirty = false;
         ModLog.Verbose(
             $"KeyHintPanels.Build: panel for '{item}' with {rows.Length} of {panel.Hints.Length} row(s), {dropped} " +
-            $"dead layout " +
-            $"entr(ies) dropped, {padRows} gamepad row(s): "
+            $"dead layout entr(ies) dropped, {padRows} gamepad row(s): "
             + string.Join(", ", rows.Select(h => $"{KeyText(h)}/{PadGlyph(h)}={h.Hint}")));
         ModLog.Check("KeyHintPanels: gamepad rows built", padRows,
             pad != null && _basePad != null ? rows.Length : 0, 0, "rows");
@@ -430,8 +429,8 @@ internal static partial class KeyHintPanels
             e == null || e.m_hintObject == null || sides.Any(s => e.m_hintObject.transform.IsChildOf(s)));
         int dropped = before - input.m_inputLayoutSettings.Count;
         ModLog.Verbose(
-            $"KeyHintPanels.DropDeadLayouts: {before} layout entr(ies), {dropped} " +
-            $"dropped, {input.m_inputLayoutSettings.Count} kept");
+            $"KeyHintPanels.DropDeadLayouts: {before} layout entr(ies), {dropped} dropped, " +
+            $"{input.m_inputLayoutSettings.Count} kept");
         return dropped;
     }
 }
