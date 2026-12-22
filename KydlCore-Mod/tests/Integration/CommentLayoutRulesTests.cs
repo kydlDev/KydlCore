@@ -30,6 +30,8 @@ public class CommentLayoutRulesTests
 
     private static readonly Regex OwnLine = new(@"^([-*+]\s|\d+[.)]\s|\||[#=]|[\w.{}]+\.cs - \S)");
 
+    private static readonly Regex FileHeader = new(@"^[\w.{}]+\.cs - \S");
+
     private static readonly Regex FirstWord = new(@"^[^\s<]*(<c>.*?</c>|<[A-Za-z][^>]*>)?\S*");
 
     private static IEnumerable<string> CodeFiles()
@@ -92,17 +94,33 @@ public class CommentLayoutRulesTests
     private static bool TornAfter(Match line, Match next, bool doc)
     {
         string text = line.Groups["text"].Value, following = next.Groups["text"].Value;
-        bool samePhrase = text.Length > 0 && following.Length > 0 && !BlockTag.IsMatch(text) &&
-                          !BlockTag.IsMatch(following) && !OwnLine.IsMatch(following) &&
-                          !Regex.IsMatch(text, @"^[\w.{}]+\.cs - \S") && (doc || !Regex.IsMatch(text, "[;{}]$|^[#=]"));
-        if (!samePhrase || line.Groups["lead"].Length != next.Groups["lead"].Length)
+        if (EndsPhrase(text, doc) || StartsPhrase(following))
         {
-            return samePhrase && doc && next.Groups["lead"].Length > line.Groups["lead"].Length;
+            return false;
+        }
+
+        int lead = line.Groups["lead"].Length, nextLead = next.Groups["lead"].Length;
+        if (lead != nextLead)
+        {
+            return doc && nextLead > lead;
         }
 
         string word = FirstWord.Match(following).Value;
         bool wholeWord = Regex.Matches(word, "<c>").Count == Regex.Matches(word, "</c>").Count;
-        return wholeWord && line.Groups["lead"].Length + text.Length + 1 + word.Length <= Limit;
+        return wholeWord && lead + text.Length + 1 + word.Length <= Limit;
+    }
+
+    private static bool StartsPhrase(string text)
+    {
+        return text.Length == 0 || BlockTag.IsMatch(text) || OwnLine.IsMatch(text);
+    }
+
+    /// <summary>A blank line, a block tag and the file header end a phrase; in a // comment a line of code
+    /// too.</summary>
+    private static bool EndsPhrase(string text, bool doc)
+    {
+        bool codeLine = !doc && Regex.IsMatch(text, "[;{}]$|^[#=]");
+        return text.Length == 0 || codeLine || BlockTag.IsMatch(text) || FileHeader.IsMatch(text);
     }
 
     [Test]
