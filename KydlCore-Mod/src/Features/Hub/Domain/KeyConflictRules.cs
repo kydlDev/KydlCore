@@ -70,9 +70,14 @@ internal static class KeyConflictRules
     /// <summary>The key the hub moves to when <see cref="HubDefault" /> is taken.</summary>
     internal const string HubFallback = "F8";
 
+    private static readonly string[] GlobalKeys =
+    {
+        "Insert", "Delete", "Home", "End", "PageUp", "PageDown", "Pause", "ScrollLock", "Print", "Backspace"
+    };
+
     /// <summary>
-    ///     Every shortcut used by two or more settings where at least one is a KydlDev key. Settings with no key
-    ///     (empty text) are ignored. An empty list = no conflict.
+    ///     Every shortcut used by two or more settings where at least one is a KydlDev key. Settings with no key (empty
+    ///     text) are ignored. An empty list = no conflict.
     /// </summary>
     internal static List<KeyConflict> Find(IEnumerable<KeyOwner> owners)
     {
@@ -113,11 +118,6 @@ internal static class KeyConflictRules
         return clash;
     }
 
-    private static readonly string[] GlobalKeys =
-    {
-        "Insert", "Delete", "Home", "End", "PageUp", "PageDown", "Pause", "ScrollLock", "Print", "Backspace"
-    };
-
     /// <summary>
     ///     The context of a key of ANOTHER mod, which says nothing about it. Function keys and the editing block
     ///     (Insert, Home, ...) are menu / toggle keys that work all the time: null = global. Every other key (letters,
@@ -127,7 +127,8 @@ internal static class KeyConflictRules
     {
         string main = (text ?? string.Empty).Split('+').Last();
         bool global = GlobalKeys.Contains(main, StringComparer.Ordinal) ||
-                      (main.Length >= 2 && main[0] == 'F' && int.TryParse(main.Substring(1), out int n) && n >= 1 && n <= 15);
+                      (main.Length >= 2 && main[0] == 'F' && int.TryParse(main.Substring(1), out int n) && n >= 1 &&
+                       n <= 15);
         string context = global ? null : "other:" + modName;
         if (CoreLog.On)
         {
@@ -152,13 +153,16 @@ internal static class KeyConflictRules
         return text;
     }
 
-    /// <summary>What "do not remind me" stores for a KydlDev setting: its id and its shortcut (a new key asks again).</summary>
+    /// <summary>
+    ///     What "do not remind me" stores for a KydlDev setting: its id and its shortcut (a new key asks again).
+    /// </summary>
     internal static string DismissKey(KeyOwner owner)
     {
         string key = owner.Id + "|" + owner.Text;
         if (CoreLog.On)
         {
-            CoreLog.Every("KeyConflictRules.DismissKey", CoreLog.Brief, $"KeyConflictRules.DismissKey: returns '{key}'");
+            CoreLog.Every("KeyConflictRules.DismissKey", CoreLog.Brief,
+                $"KeyConflictRules.DismissKey: returns '{key}'");
         }
 
         return key;
@@ -170,7 +174,7 @@ internal static class KeyConflictRules
     /// </summary>
     internal static List<KeyConflict> Visible(IEnumerable<KeyConflict> conflicts, ISet<string> dismissed)
     {
-        List<KeyConflict> visible = (conflicts ?? Enumerable.Empty<KeyConflict>())
+        var visible = (conflicts ?? Enumerable.Empty<KeyConflict>())
             .Where(c => c.Owners.Any(o => o.Ours && (dismissed == null || !dismissed.Contains(DismissKey(o)))))
             .ToList();
         if (CoreLog.On)

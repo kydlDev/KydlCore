@@ -27,7 +27,12 @@ internal static class UiText
         { "kydlcore_hub_no_settings", "This mod has no settings." },
         { "kydlcore_keyclash_title", "Key conflicts" },
         { "kydlcore_keyclash_footer", "Esc to close" },
-        { "kydlcore_keyclash_intro", "These keys are used by more than one setting, so one press does several things. Press the key of a KydlDev setting to pick a new one. Keys of other mods are changed in that mod's settings. Tick a setting to stop being reminded about it." },
+        {
+            "kydlcore_keyclash_intro",
+            "These keys are used by more than one setting, so one press does several things. Press the key of a " +
+            "KydlDev setting to pick a new one. Keys of other mods are changed in that mod's settings. Tick a " +
+            "setting to stop being reminded about it."
+        },
         { "kydlcore_keyclash_used", "{0} is used by:" },
         { "kydlcore_keyclash_other", "another mod (change it in that mod's settings)" },
         { "kydlcore_keyclash_none", "No key conflicts left." },

@@ -10,7 +10,6 @@ using KydlCore.Features.Hub.Contracts;
 using KydlCore.Features.Hub.Domain;
 using KydlCore.Features.Hub.Infrastructure;
 using KydlCore.Ui;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace KydlCore.Presentation.Hub;
@@ -180,7 +179,9 @@ internal static class KeyConflictWindow
             KeyCapture.Begin(shortcut, (main, mods) =>
             {
                 entry.BoxedValue = shortcut ? new KeyboardShortcut(main, mods.ToArray()) : main;
-                ModLog.Info($"KeyConflictWindow: {owner.Id} is now {(shortcut ? ((KeyboardShortcut)entry.BoxedValue).ToString() : main.ToString())}");
+                ModLog.Info(
+                    $"KeyConflictWindow: {owner.Id} is " +
+                    $"now {(shortcut ? ((KeyboardShortcut)entry.BoxedValue).ToString() : main.ToString())}");
                 Fill(body);
             }, () => Fill(body));
         });

@@ -115,7 +115,9 @@ internal static class KeyConflictTestHooks
         return result;
     }
 
-    /// <summary>Takes the lab's config file out of the scan, so the next tests see no conflict. Returns "clean".</summary>
+    /// <summary>
+    ///     Takes the lab's config file out of the scan, so the next tests see no conflict. Returns "clean".
+    /// </summary>
     [TestHook("kc.conflictClean")]
     private static string ConflictClean()
     {
@@ -137,9 +139,9 @@ internal static class KeyConflictTestHooks
     }
 
     /// <summary>
-    ///     Runs the hub key fallback with a pretend "F6 is taken" (and "F8 is taken" for op bothTaken) and the lab's own
-    ///     marker file. op fresh: no marker, key F6; op again: marker kept, key F6; op bothTaken: no marker, F6 and F8
-    ///     taken; op restore: key F6, marker deleted. Returns "hub key X".
+    ///     Runs the hub key fallback with a pretend "F6 is taken" (and "F8 is taken" for op bothTaken) and the lab's
+    ///     own marker file. op fresh: no marker, key F6; op again: marker kept, key F6; op bothTaken: no marker, F6 and
+    ///     F8 taken; op restore: key F6, marker deleted. Returns "hub key X".
     /// </summary>
     [TestHook("kc.hubKeyFallback")]
     private static string HubKeyFallbackRun(string op)

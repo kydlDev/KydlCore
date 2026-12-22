@@ -1,13 +1,13 @@
 // KeyScan.cs - KydlCore 1.3.0 (user 2026-12-19): reads every key setting of every loaded BepInEx plugin, so clashes
 // between mods can be found (the pure decisions are in KeyConflictRules).
 
+using System;
 using System.Collections.Generic;
 using System.IO;
 using BepInEx;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using KydlCore.Common;
-using KydlCore.Bootstrap;
 using KydlCore.Core;
 using KydlCore.Features.Hub.Domain;
 using UnityEngine;
@@ -40,7 +40,7 @@ internal static class KeyScan
                 continue;
             }
 
-            bool ours = info.Metadata.GUID.StartsWith(OurPrefix, System.StringComparison.OrdinalIgnoreCase);
+            bool ours = info.Metadata.GUID.StartsWith(OurPrefix, StringComparison.OrdinalIgnoreCase);
             foreach (KeyValuePair<ConfigDefinition, ConfigEntryBase> pair in info.Instance.Config)
             {
                 string text = TextOf(pair.Value);
@@ -102,7 +102,8 @@ internal static class KeyScan
                 "# Keys of other mods that are written into their code, so no settings file shows them.",
                 "# One line each:  plugin GUID | mod name | what it does | key | situation (empty = everywhere)",
                 "# The key is written like the config does: Shift+E, Alt+F, F9. Lines starting with # are ignored.",
-                "# Example:  digi.valheim.shiftfillfromstorage | Shift Fill | Shift + Use on a station | Shift+E | stations"
+                "# Example:  digi.valheim.shiftfillfromstorage | Shift Fill | Shift + Use on a station | Shift+E | " +
+                "stations"
             });
         }
 
@@ -120,8 +121,8 @@ internal static class KeyScan
         return list;
     }
 
-    // two plugins that read the same key down in one frame (the observer): the other plugin is shown on the
-    // shortcut of our own setting that uses that key
+    // two plugins that read the same key down in one frame (the observer): the other plugin is shown on the shortcut of
+    // our own setting that uses that key
     private static void AddObserved(List<KeyOwner> owners)
     {
         int added = 0;

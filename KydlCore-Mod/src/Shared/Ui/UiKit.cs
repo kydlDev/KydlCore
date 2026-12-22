@@ -24,6 +24,7 @@ namespace KydlCore.Ui;
 public static partial class UiKit
 {
     private const int NameExtra = 2;
+
     // above every canvas of the game (the highest, the loading / menu layer, is 12000): the F6 menu and every KydlDev
     // window draw in front of inventory, crafting, map and the Escape menu (user 2026-12-19)
     private const int SortingOrderAboveGame = 20000;

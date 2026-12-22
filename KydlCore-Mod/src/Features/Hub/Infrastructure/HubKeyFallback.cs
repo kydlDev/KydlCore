@@ -13,8 +13,8 @@ namespace KydlCore.Features.Hub.Infrastructure;
 
 /// <summary>
 ///     Runs once at the start of KydlCore's first frame (every plugin has been loaded and has bound its keys): when the
-///     hub key is still the F6 default, another plugin uses F6 and F8 is free, the hub key becomes F8. The move
-///     happens once ever (a marker file in the cache folder): a player who changes the key back keeps it.
+///     hub key is still the F6 default, another plugin uses F6 and F8 is free, the hub key becomes F8. The move happens
+///     once ever (a marker file in the cache folder): a player who changes the key back keeps it.
 /// </summary>
 internal static class HubKeyFallback
 {
@@ -33,8 +33,8 @@ internal static class HubKeyFallback
     }
 
     /// <summary>
-    ///     The same with the keys the other plugins use and the marker file given (the lab passes its own).
-    ///     Expected outcome: the hub key after the call.
+    ///     The same with the keys the other plugins use and the marker file given (the lab passes its own). Expected
+    ///     outcome: the hub key after the call.
     /// </summary>
     internal static KeyCode Apply(HashSet<string> taken, string marker)
     {

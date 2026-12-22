@@ -8,7 +8,9 @@ using KydlCore.Core;
 
 namespace KydlCore.Features.Hub.Domain;
 
-/// <summary>Two plugins that read the same key down in one frame, with the situation of each read (null = unknown).</summary>
+/// <summary>
+///     Two plugins that read the same key down in one frame, with the situation of each read (null = unknown).
+/// </summary>
 internal sealed class ObservedClash
 {
     internal ObservedClash(string key, string modA, string modB, string contextA, string contextB)
@@ -36,7 +38,9 @@ internal sealed class ObservedClash
     /// <summary>The same for the second plugin.</summary>
     internal string ContextB { get; }
 
-    /// <summary>The line the observer stores: "Key|ModA|ModB|ContextA|ContextB" (an unknown context is empty).</summary>
+    /// <summary>
+    ///     The line the observer stores: "Key|ModA|ModB|ContextA|ContextB" (an unknown context is empty).
+    /// </summary>
     internal string Line => Key + "|" + ModA + "|" + ModB + "|" + ContextA + "|" + ContextB;
 }
 
@@ -48,10 +52,10 @@ internal sealed class KeyReadLog
     private int _frame = -1;
 
     /// <summary>
-    ///     A plugin read <paramref name="key" /> down in <paramref name="frame" /> from <paramref name="context" />.
-    ///     A pair counts only when at least one of the two is ours and the reads can be the same situation (one is
-    ///     unknown, or both name the same). Expected outcome: the pairs seen for the first time (empty when the
-    ///     plugin is alone, the pair is known or the situations differ).
+    ///     A plugin read <paramref name="key" /> down in <paramref name="frame" /> from <paramref name="context" />. A
+    ///     pair counts only when at least one of the two is ours and the reads can be the same situation (one is
+    ///     unknown, or both name the same). Expected outcome: the pairs seen for the first time (empty when the plugin
+    ///     is alone, the pair is known or the situations differ).
     /// </summary>
     internal List<ObservedClash> Record(int frame, string key, string mod, string context, bool ours)
     {
@@ -75,7 +79,7 @@ internal sealed class KeyReadLog
                 if ((other.Ours || ours) && (other.Context == null || context == null || other.Context == context))
                 {
                     bool otherFirst = string.CompareOrdinal(other.Mod, mod) <= 0;
-                    var clash = otherFirst
+                    ObservedClash clash = otherFirst
                         ? new ObservedClash(key, other.Mod, mod, other.Context, context)
                         : new ObservedClash(key, mod, other.Mod, context, other.Context);
                     if (_known.Add(clash.Line))
@@ -97,7 +101,9 @@ internal sealed class KeyReadLog
         return found;
     }
 
-    /// <summary>Marks a stored line as known, so it is not reported again. Expected outcome: true for a new line.</summary>
+    /// <summary>
+    ///     Marks a stored line as known, so it is not reported again. Expected outcome: true for a new line.
+    /// </summary>
     internal bool Remember(string line)
     {
         bool added = _known.Add(line ?? string.Empty);
@@ -117,8 +123,10 @@ internal sealed class KeyReadLog
     {
         string[] p = (line ?? string.Empty).Split('|');
         bool ok = (p.Length == 3 || p.Length == 5) && p[0].Length > 0 && p[1].Length > 0 && p[2].Length > 0;
-        ObservedClash clash = ok ? new ObservedClash(p[0], p[1], p[2], p.Length == 5 ? p[3] : null,
-            p.Length == 5 ? p[4] : null) : null;
+        ObservedClash clash = ok
+            ? new ObservedClash(p[0], p[1], p[2], p.Length == 5 ? p[3] : null,
+                p.Length == 5 ? p[4] : null)
+            : null;
         if (CoreLog.On)
         {
             CoreLog.Every("KeyReadLog.Parse", CoreLog.Brief,

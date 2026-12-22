@@ -92,7 +92,7 @@ public class KeyConflictRulesTests
         List<object> found = Find(Make("A", "E", true, "pump"), Make("B", "E", true, "pump"),
             Make("C", "E", false, "other:C"));
         Assert.That(found, Has.Count.EqualTo(1));
-        Assert.That(((System.Collections.ICollection)Conflict.GetProperty("Owners", Any).GetValue(found[0])).Count,
+        Assert.That(((ICollection)Conflict.GetProperty("Owners", Any).GetValue(found[0])).Count,
             Is.EqualTo(2));
     }
 

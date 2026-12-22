@@ -7,24 +7,29 @@ using BepInEx.Configuration;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace KydlCore.Testing.TestHooks;
 
 /// <summary>
 ///     KydlCore 1.3.0: hooks for the lab test of <see cref="KyKey" />. KydlCore binds no key of its own, so the lab
-///     binds one (Lab / Lab Key = F14, marked <see cref="KyKey.BlockingVanillaUse" />) in a config file of its own under
-///     BepInEx\cache\KydlCore, never in a player's cfg. The Use block is proven on a real door: the game's own
+///     binds one (Lab / Lab Key = F14, marked <see cref="KyKey.BlockingVanillaUse" />) in a config file of its own
+///     under BepInEx\cache\KydlCore, never in a player's cfg. The Use block is proven on a real door: the game's own
 ///     <c>Player.Interact</c> (the method the patch sits on) is called from an Update, with the key held and not held.
 /// </summary>
 internal static class KeyTestHooks
 {
-    private const KeyCode LabKeyCode = KeyCode.F14; // no other mod in the lab profile binds it (F8 toggles things in several)
+    private const KeyCode
+        LabKeyCode = KeyCode.F14; // no other mod in the lab profile binds it (F8 toggles things in several)
 
     private static readonly MethodInfo Interact =
         AccessTools.Method(typeof(Player), "Interact", new[] { typeof(GameObject), typeof(bool), typeof(bool) });
 
-    private static ConfigFile _labConfig;
-    private static KyKey _labKey;
+    /// <summary>The lab key (null until it is bound).</summary>
+    internal static KyKey LabKey { get; private set; }
+
+    /// <summary>The lab's own config file (null until the lab key is bound).</summary>
+    internal static ConfigFile LabConfig { get; private set; }
 
     /// <summary>
     ///     Binds the lab key once, starts the per-frame watch on it and resets its count. Returns "key &lt;id&gt;
@@ -34,31 +39,25 @@ internal static class KeyTestHooks
     private static string KeyBind()
     {
         EnsureLabKey();
-        KeyWatch.Begin(_labKey);
-        string result = $"key {_labKey.Id} ({_labKey.Label()})";
+        KeyWatch.Begin(LabKey);
+        string result = $"key {LabKey.Id} ({LabKey.Label()})";
         ModLog.Verbose($"KeyTestHooks.KeyBind: returns {result}");
         return result;
     }
 
-    /// <summary>The lab key (null until it is bound).</summary>
-    internal static KyKey LabKey => _labKey;
-
-    /// <summary>The lab's own config file (null until the lab key is bound).</summary>
-    internal static ConfigFile LabConfig => _labConfig;
-
     /// <summary>Binds the lab key once. Expected outcome: the lab key and its config file exist afterwards.</summary>
     internal static void EnsureLabKey()
     {
-        if (_labKey == null)
+        if (LabKey == null)
         {
             string path = ModCache.File("KydlCore", "lab-key.cfg");
             File.Delete(path); // the lab's own file: a key saved by an earlier build must not win over the default
-            _labConfig = new ConfigFile(path, false);
-            _labKey = KyKey.Bind(_labConfig, "Lab", "Lab Key", new KeyboardShortcut(LabKeyCode),
+            LabConfig = new ConfigFile(path, false);
+            LabKey = KyKey.Bind(LabConfig, "Lab", "Lab Key", new KeyboardShortcut(LabKeyCode),
                 "KydlCore lab test key").BlockingVanillaUse();
         }
 
-        ModLog.Verbose($"KeyTestHooks.EnsureLabKey: lab key {_labKey.Id}");
+        ModLog.Verbose($"KeyTestHooks.EnsureLabKey: lab key {LabKey.Id}");
     }
 
     /// <summary>How many times the watch saw the lab key go down since kc.keyBind: "presses N".</summary>
@@ -71,8 +70,8 @@ internal static class KeyTestHooks
     }
 
     /// <summary>
-    ///     What the watch saw in its last Update: "held True, useBlocked True" while the lab key is held and marked
-    ///     as blocking the game's Use.
+    ///     What the watch saw in its last Update: "held True, useBlocked True" while the lab key is held and marked as
+    ///     blocking the game's Use.
     /// </summary>
     [TestHook("kc.keyHeld")]
     private static string KeyHeld()
@@ -131,7 +130,7 @@ internal static class KeyTestHooks
     {
         Door best = null;
         float bestSqr = 64f;
-        Door[] doors = UnityEngine.Object.FindObjectsByType<Door>(FindObjectsSortMode.None);
+        Door[] doors = Object.FindObjectsByType<Door>(FindObjectsSortMode.None);
         for (int i = 0; player != null && i < doors.Length; i++)
         {
             float sqr = (doors[i].transform.position - player.transform.position).sqrMagnitude;

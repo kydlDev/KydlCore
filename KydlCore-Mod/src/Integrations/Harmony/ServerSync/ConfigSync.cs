@@ -35,6 +35,7 @@ using BepInEx;
 using BepInEx.Configuration;
 using HarmonyLib;
 using JetBrains.Annotations;
+using KydlCore.Common;
 using KydlCore.Core;
 using UnityEngine;
 using SysVersion = System.Version;
@@ -415,7 +416,7 @@ public partial class ConfigSync
     private static void SetLockExempt(bool exempt)
     {
         lockExempt = exempt;
-        KydlCore.Common.KyAdmin.ServerSays(exempt); // KydlCore change 5: the server's admin answer for KyAdmin
+        KyAdmin.ServerSays(exempt); // KydlCore change 5: the server's admin answer for KyAdmin
     }
 
     private static class SnatchCurrentlyHandlingRPC
@@ -591,45 +592,6 @@ public class VersionCheck
     private static readonly HashSet<VersionCheck> versionChecks = new();
     private static readonly Dictionary<string, string> notProcessedNames = new();
 
-    public string Name { get; set; }
-
-    private string? displayName;
-
-    public string DisplayName
-    {
-        get => displayName ?? Name;
-        set => displayName = value;
-    }
-
-    private string? currentVersion;
-
-    public string CurrentVersion
-    {
-        get => currentVersion ?? "0.0.0";
-        set => currentVersion = value;
-    }
-
-    private string? minimumRequiredVersion;
-
-    public string MinimumRequiredVersion
-    {
-        get => minimumRequiredVersion ?? (ModRequired ? CurrentVersion : "0.0.0");
-        set => minimumRequiredVersion = value;
-    }
-
-    public bool ModRequired { get; set; } = true;
-
-    // ValheimDiscordRelay: see ConfigSync.AnnounceVersion / ConfigSync.RequireExactVersion.
-    public bool AnnounceVersion { get; set; }
-    public bool RequireExactVersion { get; set; }
-
-    private string? ReceivedCurrentVersion;
-
-    private string? ReceivedMinimumRequiredVersion;
-
-    // Tracks which clients have passed the version check (only for servers).
-    private readonly List<ZRpc> ValidatedClients = new();
-
     // ValheimDiscordRelay: the version each client announced (only for servers), so a refusal is logged with the right
     // version.
     private readonly Dictionary<ZRpc, string> ClientVersions = new();
@@ -637,22 +599,18 @@ public class VersionCheck
     // Optional backing field to use ConfigSync values (will override other fields).
     private readonly ConfigSync? ConfigSync;
 
-    private static void PatchServerSync()
-    {
-        if (PatchProcessor.GetPatchInfo(AccessTools.DeclaredMethod(typeof(ZNet), "Awake"))?.Postfixes
-                .Count(p => p.PatchMethod.DeclaringType == typeof(ConfigSync.RegisterRPCPatch)) > 0)
-        {
-            return;
-        }
+    // Tracks which clients have passed the version check (only for servers).
+    private readonly List<ZRpc> ValidatedClients = new();
 
-        Harmony harmony = new("org.bepinex.helpers.ServerSync");
-        foreach (Type type in typeof(ConfigSync).Assembly.GetTypes()
-                     .Where(t => t.DeclaringType == typeof(ConfigSync) && !t.IsNestedPublic)
-                     .Concat(new[] { typeof(VersionCheck) }).Where(t => t.IsClass))
-        {
-            harmony.PatchAll(type);
-        }
-    }
+    private string? ReceivedCurrentVersion;
+
+    private string? ReceivedMinimumRequiredVersion;
+
+    private string? currentVersion;
+
+    private string? displayName;
+
+    private string? minimumRequiredVersion;
 
     static VersionCheck()
     {
@@ -672,6 +630,49 @@ public class VersionCheck
         ConfigSync = configSync;
         Name = ConfigSync.Name;
         versionChecks.Add(this);
+    }
+
+    public string Name { get; set; }
+
+    public string DisplayName
+    {
+        get => displayName ?? Name;
+        set => displayName = value;
+    }
+
+    public string CurrentVersion
+    {
+        get => currentVersion ?? "0.0.0";
+        set => currentVersion = value;
+    }
+
+    public string MinimumRequiredVersion
+    {
+        get => minimumRequiredVersion ?? (ModRequired ? CurrentVersion : "0.0.0");
+        set => minimumRequiredVersion = value;
+    }
+
+    public bool ModRequired { get; set; } = true;
+
+    // ValheimDiscordRelay: see ConfigSync.AnnounceVersion / ConfigSync.RequireExactVersion.
+    public bool AnnounceVersion { get; set; }
+    public bool RequireExactVersion { get; set; }
+
+    private static void PatchServerSync()
+    {
+        if (PatchProcessor.GetPatchInfo(AccessTools.DeclaredMethod(typeof(ZNet), "Awake"))?.Postfixes
+                .Count(p => p.PatchMethod.DeclaringType == typeof(ConfigSync.RegisterRPCPatch)) > 0)
+        {
+            return;
+        }
+
+        Harmony harmony = new("org.bepinex.helpers.ServerSync");
+        foreach (Type type in typeof(ConfigSync).Assembly.GetTypes()
+                     .Where(t => t.DeclaringType == typeof(ConfigSync) && !t.IsNestedPublic)
+                     .Concat(new[] { typeof(VersionCheck) }).Where(t => t.IsClass))
+        {
+            harmony.PatchAll(type);
+        }
     }
 
     public void Initialize()
@@ -923,7 +924,8 @@ public class VersionCheck
     }
 
 #if SERVERSYNC_CONNECT_ERROR_UI
-    [HarmonyPatch(typeof(FejdStartup), "ShowConnectError"), HarmonyPostfix]
+    [HarmonyPatch(typeof(FejdStartup), "ShowConnectError")]
+    [HarmonyPostfix]
     private static void ShowConnectionError(FejdStartup __instance)
     {
         if (!__instance.m_connectionFailedPanel.activeSelf ||
@@ -931,6 +933,7 @@ public class VersionCheck
         {
             return;
         }
+
         bool failedCheck = false;
         VersionCheck[] failedChecks = GetFailedClient();
         if (failedChecks.Length > 0)
@@ -945,7 +948,7 @@ public class VersionCheck
             if (!__instance.m_connectionFailedError.text.Contains(kv.Key))
             {
                 __instance.m_connectionFailedError.text +=
- $"\nServer expects you to have {kv.Key} (Version: {kv.Value}) installed.";
+                    $"\nServer expects you to have {kv.Key} (Version: {kv.Value}) installed.";
                 failedCheck = true;
             }
         }
@@ -963,13 +966,13 @@ public class VersionCheck
         if (failedCheck)
         {
             RectTransform panel =
- __instance.m_connectionFailedPanel.transform.Find("Image").GetComponent<RectTransform>();
+                __instance.m_connectionFailedPanel.transform.Find("Image").GetComponent<RectTransform>();
             panel.sizeDelta = panel.sizeDelta with { x = 675 };
             __instance.m_connectionFailedError.ForceMeshUpdate();
             float newHeight = __instance.m_connectionFailedError.renderedHeight + 105;
             RectTransform button = panel.transform.Find("ButtonOk").GetComponent<RectTransform>();
             button.anchoredPosition =
- new Vector2(button.anchoredPosition.x, button.anchoredPosition.y - (newHeight - panel.sizeDelta.y) / 2);
+                new Vector2(button.anchoredPosition.x, button.anchoredPosition.y - (newHeight - panel.sizeDelta.y) / 2);
             panel.sizeDelta = panel.sizeDelta with { y = newHeight };
         }
     }

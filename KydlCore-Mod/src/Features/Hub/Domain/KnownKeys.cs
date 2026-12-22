@@ -51,13 +51,12 @@ internal static class KnownKeys
     };
 
     /// <summary>
-    ///     The entries of one plugin: the built-in ones plus those of the player's own list
-    ///     (<paramref name="extra" />, parsed by <see cref="Parse" />). Expected outcome: a list, empty for a plugin
-    ///     that has none.
+    ///     The entries of one plugin: the built-in ones plus those of the player's own list (<paramref name="extra" />,
+    ///     parsed by <see cref="Parse" />). Expected outcome: a list, empty for a plugin that has none.
     /// </summary>
     internal static List<KnownKey> For(string guid, IEnumerable<KnownKey> extra)
     {
-        List<KnownKey> found = All.Concat(extra ?? Enumerable.Empty<KnownKey>())
+        var found = All.Concat(extra ?? Enumerable.Empty<KnownKey>())
             .Where(k => string.Equals(k.Guid, guid, StringComparison.OrdinalIgnoreCase)).ToList();
         if (CoreLog.On)
         {

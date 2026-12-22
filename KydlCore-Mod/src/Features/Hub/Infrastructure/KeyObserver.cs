@@ -1,25 +1,26 @@
 // KeyObserver.cs - KydlCore 1.3.0 (user 2026-12-19): finds keys that two plugins read in the same frame. Off by
-// default (a dev-only switch); when on, one cheap postfix on Input.GetKeyDown runs and does work only for a key that
-// is really down (a few per second), with a cap on the stack walks. Pairs are stored for the next game start.
+// default (a dev-only switch); when on, one cheap postfix on Input.GetKeyDown runs and does work only for a key that is
+// really down (a few per second), with a cap on the stack walks. Pairs are stored for the next game start.
 
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
+using BepInEx;
 using BepInEx.Bootstrap;
-using KydlCore.Integrations.Harmony;
 using KydlCore.Common;
 using KydlCore.Core;
 using KydlCore.Features.Hub.Domain;
+using KydlCore.Integrations.Harmony;
 using UnityEngine;
 
 namespace KydlCore.Features.Hub.Infrastructure;
 
 /// <summary>
 ///     The observed layer of the key conflict check. It cannot tell what a plugin DOES with a key, only that two
-///     plugins asked for the same key down in one frame, so the window shows such a pair as a likely clash. Pressing
-///     a key that nothing reads costs nothing.
+///     plugins asked for the same key down in one frame, so the window shows such a pair as a likely clash. Pressing a
+///     key that nothing reads costs nothing.
 /// </summary>
 internal static class KeyObserver
 {
@@ -29,6 +30,11 @@ internal static class KeyObserver
 
     private const string OffFile = "observer-off.txt";
     private const string OurPrefix = "com.kydldev.";
+
+    private static readonly KeyReadLog Reads = new();
+    private static Dictionary<Assembly, PluginRef> _plugins;
+    private static float _windowStart;
+    private static int _walks;
 
     /// <summary>
     ///     On by default. It stops when the file BepInEx\cache\KydlCore\keys\observer-off.txt exists at game start
@@ -43,11 +49,6 @@ internal static class KeyObserver
             return on;
         }
     }
-
-    private static readonly KeyReadLog Reads = new();
-    private static Dictionary<Assembly, PluginRef> _plugins;
-    private static float _windowStart;
-    private static int _walks;
 
     /// <summary>Applies the patch when the switch is on. Expected outcome: true when the patch is live.</summary>
     internal static bool Install()
@@ -140,7 +141,8 @@ internal static class KeyObserver
 
         if (CoreLog.On)
         {
-            CoreLog.Every("KeyObserver.MayWalk", CoreLog.Brief, $"KeyObserver.MayWalk: returns {allowed} ({_walks} walk(s))");
+            CoreLog.Every("KeyObserver.MayWalk", CoreLog.Brief,
+                $"KeyObserver.MayWalk: returns {allowed} ({_walks} walk(s))");
         }
 
         return allowed;
@@ -200,7 +202,7 @@ internal static class KeyObserver
     private static Dictionary<Assembly, PluginRef> PluginAssemblies()
     {
         var map = new Dictionary<Assembly, PluginRef>();
-        foreach (var info in Chainloader.PluginInfos.Values)
+        foreach (PluginInfo info in Chainloader.PluginInfos.Values)
         {
             if (info.Instance != null)
             {

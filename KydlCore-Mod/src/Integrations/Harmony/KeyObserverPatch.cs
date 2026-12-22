@@ -2,6 +2,7 @@
 // the dev switch is on.
 
 using HarmonyLib;
+using KydlCore.Bootstrap;
 using KydlCore.Common;
 using KydlCore.Core;
 using KydlCore.Features.Hub.Infrastructure;
@@ -10,15 +11,15 @@ using UnityEngine;
 namespace KydlCore.Integrations.Harmony;
 
 /// <summary>
-///     A postfix on <c>Input.GetKeyDown(KeyCode)</c>. It does nothing for a key that is not down (the result is
-///     false), which is nearly every call, so the cost stays small; see <see cref="KeyObserver" />.
+///     A postfix on <c>Input.GetKeyDown(KeyCode)</c>. It does nothing for a key that is not down (the result is false),
+///     which is nearly every call, so the cost stays small; see <see cref="KeyObserver" />.
 /// </summary>
 internal static class KeyObserverPatch
 {
     /// <summary>Patches Input.GetKeyDown. Expected outcome: the patch is live.</summary>
     internal static void Apply()
     {
-        var harmony = new HarmonyLib.Harmony(Bootstrap.Plugin.ModGuid + ".observe");
+        var harmony = new HarmonyLib.Harmony(Plugin.ModGuid + ".observe");
         harmony.Patch(AccessTools.Method(typeof(Input), nameof(Input.GetKeyDown), new[] { typeof(KeyCode) }),
             postfix: new HarmonyMethod(typeof(KeyObserverPatch), nameof(Postfix)));
         ModLog.Verbose("KeyObserverPatch.Apply: Input.GetKeyDown(KeyCode) is watched");

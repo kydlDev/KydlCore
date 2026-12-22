@@ -65,7 +65,8 @@ internal static class KeyFiles
                 "key-conflicts-dismissed.txt  settings you ticked with 'Do not remind me about these' in the window.",
                 "                         Delete a line (or the file) to be reminded again.",
                 "observed-key-clashes.txt filled by the observer (on by default): Key|ModA|ModB|situationA|situationB,",
-                "                         two mods, at least one of ours, that read one key in one frame in a situation",
+                "                         two mods, at least one of ours, that read one key in one frame in a " +
+                "situation",
                 "                         that can be the same. Delete a line to forget it.",
                 "observer-off.txt         NOT created by default. Create this empty file to stop the observer at the",
                 "                         next game start; delete it to run it again.",

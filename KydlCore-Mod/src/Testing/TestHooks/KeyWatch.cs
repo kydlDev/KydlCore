@@ -9,8 +9,8 @@ using UnityEngine;
 namespace KydlCore.Testing.TestHooks;
 
 /// <summary>
-///     KydlCore 1.3.0, lab only: asks one <see cref="KyKey" /> every frame whether it was pressed or is held, the way
-///     a mod's own Update loop does, and keeps what it saw. The lab then presses the real key (pressKey) and reads the
+///     KydlCore 1.3.0, lab only: asks one <see cref="KyKey" /> every frame whether it was pressed or is held, the way a
+///     mod's own Update loop does, and keeps what it saw. The lab then presses the real key (pressKey) and reads the
 ///     count and the last frame's answer with its hooks: a lab hook runs outside the frame's Update, where a faked key
 ///     may not be visible, so the answers are taken here. It also runs one queued action (a door Use) inside Update,
 ///     the place where the game itself calls <c>Player.Interact</c>.
@@ -27,6 +27,23 @@ internal sealed class KeyWatch : MonoBehaviour
 
     /// <summary>What the last Update saw: "held X, useBlocked Y, takeInput Z".</summary>
     internal static string Seen { get; private set; } = "held False, useBlocked False, takeInput False";
+
+    private void Update()
+    {
+        if (_key == null)
+        {
+            return;
+        }
+
+        if (_key.Pressed())
+        {
+            Presses++;
+            ModLog.Verbose($"KeyWatch.Update: {_key.Id} pressed, presses={Presses}");
+        }
+
+        Seen = $"held {_key.Held()}, useBlocked {KyKey.UseBlocked()}, takeInput {TakesInput()}";
+        RunQueued();
+    }
 
     /// <summary>Starts (or restarts) the watch on <paramref name="key" /> with the count at 0.</summary>
     internal static void Begin(KyKey key)
@@ -63,28 +80,11 @@ internal sealed class KeyWatch : MonoBehaviour
         }
 
         return "False (chat " + (Chat.instance != null && Chat.instance.HasFocus())
-               + ", console " + Console.IsVisible() + ", menu " + Menu.IsVisible()
-               + ", inventory " + InventoryGui.IsVisible() + ", map " + Minimap.IsOpen()
-               + ", store " + StoreGui.IsVisible() + ", pieces " + Hud.IsPieceSelectionVisible()
-               + ", text " + (TextViewer.instance != null && TextViewer.instance.IsVisible())
-               + ", dead " + player.IsDead() + ", teleporting " + player.IsTeleporting() + ")";
-    }
-
-    private void Update()
-    {
-        if (_key == null)
-        {
-            return;
-        }
-
-        if (_key.Pressed())
-        {
-            Presses++;
-            ModLog.Verbose($"KeyWatch.Update: {_key.Id} pressed, presses={Presses}");
-        }
-
-        Seen = $"held {_key.Held()}, useBlocked {KyKey.UseBlocked()}, takeInput {TakesInput()}";
-        RunQueued();
+                              + ", console " + Console.IsVisible() + ", menu " + Menu.IsVisible()
+                              + ", inventory " + InventoryGui.IsVisible() + ", map " + Minimap.IsOpen()
+                              + ", store " + StoreGui.IsVisible() + ", pieces " + Hud.IsPieceSelectionVisible()
+                              + ", text " + (TextViewer.instance != null && TextViewer.instance.IsVisible())
+                              + ", dead " + player.IsDead() + ", teleporting " + player.IsTeleporting() + ")";
     }
 
     private static void RunQueued()

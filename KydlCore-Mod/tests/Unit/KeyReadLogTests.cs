@@ -5,7 +5,6 @@ using System;
 using System.Collections;
 using System.Linq;
 using System.Reflection;
-using NUnit.Framework;
 
 namespace KydlCore.Tests.Unit;
 
@@ -117,7 +116,8 @@ public class KeyReadLogTests
         Assert.That(parsed != null, Is.EqualTo(ok));
         if (ok)
         {
-            Assert.That(Clash.GetProperty("Line", Any).GetValue(parsed), Is.EqualTo(line.Split('|').Length == 3 ? line + "||" : line));
+            Assert.That(Clash.GetProperty("Line", Any).GetValue(parsed),
+                Is.EqualTo(line.Split('|').Length == 3 ? line + "||" : line));
         }
     }
 
@@ -125,7 +125,8 @@ public class KeyReadLogTests
     public void KnownKeys_ShiftFillFromStorage_IsListedOnlyForItsOwnPlugin()
     {
         MethodInfo method = Known.GetMethod("For", Any);
-        Assert.That(((IEnumerable)method.Invoke(null, new object[] { "digi.valheim.shiftfillfromstorage", null })).Cast<object>()
+        Assert.That(((IEnumerable)method.Invoke(null, new object[] { "digi.valheim.shiftfillfromstorage", null }))
+            .Cast<object>()
             .Count(), Is.EqualTo(1));
         Assert.That(((IEnumerable)method.Invoke(null, new object[] { "some.other.mod", null })).Cast<object>().Count(),
             Is.EqualTo(0));

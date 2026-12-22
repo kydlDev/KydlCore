@@ -48,8 +48,8 @@ internal static class KeyConflictHost
     }
 
     /// <summary>
-    ///     Remembers "do not remind me" for these settings (<see cref="KeyConflictRules.DismissKey" /> texts).
-    ///     Expected outcome: they are added to the file.
+    ///     Remembers "do not remind me" for these settings (<see cref="KeyConflictRules.DismissKey" /> texts). Expected
+    ///     outcome: they are added to the file.
     /// </summary>
     internal static void Dismiss(IEnumerable<string> keys)
     {

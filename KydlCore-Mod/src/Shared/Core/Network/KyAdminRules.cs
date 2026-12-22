@@ -8,9 +8,9 @@ namespace KydlCore.Core;
 
 /// <summary>
 ///     The pure decisions of KyAdmin (unit-tested). Valheim's own client check (ZNet.LocalPlayerIsAdminOrHost) compares
-///     the exact text "Steam_7656..." with the admin list the server sent, while the server itself (ZNet.ListContainsId)
-///     also accepts the bare number that adminlist.txt usually holds. So an admin of a dedicated server reads "not an
-///     admin" on the own client. These rules accept the same forms as the server does.
+///     the exact text "Steam_7656..." with the admin list the server sent, while the server itself
+///     (ZNet.ListContainsId) also accepts the bare number that adminlist.txt usually holds. So an admin of a dedicated
+///     server reads "not an admin" on the own client. These rules accept the same forms as the server does.
 /// </summary>
 public static class KyAdminRules
 {
@@ -19,7 +19,8 @@ public static class KyAdminRules
     /// <summary>
     ///     True when a line of <paramref name="list" /> names <paramref name="userId" /> the way the server reads its
     ///     adminlist.txt: the full id ("Steam_7656...", "Xbox_123..."), and for Steam ids also the bare number. An id
-    ///     without a platform prefix counts as a Steam id (as on the server). Lines are trimmed; empty lines never match.
+    ///     without a platform prefix counts as a Steam id (as on the server). Lines are trimmed; empty lines never
+    ///     match.
     /// </summary>
     public static bool ListNames(IEnumerable<string> list, string userId)
     {

@@ -98,7 +98,7 @@ public class KyKeyRulesTests
             Assert.That(Key("E", "RightShift", "LeftControl"), Is.EqualTo("Ctrl+Shift+E"));
             Assert.That(Key("F", "LeftShift", "LeftAlt"), Is.EqualTo("Alt+Shift+F"));
             Assert.That(Key("E"), Is.EqualTo("E"));
-            Assert.That(Key("E", (string[])null), Is.EqualTo("E"));
+            Assert.That(Key("E", null), Is.EqualTo("E"));
         }
     }
 

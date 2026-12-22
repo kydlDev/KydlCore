@@ -1,5 +1,6 @@
 // KyAdmin.cs - SHARED (KydlCore 1.3.0): is the local player, or the sender of a message, an admin of this world.
 
+using System;
 using KydlCore.Core;
 
 namespace KydlCore.Common;
@@ -115,7 +116,7 @@ public static class KyAdmin
         {
             id = UserInfo.GetLocalUser().UserId.ToString();
         }
-        catch (System.Exception e)
+        catch (Exception e)
         {
             ModLog.Every("KyAdmin.ListNamesLocalUser.Failed", LogSeconds,
                 $"KyAdmin.ListNamesLocalUser: no local user id ({e.GetType().FullName}: {e.Message})");

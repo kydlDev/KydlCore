@@ -15,8 +15,8 @@ internal static partial class ConfigControlMap
         BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy;
 
     /// <summary>
-    ///     The first public tag member called `name` (field or property) of type bool / bool?; null when no tag
-    ///     has one or it is null.
+    ///     The first public tag member called `name` (field or property) of type bool / bool?; null when no tag has one
+    ///     or it is null.
     /// </summary>
     private static bool? Flag(IEnumerable<object> tags, string name)
     {

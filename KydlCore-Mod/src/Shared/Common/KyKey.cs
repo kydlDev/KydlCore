@@ -26,23 +26,18 @@ public sealed class KyKey
     private static readonly List<KyKey> All = new();
     private static readonly Dictionary<ConfigEntryBase, string> Declared = new();
 
-    // Player.TakeInput is protected: false while chat, console, menu or a text box has the input. Built on first
-    // use (not in the static constructor): a mod that binds a key in a unit test, outside the game, must not
-    // fail because the game class cannot be loaded there.
+    // Player.TakeInput is protected: false while chat, console, menu or a text box has the input. Built on first use
+    // (not in the static constructor): a mod that binds a key in a unit test, outside the game, must not fail because
+    // the game class cannot be loaded there.
     private static Func<Player, bool> _takesInput;
 
-    private static Func<Player, bool> TakesInput =>
-        _takesInput ??= AccessTools.MethodDelegate<Func<Player, bool>>(
-            AccessTools.Method(typeof(Player), "TakeInput"));
-
     private readonly ModContext _ctx;
-    private bool _blocksUse;
     private Func<bool> _activeWhen;
+    private bool _blocksUse;
+    private string _context;
     private bool _down;
     private int _frame = -1;
-    private bool _pending;
     private bool _remembers;
-    private string _context;
     private string _shown;
     private KeyboardShortcut _shownOf;
     private int _testPresses;
@@ -54,6 +49,10 @@ public sealed class KyKey
         Setting = setting;
         Id = id;
     }
+
+    private static Func<Player, bool> TakesInput =>
+        _takesInput ??= AccessTools.MethodDelegate<Func<Player, bool>>(
+            AccessTools.Method(typeof(Player), "TakeInput"));
 
     /// <summary>"Mod/Section/Key" of the setting: what the log and the clash warning use.</summary>
     public string Id { get; }
@@ -77,6 +76,11 @@ public sealed class KyKey
             return _shown;
         }
     }
+
+    /// <summary>
+    ///     Is a remembered press waiting to be taken? Expected outcome: false for a key that does not remember.
+    /// </summary>
+    public bool Pending { get; private set; }
 
     /// <summary>
     ///     Binds the shortcut setting <paramref name="section" /> / <paramref name="key" /> (default
@@ -295,8 +299,8 @@ public sealed class KyKey
 
     /// <summary>
     ///     Says where the key acts: only in this one situation ("riding", "pump"). The key conflict window then only
-    ///     warns about another key on the same shortcut that works everywhere or in the SAME situation. A key with
-    ///     no context is taken as working everywhere (the safe default). Expected outcome: the same key.
+    ///     warns about another key on the same shortcut that works everywhere or in the SAME situation. A key with no
+    ///     context is taken as working everywhere (the safe default). Expected outcome: the same key.
     /// </summary>
     public KyKey Context(string situation)
     {
@@ -346,14 +350,9 @@ public sealed class KyKey
     }
 
     /// <summary>
-    ///     Is a remembered press waiting to be taken? Expected outcome: false for a key that does not remember.
-    /// </summary>
-    public bool Pending => _pending;
-
-    /// <summary>
     ///     The key remembers a press until <see cref="Take" /> uses it. The game reads its controls in the physics
-    ///     step, but a key-down lasts one frame: KydlCore looks at the key every frame and keeps the press for the
-    ///     next control frame (WSADMounts' attack key). Expected outcome: the same key.
+    ///     step, but a key-down lasts one frame: KydlCore looks at the key every frame and keeps the press for the next
+    ///     control frame (WSADMounts' attack key). Expected outcome: the same key.
     /// </summary>
     public KyKey Remembered()
     {
@@ -370,14 +369,15 @@ public sealed class KyKey
     {
         _remembers = true;
         _activeWhen = activeWhen;
-        ModLog.Verbose(_ctx, $"KyKey.Remembered: {Id} keeps a press until Take() ({(activeWhen == null ? "always" : "while active")})");
+        ModLog.Verbose(_ctx,
+            $"KyKey.Remembered: {Id} keeps a press until Take() ({(activeWhen == null ? "always" : "while active")})");
         return this;
     }
 
     /// <summary>
     ///     For tests (TestLab hooks): the key behaves as if it went down in the next frame, with no keyboard needed. A
-    ///     key that remembers keeps that press until <see cref="Take" /> as for a real one. Expected outcome: the
-    ///     same key.
+    ///     key that remembers keeps that press until <see cref="Take" /> as for a real one. Expected outcome: the same
+    ///     key.
     /// </summary>
     public KyKey SimulatePress()
     {
@@ -387,13 +387,13 @@ public sealed class KyKey
     }
 
     /// <summary>
-    ///     Uses the remembered press: true once per press, then false until the key goes down again. Expected
-    ///     outcome: false when no press is waiting.
+    ///     Uses the remembered press: true once per press, then false until the key goes down again. Expected outcome:
+    ///     false when no press is waiting.
     /// </summary>
     public bool Take()
     {
-        bool taken = _pending;
-        _pending = false;
+        bool taken = Pending;
+        Pending = false;
         if (taken)
         {
             ModLog.Verbose(_ctx, $"KyKey.Take: {Id} press used ({Shown})");
@@ -419,8 +419,8 @@ public sealed class KyKey
         {
             bool active = key._activeWhen == null || key._activeWhen();
             bool down = key.Pressed();
-            key._pending = KyKeyRules.NextPending(key._pending, active, down);
-            if (key._pending)
+            key.Pending = KyKeyRules.NextPending(key.Pending, active, down);
+            if (key.Pending)
             {
                 waiting++;
             }
