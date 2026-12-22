@@ -62,8 +62,11 @@ internal static class KyViewerMath
 
     /// Camera distance from the model's centre at zoom 1 for a box of half width `halfWidth` (across the view), half
     /// height `halfHeight` (up the view) and bounding-sphere `radius`, with a vertical field of view and the viewport's
-    /// aspect (width / height); `margin` = extra room (0.08 = 8 %). Expected outcome: a distance > 0 (bad input: the
-    /// result for a 0.5 m model in a square 30 degree view).
+    /// aspect (width / height); `margin` = extra room (0.08 = 8 %). A turned model brings one end closer to the camera,
+    /// where it looks bigger, so the distance is the one for the worst turn: with a = room / tan(half view angle) an
+    /// end at angle t needs a * cos(t) + sin(t) half sizes, at most sqrt(a * a + 1). Expected outcome: a distance > 0
+    /// that keeps both ends in the frame while turning (bad input: the result for a 0.5 m model in a square 30 degree
+    /// view).
     internal static float FitDistance(float halfWidth, float halfHeight, float radius, float verticalFovDeg,
         float aspect, float margin)
     {
@@ -80,10 +83,22 @@ internal static class KyViewerMath
         double tanV = Math.Tan(verticalFovDeg * 0.5 * Rad);
         double tanH = tanV * aspect;
         double grow = 1.0 + margin;
-        double byWidth = halfWidth * grow / tanH;
-        double byHeight = halfHeight * grow / tanV;
+        double byWidth = halfWidth * WorstTurn(grow / tanH);
+        double byHeight = halfHeight * WorstTurn(grow / tanV);
         double least = radius * MinDistanceRadii;
         return (float)Math.Max(least, Math.Max(byWidth, byHeight));
+    }
+
+    /// The most half sizes of distance an end needs over all turns: the maximum of flat * cos(t) + sin(t).
+    private static double WorstTurn(double flat)
+    {
+        double worstTurn = Math.Sqrt(flat * flat + 1.0);
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.WorstTurn(flat={flat}): returns {worstTurn}");
+        }
+
+        return worstTurn;
     }
 
     /// Pitch kept within -limit..limit (limit itself 0..89).

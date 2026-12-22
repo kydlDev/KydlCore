@@ -18,9 +18,9 @@ public class KyViewerMathTests
     [Test]
     public void FitDistance_TallViewport_IsLimitedByWidth()
     {
-        // 1 m half width in a square 30 degree view: d = 1 / tan(15) = 3.732
+        // 1 m half width in a square 30 degree view: flat 1 / tan(15) = 3.732, for the worst turn 1 / sin(15) = 3.864
         float d = KyViewerMath.FitDistance(1f, 0.1f, 1f, 30f, 1f, 0f);
-        Assert.That(d, Is.EqualTo(1f / (float)Math.Tan(15 * Math.PI / 180)).Within(Eps));
+        Assert.That(d, Is.EqualTo(1f / (float)Math.Sin(15 * Math.PI / 180)).Within(Eps));
     }
 
     [Test]
@@ -29,7 +29,27 @@ public class KyViewerMathTests
         float square = KyViewerMath.FitDistance(2f, 0.05f, 0.1f, 30f, 1f, 0f);
         float wide = KyViewerMath.FitDistance(2f, 0.05f, 0.1f, 30f, 2.5f, 0f);
         Assert.That(wide, Is.LessThan(square));
-        Assert.That(wide, Is.EqualTo(2f / (2.5f * (float)Math.Tan(15 * Math.PI / 180))).Within(Eps));
+        double flat = 1.0 / (2.5 * Math.Tan(15 * Math.PI / 180));
+        Assert.That(wide, Is.EqualTo(2f * (float)Math.Sqrt(flat * flat + 1.0)).Within(Eps));
+    }
+
+    [TestCase(0.08f)]
+    [TestCase(0f)]
+    public void FitDistance_BothEndsStayInTheFrameAtEveryTurn(float margin)
+    {
+        // the frame of the hub's viewer (1082 x 558 px); at a turn of 20 degrees the near end used to be cut off
+        const float aspect = 1082f / 558f;
+        double tanH = Math.Tan(15 * Math.PI / 180) * aspect;
+        double d = KyViewerMath.FitDistance(1f, 0.24f, 1.03f, 30f, aspect, margin);
+        using (Assert.EnterMultipleScope())
+        {
+            for (int turn = 0; turn <= 90; turn += 5)
+            {
+                double t = turn * Math.PI / 180;
+                double nearEnd = Math.Cos(t) / (d - Math.Sin(t));
+                Assert.That(nearEnd, Is.LessThanOrEqualTo(tanH + 1e-6), "turn " + turn);
+            }
+        }
     }
 
     [Test]
@@ -44,7 +64,9 @@ public class KyViewerMathTests
     {
         float plain = KyViewerMath.FitDistance(1f, 1f, 0.1f, 30f, 1f, 0f);
         float room = KyViewerMath.FitDistance(1f, 1f, 0.1f, 30f, 1f, 0.1f);
-        Assert.That(room, Is.EqualTo(plain * 1.1f).Within(Eps));
+        double flat = 1.1 / Math.Tan(15 * Math.PI / 180);
+        Assert.That(room, Is.GreaterThan(plain));
+        Assert.That(room, Is.EqualTo((float)Math.Sqrt(flat * flat + 1.0)).Within(Eps));
     }
 
     [Test]
