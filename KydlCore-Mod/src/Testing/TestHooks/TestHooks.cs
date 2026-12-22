@@ -231,6 +231,8 @@ internal static class TestHooks
             go = ObjectDB.instance.GetItemPrefab(prefab);
         }
 
+        // the test offers wrong items on purpose and reads the refusal in the result: no warning in a player's console
+        using ExpectedWarning expected = ModLog.ExpectWarning("KyItems: contribution '" + id + "' rejected");
         return KyItems.Contribute(new KyContribution { Id = id, ModGuid = owner, Prefab = go, Kind = KyKind.Item })
             .ToString();
     }

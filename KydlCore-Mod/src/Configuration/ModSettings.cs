@@ -77,8 +77,8 @@ internal static class ModSettings
                 ConfigTools.Capture(c); // before the first Bind: every Bind saves the file with what BepInEx parsed
 
         HubKey = c.Bind("General", "HubKey", KeyCode.F6,
-            "Opens / closes the KY hub, the one menu of every KydlDev mod. Pick any key from the list; None = the " +
-            "hub has no key. Takes effect at once.");
+            "Opens / closes the KY hub, the one menu of every KydlDev mod. Click the button and press a new key " +
+            "(Escape keeps the old one). None, written in the config file, means no key. Takes effect at once.");
         HubPadCombo = c.Bind("General", "Hub Gamepad Combo", PadRules.DefaultCombo, new ConfigDescription(
             "Opens / closes the KY hub on a gamepad: hold the first buttons and press the last one (default: hold LT " +
             "+ LB and press Select / Back). "

@@ -160,6 +160,7 @@ internal static class KeyConflictTestHooks
         }
 
         ModSettings.HubKey.Value = KeyCode.F6;
+        using ExpectedWarning expected = ModLog.ExpectWarning("HubKeyFallback:"); // F6 is only pretended to be taken
         KeyCode now = op == "restore" ? KeyCode.F6 : HubKeyFallback.Apply(taken, marker);
         string result = $"hub key {now}";
         ModLog.Verbose($"KeyConflictTestHooks.HubKeyFallbackRun({op}): returns {result}");

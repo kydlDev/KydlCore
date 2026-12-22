@@ -35,9 +35,9 @@
 - The shared code was cleaned and split into smaller classes with no change for players.
 
 ### Testing
-- Unit tests: 810 passed.
+- Unit tests: 957 passed.
 - Integration tests: 49 passed.
-- Mutation tests (Stryker): 93.1%, every testable file at 80% or more.
+- Mutation tests (Stryker): 95.7% over 47 rule files, every one of them at 85% or more; line coverage 99%.
 - Visual tests: 2 (the F6 pages KydlCore General and DebugLog, photographed by GameProbe and looked at; no icon changed).
 - TestLab (DrakesTestLab): 3 full runs in a row, 13 of 13 tests each, on the release DLL. The KydlCore suite needs no other mod installed.
 

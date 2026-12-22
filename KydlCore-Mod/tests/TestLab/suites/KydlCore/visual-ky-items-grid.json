@@ -5,15 +5,18 @@
   "steps": [
     { "do": "hook", "name": "kc.arena", "contains": "arena at", "label": "start on the arena spot" },
     { "do": "wait", "until": { "check": "hook", "name": "kc.itemsReady", "args": {}, "expect": true }, "timeout": 15 },
-    { "do": "hook", "name": "kc.kyItemsView", "args": { "grid": true }, "contains": "one card each True, button List view", "label": "grid: one icon card per prefab, the button offers the list" },
+    { "do": "hook", "name": "kc.labItemsAdd", "expect": "5", "label": "5 lab items: without any item there is no KY-Items page" },
+    { "do": "hook", "name": "kc.kyItemsView", "args": { "grid": true }, "contains": "cards 5, entries 5, one card each True, button List view", "label": "grid: one icon card per prefab, the button offers the list" },
     { "do": "hook", "name": "kc.kyItemsView", "args": { "grid": true }, "contains": "grid, cards", "label": "the grid is on" },
     { "do": "hook", "name": "kc.hubOpen", "args": { "mod": "com.kydldev.KydlCore", "tab": "ky-items" }, "expect": true, "label": "open the KY-Items page" },
+    { "do": "hook", "name": "kc.hubHasTab", "args": { "mod": "com.kydldev.KydlCore", "tab": "ky-items" }, "expect": true, "label": "the KY-Items page exists (else the hub shows another page)" },
     { "do": "wait", "seconds": 1.5 },
     { "do": "invoke", "method": "Kydl.GameProbe.ProbeApi.Screenshot", "label": "GameProbe shot of the grid" },
     { "do": "wait", "seconds": 1 },
     { "do": "hook", "name": "kc.kyItemsView", "args": { "grid": false }, "contains": "list, cards 0", "label": "back to the list" },
     { "do": "hook", "name": "kc.kyItemsView", "args": { "grid": false }, "contains": "button Grid view", "label": "the button offers the grid" },
     { "do": "hook", "name": "kc.hubClose", "expect": false, "label": "close the hub" },
+    { "do": "hook", "name": "kc.labItemsRemove", "expect": "0", "label": "lab items withdrawn" },
     { "do": "console", "command": "killall" }
   ],
   "asserts": [
