@@ -1,6 +1,8 @@
 // ValueStructTests.cs - the small value types: every part counts in Equals and in the hash code, and the texts are
 // exact
 
+using System;
+using System.Collections.Generic;
 using KydlCore.Core;
 using KydlCore.Features.Diagnostics.Domain;
 using KydlCore.Features.Hub.Domain;
@@ -140,6 +142,24 @@ public class ValueStructTests
             Assert.That(no.ToString(), Is.EqualTo("Rejected: too far"));
             Assert.That(no.GetHashCode(), Is.EqualTo((ResponseStatus.Rejected, "too far").GetHashCode()));
         }
+    }
+
+    [Test]
+    public void ManualClock_WithoutAStart_SaysThatItStartsAtZero()
+    {
+        var lines = new List<string>();
+        Action<string> old = CoreLog.Sink;
+        CoreLog.Sink = lines.Add;
+        try
+        {
+            _ = new ManualClock();
+        }
+        finally
+        {
+            CoreLog.Sink = old;
+        }
+
+        Assert.That(lines, Has.Member("ManualClock.ManualClock(): start=0s"));
     }
 
     [Test]
