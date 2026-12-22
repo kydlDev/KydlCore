@@ -13,13 +13,13 @@ namespace KydlCore.Tests.Unit;
 [TestFixture]
 public class CoreOperationsTests
 {
-    private readonly List<string> _trace = new();
-
     [SetUp]
     public void Forget()
     {
         _trace.Clear();
     }
+
+    private readonly List<string> _trace = new();
 
     private sealed class Add : Command<int>
     {
@@ -188,7 +188,8 @@ public class CoreOperationsTests
         using (Assert.EnterMultipleScope())
         {
             Assert.That(registry.Add(null).ToString(), Is.EqualTo("Rejected: null feature"));
-            Assert.That(registry.Add(new Feature { Id = "" }).ToString(), Is.EqualTo("Rejected: feature without an id"));
+            Assert.That(registry.Add(new Feature { Id = "" }).ToString(),
+                Is.EqualTo("Rejected: feature without an id"));
             Assert.That(registry.Add(new Feature { Id = "a" }).Value, Is.EqualTo(1));
             Assert.That(registry.Add(new Feature { Id = "A" }).ToString(),
                 Is.EqualTo("Rejected: duplicate feature id 'A'"));

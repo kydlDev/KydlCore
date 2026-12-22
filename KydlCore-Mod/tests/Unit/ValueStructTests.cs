@@ -1,4 +1,5 @@
-// ValueStructTests.cs - the small value types: every part counts in Equals and in the hash code, and the texts are exact
+// ValueStructTests.cs - the small value types: every part counts in Equals and in the hash code, and the texts are
+// exact
 
 using KydlCore.Core;
 using KydlCore.Features.Diagnostics.Domain;
@@ -21,12 +22,12 @@ public class ValueStructTests
     {
         using (Assert.EnterMultipleScope())
         {
-            Assert.That(value.Equals((object)same), Is.True);
+            Assert.That(value.Equals(same), Is.True);
             Assert.That(value.GetHashCode(), Is.EqualTo(same.GetHashCode()));
             Assert.That(value.Equals("another type"), Is.False);
             for (int i = 0; i < others.Length; i++)
             {
-                Assert.That(value.Equals((object)others[i]), Is.False, "differs in part " + i);
+                Assert.That(value.Equals(others[i]), Is.False, "differs in part " + i);
             }
         }
     }
@@ -114,8 +115,8 @@ public class ValueStructTests
     [Test]
     public void OperationResponse_TextReasonAndHash()
     {
-        OperationResponse<int> three = OperationResponse<int>.Success(3);
-        OperationResponse<int> no = OperationResponse<int>.Rejected("too far");
+        var three = OperationResponse<int>.Success(3);
+        var no = OperationResponse<int>.Rejected("too far");
 
         using (Assert.EnterMultipleScope())
         {
@@ -129,7 +130,7 @@ public class ValueStructTests
     [Test]
     public void ValidationResult_TextReasonAndHash()
     {
-        ValidationResult no = ValidationResult.Reject("too far");
+        var no = ValidationResult.Reject("too far");
 
         using (Assert.EnterMultipleScope())
         {

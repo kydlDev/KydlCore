@@ -1,4 +1,5 @@
-// PadRulesEdgeTests.cs - where the gamepad focus goes when controls lie exactly at a limit, side by side or on both sides
+// PadRulesEdgeTests.cs - where the gamepad focus goes when controls lie exactly at a limit, side by side or on both
+// sides
 
 using System;
 using KydlCore.Features.Hub.Domain;
@@ -7,7 +8,8 @@ namespace KydlCore.Tests.Unit;
 
 /// <summary>
 ///     The exact limits of <see cref="PadRules" /> (per-file limit 85 %, user 2026-12-22). Every box is 10 x 10; the
-///     control in focus is always number 0. Each case offers two controls and only the rule under test tells them apart.
+///     control in focus is always number 0. Each case offers two controls and only the rule under test tells them
+///     apart.
 /// </summary>
 [TestFixture]
 public class PadRulesEdgeTests
@@ -51,7 +53,8 @@ public class PadRulesEdgeTests
     [TestCase(nameof(PadDir.Down), 0f, -100f)]
     public void Next_OnlyAControlOnTheOtherSide_StaysWhereItIs(string dir, float x, float y)
     {
-        Assert.That(PadRules.Next(new[] { Box(0, 0), Box(x, y) }, 0, (PadDir)Enum.Parse(typeof(PadDir), dir)), Is.EqualTo(0));
+        Assert.That(PadRules.Next(new[] { Box(0, 0), Box(x, y) }, 0, (PadDir)Enum.Parse(typeof(PadDir), dir)),
+            Is.EqualTo(0));
     }
 
     [Test]

@@ -8,23 +8,13 @@ using BepInEx.Logging;
 namespace KydlCore.Tests.Unit;
 
 /// <summary>
-///     The flight recorder listens to ModLog's NoteWritten and CheckOffWritten. A listener that throws must not take the
-///     game down, and its error has to be in the log with its type and message (user rule 2026-12-14). Also the edges of
-///     the webhook address filter.
+///     The flight recorder listens to ModLog's NoteWritten and CheckOffWritten. A listener that throws must not take
+///     the game down, and its error has to be in the log with its type and message (user rule 2026-12-14). Also the
+///     edges of the webhook address filter.
 /// </summary>
 [TestFixture]
 public sealed class ModLogListenerTests : IDisposable
 {
-    private const BindingFlags Any = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public |
-                                     BindingFlags.NonPublic;
-
-    private const string LogType = "KydlCore.Common.ModLog";
-    private const string ContextsType = "KydlCore.Common.ModContexts";
-    private static readonly Type Log = ModAssembly.Type(LogType);
-    private object _context;
-    private CaptureListener _listener;
-    private ManualLogSource _source;
-
     [SetUp]
     public void SetUp()
     {
@@ -45,6 +35,16 @@ public sealed class ModLogListenerTests : IDisposable
         Dispose();
         ModAssembly.Call(ContextsType, "ResetAllForTests");
     }
+
+    private const BindingFlags Any = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public |
+                                     BindingFlags.NonPublic;
+
+    private const string LogType = "KydlCore.Common.ModLog";
+    private const string ContextsType = "KydlCore.Common.ModContexts";
+    private static readonly Type Log = ModAssembly.Type(LogType);
+    private object _context;
+    private CaptureListener _listener;
+    private ManualLogSource _source;
 
     public void Dispose()
     {
