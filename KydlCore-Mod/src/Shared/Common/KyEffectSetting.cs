@@ -7,10 +7,8 @@ namespace KydlCore.Common;
 
 /// <summary>
 ///     One number of a status effect that the server decides (KyStatusEffects.Configure): its name in the config file,
-///     the default, the range and what to do with the value. Example: duration - <c>
-///         new KyEffectSetting("Duration", 60f, 1f, 600f, "How long it lasts (seconds).", v =&gt; effect.m_ttl = v)
-///     </c>
-///     .
+///     the default, the range and what to do with the value. Example: duration -
+///     <c>new KyEffectSetting("Duration", 60f, 1f, 600f, "How long it lasts (seconds).", v =&gt; effect.m_ttl = v)</c>.
 /// </summary>
 public sealed class KyEffectSetting
 {

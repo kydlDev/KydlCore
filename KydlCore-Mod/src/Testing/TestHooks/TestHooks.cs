@@ -41,10 +41,8 @@ internal static class TestHooks
     /// <summary>
     ///     D-176: errors of ANY KydlDev mod since this test started (the lab's "Test state reset." line or
     ///     kc.errorMark), from every log source - also Unity-log exceptions whose stack names our code, which noErrors
-    ///     with a source misses. "errors 0" or
-    ///     "errors N;
-    ///     first: ...". Every template test asserts it: { "check": "hook", "name": "kc.errorsThisTest", "expect":
-    ///     "errors 0" }.
+    ///     with a source misses. "errors 0" or "errors N; first: ...". Every template test asserts it: { "check":
+    ///     "hook", "name": "kc.errorsThisTest", "expect": "errors 0" }.
     /// </summary>
     [TestHook("kc.errorsThisTest")]
     private static string ErrorsThisTest()

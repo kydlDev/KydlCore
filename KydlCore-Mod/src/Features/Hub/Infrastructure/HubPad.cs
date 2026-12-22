@@ -15,12 +15,11 @@ namespace KydlCore.Features.Hub.Infrastructure;
 
 /// <summary>
 ///     D-176 (user 2026-11-28: "the F6 key to be configured into a gamepad combo ... plus all the other stuff from the
-///     panels to be usable through the
-///     gamepad"): the GAME side of the hub's gamepad support. The [General] Hub Gamepad Combo opens / closes the hub;
-///     while a KydlCore window is in front the D-pad / left stick move a gold focus ring over its controls
-///     (<see cref="UiPad" /> marks them), A picks, left / right change sliders, B closes the open list or the front
-///     window, LB / RB switch tabs, LT / RT switch mods, the right stick scrolls. The decisions (next control, next
-///     tab, combo text, held repeat) are <see cref="PadRules" /> (unit tested); test hooks feed the same
+///     panels to be usable through the gamepad"): the GAME side of the hub's gamepad support. The [General] Hub Gamepad
+///     Combo opens / closes the hub; while a KydlCore window is in front the D-pad / left stick move a gold focus ring
+///     over its controls (<see cref="UiPad" /> marks them), A picks, left / right change sliders, B closes the open
+///     list or the front window, LB / RB switch tabs, LT / RT switch mods, the right stick scrolls. The decisions (next
+///     control, next tab, combo text, held repeat) are <see cref="PadRules" /> (unit tested); test hooks feed the same
 ///     <see cref="Command" />. Controller support has not been tested with a real controller.
 /// </summary>
 internal static partial class HubPad

@@ -153,9 +153,7 @@ internal static partial class TranslationFile
 
     /// <summary>
     ///     Writes the mod's English table as English.json when the file differs. Expected outcome: true when the file
-    ///     is there
-    ///     and current;
-    ///     false when there is no folder or the write failed (logged).
+    ///     is there and current; false when there is no folder or the write failed (logged).
     /// </summary>
     internal static bool WriteEnglish(ModContext ctx)
     {

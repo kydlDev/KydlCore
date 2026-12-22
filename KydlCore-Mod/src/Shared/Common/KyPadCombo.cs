@@ -18,9 +18,8 @@ namespace KydlCore.Common;
 ///     combo of a mod action: a config setting of game button names joined with '+' (hold the first ones, press the
 ///     last; default family "hold LT + LB and press a button", like the KY hub's LT+LB+Select), read once per frame
 ///     with the game's own ZInput (every controller layout), with the glyph text for key hints, a test press for
-///     TestLab, and a warning in the log when two combos of any KydlDev mod (or the hub's) are the same. "None"
-///     = no gamepad way.
-///     Controller support has not been tested with a real controller.
+///     TestLab, and a warning in the log when two combos of any KydlDev mod (or the hub's) are the same. "None" = no
+///     gamepad way. Controller support has not been tested with a real controller.
 /// </summary>
 public sealed class KyPadCombo
 {

@@ -9,10 +9,8 @@ namespace KydlCore.Common;
 /// <summary>
 ///     SHARED (KydlCore 1.2.0, D-104). Tag for a config entry's description: the BepInEx configuration manager (F1)
 ///     reads every tag of a class with exactly this name, field by field (so the field names must not change), and
-///     KydlCore's hub / KyNetwork read IsAdminOnly. Unset fields (null) keep the manager's default. Usage: <c>
-///         new ConfigDescription(text, range, new ConfigurationManagerAttributes { Order = 10 })
-///     </c>
-///     .
+///     KydlCore's hub / KyNetwork read IsAdminOnly. Unset fields (null) keep the manager's default. Usage:
+///     <c>new ConfigDescription(text, range, new ConfigurationManagerAttributes { Order = 10 })</c>.
 /// </summary>
 public struct ConfigurationManagerAttributes : IEquatable<ConfigurationManagerAttributes>
 {

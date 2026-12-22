@@ -10,11 +10,10 @@ namespace KydlCore.Features.Hub.Contracts;
 
 /// <summary>
 ///     How the config sections of a mod become row-2 tabs of the KY hub (user, 2026-11-16: every category gets its own
-///     tab, for every mod;
-///     sections that belong together are one tab). A group is named by the part of the section name before " - ":
-///     "Staff of Protection - Appearance", "Staff of Protection - Yourself" and "Staff of Protection - Player: Bjorn"
-///     are the tab "Staff of Protection"; a section without " - " is its own tab. Order: "General" first, "DebugLog"
-///     last, the others as the mod made them. Pure: no Unity / BepInEx types.
+///     tab, for every mod; sections that belong together are one tab). A group is named by the part of the section name
+///     before " - ": "Staff of Protection - Appearance", "Staff of Protection - Yourself" and "Staff of Protection -
+///     Player: Bjorn" are the tab "Staff of Protection"; a section without " - " is its own tab. Order: "General"
+///     first, "DebugLog" last, the others as the mod made them. Pure: no Unity / BepInEx types.
 /// </summary>
 internal static class ConfigGroups
 {
@@ -58,9 +57,7 @@ internal static class ConfigGroups
 
     /// <summary>
     ///     The tabs for the sections of a mod. Expected outcome: one group per name, each section once, "General" first
-    ///     and
-    ///     "DebugLog" last;
-    ///     blank section names are left out; an empty list for no sections.
+    ///     and "DebugLog" last; blank section names are left out; an empty list for no sections.
     /// </summary>
     internal static List<Group> Of(IEnumerable<string> sections)
     {

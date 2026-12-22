@@ -9,10 +9,8 @@ namespace KydlCore.Common;
 
 /// <summary>
 ///     Files a mod writes for itself that are not config (dumps, generated data, caches) go to BepInEx/cache/&lt;mod
-///     name
-///     &gt;/ (user, 2026-10-27;
-///     PROJECT_RULES 18). Never into BepInEx/config (that folder is for .cfg files the player edits) or next to the
-///     DLL.
+///     name&gt;/ (user, 2026-10-27; PROJECT_RULES 18). Never into BepInEx/config (that folder is for .cfg files the
+///     player edits) or next to the DLL.
 /// </summary>
 public static class ModCache
 {

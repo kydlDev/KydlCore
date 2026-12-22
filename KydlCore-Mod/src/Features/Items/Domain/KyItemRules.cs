@@ -8,12 +8,9 @@ using KydlCore.Core;
 namespace KydlCore.Features.Items.Domain;
 
 /// <summary>
-///     The rules of a KY-Items contribution id (spec 5, MIGRATION_DECISIONS B13): " <modid>
-///         :
-///         <item>
-///             ", lowercase, where <modid>
-///                 is the owning mod's GUID after "com.kydldev." ("com.kydldev.SteveTheTroll" -> "stevethetroll"), e.g.
-///                 "stevethetroll:slippers". Pure: tested in tests/Unit.
+///     The rules of a KY-Items contribution id (spec 5, MIGRATION_DECISIONS B13): "&lt;modid&gt;:&lt;item&gt;",
+///     lowercase, where &lt;modid&gt; is the owning mod's GUID after "com.kydldev." ("com.kydldev.SteveTheTroll" ->
+///     "stevethetroll"), e.g. "stevethetroll:slippers". Pure: tested in tests/Unit.
 /// </summary>
 internal static class KyItemRules
 {

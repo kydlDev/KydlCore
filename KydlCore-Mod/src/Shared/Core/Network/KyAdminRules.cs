@@ -40,8 +40,8 @@ public static class KyAdminRules
     }
 
     /// <summary>
-    ///     True when one line of the admin list is the full id, or (Steam ids) the bare number. Lines are trimmed;
-    ///     an empty line names nobody.
+    ///     True when one line of the admin list is the full id, or (Steam ids) the bare number. Lines are trimmed; an
+    ///     empty line names nobody.
     /// </summary>
     private static bool Names(string line, string full, string bare)
     {

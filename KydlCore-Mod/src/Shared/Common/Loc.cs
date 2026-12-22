@@ -63,9 +63,7 @@ public static class Loc
     }
 
     /// Older mods still pass a German table: it is ignored (English only, user 2026-10-22). Kept only so those mods
-    /// still
-    /// build;
-    /// drop their German table and call Register(en) when they are next changed.
+    /// still build; drop their German table and call Register(en) when they are next changed.
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool Register(Dictionary<string, string> en, Dictionary<string, string> de)
     {

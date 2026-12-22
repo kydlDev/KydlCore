@@ -13,8 +13,7 @@ namespace KydlCore.Common;
 /// <summary>
 ///     SHARED (KydlCore 1.3.0, user 2026-12-14; idea: AzumattDev's MaterialReplacer). A prefab made in Unity cannot
 ///     hold the game's own materials and shaders: it names a placeholder material <c>_REPLACE_&lt;game material&gt;</c>
-///     and
-///     <see cref="SwapMaterials" /> puts the game's real material in its place once the game has loaded;
+///     and <see cref="SwapMaterials" /> puts the game's real material in its place once the game has loaded;
 ///     <see cref="SwapShaders" /> gives every material of the prefab one of the game's shaders;
 ///     <see cref="ConvertHdrp(GameObject, KyShaderKind, KyHdrpOptions)" /> converts materials made for HDRP/Lit (wrong
 ///     textures and shader in Valheim) to one of the game's shaders. Register in Awake; a prefab registered after the

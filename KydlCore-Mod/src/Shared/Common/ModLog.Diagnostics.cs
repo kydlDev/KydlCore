@@ -63,10 +63,7 @@ public static partial class ModLog
     ///     what -> outcome (inputs)".
     /// </summary>
     /// <returns>
-    ///     The outcome, so a method can end with <c>
-    ///         return ModLog.Decision("next target", picked, "...")
-    ///     </c>
-    ///     .
+    ///     The outcome, so a method can end with <c>return ModLog.Decision("next target", picked, "...")</c>.
     /// </returns>
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static string Decision(string what, string outcome, string inputs)

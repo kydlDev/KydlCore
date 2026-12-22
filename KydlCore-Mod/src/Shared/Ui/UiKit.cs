@@ -122,8 +122,7 @@ public static partial class UiKit
     public static string ChipClass { get; } = "kydl-colour-chip";
 
     /// Who owns this panel (the mod's name: GameObject name and log lines). Set it before the first window
-    /// (Plugin.Awake);
-    /// default = the DLL name.
+    /// (Plugin.Awake); default = the DLL name.
     public static string Owner { get; set; } = typeof(UiKit).Assembly.GetName().Name;
 
     /// The panel's settings (the Unity preview renders the panel into a texture through them).

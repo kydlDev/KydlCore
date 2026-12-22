@@ -17,10 +17,9 @@ namespace KydlCore.Ui;
 ///     gold text; the selected tab has a rounded gold border, a faint gold halo around it (UI Toolkit has no drop
 ///     shadow) and sits 3 px higher; a thin red border while the pointer is over a tab. The title, the tab names and
 ///     the page start on one vertical line (TextX). Under the settings tabs the same gold line as under the mod names
-///     (same element, Rule()),
-///     then every page starts with a line saying which page it is. Rows wrap onto further lines (up to 2 shown;
-///     scroll bar + arrows for more: TabRows / TabPaging, T-035); a title wider than the window gets an ellipsis. The
-///     view redraws when the model fires Changed; Dispose unhooks it.
+///     (same element, Rule()), then every page starts with a line saying which page it is. Rows wrap onto further lines
+///     (up to 2 shown; scroll bar + arrows for more: TabRows / TabPaging, T-035); a title wider than the window gets an
+///     ellipsis. The view redraws when the model fires Changed; Dispose unhooks it.
 /// </summary>
 internal sealed class HubView : IDisposable
 {

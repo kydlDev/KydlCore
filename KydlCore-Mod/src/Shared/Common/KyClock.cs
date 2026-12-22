@@ -7,9 +7,8 @@ namespace KydlCore.Common;
 /// <summary>
 ///     SHARED (KydlCore 1.3.0, user 2026-12-14). The wall clock of every KydlDev mod: ask this class for the time,
 ///     never DateTime.Now / UtcNow directly (Sonar S6354), so the unit and integration tests of a mod can run on a
-///     fixed
-///     time. Built on .NET's <c>TimeProvider</c> (NuGet package Microsoft.Bcl.TimeProvider, embedded into KydlCore.dll;
-///     no type of it is part of this API, so a mod references nothing but KydlCore).
+///     fixed time. Built on .NET's <c>TimeProvider</c> (NuGet package Microsoft.Bcl.TimeProvider, embedded into
+///     KydlCore.dll; no type of it is part of this API, so a mod references nothing but KydlCore).
 /// </summary>
 public static class KyClock
 {

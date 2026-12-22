@@ -37,10 +37,8 @@ public static class KyUi
     /// <summary>
     ///     Puts `window` on the UI root, in front, and holds the input lock. A window with the same GUID and id that is
     ///     open already is closed first (its `onClosed` runs). `onClosed` runs once when the window closes by any way
-    ///     (Escape, <see cref="Close" />,
-    ///     <see cref="KyWindow.Close" />);
-    ///     the window element is already removed then. Returns null (and logs why) for a blank GUID or id, a null
-    ///     window or when the UI is not available yet.
+    ///     (Escape, <see cref="Close" />, <see cref="KyWindow.Close" />); the window element is already removed then.
+    ///     Returns null (and logs why) for a blank GUID or id, a null window or when the UI is not available yet.
     /// </summary>
     public static KyWindow Open(string modGuid, string id, VisualElement window, Action onClosed)
     {

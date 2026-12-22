@@ -12,11 +12,9 @@ namespace KydlCore.Features.Diagnostics.Infrastructure;
 /// <summary>
 ///     D-176: counts every error / fatal log line of a KydlDev mod (any source: also "Unity Log" exceptions whose stack
 ///     names our types, see <see cref="ErrorRules" />), with no buffer limit. The count is marked at every lab test's
-///     end ("Test state reset.")
-///     and by the kc.errorMark hook;
-///     the hook kc.errorsThisTest answers "errors 0" or the number and the first error since the mark.
-///     <see cref="ErrorListener" /> hears the lines for the whole game start (Plugin.Awake). The lines this class logs
-///     are Verbose: never an error, so they are never counted or looped.
+///     end ("Test state reset.") and by the kc.errorMark hook; the hook kc.errorsThisTest answers "errors 0" or the
+///     number and the first error since the mark. <see cref="ErrorListener" /> hears the lines for the whole game start
+///     (Plugin.Awake). The lines this class logs are Verbose: never an error, so they are never counted or looped.
 /// </summary>
 internal static class ErrorWatch
 {

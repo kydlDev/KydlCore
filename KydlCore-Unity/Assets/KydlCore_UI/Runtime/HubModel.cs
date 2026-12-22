@@ -8,9 +8,8 @@ namespace KydlCore.Ui;
 
 /// <summary>
 ///     What the KY hub (F6) shows and what is selected (DESIGN 5, PLAN T-031). Pure C#: no Unity, no BepInEx, no
-///     logging,
-///     so it is unit tested;
-///     the view (T-032) draws it and the glue code (T-034) feeds it from Chainloader.PluginInfos and KyHub.AddTab.
+///     logging, so it is unit tested; the view (T-032) draws it and the glue code (T-034) feeds it from
+///     Chainloader.PluginInfos and KyHub.AddTab.
 ///     * Row 1 = one tab per mod added with AddMod, ordered by title (ordinal, ignoring case), then by guid (D-028).
 ///     Only guids that start with "com.kydldev." count (IsHubGuid); the same guid is in the row once (adding it again
 ///     updates its title).

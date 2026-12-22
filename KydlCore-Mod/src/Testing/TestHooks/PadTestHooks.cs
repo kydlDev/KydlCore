@@ -72,9 +72,9 @@ internal static class PadTestHooks
 
     /// <summary>
     ///     The game's own level-up text for a mod skill with a NEGATIVE number (identifier "GunPowdered.Muskets" =
-    ///     -2030942280), looked up the way the game does ("$msg_skillup $skill_" + number + ": 1"). Expected outcome: "
-    ///     <number>
-    ///         -> Skill improved KcTestSkill: 1 | name: KcTestSkill" (the level-up line, then the skills-screen name).
+    ///     -2030942280), looked up the way the game does ("$msg_skillup $skill_" + number + ": 1"). Expected outcome:
+    ///     "&lt;number&gt; -> Skill improved KcTestSkill: 1 | name: KcTestSkill" (the level-up line, then the
+    ///     skills-screen name).
     /// </summary>
     [TestHook("kc.skillLevelupText")]
     private static string SkillLevelupText()

@@ -74,7 +74,7 @@ public class SettingsTests
         // D-015: the KY hub opens on F6, a drop-down of KeyCode values (the range), a player can change it, None
         // switches it off
         Match m = Regex.Match(src,
-            @"HubKey\s*=\s*c\.Bind\(\s*""General""\s*,\s*""HubKey""\s*,\s*KeyCode\.F6\s*,\s*""(?<d>[^""]{20,})""");
+            @"HubKey\s*=\s*c\.Bind\(\s*""General""\s*,\s*""HubKey""\s*,\s*KeyCode\.F6\s*,(?<d>[^;]{20,})\);");
         using (Assert.EnterMultipleScope())
         {
             Assert.That(m.Success, Is.True,

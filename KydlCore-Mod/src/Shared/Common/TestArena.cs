@@ -15,12 +15,11 @@ namespace KydlCore.Common;
 /// <summary>
 ///     The shared TestLab arena (MIGRATION_DECISIONS C26, lessons TESTLAB_PLAYBOOK "Geometry", from SteveTheTroll D-171
 ///     / D-172; user 2026-11-02: "spawn player at least 50 m away from spawn", 2026-11-03: "spawning the player further
-///     away from spawn point"). Every test of every mod starts with the mod's ` <mod>
-///         .arena` hook, which calls <see cref="MovePlayer" />: the player stands on the SAME open spot,
-///         <see cref="ArenaMetres" /> from the lab's start (away from the lab house and the boss-trophy stones), faces
-///         world +z (so a test's dz > 0 is in FRONT of the player), god mode on, velocity and fall height reset. The
-///         spot is chosen once per game session: of 16 directions, the flattest dry 40 x 40 m area. Game code (compiled
-///         into every mod; only test hooks call it).
+///     away from spawn point"). Every test of every mod starts with the mod's `&lt;mod&gt;.arena` hook, which calls
+///     <see cref="MovePlayer" />: the player stands on the SAME open spot, <see cref="ArenaMetres" /> from the lab's
+///     start (away from the lab house and the boss-trophy stones), faces world +z (so a test's dz > 0 is in FRONT of
+///     the player), god mode on, velocity and fall height reset. The spot is chosen once per game session: of 16
+///     directions, the flattest dry 40 x 40 m area. Game code (compiled into every mod; only test hooks call it).
 /// </summary>
 public static class TestArena
 {
@@ -131,9 +130,9 @@ public static class TestArena
             $"mode {p.InGodMode()}, {cleaned}";
     }
 
-    /// A point `dx`, `dz` metres from the player AS IT STANDS NOW, pushed out to at least <see cref="MinSpawnMetres" />
-    /// and set on the ground. Throws when the offset is not in front of the player (a test must spawn in front: dz > 0
-    /// after MovePlayer). Expected outcome: the point.
+    /// The point `dx`, `dz` metres from where the player STANDS NOW, set on the ground and never nearer than
+    /// <see cref="MinSpawnMetres" />. Throws when the offset is not in front of the player (a test must spawn in front:
+    /// dz &gt; 0 after MovePlayer). Expected outcome: the point.
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static Vector3 InFront(float dx, float dz)
     {

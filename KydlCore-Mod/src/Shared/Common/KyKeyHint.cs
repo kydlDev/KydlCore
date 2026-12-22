@@ -17,10 +17,9 @@ public sealed class KyKeyHint
 
     /// <summary>
     ///     The game button whose GAMEPAD binding the gamepad side of the panel shows (same names as
-    ///     <see cref="Button" />:
-    ///     "Use", "SecondaryAttack" ...;
-    ///     D-176). Empty = the gamepad binding of <see cref="Button" />; a row with only a <see cref="Key" /> and no
-    ///     gamepad button shows its keyboard key there.
+    ///     <see cref="Button" />: "Use", "SecondaryAttack" ...; D-176). Empty = the gamepad binding of
+    ///     <see cref="Button" />; a row with only a <see cref="Key" /> and no gamepad button shows its keyboard key
+    ///     there.
     /// </summary>
     public string GamepadButton { get; set; } = "";
 
