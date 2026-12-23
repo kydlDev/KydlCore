@@ -12,6 +12,7 @@
     {
       "do": "hook",
       "name": "kc.webhookLabOpen",
+      "args": { "page": "Webhooks" },
       "label": "the lab page with webhook settings opens"
     },
     {

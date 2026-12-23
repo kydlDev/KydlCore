@@ -25,9 +25,12 @@ internal static class WebhookTestHooks
 
     private static ConfigFile _config;
 
-    /// <summary>Opens the hub on a lab page with two filled webhook settings, an empty one and a plain text.</summary>
+    /// <summary>
+    ///     Opens the hub on a lab page with two filled webhook settings, an empty one and a plain text. The test names
+    ///     the page, no player ever sees it.
+    /// </summary>
     [TestHook("kc.webhookLabOpen")]
-    private static string LabOpen()
+    private static string LabOpen(string page)
     {
         _config = new ConfigFile(Path.Combine(Paths.CachePath, "KydlCore", "webhook-lab.cfg"), false)
         {
@@ -38,7 +41,7 @@ internal static class WebhookTestHooks
         _config.Bind(Section, "Server - Empty Webhook URL", "", "An empty webhook: no eye.");
         _config.Bind(Section, "Server - Webhook Username", "Lab", "A plain text: no eye.");
         KyHub.Model.AddMod(LabGuid, "KydlCore Lab");
-        KyHub.AddTab(LabGuid, Tab, "Webhooks", () => KyHub.ConfigEntries(_config));
+        KyHub.AddTab(LabGuid, Tab, page, () => KyHub.ConfigEntries(_config));
         KyHub.Open(LabGuid, Tab);
         return States();
     }
