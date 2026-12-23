@@ -26,4 +26,17 @@ internal static partial class ConfigControlMap
 
         return width;
     }
+
+    /// The text without line breaks: a value in the config file is one line.
+    internal static string OneLine(string text)
+    {
+        string line = (text ?? "").Replace("\r", "").Replace("\n", "");
+        if (CoreLog.IsOn())
+        {
+            ModLog.Every("ConfigControlMap.OneLine", CoreLog.Brief,
+                $"ConfigControlMap.OneLine: returns {line.Length} characters of {text?.Length ?? 0}");
+        }
+
+        return line;
+    }
 }

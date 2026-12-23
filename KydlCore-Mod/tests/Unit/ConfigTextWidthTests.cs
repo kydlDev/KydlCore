@@ -34,6 +34,17 @@ public class ConfigTextWidthTests
         Assert.That(Width(null), Is.EqualTo(360f));
     }
 
+    [TestCase("Wood:10, Stone:5", "Wood:10, Stone:5")]
+    [TestCase("Wood:10,\nStone:5", "Wood:10,Stone:5")]
+    [TestCase("Wood:10\r\n", "Wood:10")]
+    [TestCase("", "")]
+    [TestCase(null, "")]
+    public void LineBreaksAreTakenOut(string text, string expected)
+    {
+        Assert.That(Map.GetMethod("OneLine", ModAssembly.AllMembers).Invoke(null, new object[] { text }),
+            Is.EqualTo(expected));
+    }
+
     [Test]
     public void FourIngredientsFit()
     {

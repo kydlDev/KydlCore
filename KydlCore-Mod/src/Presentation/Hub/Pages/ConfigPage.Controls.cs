@@ -64,18 +64,24 @@ internal sealed partial class ConfigPage
         return made;
     }
 
-    /// A text box as wide as its text needs; it grows and shrinks while the player types.
+    /// A text box as wide as its text needs, a longer text goes on in the next line; it follows what the player types.
     private VisualElement TextBox(ConfigEntryBase entry)
     {
         string text = (string)entry.BoxedValue;
         float width = ConfigControlMap.TextWidth(text);
-        TextField field = Follow(entry, UiControls.TextField(text, TextMax, t => Write(entry, t)),
-            () => (string)entry.BoxedValue);
+        TextField field = Follow(entry, UiControls.TextField(text, TextMax,
+                t => Write(entry, ConfigControlMap.OneLine(t))), () => (string)entry.BoxedValue);
+        WrapText(field);
         field.RegisterValueChangedCallback(e =>
         {
             float pageScale = field.style.width.value.value / width; // the page scales every size after it is built
-            width = ConfigControlMap.TextWidth(e.newValue);
+            string line = ConfigControlMap.OneLine(e.newValue);
+            width = ConfigControlMap.TextWidth(line);
             field.style.width = width * pageScale;
+            if (line != e.newValue)
+            {
+                field.SetValueWithoutNotify(line); // Enter or a pasted line break: a setting is one line
+            }
         });
         VisualElement box = Sized(field, width, "kydl-text");
         if (CoreLog.IsOn())
@@ -85,6 +91,19 @@ internal sealed partial class ConfigPage
         }
 
         return box;
+    }
+
+    /// The text wraps inside the box and the box gets as high as its lines.
+    private static void WrapText(TextField field)
+    {
+        field.multiline = true;
+        field.style.whiteSpace = WhiteSpace.Normal;
+        field.style.height = StyleKeyword.Auto;
+        VisualElement input = field.Q(className: TextField.inputUssClassName) ?? field;
+        input.style.whiteSpace = WhiteSpace.Normal;
+        input.style.height = StyleKeyword.Auto;
+        field.Query<TextElement>().ForEach(t => t.style.whiteSpace = WhiteSpace.Normal);
+        ModLog.Verbose($"ConfigPage.WrapText(field={CoreLog.Shown(field)})");
     }
 
     private VisualElement MakeChoice(ConfigEntryBase entry, ControlKind kind, IList<string> list)
