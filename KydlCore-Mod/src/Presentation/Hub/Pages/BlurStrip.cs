@@ -31,10 +31,10 @@ internal static class BlurStrip
     {
         if (_texture == null)
         {
-            _texture = new Texture2D(Width, Height, TextureFormat.RGBA32, false)
-            {
-                name = "KydlCore_BlurStrip", hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp
-            };
+            _texture = new Texture2D(Width, Height, TextureFormat.RGBA32, false);
+            _texture.name = "KydlCore_BlurStrip";
+            _texture.hideFlags = HideFlags.HideAndDontSave;
+            _texture.wrapMode = TextureWrapMode.Clamp;
             for (int i = 0; i < Width * Height; i++)
             {
                 _texture.SetPixel(i % Width, i / Width, new Color(1f, 1f, 1f, Alpha(i % Width, i / Width)));
