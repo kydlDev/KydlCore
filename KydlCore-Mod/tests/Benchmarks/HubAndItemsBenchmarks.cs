@@ -7,6 +7,7 @@ namespace KydlCore.Benchmarks;
 ///     Hub window stack, page rebuild decision and KY-Items id rules: run on every click / every 200 ms hub tick /
 ///     every contribution.
 /// </summary>
+// Runs: every frame
 [MemoryDiagnoser]
 public class HubAndItemsBenchmarks
 {

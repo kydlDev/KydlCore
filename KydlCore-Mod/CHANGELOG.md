@@ -30,6 +30,7 @@
 - A mod that reads its own shortcut setting (not a `KyKey`) can still tell the conflict window where the key acts: `KyKey.DeclareContext(setting, "situation")`.
 
 ### Fixed
+- A long text on the settings page, such as a recipe with four materials, ran past its text box. The box is as wide as its text now and grows while you type.
 - Joining a server with a different version of a KydlDev mod showed only "Incompatible version". The dialog now names the mod and both versions (for example "KydlCore may not be higher than version 1.2.4. You have version 1.3.0."), and says so when no KydlDev mod differs (then the game itself or another mod does). The same text is written to the log.
 
 ### Changed

@@ -8,6 +8,7 @@ namespace KydlCore.Benchmarks;
 ///     every tracked object every sample tick, the trigger rules look at every log line of the lab, the gate decides
 ///     every dump. Comparison axis: scale (ring capacity).
 /// </summary>
+// Runs: every frame
 [MemoryDiagnoser]
 public class DiagnosticsBenchmarks
 {

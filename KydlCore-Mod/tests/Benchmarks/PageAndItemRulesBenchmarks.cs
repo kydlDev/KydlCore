@@ -7,6 +7,7 @@ namespace KydlCore.Benchmarks;
 /// <summary>
 ///     Page rebuild decision and KY-Items id rules: no scale axis, so no [Params] (every extra case costs ~20 s).
 /// </summary>
+// Runs: every frame
 [MemoryDiagnoser]
 public class PageAndItemRulesBenchmarks
 {
@@ -27,18 +28,21 @@ public class PageAndItemRulesBenchmarks
         return PageRules.NeedsRebuild(_shown, _next);
     }
 
+    // Runs: loaded object
     [Benchmark]
     public bool IsUserGuid()
     {
         return KyItemRules.IsUserGuid(_guid);
     }
 
+    // Runs: loaded object
     [Benchmark]
     public string ModId()
     {
         return KyItemRules.ModId(_guid);
     }
 
+    // Runs: loaded object
     [Benchmark]
     public bool ValidateId()
     {

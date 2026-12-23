@@ -12,7 +12,6 @@
     <!-- shared 3D viewer (from WhipItUp, user 2026-10-27): its pure math is tested here -->
     <Compile Include="..\..\..\KydlCore-Mod\src\Shared\Ui\KyViewerSettings.cs" Link="Ui\KyViewerSettings.cs" Condition="'$(KydlQuality)' != 'true'" />
     <Compile Include="..\..\..\KydlCore-Mod\src\Shared\Ui\UiLog.cs" Link="Ui\UiLog.cs" Condition="'$(KydlQuality)' != 'true'" />
-    <Compile Include="..\..\..\KydlCore-Mod\src\Shared\Ui\ShownText.cs" Link="Ui\ShownText.cs" Condition="'$(KydlQuality)' != 'true'" />
     <Compile Include="..\..\..\KydlCore-Mod\src\Shared\Ui\KyViewerMath.cs" Link="Ui\KyViewerMath.cs" Condition="'$(KydlQuality)' != 'true'" />
     <Compile Include="..\..\..\KydlCore-Mod\src\Shared\Ui\KyViewerOrbit.cs" Link="Ui\KyViewerOrbit.cs" Condition="'$(KydlQuality)' != 'true'" />
   </ItemGroup>

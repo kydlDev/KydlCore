@@ -22,7 +22,6 @@ namespace KydlCore.Presentation.Hub.Pages;
 internal sealed partial class ConfigPage
 {
     private const float BoxedValue160 = 160f;
-    private const float BoxedValue360 = 360f;
     private const int MinHeight24 = 24;
     private const int Width46 = 46;
     private const int MarginLeft8 = 8;
@@ -49,9 +48,7 @@ internal sealed partial class ConfigPage
                         () => ConfigControlMap.Format(type, entry.BoxedValue)), BoxedValue160, "kydl-text");
                 break;
             case ControlKind.Text:
-                made = Sized(
-                    Follow(entry, UiControls.TextField((string)entry.BoxedValue, TextMax, t => Write(entry, t)),
-                        () => (string)entry.BoxedValue), BoxedValue360, "kydl-text");
+                made = TextBox(entry);
                 break;
             default:
                 made = MakeChoice(entry, kind, list);
@@ -65,6 +62,29 @@ internal sealed partial class ConfigPage
         }
 
         return made;
+    }
+
+    /// A text box as wide as its text needs; it grows and shrinks while the player types.
+    private VisualElement TextBox(ConfigEntryBase entry)
+    {
+        string text = (string)entry.BoxedValue;
+        float width = ConfigControlMap.TextWidth(text);
+        TextField field = Follow(entry, UiControls.TextField(text, TextMax, t => Write(entry, t)),
+            () => (string)entry.BoxedValue);
+        field.RegisterValueChangedCallback(e =>
+        {
+            float pageScale = field.style.width.value.value / width; // the page scales every size after it is built
+            width = ConfigControlMap.TextWidth(e.newValue);
+            field.style.width = width * pageScale;
+        });
+        VisualElement box = Sized(field, width, "kydl-text");
+        if (CoreLog.IsOn())
+        {
+            ModLog.Every("ConfigPage.TextBox", CoreLog.Brief,
+                $"ConfigPage.TextBox: returns {CoreLog.Shown(box)} ({width} wide)");
+        }
+
+        return box;
     }
 
     private VisualElement MakeChoice(ConfigEntryBase entry, ControlKind kind, IList<string> list)
