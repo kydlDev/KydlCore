@@ -14,7 +14,10 @@ internal static class KeyTextRules
 
     private static readonly Dictionary<string, string> ShortNames = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["Shift"] = "LeftShift", ["Ctrl"] = "LeftControl", ["Control"] = "LeftControl", ["Alt"] = "LeftAlt"
+        ["Shift"] = "LeftShift",
+        ["Ctrl"] = "LeftControl",
+        ["Control"] = "LeftControl",
+        ["Alt"] = "LeftAlt"
     };
 
     /// <summary>

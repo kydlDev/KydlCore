@@ -19,7 +19,7 @@ namespace KydlCore.Common;
 ///     IsPressed / IsUp (modifiers included), only while a local player exists and the game takes input (no chat,
 ///     console, menu or text box), the same answer for every call in one frame, the readable text for hover texts, and
 ///     a warning in the log when two keys of any KydlDev mod are the same shortcut. The gamepad way of an action stays
-///     <see cref="KyPadCombo" />. Not run in game yet: KyBoatStoolChests moves to it after its key test passes.
+///     <see cref="KyPadCombo" />.
 /// </summary>
 public sealed class KyKey
 {

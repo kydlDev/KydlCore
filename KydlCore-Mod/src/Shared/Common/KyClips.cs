@@ -94,8 +94,8 @@ public static class KyClips
         AudioClip changed = source;
         try
         {
-            float[] data = source != null ? Read(ctx, source) : null;
-            float[] result = data != null ? change(data) : null;
+            float[] data = source != null ? Read(ctx, source) : Array.Empty<float>();
+            float[] result = data.Length > 0 ? change(data) : null;
             changed = result != null ? Make(source, source.name + suffix, result) : source;
         }
         catch (TargetInvocationException e)
@@ -128,7 +128,7 @@ public static class KyClips
         }
 
         ModLog.Verbose(ctx, $"KyClips.Read: '{source.name}' {data.Length} samples, read={read}");
-        return read ? data : null;
+        return read ? data : Array.Empty<float>();
     }
 
     private static AudioClip Make(AudioClip source, string name, float[] data)

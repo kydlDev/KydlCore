@@ -43,8 +43,8 @@ internal static class KeySharingRules
     {
         KeyOwner game = a.Game ? a : b;
         KeyOwner mod = a.Game ? b : a;
-        bool takes = game.Game && !mod.Game && game.Context == null &&
-                     (mod.Context == null || mod.Context == Playing);
+        bool walking = game.Context == null && (mod.Context == null || mod.Context == Playing);
+        bool takes = game.Game && !mod.Game && walking;
         if (CoreLog.IsOn())
         {
             CoreLog.Every("KeySharingRules.TakesGameKey", CoreLog.Brief,
@@ -63,11 +63,8 @@ internal static class KeySharingRules
     internal static bool MayReact(KeyOwner mine, KeyOwner other)
     {
         bool sameKey = mine.Ours && mine.ModName != other.ModName && SameKeyWithMore(mine.Text, other.Text);
-        bool apart = (other.Ours && mine.Context != null && other.Context != null && mine.Context != other.Context) ||
-                     (other.Game && mine.BlocksUse && other.Button == GameKeyRules.Use) ||
-                     (other.Context == GameKeyRules.Menus && mine.Context != null);
         bool conflict = mine.Text == other.Text && KeyConflictRules.Clash(mine, other);
-        bool may = sameKey && !apart && !conflict;
+        bool may = sameKey && !conflict && !Apart(mine, other);
         if (CoreLog.IsOn())
         {
             CoreLog.Every("KeySharingRules.MayReact", CoreLog.Brief,
@@ -75,6 +72,22 @@ internal static class KeySharingRules
         }
 
         return may;
+    }
+
+    // settings that never act on the same press: two situations, a Use key the mod holds back, a menu and the world
+    private static bool Apart(KeyOwner mine, KeyOwner other)
+    {
+        bool situations = other.Ours && mine.Context != null && other.Context != null && mine.Context != other.Context;
+        bool heldBack = other.Game && mine.BlocksUse && other.Button == GameKeyRules.Use;
+        bool menu = other.Context == GameKeyRules.Menus && mine.Context != null;
+        bool apart = situations || heldBack || menu;
+        if (CoreLog.IsOn())
+        {
+            CoreLog.Every("KeySharingRules.Apart", CoreLog.Brief,
+                $"KeySharingRules.Apart({mine.Id}, {other.Id}): returns {apart}");
+        }
+
+        return apart;
     }
 
     /// <summary>

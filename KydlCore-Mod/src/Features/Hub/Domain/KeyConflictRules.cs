@@ -120,7 +120,7 @@ internal static class KeyConflictRules
     {
         bool together = a.Game || b.Game
             ? KeySharingRules.TakesGameKey(a, b)
-            : a.Context == null || b.Context == null || a.Context == b.Context;
+            : SameSituation(a.Context, b.Context);
         bool clash = together && (a.Ours || b.Ours);
         if (CoreLog.IsOn())
         {
@@ -129,6 +129,19 @@ internal static class KeyConflictRules
         }
 
         return clash;
+    }
+
+    // a key without a situation works everywhere
+    private static bool SameSituation(string one, string other)
+    {
+        bool same = one == null || other == null || one == other;
+        if (CoreLog.IsOn())
+        {
+            CoreLog.Every("KeyConflictRules.SameSituation", CoreLog.Brief,
+                $"KeyConflictRules.SameSituation({one}, {other}): returns {same}");
+        }
+
+        return same;
     }
 
     /// <summary>

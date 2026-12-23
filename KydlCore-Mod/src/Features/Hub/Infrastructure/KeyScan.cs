@@ -107,7 +107,10 @@ internal static class KeyScan
                     ? KyKey.ContextOf(pair.Value)
                     : KeyConflictRules.ContextForUnknown(text, modName);
                 owners.Add(new KeyOwner($"{modName}/{pair.Key.Section}/{pair.Key.Key}", modName, text, ours,
-                    pair.Value, context) { BlocksUse = ours && KyKey.BlocksUse(pair.Value) });
+                    pair.Value, context)
+                {
+                    BlocksUse = ours && KyKey.BlocksUse(pair.Value)
+                });
             }
         }
 

@@ -474,8 +474,8 @@ sealed class KydlCore.Common.TestBleedRun
   method System.String KydlCore.Common.TestBleedRun::Start(System.String,System.Boolean)
   method System.Void KydlCore.Common.TestBleedRun::.ctor()
 sealed class KydlCore.Common.TestCrowd
-  method System.Collections.Generic.IReadOnlyList`1<Character> KydlCore.Common.TestCrowd::get_Living()
-  method System.Collections.Generic.IReadOnlyList`1<UnityEngine.GameObject> KydlCore.Common.TestCrowd::get_Built()
+  method System.Collections.Generic.IReadOnlyList`1<Character> KydlCore.Common.TestCrowd::Living()
+  method System.Collections.Generic.IReadOnlyList`1<UnityEngine.GameObject> KydlCore.Common.TestCrowd::Built()
   method System.String KydlCore.Common.TestCrowd::Build(System.String,System.Int32)
   method System.String KydlCore.Common.TestCrowd::Clear()
   method System.String KydlCore.Common.TestCrowd::Frames(System.String)

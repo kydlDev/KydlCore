@@ -114,16 +114,26 @@ public sealed class KyBleed : StatusEffect
     // a frame never has the damage of all of them
     private void StartTicks()
     {
-        int frame = Time.frameCount;
-        _startsInFrame = frame == _startFrame ? _startsInFrame + 1 : 0;
-        _startFrame = frame;
-        float delay = KyBleedRules.StartDelay(_startsInFrame);
+        float delay = NextDelay(Time.frameCount);
         _ticks = new KyBleedCounter(m_ticksTotal, delay);
         m_ttl = KyBleedRules.Lifetime(m_ticksTotal) + delay;
         if (CoreLog.IsOn())
         {
-            ModLog.Verbose($"KyBleed.StartTicks: number {_startsInFrame} in this frame, {delay} s later");
+            ModLog.Verbose($"KyBleed.StartTicks: {m_ticksTotal} tick(s), {delay} s later");
         }
+    }
+
+    private static float NextDelay(int frame)
+    {
+        _startsInFrame = frame == _startFrame ? _startsInFrame + 1 : 0;
+        _startFrame = frame;
+        float delay = KyBleedRules.StartDelay(_startsInFrame);
+        if (CoreLog.IsOn())
+        {
+            ModLog.Verbose($"KyBleed.NextDelay: number {_startsInFrame} in frame {frame}, returns {delay}");
+        }
+
+        return delay;
     }
 
     /// <summary>

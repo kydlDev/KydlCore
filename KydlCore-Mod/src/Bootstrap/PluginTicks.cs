@@ -24,7 +24,7 @@ internal static class PluginTicks
             watcher.Tick();
         }
 
-        KyModInstaller.TickAll(); // every mod's config file, saved outside the game
+        ModWatch.TickAll(); // every mod's config file, saved outside the game
         KyKey.TickRemembered(); // keys that keep a press for the game's next control frame
         KeyCapture.Tick(); // first: a key chosen for a setting is not also the hub key or Escape
         KeyConflictHost.Tick(); // a world was entered: tell the player which keys clash

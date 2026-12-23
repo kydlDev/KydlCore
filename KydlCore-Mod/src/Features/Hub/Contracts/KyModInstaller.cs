@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Core;
@@ -21,13 +20,7 @@ public abstract class KyModInstaller
 {
     private static readonly Dictionary<Type, KyModInstaller> Installed = new();
 
-    // the installers that are ticked; a new array for every change, so a tick makes no garbage
-    private static KyModInstaller[] _running = Array.Empty<KyModInstaller>();
-
     private readonly ModContext _log;
-    private int _mainThread;
-    private volatile bool _refreshLater;
-    private ConfigReloader _watcher;
 
     /// <summary>The installer of one mod.</summary>
     /// <param name="modGuid">The BepInEx GUID of the mod.</param>
@@ -76,26 +69,6 @@ public abstract class KyModInstaller
     protected virtual int SettingsOrder => 0;
 
     /// <summary>
-    ///     Every frame (KydlCore's own Update): a config file that was saved outside the game is read again, for every
-    ///     mod. Expected outcome: the number of mods looked at.
-    /// </summary>
-    internal static int TickAll()
-    {
-        KyModInstaller[] running = _running;
-        foreach (KyModInstaller installer in running)
-        {
-            installer.Tick();
-        }
-
-        if (CoreLog.Due("KyModInstaller.TickAll", CoreLog.Slow))
-        {
-            ModLog.Verbose($"KyModInstaller.TickAll: returns {running.Length}");
-        }
-
-        return running.Length;
-    }
-
-    /// <summary>
     ///     The installed installer of this type, null before <see cref="Install" /> and after <see cref="Uninstall" />.
     /// </summary>
     public static T Find<T>()
@@ -123,17 +96,16 @@ public abstract class KyModInstaller
         lock (Installed)
         {
             Installed[GetType()] = this;
-            _running = Installed.Values.ToArray();
         }
 
         bool page = RegisterPage();
         int refused = CreateFeatures().Count(feature => !Add(feature));
         bool started = Refresh();
         bool installed = page && refused == 0 && started;
-        Watch();
+        bool watched = ModWatch.Start(this, Config, _log, Refresh);
         ModLog.Verbose(_log,
             $"KyModInstaller.Install: returns {installed} - page={page}, features={Features.Count}, " +
-            $"refused={refused}, started={started}");
+            $"refused={refused}, started={started}, config watched={watched}");
         return installed;
     }
 
@@ -157,7 +129,7 @@ public abstract class KyModInstaller
     /// </summary>
     public bool Uninstall()
     {
-        Unwatch();
+        ModWatch.Stop(this);
         OperationResponse<int> r = Features.StopAll();
         if (!r.IsSuccess)
         {
@@ -170,7 +142,6 @@ public abstract class KyModInstaller
             if (Installed.TryGetValue(GetType(), out KyModInstaller current) && ReferenceEquals(current, this))
             {
                 Installed.Remove(GetType());
-                _running = Installed.Values.ToArray();
             }
         }
 
@@ -222,63 +193,6 @@ public abstract class KyModInstaller
         bool gone = !KyHub.HasTab(ModGuid, id);
         ModLog.Verbose(_log, $"KyModInstaller.RemoveTab: '{id}' was there={removed}, gone={gone}");
         return gone;
-    }
-
-    private void Watch()
-    {
-        _mainThread = Thread.CurrentThread.ManagedThreadId;
-        if (Config != null)
-        {
-            Config.SettingChanged += OnSettingChanged;
-            _watcher = new ConfigReloader(Config, _log);
-        }
-
-        ModLog.Verbose(_log, $"KyModInstaller.Watch: config watched={_watcher != null}");
-    }
-
-    private void Unwatch()
-    {
-        bool watched = _watcher != null;
-        if (watched)
-        {
-            Config.SettingChanged -= OnSettingChanged;
-            _watcher.Dispose();
-            _watcher = null;
-        }
-
-        ModLog.Verbose(_log, $"KyModInstaller.Unwatch: config was watched={watched}");
-    }
-
-    // features may only be started in the game's own thread; a change from another one waits for the next frame
-    private void OnSettingChanged(object sender, SettingChangedEventArgs e)
-    {
-        bool now = Thread.CurrentThread.ManagedThreadId == _mainThread;
-        if (now)
-        {
-            Refresh();
-        }
-        else
-        {
-            _refreshLater = true;
-        }
-
-        ModLog.Verbose(_log, $"KyModInstaller.OnSettingChanged: {e?.ChangedSetting?.Definition.Key}, at once={now}");
-    }
-
-    private void Tick()
-    {
-        _watcher?.Tick();
-        bool refresh = _refreshLater;
-        if (refresh)
-        {
-            _refreshLater = false;
-            Refresh();
-        }
-
-        if (CoreLog.Due("KyModInstaller.Tick", CoreLog.Slow))
-        {
-            ModLog.Verbose(_log, $"KyModInstaller.Tick: refresh={refresh}");
-        }
     }
 
     private bool Add(IFeature feature)

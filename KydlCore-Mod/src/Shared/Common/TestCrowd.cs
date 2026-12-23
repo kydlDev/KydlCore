@@ -38,11 +38,20 @@ public sealed class TestCrowd
     }
 
     /// <summary>What was built, without what is gone already.</summary>
-    public IReadOnlyList<GameObject> Built => _built.Where(go => go != null).ToList();
+    public IReadOnlyList<GameObject> Built()
+    {
+        var built = _built.Where(go => go != null).ToList();
+        ModLog.Verbose(_log, $"TestCrowd.Built: returns {built.Count}");
+        return built;
+    }
 
     /// <summary>The creatures among them that are alive.</summary>
-    public IReadOnlyList<Character> Living => Built.Select(go => go.GetComponent<Character>())
-        .Where(c => c != null && !c.IsDead()).ToList();
+    public IReadOnlyList<Character> Living()
+    {
+        var living = Built().Select(go => go.GetComponent<Character>()).Where(c => c != null && !c.IsDead()).ToList();
+        ModLog.Verbose(_log, $"TestCrowd.Living: returns {living.Count}");
+        return living;
+    }
 
     /// <summary>
     ///     Adds <paramref name="count" /> of a prefab behind those already there. Expected outcome: "built N", "Failed:
@@ -67,7 +76,7 @@ public sealed class TestCrowd
     /// <summary>Takes everything away again. Expected outcome: "cleared N".</summary>
     public string Clear()
     {
-        IReadOnlyList<GameObject> left = Built;
+        IReadOnlyList<GameObject> left = Built();
         foreach (GameObject go in left)
         {
             ZNetScene.instance.Destroy(go);

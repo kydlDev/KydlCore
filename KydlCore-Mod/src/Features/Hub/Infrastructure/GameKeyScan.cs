@@ -33,7 +33,10 @@ internal static class GameKeyScan
             if (key != null)
             {
                 owners.Add(new KeyOwner($"{GameKeyRules.GameName}/{control.Label}", GameKeyRules.GameName,
-                    KyKeyRules.Key(key, null), false, null, control.Situation) { Button = control.Button });
+                    KyKeyRules.Key(key, null), false, null, control.Situation)
+                {
+                    Button = control.Button
+                });
             }
         }
 
