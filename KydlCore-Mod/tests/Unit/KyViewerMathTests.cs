@@ -323,8 +323,14 @@ public class KyViewerMathTests
         o.StepZoom(0f);
         o.Pan(100f, 0f, 400f);
         Assert.That(o.PanX, Is.EqualTo(-0.5f).Within(Eps), "speed x2");
-        var z = new KyViewerOrbit(new KyViewerSettings
-            { StartYaw = 0f, StartPitch = 0f, PanSpeed = 1f, PanLimit = 3f });
+        var slow = new KyViewerSettings
+        {
+            StartYaw = 0f,
+            StartPitch = 0f,
+            PanSpeed = 1f,
+            PanLimit = 3f
+        };
+        var z = new KyViewerOrbit(slow);
         while (z.Zoom < 2f)
         {
             z.StepZoom(1f);
