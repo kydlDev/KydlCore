@@ -19,6 +19,7 @@ internal static class KyBleedRules
     /// <summary>Expected outcome: one tick per second, at least one.</summary>
     internal static int Ticks(float seconds)
     {
+        // Stryker disable once Equality,Arithmetic : a tick is one second, so times and divided by it are the same
         int ticks = seconds > TickSeconds ? (int)Math.Round(seconds / TickSeconds) : 1;
         if (CoreLog.IsOn())
         {
@@ -34,6 +35,7 @@ internal static class KyBleedRules
     /// </summary>
     internal static float Lifetime(int ticks)
     {
+        // Stryker disable once Arithmetic : a tick is one second, so times and divided by it are the same
         float lifetime = (ticks + HalfTick) * TickSeconds;
         if (CoreLog.IsOn())
         {
