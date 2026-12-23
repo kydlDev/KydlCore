@@ -57,9 +57,16 @@ sealed class KydlCore.Common.KyBleed
   method System.Void KydlCore.Common.KyBleed::SetAttacker(Character)
   method System.Void KydlCore.Common.KyBleed::Setup(Character)
   method System.Void KydlCore.Common.KyBleed::UpdateStatusEffect(System.Single)
+static class KydlCore.Common.KyBundles
+  method UnityEngine.AssetBundle KydlCore.Common.KyBundles::Load(System.Reflection.Assembly,System.String)
+  method UnityEngine.AssetBundle KydlCore.Common.KyBundles::Load(System.String)
 static class KydlCore.Common.KyCategory
   method System.String KydlCore.Common.KyCategory::For(System.String)
   method System.String KydlCore.Common.KyCategory::get_Name()
+static class KydlCore.Common.KyClips
+  method System.Single KydlCore.Common.KyClips::LeadIn(UnityEngine.AudioClip)
+  method UnityEngine.AudioClip KydlCore.Common.KyClips::Amplify(UnityEngine.AudioClip,System.Single)
+  method UnityEngine.AudioClip KydlCore.Common.KyClips::Trim(UnityEngine.AudioClip)
 static class KydlCore.Common.KyClock
   method System.DateTimeOffset KydlCore.Common.KyClock::get_Now()
   method System.DateTimeOffset KydlCore.Common.KyClock::get_UtcNow()
@@ -168,6 +175,18 @@ sealed class KydlCore.Common.KyEffectSetting
   method System.Void KydlCore.Common.KyEffectSetting::set_Key(System.String)
   method System.Void KydlCore.Common.KyEffectSetting::set_Max(System.Single)
   method System.Void KydlCore.Common.KyEffectSetting::set_Min(System.Single)
+static class KydlCore.Common.KyEffects
+  method EffectList KydlCore.Common.KyEffects::With(EffectList,UnityEngine.GameObject)
+  method EffectList KydlCore.Common.KyEffects::WithoutSounds(EffectList)
+  method System.Boolean KydlCore.Common.KyEffects::Contains(EffectList,UnityEngine.GameObject)
+  method System.Boolean KydlCore.Common.KyEffects::HasSound(EffectList)
+  method System.Boolean KydlCore.Common.KyEffects::IsSound(UnityEngine.GameObject)
+  method System.String KydlCore.Common.KyEffects::Describe(EffectList)
+static class KydlCore.Common.KyFonts
+  method System.Collections.Generic.IReadOnlyList`1<System.String> KydlCore.Common.KyFonts::Names()
+  method System.Int32 KydlCore.Common.KyFonts::Refresh()
+  method System.String KydlCore.Common.KyFonts::get_Emoji()
+  method TMPro.TMP_FontAsset KydlCore.Common.KyFonts::Find(System.String)
 sealed class KydlCore.Common.KyHdrpOptions
   method System.Boolean KydlCore.Common.KyHdrpOptions::get_UseMaskMap()
   method System.Void KydlCore.Common.KyHdrpOptions::.ctor()
@@ -278,6 +297,13 @@ static class KydlCore.Common.KyMaterials
   method System.Boolean KydlCore.Common.KyMaterials::SwapMaterials(UnityEngine.GameObject,System.Boolean)
   method System.Boolean KydlCore.Common.KyMaterials::SwapShaders(UnityEngine.GameObject,KydlCore.Core.KyShaderKind)
   method System.Boolean KydlCore.Common.KyMaterials::get_Applied()
+static class KydlCore.Common.KyMovedSettings
+  method System.Boolean KydlCore.Common.KyMovedSettings::Move(BepInEx.Configuration.ConfigFile,System.String,System.String,BepInEx.Configuration.ConfigEntryBase)
+  method System.Boolean KydlCore.Common.KyMovedSettings::Old(BepInEx.Configuration.ConfigFile,System.Boolean,System.String[])
+  method System.Collections.IDictionary KydlCore.Common.KyMovedSettings::Orphans(BepInEx.Configuration.ConfigFile)
+  method System.Single KydlCore.Common.KyMovedSettings::Old(BepInEx.Configuration.ConfigFile,System.Single,System.Single,System.Single,System.String[])
+  method System.Single KydlCore.Common.KyMovedSettings::Old(BepInEx.Configuration.ConfigFile,System.Single,System.String[])
+  method System.String KydlCore.Common.KyMovedSettings::OldText(BepInEx.Configuration.ConfigFile,System.String,System.String)
 static class KydlCore.Common.KyNetwork
   method BepInEx.Configuration.ConfigEntry`1<T> KydlCore.Common.KyNetwork::Share(KydlCore.ServerSync.ConfigSync,BepInEx.Configuration.ConfigEntry`1<T>)
   method KydlCore.ServerSync.ConfigSync KydlCore.Common.KyNetwork::Register(System.String,System.String,System.String,KydlCore.Common.KyNetworkLevel)
@@ -437,13 +463,25 @@ static class KydlCore.Common.TestArena
   method System.String KydlCore.Common.TestArena::get_StartKey()
   method UnityEngine.Vector3 KydlCore.Common.TestArena::InFront(System.Single,System.Single)
   method UnityEngine.Vector3 KydlCore.Common.TestArena::get_Spot()
+sealed class KydlCore.Common.TestCrowd
+  method System.Collections.Generic.IReadOnlyList`1<Character> KydlCore.Common.TestCrowd::get_Living()
+  method System.Collections.Generic.IReadOnlyList`1<UnityEngine.GameObject> KydlCore.Common.TestCrowd::get_Built()
+  method System.String KydlCore.Common.TestCrowd::Build(System.String,System.Int32)
+  method System.String KydlCore.Common.TestCrowd::Clear()
+  method System.String KydlCore.Common.TestCrowd::Frames(System.String)
+  method System.String KydlCore.Common.TestCrowd::Watch(System.Int32)
+  method System.Void KydlCore.Common.TestCrowd::.ctor(System.Int32,System.Single,System.Single)
 sealed class KydlCore.Common.TestHookAttribute
   method System.String KydlCore.Common.TestHookAttribute::get_Name()
   method System.Void KydlCore.Common.TestHookAttribute::.ctor(System.String)
 static class KydlCore.Common.TestLabSupport
   method System.Int32 KydlCore.Common.TestLabSupport::ConfigTextCount(BepInEx.Configuration.ConfigFile)
   method System.Int32 KydlCore.Common.TestLabSupport::ConfigTextsMissing(BepInEx.Configuration.ConfigFile)
+  method System.String KydlCore.Common.TestLabSupport::ConfigBound(BepInEx.Configuration.ConfigEntry`1<System.Boolean>,BepInEx.Configuration.ConfigEntry`1<System.Boolean>)
   method System.String KydlCore.Common.TestLabSupport::ConfigTextShown(BepInEx.Configuration.ConfigFile,System.String,System.String,System.String)
+  method System.String KydlCore.Common.TestLabSupport::FeaturesInstalled(KydlCore.Features.Hub.Contracts.KyModInstaller)
+  method System.String KydlCore.Common.TestLabSupport::PlayerPresent()
+  method System.String KydlCore.Common.TestLabSupport::PluginLoaded(System.String)
   method System.String KydlCore.Common.TestLabSupport::RunInGameTests(System.Type)
   method System.String KydlCore.Common.TestLabSupport::RunInGameTests(System.Type,System.Boolean)
 static class KydlCore.Common.TestTerrainRestore
@@ -565,6 +603,9 @@ static class KydlCore.Core.KyMaterialRules
   method System.String KydlCore.Core.KyMaterialRules::ShaderName(KydlCore.Core.KyShaderKind)
   method System.String KydlCore.Core.KyMaterialRules::get_MockPrefix()
   method System.String KydlCore.Core.KyMaterialRules::get_ReplacePrefix()
+static class KydlCore.Core.KyMovedSettingRules
+  method System.Boolean KydlCore.Core.KyMovedSettingRules::IsNumberIn(System.String,System.Single,System.Single)
+  method System.String KydlCore.Core.KyMovedSettingRules::First(System.String[],System.Func`3<System.String,System.String,System.String>,System.Func`2<System.String,System.Boolean>)
 static class KydlCore.Core.KyNetworkRules
   method System.Boolean KydlCore.Core.KyNetworkRules::IsAdminOnly(System.Collections.Generic.IEnumerable`1<System.Object>)
   method System.Boolean KydlCore.Core.KyNetworkRules::ModRequired(System.Enum)
@@ -593,6 +634,12 @@ static class KydlCore.Core.KySkillRules
   method System.Single KydlCore.Core.KySkillRules::LevelAfterLoss(System.Single,System.Int32)
   method System.String KydlCore.Core.KySkillRules::SafeSkillText(System.String)
   method System.String KydlCore.Core.KySkillRules::TokenFor(System.Int32)
+static class KydlCore.Core.KySoundRules
+  method System.Boolean KydlCore.Core.KySoundRules::IsSilent(System.Single)
+  method System.Int32 KydlCore.Core.KySoundRules::Amplify(System.Single[],System.Single)
+  method System.Int32 KydlCore.Core.KySoundRules::StartFrame(System.Single[],System.Int32,System.Int32,System.Single)
+  method System.Single KydlCore.Core.KySoundRules::Peak(System.Single[])
+  method System.Single[] KydlCore.Core.KySoundRules::Trim(System.Single[],System.Int32,System.Int32,System.Int32,System.Single)
 enum KydlCore.Core.KySpawnTime
   field KydlCore.Core.KySpawnTime::Always : KydlCore.Core.KySpawnTime = 0
   field KydlCore.Core.KySpawnTime::Day : KydlCore.Core.KySpawnTime = 1
@@ -752,6 +799,27 @@ static class KydlCore.Features.Hub.Contracts.KyHub
   method UnityEngine.UIElements.VisualElement KydlCore.Features.Hub.Contracts.KyHub::ConfigEntries(BepInEx.Configuration.ConfigFile,System.String[])
 sealed class KydlCore.Features.Hub.Contracts.KyListRow
   method System.Collections.Generic.IList`1<System.String> KydlCore.Features.Hub.Contracts.KyListRow::get_Items()
+abstract class KydlCore.Features.Hub.Contracts.KyModInstaller
+  method BepInEx.Configuration.ConfigFile KydlCore.Features.Hub.Contracts.KyModInstaller::get_Config()
+  method KydlCore.Core.CommandDispatcher KydlCore.Features.Hub.Contracts.KyModInstaller::get_Commands()
+  method KydlCore.Core.FeatureRegistry KydlCore.Features.Hub.Contracts.KyModInstaller::get_Features()
+  method KydlCore.Core.IClock KydlCore.Features.Hub.Contracts.KyModInstaller::get_Clock()
+  method System.Action`1<System.String> KydlCore.Features.Hub.Contracts.KyModInstaller::get_Trace()
+  method System.Boolean KydlCore.Features.Hub.Contracts.KyModInstaller::AddSettingsTab(System.String[])
+  method System.Boolean KydlCore.Features.Hub.Contracts.KyModInstaller::Install()
+  method System.Boolean KydlCore.Features.Hub.Contracts.KyModInstaller::Refresh()
+  method System.Boolean KydlCore.Features.Hub.Contracts.KyModInstaller::RegisterPage()
+  method System.Boolean KydlCore.Features.Hub.Contracts.KyModInstaller::RemoveTab(System.String)
+  method System.Boolean KydlCore.Features.Hub.Contracts.KyModInstaller::Uninstall()
+  method System.Boolean KydlCore.Features.Hub.Contracts.KyModInstaller::UnregisterPage()
+  method System.Collections.Generic.IEnumerable`1<KydlCore.Core.IFeature> KydlCore.Features.Hub.Contracts.KyModInstaller::CreateFeatures()
+  method System.Int32 KydlCore.Features.Hub.Contracts.KyModInstaller::get_SettingsOrder()
+  method System.String KydlCore.Features.Hub.Contracts.KyModInstaller::get_ModGuid()
+  method System.String KydlCore.Features.Hub.Contracts.KyModInstaller::get_SettingsId()
+  method System.String KydlCore.Features.Hub.Contracts.KyModInstaller::get_SettingsTitle()
+  method System.String KydlCore.Features.Hub.Contracts.KyModInstaller::get_Title()
+  method System.Void KydlCore.Features.Hub.Contracts.KyModInstaller::.ctor(System.String,System.String,BepInEx.Configuration.ConfigFile)
+  method T KydlCore.Features.Hub.Contracts.KyModInstaller::Current()
 sealed class KydlCore.Features.Hub.Contracts.KyNoteRow
 sealed class KydlCore.Features.Hub.Contracts.KyPage
   method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KyPage::Section(System.String)
@@ -907,6 +975,12 @@ sealed class KydlCore.Features.Items.Contracts.KyResult
   method System.String KydlCore.Features.Items.Contracts.KyResult::ToString()
   method System.String KydlCore.Features.Items.Contracts.KyResult::get_Id()
   method System.String KydlCore.Features.Items.Contracts.KyResult::get_Reason()
+static class KydlCore.Integrations.Harmony.KyPatches
+  method System.Boolean KydlCore.Integrations.Harmony.KyPatches::Apply(HarmonyLib.Harmony,System.Type,System.String)
+  method System.Boolean KydlCore.Integrations.Harmony.KyPatches::Apply(HarmonyLib.Harmony,System.Type,System.String,System.Action)
+  method System.Boolean KydlCore.Integrations.Harmony.KyPatches::ApplyAll(HarmonyLib.Harmony)
+  method System.Boolean KydlCore.Integrations.Harmony.KyPatches::ApplyAll(HarmonyLib.Harmony,System.String)
+  method System.Boolean KydlCore.Integrations.Harmony.KyPatches::Remove(HarmonyLib.Harmony)
 sealed class KydlCore.Integrations.Valheim.GameClock
   method System.Single KydlCore.Integrations.Valheim.GameClock::get_Now()
   method System.Void KydlCore.Integrations.Valheim.GameClock::.ctor()

@@ -49,6 +49,14 @@ public static class KyConfigText
     public static int RegisterTabs(params string[] titles)
     {
         ModContext ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        int registered = RegisterTabs(ctx, titles);
+        ModLog.Verbose(ctx, $"KyConfigText.RegisterTabs: {registered} for the calling mod");
+        return registered;
+    }
+
+    /// <summary>Same, for a mod that is known already.</summary>
+    internal static int RegisterTabs(ModContext ctx, params string[] titles)
+    {
         string slug = ModSlug(ctx);
         var table = new Dictionary<string, string>();
         foreach (string title in titles ?? Array.Empty<string>())

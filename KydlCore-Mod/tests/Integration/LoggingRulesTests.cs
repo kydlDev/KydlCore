@@ -59,7 +59,7 @@ public class LoggingRulesTests
     // the loggers themselves (a logger that logs through itself loops)
     private static readonly HashSet<string> LoggerFiles = new()
     {
-        "CoreLog.cs", "ModLog.cs", "ModLog.Diagnostics.cs", "ModContext.cs", "ModContexts.cs", "UiLog.cs",
+        "CoreLog.cs", "RuleLog.cs", "ModLog.cs", "ModLog.Diagnostics.cs", "ModContext.cs", "ModContexts.cs", "UiLog.cs",
         "UiLogSinks.cs", "ShownText.cs", "CaughtLog.cs"
     }; // ModContexts.cs: split out of ModContext.cs (2026-11-24, one public type per file)
 
