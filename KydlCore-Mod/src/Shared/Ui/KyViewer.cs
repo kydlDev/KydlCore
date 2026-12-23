@@ -25,12 +25,12 @@ public sealed class KyViewer
     private const int Bottom8 = 8;
     private const int Bottom4 = 4;
     private const int MinPixels = 16;
-    private static readonly string ZoomInText = "+";
-    private static readonly string ZoomOutText = "-";
 
     // Layers tried for the model (high, unnamed ones); the first that has no name in the game is used.
     private const int FirstLayer = 31;
     private const int LastLayer = 24;
+    private static readonly string ZoomInText = "+";
+    private static readonly string ZoomOutText = "-";
 
     private readonly VisualElement _buttons;
     private readonly Image _image;
