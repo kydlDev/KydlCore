@@ -12,8 +12,8 @@ namespace KydlCore.Common;
 
 /// <summary>
 ///     SHARED. Reloads the config when the .cfg file is saved on disk. The watcher only sets a flag (it runs on another
-///     thread); Tick (from Plugin.Update) reloads on the main thread 0.5 s later, because editors save in several
-///     writes. Dispose from Plugin.OnDestroy.
+///     thread); Tick (from KyModInstaller, which has one for its mod) reloads on the main thread 0.5 s later, because
+///     editors save in several writes.
 /// </summary>
 public sealed class ConfigReloader : IDisposable
 {
@@ -28,9 +28,15 @@ public sealed class ConfigReloader : IDisposable
     private FileSystemWatcher _watcher;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
-    public ConfigReloader(ConfigFile config)
+    public ConfigReloader(ConfigFile config) : this(config, ModContexts.For(Assembly.GetCallingAssembly()))
     {
-        _ctx = ModContexts.For(Assembly.GetCallingAssembly());
+        ModLog.Verbose(_ctx, "ConfigReloader: made by the mod itself");
+    }
+
+    /// <summary>The same for a mod that is known already (KyModInstaller).</summary>
+    internal ConfigReloader(ConfigFile config, ModContext ctx)
+    {
+        _ctx = ctx;
         _config = config;
         // PROJECT_RULES 17 (hot reload) needs proof in the log: every changed player setting is written with its new
         // value, whether it came from the .cfg file, Configuration Manager or code (RearViewCamera T-G009: FOV / mirror
