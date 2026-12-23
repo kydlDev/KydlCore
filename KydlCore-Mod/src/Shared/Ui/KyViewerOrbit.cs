@@ -141,6 +141,11 @@ internal sealed class KyViewerOrbit
 
         if (!CanPan(dx, dy, frameHeightPx))
         {
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose("KyViewerOrbit.Pan: returns false (no usable drag)");
+            }
+
             return false;
         }
 
