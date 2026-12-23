@@ -1,0 +1,114 @@
+{
+  "name": "webhook-eye",
+  "description": "User 2026-12-23: a webhook address on the F6 settings page is hidden behind a blurred strip; the eye beside it shows it and hides it again; an empty box and other texts have no eye.",
+  "timeout": 60,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "kc.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "kc.webhookLabOpen",
+      "label": "the lab page with webhook settings opens"
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "hook",
+      "name": "kc.webhookStates",
+      "expect": "hidden, hidden, empty",
+      "label": "filled boxes are hidden, the empty one has no eye, the plain text is no webhook box"
+    },
+    {
+      "do": "invoke",
+      "method": "Kydl.GameProbe.ProbeApi.Screenshot",
+      "label": "picture: hidden"
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "hook",
+      "name": "kc.webhookEye",
+      "args": {
+        "nth": 1
+      },
+      "expect": "hidden, shown, empty",
+      "label": "the eye shows the address with the longest name"
+    },
+    {
+      "do": "wait",
+      "seconds": 0.5
+    },
+    {
+      "do": "check",
+      "check": "screenText",
+      "contains": "THIS-IS-A-TEST",
+      "label": "the address can be read"
+    },
+    {
+      "do": "invoke",
+      "method": "Kydl.GameProbe.ProbeApi.Screenshot",
+      "label": "picture: shown"
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "hook",
+      "name": "kc.webhookEye",
+      "args": {
+        "nth": 1
+      },
+      "expect": "hidden, hidden, empty",
+      "label": "a second click hides it again"
+    },
+    {
+      "do": "hook",
+      "name": "kc.webhookType",
+      "args": {
+        "nth": 2,
+        "text": "https://discord.com/api/webhooks/1/lab"
+      },
+      "expect": "hidden, hidden, hidden; saved True",
+      "label": "a filled box is hidden and saved"
+    },
+    {
+      "do": "hook",
+      "name": "kc.webhookType",
+      "args": {
+        "nth": 2,
+        "text": ""
+      },
+      "contains": "hidden, hidden, empty",
+      "label": "an emptied box has no eye"
+    },
+    {
+      "do": "hook",
+      "name": "kc.webhookLabClose",
+      "expect": "clean",
+      "label": "the lab page is gone"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    },
+    {
+      "check": "noErrors",
+      "source": "KydlCore"
+    }
+  ]
+}

@@ -48,7 +48,10 @@ internal sealed partial class ConfigPage
                         () => ConfigControlMap.Format(type, entry.BoxedValue)), BoxedValue160, "kydl-text");
                 break;
             case ControlKind.Text:
-                made = TextBox(entry);
+                // the key of the config file: the shown name may be translated
+                made = ConfigControlMap.IsWebhook(entry.Definition.Key, (string)entry.BoxedValue)
+                    ? WebhookBox(entry)
+                    : TextBox(entry);
                 break;
             default:
                 made = MakeChoice(entry, kind, list);
@@ -71,7 +74,7 @@ internal sealed partial class ConfigPage
         float width = ConfigControlMap.TextWidth(text);
         TextField field = Follow(entry, UiControls.TextField(text, TextMax,
             t => Write(entry, ConfigControlMap.OneLine(t))), () => (string)entry.BoxedValue);
-        WrapText(field);
+        WrapText(field, WhiteSpace.Normal);
         field.RegisterValueChangedCallback(e =>
         {
             float pageScale = field.style.width.value.value / width; // the page scales every size after it is built
@@ -93,17 +96,27 @@ internal sealed partial class ConfigPage
         return box;
     }
 
-    /// The text wraps inside the box and the box gets as high as its lines.
-    private static void WrapText(TextField field)
+    /// The box of a webhook address: hidden until the player opens the eye (user 2026-12-23).
+    private WebhookField WebhookBox(ConfigEntryBase entry)
+    {
+        var box = new WebhookField(UiControls.TextField((string)entry.BoxedValue, TextMax,
+            t => Write(entry, ConfigControlMap.OneLine(t))));
+        _followers[entry] = () => box.Show((string)entry.BoxedValue);
+        ModLog.Verbose($"ConfigPage.WebhookBox: {entry.Definition.Section} / {entry.Definition.Key}, {box.State}");
+        return box;
+    }
+
+    /// The text wraps inside the box and the box gets as high as its lines (or stays on one line: NoWrap).
+    internal static void WrapText(TextField field, WhiteSpace wrap)
     {
         field.multiline = true;
-        field.style.whiteSpace = WhiteSpace.Normal;
+        field.style.whiteSpace = wrap;
         field.style.height = StyleKeyword.Auto;
         VisualElement input = field.Q(className: TextField.inputUssClassName) ?? field;
-        input.style.whiteSpace = WhiteSpace.Normal;
+        input.style.whiteSpace = wrap;
         input.style.height = StyleKeyword.Auto;
-        field.Query<TextElement>().ForEach(t => t.style.whiteSpace = WhiteSpace.Normal);
-        ModLog.Verbose($"ConfigPage.WrapText(field={CoreLog.Shown(field)})");
+        field.Query<TextElement>().ForEach(t => t.style.whiteSpace = wrap);
+        ModLog.Verbose($"ConfigPage.WrapText(field={CoreLog.Shown(field)}, wrap={wrap})");
     }
 
     private VisualElement MakeChoice(ConfigEntryBase entry, ControlKind kind, IList<string> list)

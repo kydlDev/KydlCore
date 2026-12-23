@@ -354,6 +354,14 @@ internal sealed partial class ConfigPage : IDisposable
                 $"ConfigPage.LockedValue(entry={CoreLog.Shown(entry)})");
         }
 
+        if (entry.BoxedValue is string text && ConfigControlMap.IsWebhook(entry.Definition.Key, text))
+        {
+            TextField field = UiControls.TextField(text, TextMax, null);
+            field.isReadOnly = true;
+            ModLog.Verbose($"ConfigPage.LockedValue: returns the covered box of {entry.Definition.Key}");
+            return new WebhookField(field);
+        }
+
         {
             Label note = UiControls.Note(entry.GetSerializedValue());
             if (CoreLog.Due("ConfigPage.LockedValue:265", CoreLog.Brief))

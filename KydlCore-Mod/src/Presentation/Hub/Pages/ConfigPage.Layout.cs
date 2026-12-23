@@ -19,7 +19,7 @@ internal sealed partial class ConfigPage : IDisposable
     private const int B5 = 5;
 
     // One line: the name on the left, the control right of it at the size of its content (a drop-down is only as wide
-    // as its text); only a slider / colour editor stretches. The name does not wrap.
+    // as its text); only a slider / colour editor stretches. The name wraps only beside a text box (user 2026-12-23).
     private static VisualElement Row(string label, VisualElement control)
     {
         if (CoreLog.Due("ConfigPage.Row", CoreLog.Brief))
@@ -49,6 +49,11 @@ internal sealed partial class ConfigPage : IDisposable
         r.Add(l);
         bool stretch = control.name == "kydl-slider" || control.name == "kydl-color";
         bool textBox = control.name == "kydl-text";
+        if (textBox)
+        {
+            l.style.whiteSpace = WhiteSpace.Normal; // beside a wide text box the name goes on in the next line
+        }
+
         control.style.flexGrow = stretch ? 1f : 0f;
         control.style.flexShrink =
             textBox

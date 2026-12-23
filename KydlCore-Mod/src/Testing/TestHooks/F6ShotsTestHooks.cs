@@ -204,9 +204,10 @@ internal static class F6ShotsTestHooks
 
         foreach (TextElement t in root.Query<TextElement>().ToList())
         {
-            if (!string.IsNullOrEmpty(t.text) && !texts.Contains(t.text))
+            string shown = ModLog.HideSecrets(t.text ?? "");
+            if (shown.Length > 0 && !texts.Contains(shown))
             {
-                texts.Add(t.text);
+                texts.Add(shown);
             }
         }
     }

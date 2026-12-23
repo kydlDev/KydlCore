@@ -5,6 +5,7 @@
 ### New
 - Less work per frame for every KydlDev mod while debug logging is off: a debug line that nobody writes is refused before KydlCore looks up which mod asked.
 - The log never holds the full address of a Discord webhook any more: every line a KydlDev mod writes shows `/api/webhooks/(hidden)` instead. Whoever has such an address can post in that channel, and players share their logs.
+- Webhook addresses on the F6 settings pages are hidden behind a blurred strip, so they cannot be read in a video or on a picture. An eye beside the box shows the address; another click hides it again. Empty boxes and all other texts stay as they were.
 - The texts of a mod's config entries (name, description, section) can be translated: a mod calls `KyConfigText.Register(Config)` once and the F6 hub page shows the translated texts from the mod's translation file (`config/<Mod>/translation/English.json` lists every section name, setting name, description and drop-down value; a player copies it to German.json and so on). The .cfg file itself is never changed: keys and values stay English. KydlCore's own settings are translatable this way too.
 - The tab names of the hub (General, DebugLog, Settings, KY-Items, Materials and a mod's own tabs, registered with `KyConfigText.RegisterTabs`) are translated the same way.
 - For mod authors: new shared helpers so a mod needs less own code: `KyMaterials`, `KyConversions`, `KyDrops`, `KyTrade`, `KyCreatures`, `KyLocations`, `KyVegetation`, recipe, skill and status-effect config (`KyRecipeConfig`, skill and status-effect settings) and `KyClock`, a clock a test can set (built on the `TimeProvider` package, embedded in KydlCore.dll).
@@ -31,6 +32,7 @@
 
 ### Fixed
 - A long text on the settings page, such as a recipe with four materials, ran past its text box. The box is as wide as its text now, and a longer text goes on in the next line instead of being cut off.
+- The name of a setting beside a wide text box was cut off with "..."; it goes on in the next line now.
 - Joining a server with a different version of a KydlDev mod showed only "Incompatible version". The dialog now names the mod and both versions (for example "KydlCore may not be higher than version 1.2.4. You have version 1.3.0."), and says so when no KydlDev mod differs (then the game itself or another mod does). The same text is written to the log.
 
 ### Changed

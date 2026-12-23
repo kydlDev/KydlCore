@@ -23,7 +23,8 @@ namespace KydlCore.Common;
 /// </summary>
 public static partial class ModLog
 {
-    private const string WebhookPath = "/api/webhooks/";
+    /// <summary>What every Discord webhook address holds.</summary>
+    internal const string WebhookPath = "/api/webhooks/";
 
     // When a status key was last taken by any mod: the quick answer while no mod writes debug lines (JustTaken).
     private static readonly Dictionary<string, double> TakenLast = new();
@@ -238,7 +239,7 @@ public static partial class ModLog
     ///     Players share their logs, and whoever has the address of a Discord webhook can post in that channel.
     ///     Expected outcome: the line without the part of the address that gives access.
     /// </summary>
-    private static string HideSecrets(string entry)
+    internal static string HideSecrets(string entry)
     {
         return entry.IndexOf(WebhookPath, StringComparison.OrdinalIgnoreCase) < 0
             ? entry
