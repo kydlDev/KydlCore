@@ -1,0 +1,24 @@
+{
+  "name": "bleed-exact-ticks",
+  "description": "User 2026-12-23: 20 creatures start to bleed in the same frame; every one loses its health in exactly 5 ticks of 10, also when it is hit again and when the game stands still for 2.5 seconds.",
+  "timeout": 90,
+  "steps": [
+    { "do": "hook", "name": "kc.arena", "contains": "arena at", "label": "start on the arena spot" },
+    { "do": "console", "command": "killall", "label": "no wild creature among them" },
+    { "do": "wait", "seconds": 2 },
+    { "do": "spawn", "prefab": "Boar", "dz": 16, "count": 20 },
+    { "do": "wait", "seconds": 3 },
+    { "do": "hook", "name": "kc.bleedStart", "args": {"ticks": 5}, "expect": "bleeding 20 of 20", "label": "all of them bleed" },
+    { "do": "wait", "seconds": 1.5 },
+    { "do": "hook", "name": "kc.bleedAgain", "expect": "started again 0", "label": "a second hit starts nothing" },
+    { "do": "hook", "name": "kc.bleedFreeze", "args": {"seconds": 2.5}, "expect": "stood still", "label": "the game stands still" },
+    { "do": "wait", "seconds": 8 },
+    { "do": "hook", "name": "kc.bleedResult", "expect": "creatures 20, ticks 5..5, lost 50..50, bleeding 0", "label": "exactly 5 ticks each" },
+    { "do": "hook", "name": "kc.bleedClean", "expect": "clean" },
+    { "do": "cleanArena" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "KydlCore" }
+  ]
+}

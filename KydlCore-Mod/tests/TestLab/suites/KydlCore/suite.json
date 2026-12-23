@@ -54,6 +54,11 @@
     "key-blocks-use-negative",
     "key-conflict-window",
     "key-conflict-window-negative",
+    "key-window-closes-itself",
+    "key-window-closes-itself-negative",
+    "key-note-in-f6",
+    "bleed-exact-ticks",
+    "bleed-exact-ticks-negative",
     "hub-key-fallback",
     "ui-in-front"
   ],

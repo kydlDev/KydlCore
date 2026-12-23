@@ -81,6 +81,16 @@ internal static class KeyConflictHost
         ModLog.Verbose($"KeyConflictHost.Tell: {Told.Count} conflict(s) told in this world");
     }
 
+    /// <summary>
+    ///     Every conflict counts as new again, as after entering a world (tests). Expected outcome: 0 told ones left.
+    /// </summary>
+    internal static int ForgetTold()
+    {
+        Told.Clear();
+        ModLog.Verbose($"KeyConflictHost.ForgetTold: {Told.Count} told");
+        return Told.Count;
+    }
+
     // a change waits until it is a second old and the player has closed every window and the game's menu
     private static bool IsDue(float now)
     {

@@ -1,0 +1,38 @@
+{
+  "name": "key-window-closes-itself",
+  "description": "User 2026-12-23: a key changed while playing (the hub key becomes Tab, the game's Inventory key) opens the conflict window by itself; when the last conflict is solved the window says so, counts down and closes by itself after 30 seconds.",
+  "timeout": 120,
+  "steps": [
+    { "do": "hook", "name": "kc.arena", "contains": "arena at", "label": "start on the arena spot" },
+    { "do": "hook", "name": "kc.conflictClean", "expect": "clean" },
+    { "do": "wait", "seconds": 2 },
+    { "do": "hook", "name": "kc.conflictCount", "expect": "conflicts 0", "label": "no conflict before" },
+    { "do": "setConfig", "values": {"General/HubKey": "Tab"} },
+    { "do": "hook", "name": "kc.conflictCount", "expect": "conflicts 1 Tab", "label": "the game's own control counts" },
+    { "do": "wait", "seconds": 3 },
+    { "do": "check", "check": "screenText", "contains": "Tab is used by:", "label": "the window opened by itself" },
+    { "do": "check", "check": "screenText", "contains": "Inventory", "label": "it names the game's control" },
+    { "do": "invoke", "method": "Kydl.GameProbe.ProbeApi.Screenshot", "label": "picture" },
+    { "do": "wait", "seconds": 1 },
+    { "do": "click", "button": "Tab", "nth": 0, "label": "press the key button of the hub key" },
+    { "do": "wait", "seconds": 0.5 },
+    { "do": "check", "check": "screenText", "contains": "Press a key", "label": "the button waits for a key" },
+    { "do": "pressKey", "key": "F13", "label": "press F13 in the window" },
+    { "do": "wait", "seconds": 1 },
+    { "do": "check", "check": "screenText", "contains": "Nothing else uses this key", "label": "the window says that the new key is free" },
+    { "do": "check", "check": "screenText", "contains": "This window closes in", "label": "the countdown is shown" },
+    { "do": "invoke", "method": "Kydl.GameProbe.ProbeApi.Screenshot", "label": "picture" },
+    { "do": "wait", "seconds": 20 },
+    { "do": "check", "check": "screenText", "contains": "This window closes in", "label": "after 20 seconds the window is still there" },
+    { "do": "wait", "seconds": 13 },
+    { "do": "check", "check": "screenText", "notContains": "This window closes in", "label": "after 30 seconds it closed by itself" },
+    { "do": "check", "check": "screenText", "notContains": "Key conflicts", "label": "no window is left" },
+    { "do": "setConfig", "values": {"General/HubKey": "F6"} },
+    { "do": "hook", "name": "kc.conflictClean", "expect": "clean" },
+    { "do": "cleanArena" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "KydlCore" }
+  ]
+}

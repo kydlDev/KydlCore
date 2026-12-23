@@ -117,12 +117,30 @@ internal static class KeyConflictTestHooks
     }
 
     /// <summary>
+    ///     Gives the twin key a shortcut on the hub key (F6): op same: F6, op shift: LeftShift + F6. Returns what the
+    ///     real scan finds: "conflicts 1 F6" or "conflicts 0".
+    /// </summary>
+    [TestHook("kc.keyNoteTwin")]
+    private static string KeyNoteTwin(string op)
+    {
+        ConflictMake();
+        using ExpectedWarning expected = ModLog.ExpectWarning("KyKey: key clash");
+        _twin.Setting.Value = op == "shift"
+            ? new KeyboardShortcut(KeyCode.F6, KeyCode.LeftShift)
+            : new KeyboardShortcut(KeyCode.F6);
+        string result = ConflictCount();
+        ModLog.Verbose($"KeyConflictTestHooks.KeyNoteTwin({op}): returns {result}");
+        return result;
+    }
+
+    /// <summary>
     ///     Takes the lab's config file out of the scan, so the next tests see no conflict. Returns "clean".
     /// </summary>
     [TestHook("kc.conflictClean")]
     private static string ConflictClean()
     {
         KeyScan.TestConfigs.Clear();
+        KeyConflictHost.ForgetTold();
         KeyTestHooks.LabKey?.Context(null);
         _twin?.Context(null);
         if (_twin != null)

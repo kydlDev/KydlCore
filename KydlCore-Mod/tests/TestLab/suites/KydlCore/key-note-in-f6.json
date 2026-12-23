@@ -1,0 +1,32 @@
+{
+  "name": "key-note-in-f6",
+  "description": "User 2026-12-23: the F6 page writes under a key setting which settings it is in conflict with, and which may also react to the key (Shift + the same key); the second one is only a line and opens no window.",
+  "timeout": 90,
+  "steps": [
+    { "do": "hook", "name": "kc.arena", "contains": "arena at", "label": "start on the arena spot" },
+    { "do": "hook", "name": "kc.keyNoteTwin", "args": {"op": "shift"}, "expect": "conflicts 0", "label": "Shift + F6 is no conflict" },
+    { "do": "wait", "seconds": 2.5 },
+    { "do": "check", "check": "screenText", "notContains": "Key conflicts", "label": "no window opens for it" },
+    { "do": "hook", "name": "kc.hubOpen", "args": {"mod": "com.kydldev.KydlCore"}, "expect": true },
+    { "do": "wait", "seconds": 1 },
+    { "do": "check", "check": "screenText", "contains": "May also react to this key:", "label": "the line under the hub key" },
+    { "do": "check", "check": "screenText", "contains": "Lab Key Twin", "label": "it names the other setting" },
+    { "do": "invoke", "method": "Kydl.GameProbe.ProbeApi.Screenshot", "label": "picture" },
+    { "do": "wait", "seconds": 1 },
+    { "do": "hook", "name": "kc.hubClose" },
+    { "do": "wait", "seconds": 0.5 },
+    { "do": "hook", "name": "kc.keyNoteTwin", "args": {"op": "same"}, "expect": "conflicts 1 F6", "label": "the same key is a conflict" },
+    { "do": "hook", "name": "kc.hubOpen", "args": {"mod": "com.kydldev.KydlCore"}, "expect": true },
+    { "do": "wait", "seconds": 1 },
+    { "do": "check", "check": "screenText", "contains": "Key conflict with:", "label": "the line says conflict" },
+    { "do": "invoke", "method": "Kydl.GameProbe.ProbeApi.Screenshot", "label": "picture" },
+    { "do": "wait", "seconds": 1 },
+    { "do": "hook", "name": "kc.hubClose" },
+    { "do": "hook", "name": "kc.conflictClean", "expect": "clean" },
+    { "do": "cleanArena" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "KydlCore" }
+  ]
+}

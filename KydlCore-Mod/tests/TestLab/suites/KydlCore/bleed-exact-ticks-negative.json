@@ -1,0 +1,22 @@
+{
+  "name": "bleed-exact-ticks-negative",
+  "description": "Negative twin of bleed-exact-ticks: a bleeding of 4 ticks must not pass as one of 5.",
+  "timeout": 60,
+  "expectFailure": "4 ticks are not 5",
+  "steps": [
+    { "do": "hook", "name": "kc.arena", "contains": "arena at", "label": "start on the arena spot" },
+    { "do": "console", "command": "killall", "label": "no wild creature among them" },
+    { "do": "wait", "seconds": 2 },
+    { "do": "spawn", "prefab": "Boar", "dz": 16, "count": 3 },
+    { "do": "wait", "seconds": 2 },
+    { "do": "hook", "name": "kc.bleedStart", "args": {"ticks": 4}, "expect": "bleeding 3 of 3", "label": "all of them bleed" },
+    { "do": "wait", "seconds": 7 },
+    { "do": "hook", "name": "kc.bleedResult", "expect": "creatures 3, ticks 5..5, lost 50..50, bleeding 0", "label": "4 ticks are not 5" },
+    { "do": "hook", "name": "kc.bleedClean", "expect": "clean" },
+    { "do": "cleanArena" }
+  ],
+  "asserts": [
+    { "check": "hook", "name": "kc.errorsThisTest", "expect": "errors 0" },
+    { "check": "noErrors", "source": "KydlCore" }
+  ]
+}
