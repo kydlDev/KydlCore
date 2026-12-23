@@ -70,7 +70,7 @@ internal sealed partial class ConfigPage
         string text = (string)entry.BoxedValue;
         float width = ConfigControlMap.TextWidth(text);
         TextField field = Follow(entry, UiControls.TextField(text, TextMax,
-                t => Write(entry, ConfigControlMap.OneLine(t))), () => (string)entry.BoxedValue);
+            t => Write(entry, ConfigControlMap.OneLine(t))), () => (string)entry.BoxedValue);
         WrapText(field);
         field.RegisterValueChangedCallback(e =>
         {
