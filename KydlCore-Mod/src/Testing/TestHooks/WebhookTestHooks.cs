@@ -1,5 +1,6 @@
 // WebhookTestHooks.cs - a lab mod with webhook settings, so the suite can see the eye without a real address
 
+using System;
 using System.IO;
 using System.Linq;
 using BepInEx;
@@ -18,6 +19,7 @@ internal static class WebhookTestHooks
     private const string LabGuid = "com.kydldev.KydlCoreLab";
     private const string Tab = "webhooks";
     private const string Section = "Webhooks";
+
     private const string Fake =
         "https://discord.com/api/webhooks/000000000000000000/THIS-IS-A-TEST-AND-NOT-A-REAL-ADDRESS";
 
@@ -105,7 +107,7 @@ internal static class WebhookTestHooks
     private static WebhookField[] Fields()
     {
         WebhookField[] fields = HubHost.ViewRoot == null
-            ? System.Array.Empty<WebhookField>()
+            ? Array.Empty<WebhookField>()
             : HubHost.ViewRoot.Query<WebhookField>().ToList().ToArray();
         ModLog.Verbose($"WebhookTestHooks.Fields: returns {fields.Length}");
         return fields;

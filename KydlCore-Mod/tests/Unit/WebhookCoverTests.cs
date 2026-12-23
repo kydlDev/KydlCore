@@ -6,8 +6,9 @@ using System.Reflection;
 
 namespace KydlCore.Tests.Unit;
 
-/// <summary>The rules of the webhook boxes on the F6 settings page (user 2026-12-23), reached in the built
-/// DLL.</summary>
+/// <summary>
+///     The rules of the webhook boxes on the F6 settings page (user 2026-12-23), reached in the built DLL.
+/// </summary>
 [TestFixture]
 public class WebhookCoverTests
 {

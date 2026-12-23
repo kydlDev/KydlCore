@@ -8,8 +8,10 @@ using UnityEngine.UIElements;
 
 namespace KydlCore.Presentation.Hub.Pages;
 
-/// <summary>An open eye, or the eye crossed out (user 2026-12-23: the address is hidden). All sizes are shares of the
-/// icon's side.</summary>
+/// <summary>
+///     An open eye, or the eye crossed out (user 2026-12-23: the address is hidden). All sizes are shares of the icon's
+///     side.
+/// </summary>
 internal sealed class EyeIcon : VisualElement
 {
     private const float LidRadius = 0.496f;

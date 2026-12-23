@@ -1,7 +1,6 @@
 // WebhookField.cs - the text box of a webhook address: hidden behind a blurred strip until the player opens the eye
 
 using KydlCore.Common;
-using KydlCore.Core;
 using KydlCore.Ui;
 using UnityEngine.UIElements;
 
@@ -75,7 +74,7 @@ internal sealed class WebhookField : VisualElement
     private VisualElement CoveredBox()
     {
         var holder = new VisualElement();
-        foreach (VisualElement part in new[] { holder, (VisualElement)_field })
+        foreach (VisualElement part in new[] { holder, _field })
         {
             part.style.flexGrow = 1;
             part.style.flexShrink = 1;
