@@ -14,6 +14,21 @@ namespace KydlCore.Tests.Unit;
 public class KyBleedCounterTests
 {
     private const int MostFrames = 200000;
+    private Func<bool> _debugOn;
+
+    // millions of frames are counted here: without debug lines, or every mutation run takes hours
+    [SetUp]
+    public void DebugOff()
+    {
+        _debugOn = CoreLog.DebugOn;
+        CoreLog.DebugOn = null;
+    }
+
+    [TearDown]
+    public void DebugBack()
+    {
+        CoreLog.DebugOn = _debugOn;
+    }
 
     // the ticks a bleeding gives when it runs until nothing is left, and half as long again after that
     private static int TicksOf(int total, float delay, Func<int, float> frame)

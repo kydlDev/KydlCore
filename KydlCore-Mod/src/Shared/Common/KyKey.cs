@@ -15,11 +15,9 @@ namespace KydlCore.Common;
 
 /// <summary>
 ///     SHARED (KydlCore 1.3.0; user 2026-12-18: a mod must not decide how its key is read). One keyboard shortcut of a
-///     mod action: a BepInEx <see cref="KeyboardShortcut" /> setting bound once, read with the shortcut's own IsDown /
-///     IsPressed / IsUp (modifiers included), only while a local player exists and the game takes input (no chat,
-///     console, menu or text box), the same answer for every call in one frame, the readable text for hover texts, and
-///     a warning in the log when two keys of any KydlDev mod are the same shortcut. The gamepad way of an action stays
-///     <see cref="KyPadCombo" />.
+///     mod action: a BepInEx <see cref="KeyboardShortcut" /> setting bound once, read with the keys held with it, only
+///     while a local player exists and the game takes input (no chat, console, menu or text box). Every call in one
+///     frame gets the same answer. The gamepad way of an action stays <see cref="KyPadCombo" />.
 /// </summary>
 public sealed class KyKey
 {
