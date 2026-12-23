@@ -37,7 +37,7 @@ internal sealed partial class KyViewerRig
     {
         if (UiLog.IsOn())
         {
-            UiLog.Verbose($"KyViewerRig.SwitchLightsOff()");
+            UiLog.Verbose("KyViewerRig.SwitchLightsOff()");
         }
 
         int stillOn = 0;
@@ -55,7 +55,7 @@ internal sealed partial class KyViewerRig
             }
         }
 
-        var switchLightsOff = stillOn;
+        int switchLightsOff = stillOn;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerRig.SwitchLightsOff: returns {switchLightsOff}");
@@ -68,7 +68,7 @@ internal sealed partial class KyViewerRig
     {
         if (UiLog.IsOn())
         {
-            UiLog.Verbose($"KyViewerRig.RenderLit()");
+            UiLog.Verbose("KyViewerRig.RenderLit()");
         }
 
         AmbientMode mode = RenderSettings.ambientMode;

@@ -2,7 +2,6 @@
 
 using System;
 using System.Globalization;
-using KydlCore.Core;
 
 namespace KydlCore.Ui;
 
@@ -72,7 +71,6 @@ public sealed class KyViewerSettings
         AmbientMin = 0f, AmbientMax = 1f, AmbientDefault = 0.22f; // grey level of the light from everywhere
 
 
-
     /// <summary>Ambient light: grey level from everywhere.</summary>
     public float Ambient { get; set; } = AmbientDefault;
 
@@ -120,7 +118,7 @@ public sealed class KyViewerSettings
     {
         if (UiLog.IsOn())
         {
-            UiLog.Verbose($"KyViewerSettings.Lowest()");
+            UiLog.Verbose("KyViewerSettings.Lowest()");
         }
 
         return new KyViewerSettings
@@ -147,7 +145,7 @@ public sealed class KyViewerSettings
     {
         if (UiLog.IsOn())
         {
-            UiLog.Verbose($"KyViewerSettings.Highest()");
+            UiLog.Verbose("KyViewerSettings.Highest()");
         }
 
         return new KyViewerSettings
@@ -211,7 +209,7 @@ public sealed class KyViewerSettings
             log("KyViewerSettings: " + this + " (" + changed + " value(s) put into range)");
         }
 
-        var clamp = changed;
+        int clamp = changed;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerSettings.Clamp: returns {clamp}");
@@ -225,7 +223,7 @@ public sealed class KyViewerSettings
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerSettings.Fix(name={name}, v={v}, min={min}, max={max}, def={def}, " +
-                $"changed={changed}, log={log})");
+                          $"changed={changed}, log={log})");
         }
 
         float r = float.IsNaN(v) || float.IsInfinity(v) ? def : Math.Max(min, Math.Min(max, v));
@@ -239,7 +237,7 @@ public sealed class KyViewerSettings
             }
         }
 
-        var fix = r;
+        float fix = r;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerSettings.Fix: returns {fix}");
@@ -255,7 +253,7 @@ public sealed class KyViewerSettings
             UiLog.Verbose($"KyViewerSettings.F(v={v})");
         }
 
-        var toString = v.ToString("0.###", CultureInfo.InvariantCulture);
+        string toString = v.ToString("0.###", CultureInfo.InvariantCulture);
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerSettings.F: returns {toString}");
@@ -268,7 +266,7 @@ public sealed class KyViewerSettings
     {
         if (UiLog.IsOn())
         {
-            UiLog.Verbose($"KyViewerSettings.ToString()");
+            UiLog.Verbose("KyViewerSettings.ToString()");
         }
 
         return "rotate " + F(RotateSpeed) + " deg/px, zoom step x" + F(ZoomStep) + ", zoom " + F(ZoomMin) + ".." +

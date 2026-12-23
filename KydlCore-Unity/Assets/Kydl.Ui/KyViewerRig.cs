@@ -4,9 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
-using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
-using KydlCore.Core;
 
 namespace KydlCore.Ui;
 
@@ -18,7 +16,7 @@ namespace KydlCore.Ui;
 ///     (KyViewerMath.FitDistance). Unity types only, no Valheim types (compiled into the mod and used by the Unity
 ///     preview).
 /// </summary>
-internal sealed partial class KyViewerRig : IDisposable
+internal sealed partial class KyViewerRig
 {
     private const float NearRadiusFactor = 1.2f;
     private const float MaxNearClip = 0.5f;
@@ -54,8 +52,8 @@ internal sealed partial class KyViewerRig : IDisposable
     private readonly Action<string> _log;
 
     private readonly Func<string, GameObject> _makeModel;
-    private readonly GameObject _pivot;
     private readonly Vector3 _park;
+    private readonly GameObject _pivot;
     private readonly string _rigName;
     private readonly KyViewerSettings _settings;
     private readonly bool _upright;
@@ -115,6 +113,43 @@ internal sealed partial class KyViewerRig : IDisposable
     /// The picture the view shows (null until Resize made it).
     internal Texture Texture => _texture;
 
+    /// Takes the scene and the picture out of the game.
+    internal void Close()
+    {
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose("KyViewerRig.Close()");
+        }
+
+        if (_root == null)
+        {
+            if (UiLog.IsOn())
+            {
+                UiLog.Verbose("KyViewerRig.Close: returns");
+            }
+
+            return;
+        }
+
+        if (_camera != null)
+        {
+            _camera.targetTexture = null;
+        }
+
+        if (_texture != null)
+        {
+            _texture.Release();
+            Object.Destroy(_texture);
+            _texture = null;
+        }
+
+        Object.Destroy(_root); // camera, lights and model are its children
+        _root = null;
+        _model = null;
+        _camera = null;
+        Log("KyViewerRig: disposed after " + _renders + " render(s)");
+    }
+
     /// Shows that model (removes the one before). Expected outcome: whether a model is shown.
     internal bool Show(string modelId)
     {
@@ -125,7 +160,7 @@ internal sealed partial class KyViewerRig : IDisposable
 
         if (_root == null)
         {
-            Log("KyViewerRig: Show(" + modelId + ") after Dispose - ignored");
+            Log("KyViewerRig: Show(" + modelId + ") after Close - ignored");
             if (UiLog.IsOn())
             {
                 UiLog.Verbose($"KyViewerRig.Show: returns false - inputs (modelId={modelId})");
@@ -134,90 +169,99 @@ internal sealed partial class KyViewerRig : IDisposable
             return false;
         }
 
-        if (_model != null)
+        RemoveModel();
+        _modelId = modelId;
+        _model = MakeModel(modelId);
+        bool shown = _model != null && PlaceModel(modelId);
+        if (UiLog.IsOn())
         {
-            _model.SetActive(false);
+            UiLog.Verbose($"KyViewerRig.Show: returns {shown} - inputs (modelId={modelId})");
+        }
+
+        return shown;
+    }
+
+    private void RemoveModel()
+    {
+        bool had = _model != null;
+        if (had)
+        {
+            _model.SetActive(false); // inactive now: Destroy only happens at the frame's end
             Object.Destroy(_model);
             _model = null;
-        } // inactive now: Destroy only happens at the frame's end
+        }
 
-        _modelId = modelId;
+        UiLog.Verbose($"KyViewerRig.RemoveModel: {(had ? "the model before is gone" : "there was none")}");
+    }
+
+    /// The model of that id from the mod's maker (null = nothing to show; why is in the log).
+    private GameObject MakeModel(string modelId)
+    {
+        GameObject model = null;
         if (string.IsNullOrEmpty(modelId))
         {
             Log("KyViewerRig: no model to show");
-            if (UiLog.IsOn())
+        }
+        else
+        {
+            Log("KyViewerRig: making the model '" + modelId + "'");
+            try
             {
-                UiLog.Verbose($"KyViewerRig.Show: returns false - inputs (modelId={modelId})");
+                model = _makeModel != null ? _makeModel(modelId) : null;
+            }
+            catch (Exception e)
+            {
+                Log("KyViewerRig: making the model '" + modelId + "' failed: " + e.GetType().Name + ": " + e.Message);
             }
 
-            return false;
-        }
-
-        GameObject model = null;
-        Log("KyViewerRig: making the model '" + modelId + "'");
-        try
-        {
-            model = _makeModel != null ? _makeModel(modelId) : null;
-        }
-        catch (Exception e)
-        {
-            Log("KyViewerRig: making the model '" + modelId + "' failed: " + e.GetType().Name + ": " + e.Message);
-        }
-
-        if (model == null)
-        {
-            Log("KyViewerRig: no model for '" + modelId + "' (model maker gave null)");
-            if (UiLog.IsOn())
+            if (model == null)
             {
-                UiLog.Verbose($"KyViewerRig.Show: returns false - inputs (modelId={modelId})");
+                Log("KyViewerRig: no model for '" + modelId + "' (model maker gave null)");
             }
-
-            return false;
         }
 
-        _model = model;
+        UiLog.Verbose($"KyViewerRig.MakeModel: returns {model}");
+        return model;
+    }
+
+    /// Lays the model across the view with its centre on the pivot. Expected outcome: whether there is something to
+    /// see.
+    private bool PlaceModel(string modelId)
+    {
         _pivot.transform.localRotation = Quaternion.identity;
         _model.transform.SetParent(_pivot.transform, false);
         _model.transform.localPosition = Vector3.zero;
         _model.transform.localRotation = Quaternion.identity;
         int renderers = Prepare(_model);
-        if (renderers == 0)
+        bool visible = renderers > 0;
+        if (visible)
+        {
+            Bounds raw = WorldBounds(_model);
+            // the longest side across the view (world X): Y-long models turn -90 deg around Z (top to the right),
+            // Z-long ones 90 deg around Y
+            (Quaternion lay, string axis) = LayAcross(raw.size);
+            _model.transform.localRotation = lay;
+            Bounds laid = WorldBounds(_model);
+            _model.transform.position -=
+                laid.center - _pivot.transform.position; // the model's centre on the pivot (the orbit's centre)
+            Bounds placed = WorldBounds(_model);
+            _halfWidth = placed.extents.x;
+            _halfHeight =
+                Mathf.Max(placed.extents.y,
+                    placed.extents.z); // y or z can face the camera after turning: keep the bigger
+            _radius = placed.extents.magnitude;
+            Log("KyViewerRig: showing '" + modelId + "': " + renderers + " renderer(s), size " + V(raw.size) +
+                " m, longest axis " + axis + " laid across, centre offset " +
+                V(placed.center - _pivot.transform.position) + " m, half width " + F(_halfWidth) + " / height " +
+                F(_halfHeight) + " / radius " + F(_radius) + " m");
+        }
+        else
         {
             Log("KyViewerRig: model '" + modelId + "' has no renderers - nothing to see");
-            if (UiLog.IsOn())
-            {
-                UiLog.Verbose($"KyViewerRig.Show: returns false - inputs (modelId={modelId})");
-            }
-
-            return false;
         }
 
-        Bounds raw = WorldBounds(_model);
-        Vector3 local = raw.size;
-        // the longest side across the view (world X): Y-long models turn -90 deg around Z (top to the right), Z-long
-        // ones 90 deg around Y
-        (Quaternion lay, string axis) = LayAcross(local);
-
-        _model.transform.localRotation = lay;
-        Bounds laid = WorldBounds(_model);
-        _model.transform.position -=
-            laid.center - _pivot.transform.position; // the model's centre on the pivot (the orbit's centre)
-        Bounds placed = WorldBounds(_model);
-        _halfWidth = placed.extents.x;
-        _halfHeight =
-            Mathf.Max(placed.extents.y, placed.extents.z); // y or z can face the camera after turning: keep the bigger
-        _radius = placed.extents.magnitude;
-        Log("KyViewerRig: showing '" + modelId + "': " + renderers + " renderer(s), size " + V(raw.size) +
-            " m, longest axis " + axis
-            + " laid across, centre offset " + V(placed.center - _pivot.transform.position) + " m, half width " +
-            F(_halfWidth) + " / height " + F(_halfHeight)
-            + " / radius " + F(_radius) + " m");
-        if (UiLog.IsOn())
-        {
-            UiLog.Verbose($"KyViewerRig.Show: returns true - inputs (modelId={modelId})");
-        }
-
-        return true;
+        UiLog.Verbose($"KyViewerRig.PlaceModel: returns {visible}");
+        return visible;
     }
 
     /// The view's size in screen pixels; makes a new texture when it changed. Expected outcome: whether one exists.
@@ -230,7 +274,7 @@ internal sealed partial class KyViewerRig : IDisposable
 
         if (_root == null)
         {
-            Log("KyViewerRig: Resize after Dispose - ignored");
+            Log("KyViewerRig: Resize after Close - ignored");
             if (UiLog.IsOn())
             {
                 UiLog.Verbose($"KyViewerRig.Resize: returns false - inputs (widthPx={widthPx}, heightPx={heightPx})");
@@ -278,7 +322,7 @@ internal sealed partial class KyViewerRig : IDisposable
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerRig.Render(yawDeg={yawDeg}, pitchDeg={pitchDeg}, zoom={zoom}, panX={panX}, " +
-                $"panY={panY}, panZ={panZ})");
+                          $"panY={panY}, panZ={panZ})");
         }
 
         if (_root == null || _texture == null)
@@ -287,7 +331,7 @@ internal sealed partial class KyViewerRig : IDisposable
             if (UiLog.IsOn())
             {
                 UiLog.Verbose($"KyViewerRig.Render: returns false - inputs (yawDeg={yawDeg}, pitchDeg={pitchDeg}, " +
-                    $"zoom={zoom}, panX={panX}, panY={panY}, panZ={panZ})");
+                              $"zoom={zoom}, panX={panX}, panY={panY}, panZ={panZ})");
             }
 
             return false;
@@ -326,46 +370,10 @@ internal sealed partial class KyViewerRig : IDisposable
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerRig.Render: returns true - inputs (yawDeg={yawDeg}, pitchDeg={pitchDeg}, " +
-                $"zoom={zoom}, panX={panX}, panY={panY}, panZ={panZ})");
+                          $"zoom={zoom}, panX={panX}, panY={panY}, panZ={panZ})");
         }
 
         return true;
-    }
-
-    public void Dispose()
-    {
-        if (UiLog.IsOn())
-        {
-            UiLog.Verbose($"KyViewerRig.Dispose()");
-        }
-
-        if (_root == null)
-        {
-            if (UiLog.IsOn())
-            {
-                UiLog.Verbose("KyViewerRig.Dispose: returns");
-            }
-
-            return;
-        }
-
-        if (_camera != null)
-        {
-            _camera.targetTexture = null;
-        }
-
-        if (_texture != null)
-        {
-            _texture.Release();
-            Object.Destroy(_texture);
-            _texture = null;
-        }
-
-        Object.Destroy(_root); // camera, lights and model are its children
-        _root = null;
-        _model = null;
-        _camera = null;
-        Log("KyViewerRig: disposed after " + _renders + " render(s)");
     }
 
     private static string F(float v)
@@ -375,7 +383,7 @@ internal sealed partial class KyViewerRig : IDisposable
             UiLog.Verbose($"KyViewerRig.F(v={v})");
         }
 
-        var toString = v.ToString("0.###", CultureInfo.InvariantCulture);
+        string toString = v.ToString("0.###", CultureInfo.InvariantCulture);
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerRig.F: returns {toString}");
@@ -391,7 +399,7 @@ internal sealed partial class KyViewerRig : IDisposable
             UiLog.Verbose($"KyViewerRig.V(v={v})");
         }
 
-        var vResult = "(" + F(v.x) + ", " + F(v.y) + ", " + F(v.z) + ")";
+        string vResult = "(" + F(v.x) + ", " + F(v.y) + ", " + F(v.z) + ")";
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerRig.V: returns {vResult}");

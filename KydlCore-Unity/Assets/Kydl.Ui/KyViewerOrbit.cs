@@ -2,7 +2,6 @@
 
 using System;
 using System.Globalization;
-using KydlCore.Core;
 
 namespace KydlCore.Ui;
 
@@ -53,7 +52,7 @@ internal sealed class KyViewerOrbit
             UiLog.Verbose($"KyViewerOrbit.Differs(a={a}, b={b})");
         }
 
-        var differsResult = !(Math.Abs(a - b) <= Epsilon);
+        bool differsResult = !(Math.Abs(a - b) <= Epsilon);
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerOrbit.Differs: returns {differsResult}");
@@ -68,7 +67,7 @@ internal sealed class KyViewerOrbit
     {
         if (UiLog.IsOn())
         {
-            UiLog.Verbose($"KyViewerOrbit.Reset()");
+            UiLog.Verbose("KyViewerOrbit.Reset()");
         }
 
         float yaw = KyViewerMath.WrapYaw(_settings.StartYaw);
@@ -82,13 +81,52 @@ internal sealed class KyViewerOrbit
         PanY = 0f;
         PanZ = 0f;
         Log("KyViewerOrbit: reset to " + this + (changed ? "" : " (already there)"));
-        var resetResult = changed;
+        bool resetResult = changed;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerOrbit.Reset: returns {resetResult}");
         }
 
         return resetResult;
+    }
+
+    /// Whether a drag has usable numbers.
+    private bool CanPan(float dx, float dy, float frameHeightPx)
+    {
+        bool numbers = !float.IsNaN(dx) && !float.IsNaN(dy);
+        bool height = frameHeightPx >= 1f && !float.IsInfinity(frameHeightPx);
+        if (!numbers)
+        {
+            Log("KyViewerOrbit: pan with NaN ignored");
+        }
+        else if (!height)
+        {
+            Log("KyViewerOrbit: pan ignored, frame height " + F(frameHeightPx) + " px is not usable");
+        }
+        else
+        {
+            // a normal drag
+        }
+
+        bool canPan = numbers && height;
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerOrbit.CanPan: returns {canPan} (dx={dx}, dy={dy}, frameHeightPx={frameHeightPx})");
+        }
+
+        return canPan;
+    }
+
+    /// Whether that pan differs from the one now (rounding dust is not a change).
+    private bool MovesPan(float x, float y, float z)
+    {
+        bool moves = Math.Abs(x - PanX) > Tiny || Math.Abs(y - PanY) > Tiny || Math.Abs(z - PanZ) > Tiny;
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerOrbit.MovesPan: returns {moves}");
+        }
+
+        return moves;
     }
 
     /// A right-drag of dx / dy UI pixels (dx > 0 = right, dy > 0 = down) in a viewport `frameHeightPx` UI pixels high:
@@ -101,27 +139,8 @@ internal sealed class KyViewerOrbit
             UiLog.Verbose($"KyViewerOrbit.Pan(dx={dx}, dy={dy}, frameHeightPx={frameHeightPx})");
         }
 
-        if (float.IsNaN(dx) || float.IsNaN(dy))
+        if (!CanPan(dx, dy, frameHeightPx))
         {
-            Log("KyViewerOrbit: pan with NaN ignored");
-            if (UiLog.IsOn())
-            {
-                UiLog.Verbose($"KyViewerOrbit.Pan: returns false - inputs (dx={dx}, dy={dy}, " +
-                    $"frameHeightPx={frameHeightPx})");
-            }
-
-            return false;
-        }
-
-        if (!(frameHeightPx >= 1f) || float.IsInfinity(frameHeightPx))
-        {
-            Log("KyViewerOrbit: pan ignored, frame height " + F(frameHeightPx) + " px is not usable");
-            if (UiLog.IsOn())
-            {
-                UiLog.Verbose($"KyViewerOrbit.Pan: returns false - inputs (dx={dx}, dy={dy}, " +
-                    $"frameHeightPx={frameHeightPx})");
-            }
-
             return false;
         }
 
@@ -134,9 +153,7 @@ internal sealed class KyViewerOrbit
         float y = PanY + (-ry * dx + uy * dy) * k;
         float z = PanZ + (-rz * dx + uz * dy) * k;
         bool limited = KyViewerMath.ClampLength(ref x, ref y, ref z, _settings.PanLimit);
-        bool changed =
-            Math.Abs(x - PanX) > Tiny || Math.Abs(y - PanY) > Tiny ||
-            Math.Abs(z - PanZ) > Tiny; // rounding dust is not a change
+        bool changed = MovesPan(x, y, z);
         if (changed)
         {
             PanX = x;
@@ -152,7 +169,7 @@ internal sealed class KyViewerOrbit
             // no other case needs anything here
         }
 
-        var panResult = changed;
+        bool panResult = changed;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerOrbit.Pan: returns {panResult}");
@@ -186,7 +203,7 @@ internal sealed class KyViewerOrbit
         bool changed = Differs(yaw, Yaw) || Differs(pitch, Pitch);
         Yaw = yaw;
         Pitch = pitch;
-        var dragResult = changed;
+        bool dragResult = changed;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerOrbit.Drag: returns {dragResult}");
@@ -208,7 +225,7 @@ internal sealed class KyViewerOrbit
         Log("KyViewerOrbit: zoom " + F(Zoom) + " -> " + F(z) + " (" + F(steps) + " step(s), range " +
             F(_settings.ZoomMin) + ".." + F(_settings.ZoomMax) + ")" + (changed ? "" : " - at the limit"));
         Zoom = z;
-        var stepZoom = changed;
+        bool stepZoom = changed;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerOrbit.StepZoom: returns {stepZoom}");
@@ -236,7 +253,7 @@ internal sealed class KyViewerOrbit
             return false;
         }
 
-        var wheelResult = StepZoom(deltaY > 0f ? -1f : 1f);
+        bool wheelResult = StepZoom(deltaY > 0f ? -1f : 1f);
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerOrbit.Wheel: returns {wheelResult}");
@@ -252,7 +269,7 @@ internal sealed class KyViewerOrbit
             UiLog.Verbose($"KyViewerOrbit.F(v={v})");
         }
 
-        var toString = v.ToString("0.##", CultureInfo.InvariantCulture);
+        string toString = v.ToString("0.##", CultureInfo.InvariantCulture);
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerOrbit.F: returns {toString}");
@@ -265,7 +282,7 @@ internal sealed class KyViewerOrbit
     {
         if (UiLog.IsOn())
         {
-            UiLog.Verbose($"KyViewerOrbit.ToString()");
+            UiLog.Verbose("KyViewerOrbit.ToString()");
         }
 
         return "yaw " + F(Yaw) + " deg, pitch " + F(Pitch) + " deg, zoom x" + F(Zoom) + ", pan (" + F(PanX) + ", " +

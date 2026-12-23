@@ -1,7 +1,6 @@
 // KyViewerMath.cs - Pure float math of the 3D viewer: how far the camera stands so the model fits, zoom / pitch limits,
 
 using System;
-using KydlCore.Core;
 
 namespace KydlCore.Ui;
 
@@ -34,7 +33,7 @@ internal static class KyViewerMath
             UiLog.Verbose($"KyViewerMath.Over(v={v}, low={low}, fallback={fallback})");
         }
 
-        var over = v > low && !float.IsInfinity(v) ? v : fallback;
+        float over = v > low && !float.IsInfinity(v) ? v : fallback;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerMath.Over: returns {over}");
@@ -51,7 +50,7 @@ internal static class KyViewerMath
             UiLog.Verbose($"KyViewerMath.AtLeast(v={v}, low={low}, fallback={fallback})");
         }
 
-        var atLeast = v >= low && !float.IsInfinity(v) ? v : fallback;
+        float atLeast = v >= low && !float.IsInfinity(v) ? v : fallback;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerMath.AtLeast: returns {atLeast}");
@@ -62,8 +61,11 @@ internal static class KyViewerMath
 
     /// Camera distance from the model's centre at zoom 1 for a box of half width `halfWidth` (across the view), half
     /// height `halfHeight` (up the view) and bounding-sphere `radius`, with a vertical field of view and the viewport's
-    /// aspect (width / height); `margin` = extra room (0.08 = 8 %). Expected outcome: a distance > 0 (bad input: the
-    /// result for a 0.5 m model in a square 30 degree view).
+    /// aspect (width / height); `margin` = extra room (0.08 = 8 %). A turned model brings one end closer to the camera,
+    /// where it looks bigger, so the distance is the one for the worst turn: with a = room / tan(half view angle) an
+    /// end at angle t needs a * cos(t) + sin(t) half sizes, at most sqrt(a * a + 1). Expected outcome: a distance > 0
+    /// that keeps both ends in the frame while turning (bad input: the result for a 0.5 m model in a square 30 degree
+    /// view).
     internal static float FitDistance(float halfWidth, float halfHeight, float radius, float verticalFovDeg,
         float aspect, float margin)
     {
@@ -80,10 +82,22 @@ internal static class KyViewerMath
         double tanV = Math.Tan(verticalFovDeg * 0.5 * Rad);
         double tanH = tanV * aspect;
         double grow = 1.0 + margin;
-        double byWidth = halfWidth * grow / tanH;
-        double byHeight = halfHeight * grow / tanV;
+        double byWidth = halfWidth * WorstTurn(grow / tanH);
+        double byHeight = halfHeight * WorstTurn(grow / tanV);
         double least = radius * MinDistanceRadii;
         return (float)Math.Max(least, Math.Max(byWidth, byHeight));
+    }
+
+    /// The most half sizes of distance an end needs over all turns: the maximum of flat * cos(t) + sin(t).
+    private static double WorstTurn(double flat)
+    {
+        double worstTurn = Math.Sqrt(flat * flat + 1.0);
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.WorstTurn(flat={flat}): returns {worstTurn}");
+        }
+
+        return worstTurn;
     }
 
     /// Pitch kept within -limit..limit (limit itself 0..89).
@@ -105,7 +119,7 @@ internal static class KyViewerMath
             return 0f;
         }
 
-        var clampPitch = Math.Max(-limit, Math.Min(limit, pitch));
+        float clampPitch = Math.Max(-limit, Math.Min(limit, pitch));
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerMath.ClampPitch: returns {clampPitch}");
@@ -143,7 +157,7 @@ internal static class KyViewerMath
             y += FullTurn;
         }
 
-        var wrapYaw = (float)y;
+        float wrapYaw = (float)y;
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerMath.WrapYaw: returns {wrapYaw}");
@@ -182,7 +196,7 @@ internal static class KyViewerMath
         }
 
         double z = zoom * Math.Pow(factor, float.IsNaN(steps) ? 0f : steps);
-        var stepZoom = (float)Math.Max(min, Math.Min(max, z));
+        float stepZoom = (float)Math.Max(min, Math.Min(max, z));
         if (UiLog.IsOn())
         {
             UiLog.Verbose($"KyViewerMath.StepZoom: returns {stepZoom}");
@@ -219,6 +233,17 @@ internal static class KyViewerMath
         return ((float)cy, 0f, (float)-sy, (float)(sp * sy), (float)cp, (float)(sp * cy));
     }
 
+    private static bool AnyNaN(float x, float y, float z)
+    {
+        bool anyNaN = float.IsNaN(x) || float.IsNaN(y) || float.IsNaN(z);
+        if (UiLog.IsOn())
+        {
+            UiLog.Verbose($"KyViewerMath.AnyNaN: returns {anyNaN}");
+        }
+
+        return anyNaN;
+    }
+
     /// A vector scaled down so its length is at most `limit` (the direction is kept). Returns whether it had to be
     /// shortened.
     internal static bool ClampLength(ref float x, ref float y, ref float z, float limit)
@@ -228,7 +253,7 @@ internal static class KyViewerMath
             UiLog.Verbose($"KyViewerMath.ClampLength(x={x}, y={y}, z={z}, limit={limit})");
         }
 
-        if (float.IsNaN(x) || float.IsNaN(y) || float.IsNaN(z))
+        if (AnyNaN(x, y, z))
         {
             x = 0f;
             y = 0f;
