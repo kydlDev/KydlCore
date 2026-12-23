@@ -1,9 +1,11 @@
 // KyBleedCounterTests.cs - A bleeding has exactly its ticks, never one less or one more, whatever the frames do.
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using FsCheck;
 using KydlCore.Core;
+using Random = System.Random;
 
 namespace KydlCore.Tests.Unit;
 
@@ -32,12 +34,12 @@ public class KyBleedCounterTests
     public void EveryTickCount_AtEveryFrameRate_AndStartDelay_IsExact()
     {
         float[] frames = { 0.02f, 1f / 30f, 1f / 60f, 1f / 144f, 1f / 240f, 0.333f, 0.5f, 1f, 1.7f, 5f };
-        var wrong = from total in Enumerable.Range(1, 30)
-            from before in Enumerable.Range(0, 32)
-            from dt in frames
-            let ticks = TicksOf(total, KyBleedRules.StartDelay(before), _ => dt)
-            where ticks != total
-            select $"{total} ticks, frame {dt} s, start {before}: {ticks}";
+        IEnumerable<string> wrong = from total in Enumerable.Range(1, 30)
+                                    from before in Enumerable.Range(0, 32)
+                                    from dt in frames
+                                    let ticks = TicksOf(total, KyBleedRules.StartDelay(before), _ => dt)
+                                    where ticks != total
+                                    select $"{total} ticks, frame {dt} s, start {before}: {ticks}";
 
         Assert.That(wrong, Is.Empty);
     }
@@ -48,7 +50,7 @@ public class KyBleedCounterTests
         Prop.ForAll(Arb.From(Gen.Choose(1, 60)), Arb.From(Gen.Choose(0, 100)), Arb.From(Gen.Choose(1, int.MaxValue)),
             (total, before, seed) =>
             {
-                var random = new System.Random(seed);
+                var random = new Random(seed);
                 return TicksOf(total, KyBleedRules.StartDelay(before),
                     _ => (float)(random.NextDouble() * random.NextDouble() * 2d)) == total;
             }).QuickCheckThrowOnFailure();

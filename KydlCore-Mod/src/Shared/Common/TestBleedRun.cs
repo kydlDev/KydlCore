@@ -35,10 +35,10 @@ public sealed class TestBleedRun
     private static readonly string[] PhaseNames = { "before", "bleeding", "dying", "after" };
     private readonly List<float>[] _frames = { new(), new(), new(), new() };
     private readonly ModContext _log;
-    private List<Character> _creatures = new();
-    private bool _running;
-    private int _hit;
     private int _bleeding;
+    private List<Character> _creatures = new();
+    private int _hit;
+    private bool _running;
 
     /// <summary>One for the calling mod.</summary>
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -48,8 +48,9 @@ public sealed class TestBleedRun
         ModLog.Verbose(_log, $"TestBleedRun: made for {_log.Name}");
     }
 
-    /// <summary>Starts the test on every creature near the player. Expected outcome: "started with N
-    /// creature(s)".</summary>
+    /// <summary>
+    ///     Starts the test on every creature near the player. Expected outcome: "started with N creature(s)".
+    /// </summary>
     public string Start(string weapon, bool bleed)
     {
         Player player = Player.m_localPlayer;

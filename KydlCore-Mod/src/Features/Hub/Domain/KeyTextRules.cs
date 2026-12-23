@@ -28,7 +28,8 @@ internal static class KeyTextRules
     internal static string Read(string name, string value, IReadOnlyCollection<string> keys)
     {
         bool named = NameParts.Any(p => (name ?? "").IndexOf(p, StringComparison.OrdinalIgnoreCase) >= 0);
-        string[] parts = named ? (value ?? "").Split('+').Select(p => KeyName(p.Trim(), keys)).ToArray()
+        string[] parts = named
+            ? (value ?? "").Split('+').Select(p => KeyName(p.Trim(), keys)).ToArray()
             : new string[0];
         string text = parts.Length > 0 && !parts.Contains(null)
             ? KyKeyRules.Key(parts[parts.Length - 1], parts.Take(parts.Length - 1))

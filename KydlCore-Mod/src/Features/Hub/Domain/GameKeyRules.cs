@@ -37,8 +37,9 @@ internal static class GameKeyRules
     /// <summary>The game's Use control: a key can hold it back (KyKey.BlockingVanillaUse).</summary>
     internal const string Use = "Use";
 
-    /// <summary>A control that only acts in a menu, on the map or in the chat; a mod's key does not act
-    /// there.</summary>
+    /// <summary>
+    ///     A control that only acts in a menu, on the map or in the chat; a mod's key does not act there.
+    /// </summary>
     internal const string Menus = "menus";
 
     private const string Building = "building";

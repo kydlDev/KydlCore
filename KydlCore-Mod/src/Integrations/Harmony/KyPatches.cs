@@ -19,7 +19,7 @@ public static class KyPatches
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool ApplyAll(HarmonyLib.Harmony harmony)
     {
-        Assembly mod = Assembly.GetCallingAssembly();
+        var mod = Assembly.GetCallingAssembly();
         ModLog.Verbose(ModContexts.For(mod), "KyPatches.ApplyAll: overload without consequence");
         return ApplyAll(harmony, mod, "");
     }
@@ -32,7 +32,7 @@ public static class KyPatches
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static bool ApplyAll(HarmonyLib.Harmony harmony, string consequence)
     {
-        Assembly mod = Assembly.GetCallingAssembly();
+        var mod = Assembly.GetCallingAssembly();
         ModLog.Verbose(ModContexts.For(mod), "KyPatches.ApplyAll: for the calling mod");
         return ApplyAll(harmony, mod, consequence);
     }

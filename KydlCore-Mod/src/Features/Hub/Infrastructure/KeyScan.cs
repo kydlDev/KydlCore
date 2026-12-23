@@ -58,8 +58,9 @@ internal static class KeyScan
         return owners;
     }
 
-    /// <summary>Is this setting a key? Expected outcome: true for a key or a shortcut, also without a key
-    /// set.</summary>
+    /// <summary>
+    ///     Is this setting a key? Expected outcome: true for a key or a shortcut, also without a key set.
+    /// </summary>
     internal static bool IsKey(ConfigEntryBase entry)
     {
         bool key = entry != null &&

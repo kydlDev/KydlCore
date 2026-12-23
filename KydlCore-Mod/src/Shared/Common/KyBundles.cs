@@ -6,7 +6,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using KydlCore.Core;
 using UnityEngine;
 
 namespace KydlCore.Common;
@@ -29,7 +28,7 @@ public static class KyBundles
     [MethodImpl(MethodImplOptions.NoInlining)]
     public static AssetBundle Load(string bundleName)
     {
-        Assembly mod = Assembly.GetCallingAssembly();
+        var mod = Assembly.GetCallingAssembly();
         ModLog.Verbose(ModContexts.For(mod), $"KyBundles.Load: '{bundleName}' for the calling mod");
         return Load(mod, bundleName);
     }
@@ -87,7 +86,7 @@ public static class KyBundles
         {
             ModLog.Verbose(ctx,
                 $"KyBundles.FromStream: '{resource}' cannot be read as a stream - {e.GetType().FullName}: " +
-                                e.Message);
+                e.Message);
         }
 
         if (bundle != null)
@@ -123,7 +122,7 @@ public static class KyBundles
     {
         string path = Path.Combine(Path.GetDirectoryName(mod.Location) ?? "", bundleName);
         bool exists = File.Exists(path);
-        var bundle = exists ? AssetBundle.LoadFromFile(path) : null;
+        AssetBundle bundle = exists ? AssetBundle.LoadFromFile(path) : null;
         if (exists && bundle == null)
         {
             ModLog.Warn(ctx, $"The bundle file {path} could not be loaded (built with another Unity version?)");

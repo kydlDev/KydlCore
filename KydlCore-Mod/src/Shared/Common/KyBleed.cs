@@ -18,16 +18,16 @@ public sealed class KyBleed : StatusEffect
 {
     private const double LogSeconds = 2d;
 
+    // how many bleedings started in this frame already
+    private static int _startFrame = -1;
+    private static int _startsInFrame;
+
     // The game clones status effects when it applies them; serialized fields are copied along.
     [SerializeField] private float m_damagePerTick;
     [SerializeField] private int m_ticksTotal;
 
     private Character _attacker;
     private KyBleedCounter _ticks; // null before Setup: the game copies the effect, each copy needs its own
-
-    // how many bleedings started in this frame already
-    private static int _startFrame = -1;
-    private static int _startsInFrame;
 
     /// <summary>Damage of one tick (one tick a second).</summary>
     public float DamagePerTick => m_damagePerTick;

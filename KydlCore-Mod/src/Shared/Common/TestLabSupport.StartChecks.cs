@@ -1,6 +1,7 @@
 // TestLabSupport.StartChecks.cs - Test helper: the start-up checks every mod's InGameTests has.
 
 using System.Linq;
+using BepInEx;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using KydlCore.Core;
@@ -41,8 +42,9 @@ public static partial class TestLabSupport
     /// <summary>Is this plugin loaded? Expected outcome: PASS with its version.</summary>
     public static string PluginLoaded(string modGuid)
     {
-        bool loaded = Chainloader.PluginInfos.TryGetValue(modGuid, out BepInEx.PluginInfo info);
-        string verdict = loaded ? $"PASS: {modGuid} {info.Metadata.Version} is loaded"
+        bool loaded = Chainloader.PluginInfos.TryGetValue(modGuid, out PluginInfo info);
+        string verdict = loaded
+            ? $"PASS: {modGuid} {info.Metadata.Version} is loaded"
             : $"FAIL: {modGuid} is not loaded";
         ModLog.Verbose($"TestLabSupport.PluginLoaded: returns {verdict}");
         return verdict;

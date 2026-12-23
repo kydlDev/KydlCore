@@ -17,15 +17,16 @@ namespace KydlCore.Integrations.Harmony;
 /// </summary>
 internal static class KeyObserverPatch
 {
-    /// <summary>Patches both ways a mod can ask for a key: Unity's and the game's. Expected outcome: the patch is
-    /// live.</summary>
+    /// <summary>
+    ///     Patches both ways a mod can ask for a key: Unity's and the game's. Expected outcome: the patch is live.
+    /// </summary>
     internal static void Apply()
     {
         var harmony = new HarmonyLib.Harmony(Plugin.ModGuid + ".observe");
         harmony.Patch(AccessTools.Method(typeof(Input), nameof(Input.GetKeyDown), new[] { typeof(KeyCode) }),
             postfix: new HarmonyMethod(typeof(KeyObserverPatch), nameof(Postfix)));
         harmony.Patch(AccessTools.Method(typeof(ZInput), nameof(ZInput.GetKeyDown),
-            new[] { typeof(KeyCode), typeof(bool) }),
+                new[] { typeof(KeyCode), typeof(bool) }),
             postfix: new HarmonyMethod(typeof(KeyObserverPatch), nameof(Postfix)));
         ModLog.Verbose("KeyObserverPatch.Apply: Input.GetKeyDown and ZInput.GetKeyDown are watched");
     }

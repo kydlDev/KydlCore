@@ -11,12 +11,6 @@ namespace KydlCore.Tests.Unit;
 [NonParallelizable]
 public class RuleLogTests
 {
-    private const double Long = 1000d;
-    private const double Never = 0d;
-
-    private readonly List<string> _lines = new();
-    private bool _debug;
-
     [SetUp]
     public void Connect()
     {
@@ -31,6 +25,12 @@ public class RuleLogTests
     {
         RuleLog.Connect(null, null);
     }
+
+    private const double Long = 1000d;
+    private const double Never = 0d;
+
+    private readonly List<string> _lines = new();
+    private bool _debug;
 
     [Test]
     public void Connect_BothSet_IsTrue()

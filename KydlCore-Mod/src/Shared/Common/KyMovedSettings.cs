@@ -84,7 +84,7 @@ public static class KyMovedSettings
             moved = true;
             ModLog.Info(ctx,
                 $"Config: [{oldSection}] {oldKey} = {text} kept as [{entry.Definition.Section}] " +
-                    $"{entry.Definition.Key}");
+                $"{entry.Definition.Key}");
         }
 
         ModLog.Verbose(ctx, $"KyMovedSettings.Move: [{oldSection}] {oldKey} returns {moved}");
@@ -101,7 +101,7 @@ public static class KyMovedSettings
         var orphans = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries")?.GetValue(config,
             null) as IDictionary;
         ModLog.Verbose($"KyMovedSettings.Orphans: " +
-            $"{(orphans == null ? "not in this BepInEx" : $"{orphans.Count} line(s)")}");
+                       $"{(orphans == null ? "not in this BepInEx" : $"{orphans.Count} line(s)")}");
         return orphans;
     }
 

@@ -2,6 +2,7 @@
 
 using System;
 using System.Linq;
+using UnityEngine;
 
 namespace KydlCore.Common;
 
@@ -13,7 +14,7 @@ namespace KydlCore.Common;
 public static class KyEffects
 {
     /// <summary>Does this effect prefab make a sound?</summary>
-    public static bool IsSound(UnityEngine.GameObject prefab)
+    public static bool IsSound(GameObject prefab)
     {
         bool sound = prefab != null && prefab.GetComponent<ZSFX>() != null;
         ModLog.Verbose($"KyEffects.IsSound: {NameOf(prefab)} = {sound}");
@@ -29,7 +30,7 @@ public static class KyEffects
     }
 
     /// <summary>Does the list hold this prefab?</summary>
-    public static bool Contains(EffectList list, UnityEngine.GameObject prefab)
+    public static bool Contains(EffectList list, GameObject prefab)
     {
         bool contains = Entries(list).Any(e => e.m_prefab == prefab);
         ModLog.Verbose($"KyEffects.Contains: {NameOf(prefab)} = {contains}");
@@ -45,7 +46,7 @@ public static class KyEffects
     }
 
     /// <summary>A copy with this prefab added.</summary>
-    public static EffectList With(EffectList list, UnityEngine.GameObject prefab)
+    public static EffectList With(EffectList list, GameObject prefab)
     {
         var added = new EffectList.EffectData { m_prefab = prefab, m_enabled = true, m_variant = -1 };
         var copy = new EffectList { m_effectPrefabs = Entries(list).Append(added).ToArray() };
@@ -73,7 +74,7 @@ public static class KyEffects
         return entries;
     }
 
-    private static string NameOf(UnityEngine.GameObject prefab)
+    private static string NameOf(GameObject prefab)
     {
         string name = prefab != null ? prefab.name : "null";
         ModLog.Verbose($"KyEffects.NameOf: returns {name}");

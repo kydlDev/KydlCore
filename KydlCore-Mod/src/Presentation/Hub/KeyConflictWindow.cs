@@ -32,9 +32,9 @@ internal static class KeyConflictWindow
     private const int RowGap = 4;
     private const int BoxGap = 8;
     private const float DisabledOpacity = 0.4f;
+    private const long CountdownMs = 250;
     private static readonly HashSet<string> Checked = new();
     private static KyWindow _window;
-    private const long CountdownMs = 250;
     private static Button _dismiss;
     private static Label _countdown;
     private static float _solvedAt = -1f; // when the last conflict was gone, -1 while there is one

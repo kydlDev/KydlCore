@@ -103,7 +103,7 @@ public abstract class KyModInstaller
     {
         lock (Installed)
         {
-            var current = Installed.TryGetValue(typeof(T), out KyModInstaller found) ? (T)found : null;
+            T current = Installed.TryGetValue(typeof(T), out KyModInstaller found) ? (T)found : null;
             if (CoreLog.Due("KyModInstaller.Find", CoreLog.Slow))
             {
                 ModLog.Verbose($"KyModInstaller.Find: {typeof(T).FullName} found={current != null}");

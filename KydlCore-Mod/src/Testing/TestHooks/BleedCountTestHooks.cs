@@ -61,8 +61,9 @@ internal static class BleedCountTestHooks
         return result;
     }
 
-    /// <summary>Hits all of them with the same bleeding again. Returns "started again 0": the first one goes
-    /// on.</summary>
+    /// <summary>
+    ///     Hits all of them with the same bleeding again. Returns "started again 0": the first one goes on.
+    /// </summary>
     [TestHook("kc.bleedAgain")]
     private static string BleedAgain()
     {
