@@ -148,8 +148,14 @@ public sealed class KyBleed : StatusEffect
 
     private string Describe()
     {
-        return "bleeding '" + name + "' " + _ticksDone + "/" + m_ticksTotal + " ticks of " +
-               m_damagePerTick.ToString("0.#", CultureInfo.InvariantCulture) + " damage, attacker " +
-               (_attacker != null ? _attacker.name : "none");
+        string describe = "bleeding '" + name + "' " + _ticksDone + "/" + m_ticksTotal + " ticks of " +
+                          m_damagePerTick.ToString("0.#", CultureInfo.InvariantCulture) + " damage, attacker " +
+                          (_attacker != null ? _attacker.name : "none");
+        if (CoreLog.IsOn())
+        {
+            CoreLog.Every("KyBleed.Describe", LogSeconds, $"KyBleed.Describe: returns {describe}");
+        }
+
+        return describe;
     }
 }
