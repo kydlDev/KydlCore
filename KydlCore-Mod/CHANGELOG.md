@@ -14,7 +14,7 @@
 - `KyViewer`: one shared 3D view for every mod that shows a model on its F6 page (turn, move, zoom, reset, own buttons). Before, every mod had a copy of it.
 - `KyBleed`: one shared bleeding effect for every KydlDev weapon. A creature has one bleeding at a time, also when weapons of two mods hit it.
 - For mod authors: `TestLabSupport.ConfigTextsMissing`, `ConfigTextCount` and `ConfigTextShown` check that every shown setting has its texts.
-- `KyKey`: one shared way for a mod to read its keyboard key. A mod binds a shortcut setting once (`KyKey.Bind`) and asks `Pressed`, `Held`, `Released` and `Label`; KydlCore reads the key (with the keys held with it), only acts while a player is in the world and the game takes input (not in chat, the console, a menu or a text box), answers once per frame, writes the key as text for hover texts and warns in the log when two keys of KydlDev mods are the same shortcut. `KyKey.BlockingVanillaUse()` marks a key that includes the Use key (for example Shift+E): while it is held the game's own interact does not run, so the player does not also sit or open the chest. Not run in game yet.
+- `KyKey`: one shared way for a mod to read its keyboard key. A mod binds a shortcut setting once (`KyKey.Bind`) and asks `Pressed`, `Held`, `Released` and `Label`; KydlCore reads the key (with the keys held with it), only acts while a player is in the world and the game takes input (not in chat, the console, a menu or a text box), answers once per frame, writes the key as text for hover texts and warns in the log when two keys of KydlDev mods are the same shortcut. `KyKey.BlockingVanillaUse()` marks a key that includes the Use key (for example Shift+E): while it is held the game's own interact does not run, so the player does not also sit or open the chest.
 - `KyKeyHint.Shortcut`: a key hint row can show a mod's own `KyKey` (with the keys held with it) and follows the setting live, not only a plain KeyCode.
 - Mods can open one settings tab (`KyHub.OpenGroup`), hide one (`KyHub.SetGroupVisible`, e.g. an Admin tab for admins only) and one key hint row (`KyKeyHint.Visible`).
 - `KyAdmin`: one admin check for every KydlDev mod. `KyAdmin.IsLocalAdmin` tells a mod whether this player may see admin controls, `KyAdmin.IsAdmin(sender)` whether the sender of a mod's network message is an admin (on the server this is the check that counts). The game's own check on a player's PC compares the exact text `Steam_<id>` with the admin list, so an admin written in adminlist.txt as the bare number (the usual form, which the server accepts) was not treated as an admin on the own PC. KydlCore uses the server's own answer (sent at login and when adminlist.txt changes) and reads the list the way the server does. BoatStoolChests and CargoToGo use it.
@@ -39,9 +39,9 @@
 - The shared code was cleaned and split into smaller classes with no change for players.
 
 ### Testing
-- Unit tests: 957 passed.
+- Unit tests: 1043 passed.
 - Integration tests: 58 passed.
-- Mutation tests (Stryker): 95.7% over 47 rule files, every one of them at 85% or more; line coverage 99%.
+- Mutation tests (Stryker): 95.5% over 50 rule files, every one of them at 85% or more; line coverage 99%.
 - Visual tests: 4 (the F6 pages General and DebugLog, the KY-Items grid and the key conflict window, photographed in game and looked at; no icon changed).
 - TestLab (DrakesTestLab): 3 full runs in a row, 20 of 20 tests each, on the release DLL. The KydlCore suite needs no other mod installed.
 
