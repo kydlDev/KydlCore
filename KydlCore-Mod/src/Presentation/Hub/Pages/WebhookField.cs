@@ -16,6 +16,7 @@ internal sealed class WebhookField : VisualElement
     private const int EyeGap = 6;
     private const int CoverRadius = 4;
     private const int StripMargin = 6;
+    private const float WholeBox = 100f;
 
     private readonly VisualElement _cover = new() { name = "kydl-webhook-cover" };
     private readonly EyeIcon _eye = new() { name = "kydl-webhook-eye" };
@@ -87,7 +88,7 @@ internal sealed class WebhookField : VisualElement
         Fill(_cover, 0);
         var strip = new VisualElement { pickingMode = PickingMode.Ignore };
         strip.style.backgroundImage = new StyleBackground(BlurStrip.Texture());
-        strip.style.backgroundSize = new BackgroundSize(Length.Percent(100f), Length.Percent(100f));
+        strip.style.backgroundSize = new BackgroundSize(Length.Percent(WholeBox), Length.Percent(WholeBox));
         strip.style.unityBackgroundImageTintColor = UiKit.ValueColor;
         Fill(strip, StripMargin);
         _cover.Add(strip);
