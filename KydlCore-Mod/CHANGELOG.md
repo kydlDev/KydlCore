@@ -36,6 +36,7 @@
 - Joining a server with a different version of a KydlDev mod showed only "Incompatible version". The dialog now names the mod and both versions (for example "KydlCore may not be higher than version 1.2.4. You have version 1.3.0."), and says so when no KydlDev mod differs (then the game itself or another mod does). The same text is written to the log.
 
 ### Changed
+- For mod authors: code that nearly every KydlDev mod had as its own copy is in KydlCore now: `KyModInstaller` (start, stop, F6 page, features), `KyBundles` (asset bundles), `KyPatches` (game patches; one that fails says what is missing and the others go on), `KyMovedSettings` (the value of a setting that moved or was renamed), `KyFonts`, `KyClips` and `KyEffects`.
 - For mod authors: public fields of the shared types are properties, public events use `EventHandler<T>`, public constants are properties where possible, optional parameters are overloads, `ICommand<T>` is the `Command<T>` base class and some `out` parameters are tuple returns. Every KydlDev mod is rebuilt against 1.3.0.
 - The old KY-Items sources (`KyItems.Register` and the build category scan) are gone: every mod contributes with `KyItems.Contribute`.
 - The shared code was cleaned and split into smaller classes with no change for players.
