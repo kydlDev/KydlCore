@@ -71,15 +71,15 @@ public abstract class KyModInstaller
     /// <summary>
     ///     The installed installer of this type, null before <see cref="Install" /> and after <see cref="Uninstall" />.
     /// </summary>
-    public static T Current<T>()
+    public static T Find<T>()
         where T : KyModInstaller
     {
         lock (Installed)
         {
             var current = Installed.TryGetValue(typeof(T), out KyModInstaller found) ? (T)found : null;
-            if (CoreLog.Due("KyModInstaller.Current", CoreLog.Slow))
+            if (CoreLog.Due("KyModInstaller.Find", CoreLog.Slow))
             {
-                ModLog.Verbose($"KyModInstaller.Current: {typeof(T).FullName} found={current != null}");
+                ModLog.Verbose($"KyModInstaller.Find: {typeof(T).FullName} found={current != null}");
             }
 
             return current;

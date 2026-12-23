@@ -463,6 +463,13 @@ static class KydlCore.Common.TestArena
   method System.String KydlCore.Common.TestArena::get_StartKey()
   method UnityEngine.Vector3 KydlCore.Common.TestArena::InFront(System.Single,System.Single)
   method UnityEngine.Vector3 KydlCore.Common.TestArena::get_Spot()
+sealed class KydlCore.Common.TestBleedRun
+  method System.Boolean KydlCore.Common.TestBleedRun::Done()
+  method System.Int32 KydlCore.Common.TestBleedRun::Alive()
+  method System.Int32 KydlCore.Common.TestBleedRun::Bleeding()
+  method System.String KydlCore.Common.TestBleedRun::Result()
+  method System.String KydlCore.Common.TestBleedRun::Start(System.String,System.Boolean)
+  method System.Void KydlCore.Common.TestBleedRun::.ctor()
 sealed class KydlCore.Common.TestCrowd
   method System.Collections.Generic.IReadOnlyList`1<Character> KydlCore.Common.TestCrowd::get_Living()
   method System.Collections.Generic.IReadOnlyList`1<UnityEngine.GameObject> KydlCore.Common.TestCrowd::get_Built()
@@ -819,7 +826,7 @@ abstract class KydlCore.Features.Hub.Contracts.KyModInstaller
   method System.String KydlCore.Features.Hub.Contracts.KyModInstaller::get_SettingsTitle()
   method System.String KydlCore.Features.Hub.Contracts.KyModInstaller::get_Title()
   method System.Void KydlCore.Features.Hub.Contracts.KyModInstaller::.ctor(System.String,System.String,BepInEx.Configuration.ConfigFile)
-  method T KydlCore.Features.Hub.Contracts.KyModInstaller::Current()
+  method T KydlCore.Features.Hub.Contracts.KyModInstaller::Find()
 sealed class KydlCore.Features.Hub.Contracts.KyNoteRow
 sealed class KydlCore.Features.Hub.Contracts.KyPage
   method KydlCore.Features.Hub.Contracts.KySection KydlCore.Features.Hub.Contracts.KyPage::Section(System.String)
