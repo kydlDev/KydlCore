@@ -51,7 +51,11 @@ internal sealed partial class ConfigPage : IDisposable
         bool textBox = control.name == "kydl-text";
         if (textBox)
         {
-            l.style.whiteSpace = WhiteSpace.Normal; // beside a wide text box the name goes on in the next line
+            // beside a wide text box the name goes on in the next line; it takes all the free room, because a width
+            // rounded down by a part of a pixel broke every name (lab eye58)
+            l.style.whiteSpace = WhiteSpace.Normal;
+            l.style.textOverflow = TextOverflow.Clip;
+            l.style.flexGrow = 1;
         }
 
         control.style.flexGrow = stretch ? 1f : 0f;

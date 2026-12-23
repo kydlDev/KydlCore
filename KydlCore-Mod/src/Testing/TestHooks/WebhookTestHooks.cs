@@ -67,6 +67,30 @@ internal static class WebhookTestHooks
         return $"{States()}; saved {saved}";
     }
 
+    /// <summary>
+    ///     The names and notes on screen that are cut with "..." or need more lines than they have room for (user
+    ///     2026-12-23: names must not be cut).
+    /// </summary>
+    [TestHook("kc.webhookCutTexts")]
+    private static string CutTexts()
+    {
+        string cut = string.Join(", ",
+            HubHost.ViewRoot.Query<Label>().ToList().Where(IsCut).Select(t => t.text));
+        ModLog.Verbose($"WebhookTestHooks.CutTexts: returns '{cut}'");
+        return cut.Length == 0 ? "none" : cut;
+    }
+
+    private static bool IsCut(Label label)
+    {
+        float needed = label.MeasureTextSize(label.text, label.contentRect.width, VisualElement.MeasureMode.Exactly, 0f,
+            VisualElement.MeasureMode.Undefined).y;
+        bool wraps = label.resolvedStyle.whiteSpace == WhiteSpace.Normal;
+        bool cut = label.isElided || (wraps && needed > label.contentRect.height + 2f);
+        ModLog.Verbose($"WebhookTestHooks.IsCut: '{label.text}' needs {needed:0.0} px of " +
+                       $"{label.contentRect.height:0.0}, returns {cut}");
+        return cut;
+    }
+
     /// <summary>Closes the hub and removes the lab page. Returns "clean".</summary>
     [TestHook("kc.webhookLabClose")]
     private static string LabClose()

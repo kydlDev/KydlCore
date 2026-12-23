@@ -25,6 +25,12 @@
       "label": "filled boxes are hidden, the empty one has no eye, the plain text is no webhook box"
     },
     {
+      "do": "hook",
+      "name": "kc.webhookCutTexts",
+      "expect": "none",
+      "label": "no name is cut while hidden"
+    },
+    {
       "do": "invoke",
       "method": "Kydl.GameProbe.ProbeApi.Screenshot",
       "label": "picture: hidden"
@@ -51,6 +57,12 @@
       "check": "screenText",
       "contains": "THIS-IS-A-TEST",
       "label": "the address can be read"
+    },
+    {
+      "do": "hook",
+      "name": "kc.webhookCutTexts",
+      "expect": "none",
+      "label": "no name is cut while shown"
     },
     {
       "do": "invoke",
