@@ -147,8 +147,8 @@ public class KyViewerOrbitTests
             Assert.That(changed, Is.False);
             Assert.That(log, Is.EqualTo(new[]
             {
-                "KyViewerOrbit: pan at the limit (0.5 view heights), view " +
-                "yaw 0 deg, pitch 0 deg, zoom x1, pan (-0.5, 0, 0) view heights"
+                "KyViewerOrbit: pan at the limit (0.5 view heights), view yaw 0 deg, pitch 0 deg, zoom x1, pan " +
+                "(-0.5, 0, 0) view heights"
             }));
         }
     }

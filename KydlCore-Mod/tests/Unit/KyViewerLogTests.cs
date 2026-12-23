@@ -11,10 +11,6 @@ namespace KydlCore.Tests.Unit;
 [NonParallelizable]
 public class KyViewerLogTests
 {
-    private readonly List<string> _lines = new();
-    private Func<bool> _debugOn;
-    private Action<string> _sink;
-
     [SetUp]
     public void LogOn()
     {
@@ -31,6 +27,10 @@ public class KyViewerLogTests
         UiLog.DebugOn = _debugOn;
         UiLog.VerboseSink = _sink;
     }
+
+    private readonly List<string> _lines = new();
+    private Func<bool> _debugOn;
+    private Action<string> _sink;
 
     [Test]
     public void TheMathLogsItsAnswers()
@@ -90,7 +90,7 @@ public class KyViewerLogTests
     public void TheSettingsLogTheirAnswers()
     {
         KyViewerSettings.Lowest();
-        KyViewerSettings highest = KyViewerSettings.Highest();
+        var highest = KyViewerSettings.Highest();
         highest.Clamp();
         using (Assert.EnterMultipleScope())
         {
