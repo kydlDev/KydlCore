@@ -24,7 +24,6 @@ namespace KydlCore.Common;
 public sealed class KyKey
 {
     private static readonly List<KyKey> All = new();
-    private static readonly Dictionary<ConfigEntryBase, string> Declared = new();
 
     // Player.TakeInput is protected: false while chat, console, menu or a text box has the input. Built on first use
     // (not in the static constructor): a mod that binds a key in a unit test, outside the game, must not fail because
@@ -321,16 +320,32 @@ public sealed class KyKey
     /// </summary>
     public static void DeclareContext(ConfigEntry<KeyboardShortcut> setting, string situation)
     {
-        if (setting != null)
+        KeySituations.Declare(setting, situation);
+        ModLog.Verbose("KyKey.DeclareContext: a shortcut setting");
+    }
+
+    /// <summary>Same, for a setting that is one key without held keys.</summary>
+    public static void DeclareContext(ConfigEntry<KeyCode> setting, string situation)
+    {
+        KeySituations.Declare(setting, situation);
+        ModLog.Verbose("KyKey.DeclareContext: a key setting");
+    }
+
+    /// <summary>Does the key of this setting hold the game's Use back? Expected outcome: false for no KyKey.</summary>
+    internal static bool BlocksUse(ConfigEntryBase entry)
+    {
+        bool blocks;
+        lock (All)
         {
-            lock (Declared)
-            {
-                Declared[setting] = string.IsNullOrWhiteSpace(situation) ? null : situation.Trim();
-            }
+            blocks = All.Any(k => ReferenceEquals(k.Setting, entry) && k._blocksUse);
         }
 
-        ModLog.Verbose($"KyKey.DeclareContext: {setting?.Definition.Key ?? "no setting"} acts in " +
-                       $"{situation ?? "every situation"}");
+        if (CoreLog.IsOn())
+        {
+            ModLog.Every("KyKey.BlocksUse", CoreLog.Brief, $"KyKey.BlocksUse: returns {blocks}");
+        }
+
+        return blocks;
     }
 
     /// <summary>The situation the key was bound to with <see cref="Context" />; null = everywhere.</summary>
@@ -342,13 +357,7 @@ public sealed class KyKey
             context = All.FirstOrDefault(k => ReferenceEquals(k.Setting, entry))?._context;
         }
 
-        if (context == null && entry != null)
-        {
-            lock (Declared)
-            {
-                Declared.TryGetValue(entry, out context);
-            }
-        }
+        context ??= KeySituations.Of(entry);
 
         if (CoreLog.IsOn())
         {

@@ -321,6 +321,7 @@ internal sealed partial class ConfigPage
             {
                 Write(entry, shortcut ? new KeyboardShortcut(main, mods.ToArray()) : main);
                 button.text = shown();
+                ShowKeyNotes(entry);
             }, () => button.text = shown());
         });
         button.name = "kydl-key";

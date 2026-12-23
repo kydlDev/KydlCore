@@ -42,6 +42,15 @@ internal sealed class KeyOwner
 
     /// <summary>The game side's own object for this setting (the config entry); the rules never look at it.</summary>
     internal object Handle { get; }
+
+    /// <summary>The game's own name of the control; null for a setting of a mod.</summary>
+    internal string Button { get; set; }
+
+    /// <summary>True for a control of the game itself.</summary>
+    internal bool Game => Button != null;
+
+    /// <summary>True when the key holds the game's Use back while it is held (KyKey.BlockingVanillaUse).</summary>
+    internal bool BlocksUse { get; set; }
 }
 
 /// <summary>Two or more settings that are the same shortcut, at least one of them a KydlDev key.</summary>
@@ -104,11 +113,14 @@ internal static class KeyConflictRules
     /// <summary>
     ///     Do two settings on the same shortcut get in each other's way? Only when at least one is a KydlDev key AND
     ///     they act in the same situation: either one works everywhere (no context), or both name the same context.
-    ///     Alt+E for "fill a kiln" and Alt+E at a pump never fire on the same thing, so they do not clash.
+    ///     Alt+E for "fill a kiln" and Alt+E at a pump never fire on the same thing, so they do not clash. For a
+    ///     control of the game see <see cref="KeySharingRules.TakesGameKey" />.
     /// </summary>
     internal static bool Clash(KeyOwner a, KeyOwner b)
     {
-        bool together = a.Context == null || b.Context == null || a.Context == b.Context;
+        bool together = a.Game || b.Game
+            ? KeySharingRules.TakesGameKey(a, b)
+            : a.Context == null || b.Context == null || a.Context == b.Context;
         bool clash = together && (a.Ours || b.Ours);
         if (CoreLog.IsOn())
         {

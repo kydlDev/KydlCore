@@ -1,7 +1,6 @@
 // KyBleed.cs - SHARED (KydlCore 1.3.0): the bleeding effect of every KydlDev weapon ...
 
 using System.Globalization;
-using System.Linq;
 using KydlCore.Core;
 using KydlCore.Features.Diagnostics.Contracts;
 using UnityEngine;
@@ -24,8 +23,11 @@ public sealed class KyBleed : StatusEffect
     [SerializeField] private int m_ticksTotal;
 
     private Character _attacker;
-    private float _tickTimer;
-    private int _ticksDone;
+    private KyBleedCounter _ticks; // null before Setup: the game copies the effect, each copy needs its own
+
+    // how many bleedings started in this frame already
+    private static int _startFrame = -1;
+    private static int _startsInFrame;
 
     /// <summary>Damage of one tick (one tick a second).</summary>
     public float DamagePerTick => m_damagePerTick;
@@ -34,7 +36,10 @@ public sealed class KyBleed : StatusEffect
     public int TicksTotal => m_ticksTotal;
 
     /// <summary>True while this bleeding still has ticks left.</summary>
-    public bool IsBleeding => _ticksDone < m_ticksTotal;
+    public bool IsBleeding => _ticks != null && _ticks.IsRunning;
+
+    /// <summary>How many ticks are done.</summary>
+    public int TicksDone => _ticks?.Done ?? 0;
 
     /// <summary>
     ///     A new effect with that object name (every weapon needs its own). Set its shown name, tooltip and icon, then
@@ -55,7 +60,20 @@ public sealed class KyBleed : StatusEffect
     public static KyBleed RunningOn(Character character)
     {
         SEMan effects = character != null ? character.GetSEMan() : null;
-        KyBleed running = effects?.GetStatusEffects().OfType<KyBleed>().FirstOrDefault(e => e.IsBleeding);
+        KyBleed running = null;
+        if (effects != null)
+        {
+            // asked for every hit on every creature: no LINQ, nothing to clean up after it
+            foreach (StatusEffect effect in effects.GetStatusEffects())
+            {
+                if (effect is KyBleed { IsBleeding: true } bleed)
+                {
+                    running = bleed;
+                    break;
+                }
+            }
+        }
+
         if (CoreLog.IsOn())
         {
             ModLog.Verbose($"KyBleed.RunningOn({CoreLog.Shown(character)}): " +
@@ -68,23 +86,44 @@ public sealed class KyBleed : StatusEffect
     /// <summary>The game says who made the target bleed: without it a kill gives the player no credit.</summary>
     public override void SetAttacker(Character attacker)
     {
-        ModLog.Verbose($"KyBleed.SetAttacker: '{name}' by {CoreLog.Shown(attacker)}");
         base.SetAttacker(attacker);
         _attacker = attacker;
+        if (CoreLog.IsOn())
+        {
+            ModLog.Verbose($"KyBleed.SetAttacker: '{name}' by {CoreLog.Shown(attacker)}");
+        }
     }
 
     /// <summary>The bleeding starts on the character.</summary>
     public override void Setup(Character character)
     {
         base.Setup(character);
-        _tickTimer = KyBleedRules.TickSeconds;
-        _ticksDone = 0;
+        StartTicks();
         if (character != null)
         {
             FlightRecorder.Track(character, "KyBleed", Describe);
         }
 
-        ModLog.Verbose("KyBleed.Setup: started on " + CoreLog.Shown(character) + ": " + Describe());
+        if (CoreLog.IsOn())
+        {
+            ModLog.Verbose($"KyBleed.Setup: started on {CoreLog.Shown(character)}: {Describe()}");
+        }
+    }
+
+    // creatures hit by one swing start in the same frame: each one's ticks come a little later than the last one's, so
+    // a frame never has the damage of all of them
+    private void StartTicks()
+    {
+        int frame = Time.frameCount;
+        _startsInFrame = frame == _startFrame ? _startsInFrame + 1 : 0;
+        _startFrame = frame;
+        float delay = KyBleedRules.StartDelay(_startsInFrame);
+        _ticks = new KyBleedCounter(m_ticksTotal, delay);
+        m_ttl = KyBleedRules.Lifetime(m_ticksTotal) + delay;
+        if (CoreLog.IsOn())
+        {
+            ModLog.Verbose($"KyBleed.StartTicks: number {_startsInFrame} in this frame, {delay} s later");
+        }
     }
 
     /// <summary>
@@ -95,11 +134,25 @@ public sealed class KyBleed : StatusEffect
         if (!IsBleeding)
         {
             base.ResetTime();
-            _ticksDone = 0;
-            _tickTimer = KyBleedRules.TickSeconds;
+            StartTicks();
         }
 
-        ModLog.Verbose("KyBleed.ResetTime: hit again: " + Describe());
+        if (CoreLog.IsOn())
+        {
+            ModLog.Verbose($"KyBleed.ResetTime: hit again: {Describe()}");
+        }
+    }
+
+    /// <summary>The effect stays until its last tick is done, also when the game stood still for seconds.</summary>
+    public override bool IsDone()
+    {
+        bool done = !IsBleeding && base.IsDone();
+        if (CoreLog.IsOn())
+        {
+            ModLog.Every("KyBleed.IsDone", LogSeconds, $"KyBleed.IsDone: returns {done}");
+        }
+
+        return done;
     }
 
     /// <summary>Hit with another weapon: no second bleeding while one is running.</summary>
@@ -107,7 +160,12 @@ public sealed class KyBleed : StatusEffect
     {
         KyBleed running = RunningOn(character);
         bool canAdd = running == null && base.CanAdd(character);
-        ModLog.Verbose($"KyBleed.CanAdd: '{name}' {canAdd}, running: {(running != null ? running.name : "none")}");
+        if (CoreLog.IsOn())
+        {
+            ModLog.Verbose(
+                $"KyBleed.CanAdd: '{name}' {canAdd}, running: {(running != null ? running.name : "none")}");
+        }
+
         return canAdd;
     }
 
@@ -115,10 +173,9 @@ public sealed class KyBleed : StatusEffect
     public override void UpdateStatusEffect(float dt)
     {
         base.UpdateStatusEffect(dt);
-        bool due = m_character != null && IsBleeding && KyBleedRules.TickDue(ref _tickTimer, dt);
+        bool due = m_character != null && _ticks != null && _ticks.Advance(dt);
         if (due)
         {
-            _ticksDone++;
             Tick();
         }
 
@@ -142,13 +199,17 @@ public sealed class KyBleed : StatusEffect
             hit.SetAttacker(_attacker);
         }
 
-        ModLog.Verbose("KyBleed.Tick: on '" + m_character.name + "': " + Describe());
+        if (CoreLog.IsOn())
+        {
+            ModLog.Verbose($"KyBleed.Tick: on '{m_character.name}': {Describe()}");
+        }
+
         m_character.ApplyDamage(hit, true, false);
     }
 
     private string Describe()
     {
-        string describe = "bleeding '" + name + "' " + _ticksDone + "/" + m_ticksTotal + " ticks of " +
+        string describe = "bleeding '" + name + "' " + TicksDone + "/" + m_ticksTotal + " ticks of " +
                           m_damagePerTick.ToString("0.#", CultureInfo.InvariantCulture) + " damage, attacker " +
                           (_attacker != null ? _attacker.name : "none");
         if (CoreLog.IsOn())

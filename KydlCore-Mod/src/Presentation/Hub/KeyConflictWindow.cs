@@ -6,10 +6,12 @@ using System.Linq;
 using BepInEx.Configuration;
 using KydlCore.Bootstrap;
 using KydlCore.Common;
+using KydlCore.Core;
 using KydlCore.Features.Hub.Contracts;
 using KydlCore.Features.Hub.Domain;
 using KydlCore.Features.Hub.Infrastructure;
 using KydlCore.Ui;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace KydlCore.Presentation.Hub;
@@ -32,18 +34,26 @@ internal static class KeyConflictWindow
     private const float DisabledOpacity = 0.4f;
     private static readonly HashSet<string> Checked = new();
     private static KyWindow _window;
+    private const long CountdownMs = 250;
     private static Button _dismiss;
+    private static Label _countdown;
+    private static float _solvedAt = -1f; // when the last conflict was gone, -1 while there is one
+    private static KeyOwner _changed; // the setting that got a new key in this window
+    private static string _newKey;
 
     /// <summary>Opens the window (an open one is replaced). Expected outcome: the window, null when no UI.</summary>
     internal static KyWindow Open()
     {
         Checked.Clear();
+        _solvedAt = -1f;
+        _changed = null;
         (VisualElement root, UiScroll scroll) = UiKit.Window(Loc.T("kydlcore_keyclash_title"),
             Loc.T("kydlcore_keyclash_footer"), () => _window?.Close());
         scroll.Root.style.flexGrow = 1;
         scroll.Root.style.flexShrink = 1;
         root.Insert(root.IndexOf(scroll.Root) + 1, BuildBar());
         Fill(scroll);
+        root.schedule.Execute(CountDown).Every(CountdownMs);
         _window = KyUi.Open(Plugin.ModGuid, WindowId, root, () => KeyCapture.Cancel("conflict window closed"));
         ModLog.Verbose($"KeyConflictWindow.Open: returns {(_window != null ? "the window" : "null")}");
         return _window;
@@ -68,6 +78,30 @@ internal static class KeyConflictWindow
         bar.Add(UiControls.Button(Loc.T("kydlcore_keyclash_close"), () => _window?.Close(), true));
         ModLog.Verbose("KeyConflictWindow.BuildBar: do not remind me (left), Close (right)");
         return bar;
+    }
+
+    // no conflict is left: the window closes by itself after half a minute, the player need not click Close
+    private static void CountDown()
+    {
+        int left = _solvedAt < 0f
+            ? KeySharingRules.CloseAfterSeconds
+            : KeySharingRules.SecondsLeft(Time.realtimeSinceStartup - _solvedAt);
+        if (_solvedAt >= 0f && _countdown != null)
+        {
+            _countdown.text = Loc.T("kydlcore_keyclash_closes", $"{left}");
+        }
+
+        if (left == 0)
+        {
+            ModLog.Info("KeyConflictWindow: no conflict left, closed by itself");
+            _window?.Close();
+        }
+
+        if (CoreLog.IsOn())
+        {
+            ModLog.Every("KeyConflictWindow.CountDown", CoreLog.Brief,
+                $"KeyConflictWindow.CountDown: solved={_solvedAt >= 0f}, {left} s left");
+        }
     }
 
     private static void DismissChecked()
@@ -96,9 +130,14 @@ internal static class KeyConflictWindow
             KeyConflictHost.ReadDismissed());
         Checked.IntersectWith(conflicts.SelectMany(c => c.Owners).Select(KeyConflictRules.DismissKey));
         ShowDismissState();
+        KeyConflictHost.Tell(conflicts);
+        AddChange(body, conflicts);
+        _solvedAt = conflicts.Count == 0 ? Time.realtimeSinceStartup : -1f;
         if (conflicts.Count == 0)
         {
             body.Content.Add(UiControls.Note(Loc.T("kydlcore_keyclash_none")));
+            _countdown = UiControls.Note(Loc.T("kydlcore_keyclash_closes", $"{KeySharingRules.CloseAfterSeconds}"));
+            body.Content.Add(_countdown);
             ModLog.Verbose("KeyConflictWindow.Fill: no conflict left");
             return;
         }
@@ -114,6 +153,21 @@ internal static class KeyConflictWindow
         }
 
         ModLog.Verbose($"KeyConflictWindow.Fill: {conflicts.Count} conflict(s) listed");
+    }
+
+    // the key the player just picked: solved, or in conflict as well
+    private static void AddChange(UiScroll body, List<KeyConflict> conflicts)
+    {
+        bool taken = _changed != null && conflicts.Any(c => c.Owners.Any(o => o.Id == _changed.Id));
+        if (_changed != null)
+        {
+            Label note = UiControls.Note(Loc.T(taken ? "kydlcore_keyclash_taken" : "kydlcore_keyclash_solved",
+                KeyConflictRules.Display(_changed), _newKey));
+            note.style.color = taken ? UiKit.Bad : UiKit.Good;
+            body.Content.Add(note);
+        }
+
+        ModLog.Verbose($"KeyConflictWindow.AddChange: {_changed?.Id ?? "nothing changed"}, taken={taken}");
     }
 
     // check box (KydlDev settings only) | "Mod / Key" (55%, wraps at the spaces) | the key (the rest)
@@ -184,9 +238,9 @@ internal static class KeyConflictWindow
             KeyCapture.Begin(shortcut, (main, mods) =>
             {
                 entry.BoxedValue = shortcut ? new KeyboardShortcut(main, mods.ToArray()) : main;
-                ModLog.Info(
-                    $"KeyConflictWindow: {owner.Id} is now " +
-                    $"{(shortcut ? ((KeyboardShortcut)entry.BoxedValue).ToString() : main.ToString())}");
+                _changed = owner;
+                _newKey = KeyCaptureRules.ShortcutText(main, mods);
+                ModLog.Info($"KeyConflictWindow: {owner.Id} is now {_newKey}");
                 Fill(body);
             }, () => Fill(body));
         });

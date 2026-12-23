@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using BepInEx;
 using BepInEx.Bootstrap;
 using BepInEx.Configuration;
@@ -23,6 +24,9 @@ internal static class KeyScan
 {
     private const string OurPrefix = "com.kydldev.";
 
+    // plugins whose settings could not be read, so the warning is written once
+    private static readonly HashSet<string> Unreadable = new();
+
     /// <summary>Config files that belong to no plugin but are scanned as KydlCore's own (the lab's keys).</summary>
     internal static readonly List<ConfigFile> TestConfigs = new();
 
@@ -37,11 +41,12 @@ internal static class KeyScan
         {
             if (info.Instance != null)
             {
-                AddConfigKeys(owners, info.Instance.Config, info.Metadata.Name,
-                    info.Metadata.GUID.StartsWith(OurPrefix, StringComparison.OrdinalIgnoreCase));
+                Read(info, config => AddConfigKeys(owners, config, info.Metadata.Name,
+                    info.Metadata.GUID.StartsWith(OurPrefix, StringComparison.OrdinalIgnoreCase)));
             }
         }
 
+        GameKeyScan.AddTo(owners);
         AddKnownKeys(owners);
         AddObserved(owners);
         foreach (ConfigFile config in TestConfigs)
@@ -53,19 +58,55 @@ internal static class KeyScan
         return owners;
     }
 
+    /// <summary>Is this setting a key? Expected outcome: true for a key or a shortcut, also without a key
+    /// set.</summary>
+    internal static bool IsKey(ConfigEntryBase entry)
+    {
+        bool key = entry != null &&
+                   (entry.SettingType == typeof(KeyCode) || entry.SettingType == typeof(KeyboardShortcut));
+        if (CoreLog.IsOn())
+        {
+            ModLog.Every("KeyScan.IsKey", CoreLog.Brief, $"KeyScan.IsKey: returns {key}");
+        }
+
+        return key;
+    }
+
+    // a mod whose settings cannot be read is left out; the keys of all the others are still compared
+    private static void Read(PluginInfo info, Action<ConfigFile> read)
+    {
+        try
+        {
+            read(info.Instance.Config);
+            if (CoreLog.IsOn())
+            {
+                ModLog.Every("KeyScan.Read", CoreLog.Brief, $"KeyScan.Read: {info.Metadata.Name}");
+            }
+        }
+        catch (Exception e)
+        {
+            /* last resort: the settings of another mod can fail in any way */
+            if (Unreadable.Add(info.Metadata.GUID))
+            {
+                ModLog.Warn($"KeyScan: {info.Metadata.Name} is left out of the key check - {e.GetType().FullName}: " +
+                            e.Message);
+            }
+        }
+    }
+
     // every key setting of one config file
     private static void AddConfigKeys(List<KeyOwner> owners, ConfigFile config, string modName, bool ours)
     {
         foreach (KeyValuePair<ConfigDefinition, ConfigEntryBase> pair in config)
         {
-            string text = TextOf(pair.Value);
+            string text = TextOf(pair.Value) ?? (ours ? null : PlainTextOf(pair.Value));
             if (text != null)
             {
                 string context = ours
                     ? KyKey.ContextOf(pair.Value)
                     : KeyConflictRules.ContextForUnknown(text, modName);
                 owners.Add(new KeyOwner($"{modName}/{pair.Key.Section}/{pair.Key.Key}", modName, text, ours,
-                    pair.Value, context));
+                    pair.Value, context) { BlocksUse = ours && KyKey.BlocksUse(pair.Value) });
             }
         }
 
@@ -156,18 +197,26 @@ internal static class KeyScan
                 continue;
             }
 
-            foreach (KeyValuePair<ConfigDefinition, ConfigEntryBase> pair in info.Instance.Config)
-            {
-                string text = TextOf(pair.Value);
-                if (text != null)
-                {
-                    taken.Add(text);
-                }
-            }
+            Read(info, config => taken.UnionWith(config
+                .Select(pair => TextOf(pair.Value) ?? PlainTextOf(pair.Value)).Where(text => text != null)));
         }
 
         ModLog.Verbose($"KeyScan.TakenByOthers: {taken.Count} key(s) used by other plugins");
         return taken;
+    }
+
+    // a mod that keeps its key as plain text ("LeftShift + G")
+    private static string PlainTextOf(ConfigEntryBase entry)
+    {
+        string text = entry.SettingType == typeof(string)
+            ? KeyTextRules.Read(entry.Definition.Key, (string)entry.BoxedValue, GameKeyScan.KeyNames)
+            : null;
+        if (CoreLog.IsOn())
+        {
+            ModLog.Every("KeyScan.PlainTextOf", CoreLog.Brief, $"KeyScan.PlainTextOf: returns {text ?? "no key"}");
+        }
+
+        return text;
     }
 
     /// <summary>The compare text of a key entry; null for any other entry or for no key.</summary>

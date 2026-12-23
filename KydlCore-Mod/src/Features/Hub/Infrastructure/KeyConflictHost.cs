@@ -1,23 +1,37 @@
-// KeyConflictHost.cs - KydlCore 1.3.0 (user 2026-12-19): shows the key conflict window when a world is entered.
+// KeyConflictHost.cs - Shows the key conflict window when a world is entered and when a key changed while playing.
 
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using BepInEx;
+using BepInEx.Bootstrap;
+using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Core;
 using KydlCore.Features.Hub.Domain;
 using KydlCore.Presentation.Hub;
+using UnityEngine;
 
 namespace KydlCore.Features.Hub.Infrastructure;
 
 /// <summary>
 ///     Every frame (PluginTicks): in the frame the local player appears (a world was entered) it scans the key settings
 ///     of every loaded plugin and opens <see cref="KeyConflictWindow" /> when a KydlDev key is the same shortcut as
-///     another key and the player did not choose "do not remind me" for exactly these conflicts.
+///     another key and the player did not choose "do not remind me" for exactly these conflicts. After that it looks
+///     again when a key was changed (in a config file, the F6 menu or the game's own settings) and no window is open;
+///     then only a conflict the player was not told about yet opens the window.
 /// </summary>
 internal static class KeyConflictHost
 {
     private const string DismissedFile = "key-conflicts-dismissed.txt";
+    private const float SettleSeconds = 1f;
+    private static readonly HashSet<ConfigFile> Watched = new();
+    private static readonly HashSet<string> Told = new();
     private static bool _hadPlayer;
+    private static float _checkAt;
+
+    // set by config events, which can come from the thread that watches the file
+    private static volatile bool _changed;
 
     /// <summary>
     ///     Called every frame. Expected outcome: true when the window was opened in this frame.
@@ -26,20 +40,21 @@ internal static class KeyConflictHost
     {
         bool has = Player.m_localPlayer != null;
         bool opened = false;
-        if (!_hadPlayer && has)
+        if (has && !_hadPlayer)
         {
-            List<KeyConflict> conflicts = KeyConflictRules.Visible(KeyConflictRules.Find(KeyScan.Collect()),
-                ReadDismissed());
-            if (KeyConflictRules.ShouldShow(false, true, conflicts.Count))
-            {
-                ModLog.Info($"KeyConflictHost: {conflicts.Count} key conflict(s) at world entry, window opened");
-                KeyConflictWindow.Open();
-                opened = true;
-            }
-            else
-            {
-                ModLog.Verbose($"KeyConflictHost.Tick: world entered, no window ({conflicts.Count} conflict(s))");
-            }
+            _changed = false;
+            _checkAt = 0f;
+            Told.Clear();
+            Watch();
+            opened = Check("world entered");
+        }
+        else if (has && IsDue(Time.realtimeSinceStartup))
+        {
+            opened = Check("a key was changed");
+        }
+        else
+        {
+            // no player, or no key changed: nothing to look at
         }
 
         _hadPlayer = has;
@@ -50,6 +65,86 @@ internal static class KeyConflictHost
         }
 
         return opened;
+    }
+
+    /// <summary>A key was changed somewhere: look again soon.</summary>
+    internal static void KeyChanged()
+    {
+        _changed = true;
+        ModLog.Verbose("KeyConflictHost.KeyChanged: the keys are looked at again when no window is open");
+    }
+
+    /// <summary>The player sees these conflicts now: they do not open the window again in this world.</summary>
+    internal static void Tell(IEnumerable<KeyConflict> conflicts)
+    {
+        Told.UnionWith(conflicts.Select(KeySharingRules.Signature));
+        ModLog.Verbose($"KeyConflictHost.Tell: {Told.Count} conflict(s) told in this world");
+    }
+
+    // a change waits until it is a second old and the player has closed every window and the game's menu
+    private static bool IsDue(float now)
+    {
+        if (_changed)
+        {
+            _changed = false;
+            _checkAt = now + SettleSeconds;
+        }
+
+        bool due = _checkAt > 0f && now >= _checkAt && !KyWindows.Stack.AnyOpen && !Menu.IsVisible();
+        if (due)
+        {
+            _checkAt = 0f;
+        }
+
+        if (CoreLog.IsOn())
+        {
+            ModLog.Every("KeyConflictHost.IsDue", CoreLog.Brief, $"KeyConflictHost.IsDue: returns {due}");
+        }
+
+        return due;
+    }
+
+    private static bool Check(string why)
+    {
+        List<KeyConflict> conflicts = KeySharingRules.NotTold(
+            KeyConflictRules.Visible(KeyConflictRules.Find(KeyScan.Collect()), ReadDismissed()), Told);
+        bool open = KeyConflictRules.ShouldShow(false, true, conflicts.Count);
+        if (open)
+        {
+            ModLog.Info($"KeyConflictHost: {conflicts.Count} key conflict(s) ({why}), window opened");
+            KeyConflictWindow.Open();
+        }
+
+        ModLog.Verbose($"KeyConflictHost.Check: {why}, {conflicts.Count} conflict(s) to tell, returns {open}");
+        return open;
+    }
+
+    // one listener per config file, for as long as the game runs
+    private static void Watch()
+    {
+        foreach (PluginInfo info in Chainloader.PluginInfos.Values)
+        {
+            if (info.Instance != null && Watched.Add(info.Instance.Config))
+            {
+                info.Instance.Config.SettingChanged += OnSettingChanged;
+            }
+        }
+
+        ModLog.Verbose($"KeyConflictHost.Watch: {Watched.Count} config file(s) watched for changed keys");
+    }
+
+    private static void OnSettingChanged(object sender, SettingChangedEventArgs e)
+    {
+        bool key = KeyScan.IsKey(e.ChangedSetting);
+        if (key)
+        {
+            KeyChanged();
+        }
+
+        if (CoreLog.IsOn())
+        {
+            ModLog.Verbose($"KeyConflictHost.OnSettingChanged: {e.ChangedSetting.Definition.Key} is a key={key}");
+        }
     }
 
     /// <summary>

@@ -14,6 +14,8 @@ internal static class KyBleedRules
     internal const float TickSeconds = 1f;
 
     private const float HalfTick = 0.5f;
+    private const int Steps = 16;
+    private const float StepSeconds = 0.02f; // one step of the game's physics, in which effects are counted
     private const double LogSeconds = 2d;
 
     /// <summary>Expected outcome: one tick per second, at least one.</summary>
@@ -43,6 +45,21 @@ internal static class KyBleedRules
         }
 
         return lifetime;
+    }
+
+    /// <summary>
+    ///     How much later the ticks of a bleeding come that is number <paramref name="startsBefore" /> of its frame.
+    ///     Expected outcome: 0 for the first one, then one physics step more each, at most 0.3 seconds.
+    /// </summary>
+    internal static float StartDelay(int startsBefore)
+    {
+        float delay = startsBefore % Steps * StepSeconds;
+        if (CoreLog.IsOn())
+        {
+            CoreLog.Verbose($"KyBleedRules.StartDelay({startsBefore}): returns {delay} s");
+        }
+
+        return delay;
     }
 
     /// <summary>

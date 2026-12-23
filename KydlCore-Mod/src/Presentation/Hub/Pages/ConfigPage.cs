@@ -198,6 +198,7 @@ internal sealed partial class ConfigPage : IDisposable
         _lockSignature = LockSignature();
         Root.Clear();
         _followers.Clear();
+        _keyNotes.Clear();
         var shown = new List<ConfigEntryBase>();
         foreach (ConfigDefinition def in _file.Keys)
         {
@@ -223,6 +224,7 @@ internal sealed partial class ConfigPage : IDisposable
             Root.Add(UiControls.Note(Loc.T("kydlcore_hub_no_settings")));
         }
 
+        ShowKeyNotes(null);
         ScaleFonts(Root);
         ModLog.Verbose($"ConfigPage: {shown.Count} setting(s) shown");
     }
@@ -317,6 +319,7 @@ internal sealed partial class ConfigPage : IDisposable
             ConfigControlMap.IsReadOnly(tags); // ServerSync: this player may not change the server's value
         bool locked = serverLocked || (ConfigControlMap.IsAdminOnly(tags) && !MayEditAdminOnly());
         AddControlRow(box, entry, key, locked, serverLocked);
+        AddKeyNote(box, entry);
         AddDescription(box, entry);
 
         ModLog.Verbose(

@@ -11,18 +11,23 @@ using UnityEngine;
 namespace KydlCore.Integrations.Harmony;
 
 /// <summary>
-///     A postfix on <c>Input.GetKeyDown(KeyCode)</c>. It does nothing for a key that is not down (the result is false),
-///     which is nearly every call, so the cost stays small; see <see cref="KeyObserver" />.
+///     A postfix on <c>Input.GetKeyDown(KeyCode)</c> and <c>ZInput.GetKeyDown(KeyCode, bool)</c>. It does nothing for a
+///     key that is not down (the result is false), which is nearly every call, so the cost stays small; see
+///     <see cref="KeyObserver" />.
 /// </summary>
 internal static class KeyObserverPatch
 {
-    /// <summary>Patches Input.GetKeyDown. Expected outcome: the patch is live.</summary>
+    /// <summary>Patches both ways a mod can ask for a key: Unity's and the game's. Expected outcome: the patch is
+    /// live.</summary>
     internal static void Apply()
     {
         var harmony = new HarmonyLib.Harmony(Plugin.ModGuid + ".observe");
         harmony.Patch(AccessTools.Method(typeof(Input), nameof(Input.GetKeyDown), new[] { typeof(KeyCode) }),
             postfix: new HarmonyMethod(typeof(KeyObserverPatch), nameof(Postfix)));
-        ModLog.Verbose("KeyObserverPatch.Apply: Input.GetKeyDown(KeyCode) is watched");
+        harmony.Patch(AccessTools.Method(typeof(ZInput), nameof(ZInput.GetKeyDown),
+            new[] { typeof(KeyCode), typeof(bool) }),
+            postfix: new HarmonyMethod(typeof(KeyObserverPatch), nameof(Postfix)));
+        ModLog.Verbose("KeyObserverPatch.Apply: Input.GetKeyDown and ZInput.GetKeyDown are watched");
     }
 
     private static void Postfix(KeyCode key, bool __result)
