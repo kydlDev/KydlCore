@@ -12,7 +12,7 @@ public static class FeatureRules
     public static bool IsOn(bool enableMod, bool own)
     {
         bool on = enableMod && own;
-        if (CoreLog.IsOn())
+        if (CoreLog.Due("FeatureRules.IsOn", CoreLog.Slow))
         {
             CoreLog.Verbose($"FeatureRules.IsOn: enableMod={enableMod}, own={own} -> {on}");
         }

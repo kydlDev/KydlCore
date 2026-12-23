@@ -61,7 +61,7 @@ internal static class PadTestHooks
     }
 
     /// <summary>
-    ///     KydlCore 1.3.0: every bound keyboard key of every mod as "id=shown" ("BoatStoolChests/Controls/Stool
+    ///     KydlCore 1.3.0: every bound keyboard key of every mod as "id=shown" ("KyBoatStoolChests/Controls/Stool
     ///     Key=Shift+E; ...").
     /// </summary>
     [TestHook("kc.keys")]
