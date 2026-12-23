@@ -41,11 +41,11 @@
 - The shared code was cleaned and split into smaller classes with no change for players.
 
 ### Testing
-- Unit tests: 1043 passed.
+- Unit tests: 1060 passed.
 - Integration tests: 58 passed.
-- Mutation tests (Stryker): 95.5% over 50 rule files, every one of them at 85% or more; line coverage 99%.
-- Visual tests: 4 (the F6 pages General and DebugLog, the KY-Items grid and the key conflict window, photographed in game and looked at; no icon changed).
-- TestLab (DrakesTestLab): 3 full runs in a row, 20 of 20 tests each, on the release DLL. The KydlCore suite needs no other mod installed.
+- Mutation tests (Stryker): 95.6% over 53 rule files, every one of them at 85% or more; line coverage 99.2%.
+- Visual tests: 6 (the F6 pages General and DebugLog, a webhook address hidden and shown, the KY-Items grid and the key conflict window, photographed in game and looked at; no icon changed).
+- TestLab (DrakesTestLab): 3 full runs in a row, 21 of 21 tests each, on the release DLL. The KydlCore suite needs no other mod installed.
 
 ## 1.2.4
 
