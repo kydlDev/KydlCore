@@ -15,8 +15,8 @@ namespace KydlCore.Common;
 ///     SHARED (KydlCore 1.3.0, D-189: was a copy in 18 mods). A setting that moved or was renamed keeps the value the
 ///     player had (PROJECT_RULES 36): the old line is still in the file while the new entry is bound. Use the old value
 ///     as the default of the new entry
-///     (<c>config.Bind(section, key, KyMovedSettings.Old(config, true, "General", "EnableAll"), ...)</c>) and call
-///     ConfigTools.DropRemoved after the last Bind.
+///     (<c>config.Bind("General", "Enable Mod", KyMovedSettings.Old(config, true, "General", "EnableAll"), ...)</c>)
+///     and call ConfigTools.DropRemoved after the last Bind.
 /// </summary>
 public static class KyMovedSettings
 {
