@@ -22,6 +22,8 @@ In the hub, or in `BepInEx/config/com.kydldev.KydlCore.cfg`:
 
 The Diagnostics section sets how much the flight recorder keeps.
 
+The FAQ on the mod page explains every setting and answers the how-to and troubleshooting questions.
+
 ## Translate a mod
 Each mod writes `BepInEx/config/<Mod>/translation/English.json` when the game starts. Copy it to the name of your game language (`German.json`, `French.json` ...) and translate the texts on the right of each line. A line you leave out stays English.
 
