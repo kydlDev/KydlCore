@@ -3,56 +3,45 @@
 ## 1.3.0
 
 ### New
-- Less work per frame for every KydlDev mod while debug logging is off: a debug line that nobody writes is refused before KydlCore looks up which mod asked.
-- The log never holds the full address of a Discord webhook any more: every line a KydlDev mod writes shows `/api/webhooks/(hidden)` instead. Whoever has such an address can post in that channel, and players share their logs.
-- Webhook addresses on the F6 settings pages are hidden behind a blurred strip, so they cannot be read in a video or on a picture. An eye beside the box shows the address; another click hides it again. Empty boxes and all other texts stay as they were.
-- The texts of a mod's config entries (name, description, section) can be translated: a mod calls `KyConfigText.Register(Config)` once and the F6 hub page shows the translated texts from the mod's translation file (`config/<Mod>/translation/English.json` lists every section name, setting name, description and drop-down value; a player copies it to German.json and so on). The .cfg file itself is never changed: keys and values stay English. KydlCore's own settings are translatable this way too.
-- The tab names of the hub (General, DebugLog, Settings, KY-Items, Materials and a mod's own tabs, registered with `KyConfigText.RegisterTabs`) are translated the same way.
-- For mod authors: new shared helpers so a mod needs less own code: `KyMaterials`, `KyConversions`, `KyDrops`, `KyTrade`, `KyCreatures`, `KyLocations`, `KyVegetation`, recipe, skill and status-effect config (`KyRecipeConfig`, skill and status-effect settings) and `KyClock`, a clock a test can set (built on the `TimeProvider` package, embedded in KydlCore.dll).
-- Every caught exception is written to the log with its exact error (type and message), so a failure can be found from the log alone.
-- `KyMaterials.ConvertHdrp` puts a model's HDRP/Lit materials (colour, normal and mask maps) onto one of the game's own shaders, so a model made in Unity's HDRP shows with the right textures in Valheim. `KyHdrpOptions` chooses whether the mask map is used.
-- `KyOutline` draws a coloured ring around a creature (through walls or not), follows it while it moves and can be switched on and off. It uses the first asset bundle of KydlCore (the `KydlCore/Outline` shader). FocusFollowedPlayer's glow and SteveTheTroll's rage ring use it instead of two copies of the same code.
-- `KyViewer`: one shared 3D view for every mod that shows a model on its F6 page (turn, move, zoom, reset, own buttons). Before, every mod had a copy of it.
-- `KyBleed`: one shared bleeding effect for every KydlDev weapon. A creature has one bleeding at a time, also when weapons of two mods hit it. It always has exactly its number of ticks, also when the game stood still for a moment, and creatures hit by one swing lose their health in different frames, so a big fight does not stutter.
-- For mod authors: `TestLabSupport.ConfigTextsMissing`, `ConfigTextCount` and `ConfigTextShown` check that every shown setting has its texts.
-- `KyKey`: one shared way for a mod to read its keyboard key. A mod binds a shortcut setting once (`KyKey.Bind`) and asks `Pressed`, `Held`, `Released` and `Label`; KydlCore reads the key (with the keys held with it), only acts while a player is in the world and the game takes input (not in chat, the console, a menu or a text box), answers once per frame, writes the key as text for hover texts and warns in the log when two keys of KydlDev mods are the same shortcut. `KyKey.BlockingVanillaUse()` marks a key that includes the Use key (for example Shift+E): while it is held the game's own interact does not run, so the player does not also sit or open the chest.
-- `KyKeyHint.Shortcut`: a key hint row can show a mod's own `KyKey` (with the keys held with it) and follows the setting live, not only a plain KeyCode.
-- Mods can open one settings tab (`KyHub.OpenGroup`), hide one (`KyHub.SetGroupVisible`, e.g. an Admin tab for admins only) and one key hint row (`KyKeyHint.Visible`).
-- `KyAdmin`: one admin check for every KydlDev mod. `KyAdmin.IsLocalAdmin` tells a mod whether this player may see admin controls, `KyAdmin.IsAdmin(sender)` whether the sender of a mod's network message is an admin (on the server this is the check that counts). The game's own check on a player's PC compares the exact text `Steam_<id>` with the admin list, so an admin written in adminlist.txt as the bare number (the usual form, which the server accepts) was not treated as an admin on the own PC. KydlCore uses the server's own answer (sent at login and when adminlist.txt changes) and reads the list the way the server does. KyBoatStoolChests and CargoToGo use it.
-- A key can remember a press (`KyKey.Remembered`, `Take`, `Pending`): the game reads its controls one step after the key goes down, so KydlCore keeps the press until the mod takes it. `KyKey.SimulatePress` lets a test press a key without a keyboard.
-- The KY hub key moves from F6 to F8 on its own when another mod already uses F6 (once, and only while the key is still the default F6; set it back in the KydlCore settings if you want F6).
-- When you enter a world, a window lists every KydlDev key that is the same key as another setting (of any mod) and lets you press a new key for it right there. The new key is saved in that mod's config and works at once. "Do not remind me" keeps the window away until the conflicts change.
-- Only keys that really get in each other's way are listed: the same key counts as a conflict when one of them works everywhere (menu keys like F6) or both work in the same situation. A key that only acts in one place (for example Alt+E at a pump) does not clash with another mod's Alt+E at a kiln. Mods tell KydlCore the situation with `KyKey.Context("pump")`.
-- The conflict window also knows the game's own controls (Inventory, Sit, Map and so on), with the keys you set in the game's settings: a KydlDev key that works everywhere and is also one of them is a conflict. A key that replaces a game action on purpose in one situation (reloading a musket) is not.
-- When the last conflict is solved, the window closes by itself after 30 seconds. After you picked a new key it says whether anything else uses that key.
-- A key you change while playing is checked too, in the F6 menu, a config file or the game's settings: a new conflict opens the window as soon as no other window is open.
-- The F6 menu shows a line under a key setting: the settings it is in conflict with, or those that may also react to the key because they use it with other keys held (E and Shift+E). That line is only a hint and never opens the window.
-- Keys that another mod keeps as text (`LeftShift + G`) are compared too, and one mod whose settings cannot be read no longer stops the check of all the others.
-- A key observer (on by default) notes when a KydlDev mod and another mod read the same key in the same frame in a situation that can be the same, and stores it in `BepInEx/cache/KydlCore/keys/observed-key-clashes.txt`; those pairs then show up in the conflict window. Create `keys/observer-off.txt` to switch it off. It sees `Input.GetKeyDown` and `ZInput.GetKeyDown`, so it is a hint.
-- `keys/known-keys.txt` lists keys of other mods that cannot be seen from their config (for example Shift+E of Shift Fill From Storage); players can add lines. All these files live in `BepInEx/cache/KydlCore/keys/`.
-- If the KY hub key (F6, or F8 after the fallback) is also used by another plugin, a warning is logged at start and the key is listed in the conflict window.
-- When two keys of one mod share the main key and one needs more keys held (P and Alt+P), pressing the longer one no longer also presses the shorter one.
-- The F6 menu and every other window of KydlCore's UI kit now draw in front of the game's own windows (inventory, crafting, map, the Escape menu). Before, they could be hidden behind them.
-- A mod that reads its own shortcut setting (not a `KyKey`) can still tell the conflict window where the key acts: `KyKey.DeclareContext(setting, "situation")`.
+- **Key check.** When you enter a world, a window lists every KydlDev key that gets in the way of another setting, of any mod or of the game's own controls (Inventory, Sit, Map and so on), and lets you press a new key right there. It works at once and is saved in that mod's config.
+  - Only real clashes are listed: a key that acts only in one place, such as Alt+E at a pump, does not clash with another mod's Alt+E at a kiln.
+  - The window closes by itself 30 seconds after the last conflict is solved. "Do not remind me" keeps it away until the conflicts change.
+  - A key you change while playing is checked too. The F6 menu shows under a key what it is in conflict with, or what may also react to it.
+  - KydlCore also notices when another mod reads the same key in the same moment. Create `observer-off.txt` in `BepInEx/cache/KydlCore/keys/` to switch that off; add keys of other mods to `known-keys.txt` there.
+- **The hub key moves from F6 to F8** on its own when another mod already uses F6 (once, and only while it is still the default).
+- **Settings in your language:** the names, descriptions, sections and tabs of the settings pages can be translated like the other texts. The .cfg file itself stays English.
+- **Discord webhook addresses are safe:** they are blurred in the F6 menu until you click the eye, and they never appear in the log.
+- **One bleeding effect for all KydlDev weapons:** a creature has one bleeding at a time, always with its exact number of ticks, and a big fight does not stutter.
+- A 3D view, a coloured outline and one check for admins that all KydlDev mods share.
+- Less work per frame for every KydlDev mod while debug logging is off.
 
 ### Fixed
-- A long text on the settings page, such as a recipe with four materials, ran past its text box. The box is as wide as its text now, and a longer text goes on in the next line instead of being cut off.
-- The name of a setting beside a wide text box was cut off with "..."; it goes on in the next line now.
-- Joining a server with a different version of a KydlDev mod showed only "Incompatible version". The dialog now names the mod and both versions (for example "KydlCore may not be higher than version 1.2.4. You have version 1.3.0."), and says so when no KydlDev mod differs (then the game itself or another mod does). The same text is written to the log.
+- An admin written in adminlist.txt as a bare number was not treated as an admin on their own PC.
+- A long text on the settings page, such as a recipe with four materials, ran past its box, and the name beside it was cut off. Both go on in the next line now.
+- Joining a server with a different version of a KydlDev mod showed only "Incompatible version". The dialog now names the mod and both versions.
+- The F6 menu and the other KydlDev windows could be hidden behind the inventory, the map or the Escape menu. They are in front now.
+- With P and Alt+P in one mod, pressing Alt+P no longer also presses P.
 
 ### Changed
-- For mod authors: code that nearly every KydlDev mod had as its own copy is in KydlCore now: `KyModInstaller` (start, stop, F6 page, features), `KyBundles` (asset bundles), `KyPatches` (game patches; one that fails says what is missing and the others go on), `KyMovedSettings` (the value of a setting that moved or was renamed), `KyFonts`, `KyClips` and `KyEffects`.
-- A config file of a KydlDev mod that you save outside the game is read at once by KydlCore, for every KydlDev mod; the mods do not watch their own files any more.
-- For mod authors: public fields of the shared types are properties, public events use `EventHandler<T>`, public constants are properties where possible, optional parameters are overloads, `ICommand<T>` is the `Command<T>` base class and some `out` parameters are tuple returns. Every KydlDev mod is rebuilt against 1.3.0.
-- The old KY-Items sources (`KyItems.Register` and the build category scan) are gone: every mod contributes with `KyItems.Contribute`.
-- The shared code was cleaned and split into smaller classes with no change for players.
+- A config file of a KydlDev mod that you save outside the game is read at once, for every KydlDev mod.
+- README: shorter.
+
+### For mod authors
+- Every KydlDev mod is rebuilt against 1.3.0: public fields are properties, events use `EventHandler<T>`, optional parameters are overloads and some `out` parameters are tuples. `KyItems.Register` and the build category scan are gone; use `KyItems.Contribute`.
+- Start-up and settings: `KyModInstaller` (start, stop, F6 page, features), `KyBundles`, `KyPatches` (a patch that fails says what is missing, the others go on), `KyMovedSettings`, `KyConfigText`, `KyRecipeConfig` and settings for skills and status effects.
+- Keys: `KyKey` (`Bind`, `Pressed`, `Held`, `Released`, `Label`, `Context`, `Remembered`, `BlockingVanillaUse`, `DeclareContext`, `SimulatePress`), `KyKeyHint.Shortcut` and `KyKeyHint.Visible`.
+- Hub: `KyHub.OpenGroup` and `KyHub.SetGroupVisible`. Admins: `KyAdmin.IsLocalAdmin` and `KyAdmin.IsAdmin(sender)`.
+- World and looks: `KyMaterials` (with `ConvertHdrp`), `KyOutline`, `KyViewer`, `KyFonts`, `KyClips`, `KyEffects`, `KyBleed`, `KyConversions`, `KyDrops`, `KyTrade`, `KyCreatures`, `KyLocations`, `KyVegetation`, and `KyClock`, a clock a test can set.
+- Tests: `TestLabSupport` with start-up checks and `ConfigTextsMissing`, `ConfigTextCount`, `ConfigTextShown`; `TestCrowd` and `TestBleedRun`.
+- Every caught exception is logged with its exact type and message.
 
 ### Testing
-- Unit tests: 1060 passed.
-- Integration tests: 58 passed.
-- Mutation tests (Stryker): 95.6% over 53 rule files, every one of them at 85% or more; line coverage 99.2%.
-- Visual tests: 6 (the F6 pages General and DebugLog, a webhook address hidden and shown, the KY-Items grid and the key conflict window, photographed in game and looked at; no icon changed).
-- TestLab (DrakesTestLab): 3 full runs in a row, 21 of 21 tests each, on the release DLL. The KydlCore suite needs no other mod installed.
+- Unit tests: 1173 (23 of them check a rule with random values, FsCheck)
+- Integration tests: 61
+- Coverage of the testable code: 99.2%. Mutation testing (Stryker): 95.7% of the changes to the code are noticed by the tests, in every file at least 85%
+- Benchmarks: 28, all inside their time limits
+- TestLab tests: 26 in the suite; the runs in the game on this build are still to come
+- Visual tests: 6 (the F6 pages General and DebugLog, a webhook address hidden and shown, the KY-Items grid and the key conflict window)
 
 ## 1.2.4
 
