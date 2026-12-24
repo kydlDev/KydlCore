@@ -40,7 +40,7 @@
 - Integration tests: 61
 - Coverage of the testable code: 99.2%. Mutation testing (Stryker): 95.7% of the changes to the code are noticed by the tests, in every file at least 85%
 - Benchmarks: 28, all inside their time limits
-- TestLab tests: 26 in the suite; the runs in the game on this build are still to come
+- TestLab tests: 26 in the suite, run 3 times in a row in the game on this build, all passed
 - Visual tests: 6 (the F6 pages General and DebugLog, a webhook address hidden and shown, the KY-Items grid and the key conflict window)
 
 ## 1.2.4
