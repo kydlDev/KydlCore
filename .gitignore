@@ -101,3 +101,6 @@ CLAUDE.md
 **/Benchmarks/bench*.log
 
 KydlCore-Mod/tests/Integration/PublicApi.received.txt
+
+# The game's own UI pictures: only the F6 preview in the Unity editor reads them. Not ours, so they stay local.
+**/Preview/GameAssets/UIAtlas*.png*
